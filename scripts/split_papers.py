@@ -99,6 +99,13 @@ SINGLE_ARRAY_OPEN_RE = re.compile(r"\\begin\{array\}\s*\{[lcr| ]+\}")
 INLINE_STUCK_Q_RE = re.compile(
     r"([。；！？.;!?\$）\)])([ \t]+)(?=(?:[1-9]\d?)\.\s+[\u4e00-\u9fff])"
 )
+INLINE_STUCK_CN_RE = re.compile(
+    r"([。；！？.;!?])([ \t]*)(?=[一二三四五六七八九十]+[、.．]\s*)"
+)
+NUMBERED_HEADING_RE = re.compile(r"^#{2,3}\s*(\d+[\.、]\s*.+)$")
+NONSTD_OPERATOR_RE = re.compile(
+    r"\\(rank|tr|diag|span|sgn|adj|Res|grad|rot|Vol|cov|Var)(?![a-zA-Z])"
+)
 MULTILINE_ENV_RE = re.compile(
     r"\\\\|\\begin\{(?:array|pmatrix|bmatrix|vmatrix|Vmatrix|cases|matrix)\}"
 )
@@ -116,6 +123,18 @@ MANUAL_PATCHES: Dict[str, List[Tuple[str, str]]] = {
         (
             "```math\nA = \\left( \\begin{array}{c c c c c c}",
             "2. 设\n\n```math\nA = \\left( \\begin{array}{c c c c c c}",
+        ),
+        (
+            "U∗ 是 U 的共轭转置",
+            "$U^*$ 是 $U$ 的共轭转置",
+        ),
+        (
+            "\n\n , 其中 $r =",
+            "\n\n其中 $r =",
+        ),
+        (
+            "\n\n, 其中 $r =",
+            "\n\n其中 $r =",
         ),
     ],
     "高等代数/江西师范大学.md": [
@@ -332,9 +351,14 @@ def _strip_single_cell_arrays(text: str) -> Tuple[str, int]:
 
 def normalize_mathjax_macros(text: str) -> Tuple[str, Dict[str, int]]:
     """Apply GitHub MathJax compatibility fixes and return replacement counts."""
-    counts = {"operatorname": 0, "cases_converted": 0, "single_array_stripped": 0}
-    text, counts["operator_name_tmp"] = _replace_operatorname(text)
-    counts["operatorname"] = counts.pop("operator_name_tmp")
+    counts = {
+        "operatorname": 0,
+        "nonstd_ops": 0,
+        "cases_converted": 0,
+        "single_array_stripped": 0,
+    }
+    text, counts["operatorname"] = _replace_operatorname(text)
+    text, counts["nonstd_ops"] = NONSTD_OPERATOR_RE.subn(r"\\mathrm{\1}", text)
     text, counts["cases_converted"] = _convert_cases_arrays(text)
     text, counts["single_array_stripped"] = _strip_single_cell_arrays(text)
     return text, counts
@@ -463,10 +487,11 @@ def normalize_latex_and_spacing(text: str) -> Tuple[str, Dict[str, int]]:
     text, n_sp = _add_cjk_dollar_spaces(text)
     counts["cjk_dollar_spaces"] = n_sp
 
-    # Step 6: Split inline-stuck numbered questions (e.g. "。 11. 计算积分")
+    # Step 6: Split inline-stuck numbered questions and Chinese section headers
     text = INLINE_STUCK_Q_RE.sub(r"\1\n\n", text)
+    text = INLINE_STUCK_CN_RE.sub(r"\1\n\n", text)
 
-    # Step 7: Ensure blank lines around headings, fenced blocks, and between questions
+    # Step 7: Demote mis-labeled ## / ### numbered questions, ensure blank lines
     out_lines: List[str] = []
     in_fence = False
     for line in text.splitlines():
@@ -480,6 +505,10 @@ def normalize_latex_and_spacing(text: str) -> Tuple[str, Dict[str, int]]:
         if in_fence:
             out_lines.append(line)
             continue
+        m_num_h = NUMBERED_HEADING_RE.match(s)
+        if m_num_h:
+            line = m_num_h.group(1)
+            s = line.strip()
         if out_lines and out_lines[-1].strip():
             prev = out_lines[-1].strip()
             if s.startswith("#") or prev.startswith("#") or prev.startswith("```"):
