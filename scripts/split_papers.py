@@ -137,6 +137,12 @@ MANUAL_PATCHES: Dict[str, List[Tuple[str, str]]] = {
             "\n\n其中 $r =",
         ),
     ],
+    "高等代数/山东大学_线性代数与常微分方程.md": [
+        (
+            "$y \\ : = \\ : y \\left( x \\right)$",
+            "$y = y(x)$",
+        ),
+    ],
     "高等代数/江西师范大学.md": [
         (
             "的逆矩阵 = 。",
