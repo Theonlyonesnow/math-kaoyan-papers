@@ -1,5 +1,12 @@
 # ZiiMath — 公益开源数学考研真题库
 
+[![在线阅读](https://img.shields.io/badge/在线阅读-VitePress_Site-3eaf7c?style=for-the-badge)](https://theonlyonesnow.github.io/math-kaoyan-papers/)
+
+**推荐在线网站入口：[https://theonlyonesnow.github.io/math-kaoyan-papers/](https://theonlyonesnow.github.io/math-kaoyan-papers/)**
+
+- 支持按 **年份 / 科目 / 学校** 折叠浏览、**`Ctrl + K` 全局搜题**、**深浅色模式**切换，以及更流畅的 **MathJax 数学公式渲染**。
+- **在线阅读 vs GitHub 源码**：日常刷题推荐通过上方在线网站浏览，公式排版更干净；如发现识别错误，可直接点击网页底部的「在 GitHub 上编辑勘误」提 PR，或在本仓库提交 Issue。
+
 这是一个**公益免费、开源协作**的数学系考研真题库，目前收录 **数学分析** 与 **高等代数** 真题，以 Markdown + LaTeX 形式整理，方便检索、排版与社区校对。
 
 > [!IMPORTANT]
