@@ -58,6 +58,47 @@ HTML_TAG_RE = re.compile(r"</?(?:sub|sup)\b[^>]*>", re.IGNORECASE)
 QUESTION_START_RE = re.compile(
     r"^(?:[一二三四五六七八九十]+[、.．]|\d{1,2}[、.．]\s*|\(\d+\)|（\d+）)"
 )
+OPERATORNAME_RE = re.compile(r"\\operatorname\s*\*?\s*\{\s*([^{}]+?)\s*\}")
+STD_LATEX_OPERATORS = {
+    "lim",
+    "limsup",
+    "liminf",
+    "sup",
+    "inf",
+    "max",
+    "min",
+    "sin",
+    "cos",
+    "tan",
+    "cot",
+    "sec",
+    "csc",
+    "arcsin",
+    "arccos",
+    "arctan",
+    "sinh",
+    "cosh",
+    "tanh",
+    "ln",
+    "log",
+    "exp",
+    "det",
+    "dim",
+    "ker",
+    "deg",
+    "gcd",
+    "arg",
+    "hom",
+    "Pr",
+}
+CASES_ARRAY_RE = re.compile(
+    r"\\left\s*\\\{\s*\\begin\{array\}\s*\{[lcr| ]+\}(.*?)\\end\{array\}\s*(?:\\right\s*\.)?",
+    re.S,
+)
+SINGLE_ARRAY_OPEN_RE = re.compile(r"\\begin\{array\}\s*\{[lcr| ]+\}")
+INLINE_STUCK_Q_RE = re.compile(
+    r"([。；！？.;!?\$）\)])([ \t]+)(?=(?:[1-9]\d?)\.\s+[\u4e00-\u9fff])"
+)
 
 # Fix known typos in source PDF TOC/headings
 SCHOOL_ALIASES: Dict[str, str] = {
@@ -169,6 +210,95 @@ def _tighten_latex_braces(expr: str) -> str:
     return expr
 
 
+def _strip_outer_braces_once(expr: str) -> str:
+    """If expr is enclosed in a single balanced {...} pair, unwrap it once."""
+    s = expr.strip()
+    if not (s.startswith("{") and s.endswith("}")):
+        return s
+    depth = 0
+    for i, ch in enumerate(s):
+        if ch == "{" and (i == 0 or s[i - 1] != "\\"):
+            depth += 1
+        elif ch == "}" and (i == 0 or s[i - 1] != "\\"):
+            depth -= 1
+            if depth == 0 and i < len(s) - 1:
+                return s  # Not a single outer pair
+    return s[1:-1].strip()
+
+
+def _replace_operatorname(text: str) -> Tuple[str, int]:
+    """Replace \\operatorname / \\operatorname* with GitHub MathJax-compatible commands."""
+    count = 0
+
+    def _repl(m: re.Match[str]) -> str:
+        nonlocal count
+        count += 1
+        name = re.sub(r"\s+", "", m.group(1))
+        if name in STD_LATEX_OPERATORS:
+            return f"\\{name}"
+        return f"\\mathrm{{{name}}}"
+
+    return OPERATORNAME_RE.sub(_repl, text), count
+
+
+def _convert_cases_arrays(text: str) -> Tuple[str, int]:
+    """Convert \\left\\{\\begin{array}{ll}...\\end{array}\\right. to \\begin{cases}...\\end{cases}."""
+    count = 0
+
+    def _repl(m: re.Match[str]) -> str:
+        nonlocal count
+        inner = m.group(1)
+        if r"\begin{array}" in inner:
+            return m.group(0)
+        count += 1
+        return f"\\begin{{cases}}{inner}\\end{{cases}}"
+
+    return CASES_ARRAY_RE.sub(_repl, text), count
+
+
+def _strip_single_cell_arrays(text: str) -> Tuple[str, int]:
+    """Strip \\begin{array}{r} { ... } \\end{array} shells that contain no \\\\ or &."""
+    count = 0
+    out: List[str] = []
+    pos = 0
+    end_token = r"\end{array}"
+
+    while pos < len(text):
+        m = SINGLE_ARRAY_OPEN_RE.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            break
+        start = m.start()
+        body_start = m.end()
+        end_pos = text.find(end_token, body_start)
+        if end_pos == -1:
+            out.append(text[pos:])
+            break
+        inner = text[body_start:end_pos]
+        # Skip if nested array, multi-row (\\), or multi-column (&)
+        if r"\begin{array}" in inner or r"\\" in inner or "&" in inner:
+            out.append(text[pos:body_start])
+            pos = body_start
+            continue
+        unwrapped = _strip_outer_braces_once(inner)
+        out.append(text[pos:start])
+        out.append(unwrapped)
+        pos = end_pos + len(end_token)
+        count += 1
+
+    return "".join(out), count
+
+
+def normalize_mathjax_macros(text: str) -> Tuple[str, Dict[str, int]]:
+    """Apply GitHub MathJax compatibility fixes and return replacement counts."""
+    counts = {"operatorname": 0, "cases_converted": 0, "single_array_stripped": 0}
+    text, counts["operator_name_tmp"] = _replace_operatorname(text)
+    counts["operatorname"] = counts.pop("operator_name_tmp")
+    text, counts["cases_converted"] = _convert_cases_arrays(text)
+    text, counts["single_array_stripped"] = _strip_single_cell_arrays(text)
+    return text, counts
+
+
 def normalize_latex_and_spacing(text: str) -> str:
     """Normalize GFM-compatible LaTeX delimiters and Markdown blank lines."""
     # Step 1: Handle lines where $$...$$ is mixed with prose on the same line
@@ -221,7 +351,10 @@ def normalize_latex_and_spacing(text: str) -> str:
 
     text = re.sub(r"\$\$\s*\n(.*?)\n\s*\$\$", _block_repl, text, flags=re.S)
 
-    # Step 5: Ensure blank lines around Markdown headings and between questions
+    # Step 5: Split inline-stuck numbered questions (e.g. "。 11. 计算积分")
+    text = INLINE_STUCK_Q_RE.sub(r"\1\n\n", text)
+
+    # Step 6: Ensure blank lines around Markdown headings and between questions
     out_lines: List[str] = []
     for line in text.splitlines():
         s = line.strip()
@@ -251,6 +384,8 @@ def clean_body_lines(lines: List[str]) -> Tuple[str, Dict[str, int]]:
 
     text = "\n".join(cleaned)
     text, counts = clean_html_and_control(text)
+    text, mj_counts = normalize_mathjax_macros(text)
+    counts.update(mj_counts)
     text = normalize_latex_and_spacing(text)
     return text, counts
 
@@ -289,7 +424,15 @@ def split_single_source(
     parsed_dir: Path = cfg["parsed_dir"]
     out_dir: Path = cfg["out_dir"]
     md_path = parsed_dir / "full.md"
-    total_counts = {"control_chars": 0, "prime_sup": 0, "math_sup": 0, "html_stripped": 0}
+    total_counts = {
+        "control_chars": 0,
+        "prime_sup": 0,
+        "math_sup": 0,
+        "html_stripped": 0,
+        "operatorname": 0,
+        "cases_converted": 0,
+        "single_array_stripped": 0,
+    }
 
     if not md_path.exists():
         raise FileNotFoundError(f"Missing {md_path}")
@@ -466,11 +609,24 @@ def write_readmes(all_papers: Dict[str, List[Paper]]) -> None:
 
 
 def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
-    """Scan all generated papers for \\ufffd, control chars, odd $, or residual HTML tags."""
+    """Scan all generated papers for \\ufffd, control chars, odd $, HTML tags, and MathJax macros."""
     ufffd_files: List[str] = []
     ctrl_files: List[str] = []
     odd_dollar_files: List[str] = []
     html_files: List[str] = []
+    unmatched_lr: List[str] = []
+    macro_hits: Dict[str, int] = {}
+    check_macros = [
+        r"\operatorname",
+        r"\newcommand",
+        r"\def",
+        r"\xymatrix",
+        r"\mathbbm",
+        r"\cancel",
+        r"\bold",
+        r"\mathscr",
+    ]
+    bs_dollar_count = 0
 
     for subject, papers in all_papers.items():
         for p in papers:
@@ -490,6 +646,28 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
             if HTML_TAG_RE.search(body):
                 html_files.append(label)
 
+            # Check \left / \right balance per math block
+            for m in re.finditer(
+                r"\$\$(.*?)\$\$|(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", body, flags=re.S
+            ):
+                expr = m.group(1) if m.group(1) is not None else m.group(2)
+                nl = len(re.findall(r"\\left(?![a-zA-Z])", expr))
+                nr = len(re.findall(r"\\right(?![a-zA-Z])", expr))
+                if nl != nr:
+                    unmatched_lr.append(f"{label} (L={nl}, R={nr})")
+
+            # Count risky/notable macros
+            for kw in check_macros:
+                c = body.count(kw)
+                if c:
+                    macro_hits[kw] = macro_hits.get(kw, 0) + c
+            bs_dollar_count += body.count(r"\\$")
+
+    macro_summary = (
+        ", ".join(f"{k}={v}" for k, v in sorted(macro_hits.items()))
+        if macro_hits
+        else "none"
+    )
     lines = [
         "[HEALTH CHECK]",
         f"  - Replacement char (\\ufffd): {len(ufffd_files)}"
@@ -500,6 +678,9 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
         + (f" -> {', '.join(odd_dollar_files)}" if odd_dollar_files else ""),
         f"  - Residual <sub>/<sup> tags: {len(html_files)}"
         + (f" -> {', '.join(html_files)}" if html_files else ""),
+        f"  - Unmatched \\left / \\right: {len(unmatched_lr)}"
+        + (f" -> {', '.join(unmatched_lr[:10])}" if unmatched_lr else ""),
+        f"  - Notable macros remaining: {macro_summary}; \\\\$={bs_dollar_count}",
     ]
     return lines
 
@@ -507,7 +688,15 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
 def main() -> int:
     all_papers: Dict[str, List[Paper]] = {}
     qc_lines: List[str] = []
-    grand_counts = {"control_chars": 0, "prime_sup": 0, "math_sup": 0, "html_stripped": 0}
+    grand_counts = {
+        "control_chars": 0,
+        "prime_sup": 0,
+        "math_sup": 0,
+        "html_stripped": 0,
+        "operatorname": 0,
+        "cases_converted": 0,
+        "single_array_stripped": 0,
+    }
 
     for cfg in SOURCES:
         subj = cfg["subject"]
@@ -548,7 +737,10 @@ def main() -> int:
         f"control_chars_removed={grand_counts['control_chars']}, "
         f"prime_sup_converted={grand_counts['prime_sup']}, "
         f"math_sup_converted={grand_counts['math_sup']}, "
-        f"html_tags_stripped={grand_counts['html_stripped']}"
+        f"html_tags_stripped={grand_counts['html_stripped']}, "
+        f"operatorname_replaced={grand_counts['operatorname']}, "
+        f"cases_converted={grand_counts['cases_converted']}, "
+        f"single_array_stripped={grand_counts['single_array_stripped']}"
     )
     qc_lines.extend(run_formula_health_check(all_papers))
     print("\n".join(qc_lines))
