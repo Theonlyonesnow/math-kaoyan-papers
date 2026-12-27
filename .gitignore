@@ -1,0 +1,36 @@
+# Raw PDF files & MinerU parsed cache (do not commit to Git; prevents *_origin.pdf leak)
+_raw_pdfs/
+_parsed/
+*.pdf
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Temporary & cache files
+*.tmp
+*.temp
+*.log
+*.swp
+*.swo
+.cache/
+tmp/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
