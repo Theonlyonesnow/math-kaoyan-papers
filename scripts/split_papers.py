@@ -45,6 +45,19 @@ WATERMARK_RE = re.compile(
     r"(?:公众号|微信号|扫码|二维码|版权所有|关注我们|闲鱼|咸鱼|淘宝店铺)"
 )
 INVALID_FILENAME_CHARS_RE = re.compile(r'[\\/:*?"<>|]')
+CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+INLINE_DD_LINE_RE = re.compile(r"\$\$(.+?)\$\$")
+SINGLE_MATH_RE = re.compile(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)")
+PRIME_SUP_RE = re.compile(
+    r"([A-Za-z])<sup>([′'’]+)</sup>"
+)
+SHORT_MATH_SUP_RE = re.compile(
+    r"\b([A-Za-z0-9]+)<sup>([A-Za-z0-9+\-−nrt]+)</sup>"
+)
+HTML_TAG_RE = re.compile(r"</?(?:sub|sup)\b[^>]*>", re.IGNORECASE)
+QUESTION_START_RE = re.compile(
+    r"^(?:[一二三四五六七八九十]+[、.．]|\d{1,2}[、.．]\s*|\(\d+\)|（\d+）)"
+)
 
 # Fix known typos in source PDF TOC/headings
 SCHOOL_ALIASES: Dict[str, str] = {
@@ -118,8 +131,115 @@ def make_filename(school: str, paper_subject: str, base_subject: str) -> str:
     return f"{safe}.md"
 
 
-def clean_body_lines(lines: List[str]) -> str:
-    """Remove stray page numbers, watermark lines, trailing spaces, and extra blank lines."""
+def clean_html_and_control(text: str) -> Tuple[str, Dict[str, int]]:
+    """Remove NUL/control bytes and convert/strip MinerU sub/sup HTML tags."""
+    counts = {"control_chars": 0, "prime_sup": 0, "math_sup": 0, "html_stripped": 0}
+
+    text, n = CONTROL_CHARS_RE.subn("", text)
+    counts["control_chars"] = n
+
+    # f<sup>′</sup> -> $f'$, f<sup>′′</sup> -> $f''$
+    def _prime_repl(m: re.Match[str]) -> str:
+        primes = m.group(2).replace("′", "'").replace("’", "'")
+        return f"${m.group(1)}{primes}$"
+
+    text, n = PRIME_SUP_RE.subn(_prime_repl, text)
+    counts["prime_sup"] = n
+
+    # R<sup>3</sup> -> $R^{3}$, e<sup>x</sup> -> $e^{x}$, 2<sup>n</sup> -> $2^{n}$
+    def _math_sup_repl(m: re.Match[str]) -> str:
+        exp = m.group(2).replace("−", "-")
+        return f"${m.group(1)}^{{{exp}}}$"
+
+    text, n = SHORT_MATH_SUP_RE.subn(_math_sup_repl, text)
+    counts["math_sup"] = n
+
+    # Strip remaining <sub>/</sub>/<sup>/</sup> tags (e.g. wrapping Chinese text)
+    text, n = HTML_TAG_RE.subn("", text)
+    counts["html_stripped"] = n
+
+    return text, counts
+
+
+def _tighten_latex_braces(expr: str) -> str:
+    """Safely remove MinerU extra spaces around ^ { ... } and _ { ... } inside math."""
+    # Only target script braces without touching \begin{array}{r} or \operatorname*{lim}
+    expr = re.sub(r"\^\s*\{\s*([^{}]*?)\s*\}", r"^{\1}", expr)
+    expr = re.sub(r"_\s*\{\s*([^{}]*?)\s*\}", r"_{\1}", expr)
+    return expr
+
+
+def normalize_latex_and_spacing(text: str) -> str:
+    """Normalize GFM-compatible LaTeX delimiters and Markdown blank lines."""
+    # Step 1: Handle lines where $$...$$ is mixed with prose on the same line
+    new_lines: List[str] = []
+    for line in text.splitlines():
+        if "$$" in line and line.strip() != "$$":
+            if re.match(r"^\s*\$\$(.+?)\$\$\s*$", line):
+                inner = re.match(r"^\s*\$\$(.+?)\$\$\s*$", line).group(1).strip()
+                new_lines.extend(["", "$$", _tighten_latex_braces(inner), "$$", ""])
+                continue
+            # Mixed prose + $$...$$ on the same line
+            def _mixed_repl(m: re.Match[str]) -> str:
+                inner = _tighten_latex_braces(m.group(1).strip())
+                if len(inner) > 60 or r"\begin{" in inner or r"\\" in inner:
+                    return f"\n\n$$\n{inner}\n$$\n\n"
+                return f"${inner}$"
+
+            replaced = INLINE_DD_LINE_RE.sub(_mixed_repl, line)
+            new_lines.extend(replaced.splitlines())
+        else:
+            new_lines.append(line)
+
+    text = "\n".join(new_lines)
+
+    # Step 2: Ensure blank lines around standalone $$...$$ display blocks
+    text = re.sub(
+        r"([^\n])\n(\s*\$\$\s*\n)",
+        r"\1\n\n\2",
+        text,
+    )
+    text = re.sub(
+        r"(\n\s*\$\$\s*)\n([^\n])",
+        r"\1\n\n\2",
+        text,
+    )
+
+    # Step 3: Trim inner spaces of inline $ ... $ and tighten ^ { } / _ { }
+    def _inline_repl(m: re.Match[str]) -> str:
+        inner = m.group(1).strip()
+        if not inner:
+            return ""
+        inner = _tighten_latex_braces(inner)
+        return f"${inner}$"
+
+    text = SINGLE_MATH_RE.sub(_inline_repl, text)
+
+    # Step 4: Tighten ^ { } / _ { } inside multi-line $$...$$ blocks too
+    def _block_repl(m: re.Match[str]) -> str:
+        return f"$$\n{_tighten_latex_braces(m.group(1).strip())}\n$$"
+
+    text = re.sub(r"\$\$\s*\n(.*?)\n\s*\$\$", _block_repl, text, flags=re.S)
+
+    # Step 5: Ensure blank lines around Markdown headings and between questions
+    out_lines: List[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if out_lines and out_lines[-1].strip():
+            prev = out_lines[-1].strip()
+            if s.startswith("#") or prev.startswith("#"):
+                out_lines.append("")
+            elif QUESTION_START_RE.match(s) and prev != "$$":
+                out_lines.append("")
+        out_lines.append(line)
+
+    text = "\n".join(out_lines)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def clean_body_lines(lines: List[str]) -> Tuple[str, Dict[str, int]]:
+    """Remove stray page numbers, watermark lines, control bytes, HTML tags, and normalize GFM/LaTeX."""
     cleaned: List[str] = []
     for line in lines:
         r = line.rstrip()
@@ -130,8 +250,9 @@ def clean_body_lines(lines: List[str]) -> str:
         cleaned.append(r)
 
     text = "\n".join(cleaned)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
+    text, counts = clean_html_and_control(text)
+    text = normalize_latex_and_spacing(text)
+    return text, counts
 
 
 def rewrite_and_copy_images(
@@ -159,13 +280,16 @@ def rewrite_and_copy_images(
     return new_text, copied
 
 
-def split_single_source(cfg: dict) -> Tuple[List[Paper], Dict[int, str], List[Paper]]:
-    """Split one full.md into Paper objects. Returns (papers, toc, recovered_papers)."""
+def split_single_source(
+    cfg: dict,
+) -> Tuple[List[Paper], Dict[int, str], List[Paper], Dict[str, int]]:
+    """Split one full.md into Paper objects. Returns (papers, toc, recovered_papers, cleanup_counts)."""
     year: int = cfg["year"]
     base_subject: str = cfg["subject"]
     parsed_dir: Path = cfg["parsed_dir"]
     out_dir: Path = cfg["out_dir"]
     md_path = parsed_dir / "full.md"
+    total_counts = {"control_chars": 0, "prime_sup": 0, "math_sup": 0, "html_stripped": 0}
 
     if not md_path.exists():
         raise FileNotFoundError(f"Missing {md_path}")
@@ -266,7 +390,9 @@ def split_single_source(cfg: dict) -> Tuple[List[Paper], Dict[int, str], List[Pa
         paper.filename = fname
         paper.rel_path = f"{base_subject}/{fname}"
 
-        body_text = clean_body_lines(paper.body_lines)
+        body_text, counts = clean_body_lines(paper.body_lines)
+        for k, v in counts.items():
+            total_counts[k] = total_counts.get(k, 0) + v
         body_text, img_count = rewrite_and_copy_images(
             body_text, parsed_dir, out_images_dir
         )
@@ -286,7 +412,7 @@ def split_single_source(cfg: dict) -> Tuple[List[Paper], Dict[int, str], List[Pa
         )
         (out_dir / fname).write_text(frontmatter + body_text + "\n", encoding="utf-8")
 
-    return papers, toc, recovered
+    return papers, toc, recovered, total_counts
 
 
 def build_index_tables(all_papers: Dict[str, List[Paper]], link_prefix: str) -> str:
@@ -339,14 +465,56 @@ def write_readmes(all_papers: Dict[str, List[Paper]]) -> None:
     (PROJECT_ROOT / "README.md").write_text(root_readme, encoding="utf-8")
 
 
+def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
+    """Scan all generated papers for \\ufffd, control chars, odd $, or residual HTML tags."""
+    ufffd_files: List[str] = []
+    ctrl_files: List[str] = []
+    odd_dollar_files: List[str] = []
+    html_files: List[str] = []
+
+    for subject, papers in all_papers.items():
+        for p in papers:
+            path = PAPERS_ROOT / subject / p.filename
+            text = path.read_text(encoding="utf-8")
+            body = re.sub(r"^---.*?---\s*", "", text, flags=re.S)
+            label = f"{subject}/{p.filename}"
+
+            if "\ufffd" in body:
+                ufffd_files.append(f"{label} ({body.count(chr(0xFFFD))})")
+            if CONTROL_CHARS_RE.search(body):
+                ctrl_files.append(label)
+            no_esc = body.replace(r"\$", "")
+            no_dd = re.sub(r"\$\$.*?\$\$", "", no_esc, flags=re.S)
+            if no_dd.count("$") % 2 == 1:
+                odd_dollar_files.append(f"{label} ($={no_dd.count('$')})")
+            if HTML_TAG_RE.search(body):
+                html_files.append(label)
+
+    lines = [
+        "[HEALTH CHECK]",
+        f"  - Replacement char (\\ufffd): {len(ufffd_files)}"
+        + (f" -> {', '.join(ufffd_files)}" if ufffd_files else ""),
+        f"  - Control chars (NUL/SOH/...): {len(ctrl_files)}"
+        + (f" -> {', '.join(ctrl_files)}" if ctrl_files else ""),
+        f"  - Odd single '$': {len(odd_dollar_files)}"
+        + (f" -> {', '.join(odd_dollar_files)}" if odd_dollar_files else ""),
+        f"  - Residual <sub>/<sup> tags: {len(html_files)}"
+        + (f" -> {', '.join(html_files)}" if html_files else ""),
+    ]
+    return lines
+
+
 def main() -> int:
     all_papers: Dict[str, List[Paper]] = {}
     qc_lines: List[str] = []
+    grand_counts = {"control_chars": 0, "prime_sup": 0, "math_sup": 0, "html_stripped": 0}
 
     for cfg in SOURCES:
         subj = cfg["subject"]
-        papers, toc, recovered = split_single_source(cfg)
+        papers, toc, recovered, counts = split_single_source(cfg)
         all_papers[subj] = papers
+        for k, v in counts.items():
+            grand_counts[k] = grand_counts.get(k, 0) + v
 
         toc_count = len(toc)
         got_nums = {p.num for p in papers}
@@ -375,6 +543,14 @@ def main() -> int:
             qc_lines.append("  - Short/anomalous: none")
 
     write_readmes(all_papers)
+    qc_lines.append(
+        "[CLEANUP] "
+        f"control_chars_removed={grand_counts['control_chars']}, "
+        f"prime_sup_converted={grand_counts['prime_sup']}, "
+        f"math_sup_converted={grand_counts['math_sup']}, "
+        f"html_tags_stripped={grand_counts['html_stripped']}"
+    )
+    qc_lines.extend(run_formula_health_check(all_papers))
     print("\n".join(qc_lines))
     return 0
 
