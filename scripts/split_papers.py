@@ -99,6 +99,11 @@ SINGLE_ARRAY_OPEN_RE = re.compile(r"\\begin\{array\}\s*\{[lcr| ]+\}")
 INLINE_STUCK_Q_RE = re.compile(
     r"([。；！？.;!?\$）\)])([ \t]+)(?=(?:[1-9]\d?)\.\s+[\u4e00-\u9fff])"
 )
+MULTILINE_ENV_RE = re.compile(
+    r"\\\\|\\begin\{(?:array|pmatrix|bmatrix|vmatrix|Vmatrix|cases|matrix)\}"
+)
+CJK_TO_DOLLAR_RE = re.compile(r"([\u4e00-\u9fff])(\$(?!\$))")
+DOLLAR_TO_CJK_RE = re.compile(r"((?<!\$)\$)([\u4e00-\u9fff])")
 
 # Fix known typos in source PDF TOC/headings
 SCHOOL_ALIASES: Dict[str, str] = {
@@ -299,8 +304,68 @@ def normalize_mathjax_macros(text: str) -> Tuple[str, Dict[str, int]]:
     return text, counts
 
 
-def normalize_latex_and_spacing(text: str) -> str:
-    """Normalize GFM-compatible LaTeX delimiters and Markdown blank lines."""
+def _replace_braces_in_math(expr: str) -> Tuple[str, int]:
+    """Replace \\{ and \\} with \\lbrace and \\rbrace inside math so GFM won't eat them."""
+    n_l = expr.count(r"\{")
+    n_r = expr.count(r"\}")
+    if n_l:
+        expr = expr.replace(r"\{", r"\lbrace ")
+    if n_r:
+        expr = expr.replace(r"\}", r"\rbrace ")
+    return expr, n_l + n_r
+
+
+def _add_cjk_dollar_spaces(text: str) -> Tuple[str, int]:
+    """Add a single space between CJK characters and inline $ delimiters (outside math)."""
+    # Only touch lines outside fenced ```math blocks
+    out_lines: List[str] = []
+    in_fence = False
+    total = 0
+
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            out_lines.append(line)
+            continue
+        if in_fence:
+            out_lines.append(line)
+            continue
+        # Protect $$ tokens temporarily
+        tmp = line.replace("$$", "\x02DD\x02")
+        # Walk inline $...$ pairs so we only add spaces OUTSIDE the $ pair
+        parts: List[str] = []
+        last = 0
+        for m in re.finditer(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", tmp):
+            before = tmp[last : m.start()]
+            math_span = m.group(0)
+            after_start = m.end()
+            # If char right before $ is CJK, insert space
+            if before and re.match(r"[\u4e00-\u9fff]", before[-1]):
+                before += " "
+                total += 1
+            parts.append(before)
+            parts.append(math_span)
+            # If char right after $ is CJK, insert space
+            if after_start < len(tmp) and re.match(r"[\u4e00-\u9fff]", tmp[after_start]):
+                parts.append(" ")
+                total += 1
+            last = after_start
+        parts.append(tmp[last:])
+        rebuilt = "".join(parts).replace("\x02DD\x02", "$$")
+        out_lines.append(rebuilt)
+
+    return "\n".join(out_lines), total
+
+
+def normalize_latex_and_spacing(text: str) -> Tuple[str, Dict[str, int]]:
+    """Normalize GFM-compatible LaTeX delimiters, math fences, braces, and spacing."""
+    counts = {
+        "inline_promoted": 0,
+        "math_fences": 0,
+        "lbrace_rbrace": 0,
+        "cjk_dollar_spaces": 0,
+    }
+
     # Step 1: Handle lines where $$...$$ is mixed with prose on the same line
     new_lines: List[str] = []
     for line in text.splitlines():
@@ -309,10 +374,10 @@ def normalize_latex_and_spacing(text: str) -> str:
                 inner = re.match(r"^\s*\$\$(.+?)\$\$\s*$", line).group(1).strip()
                 new_lines.extend(["", "$$", _tighten_latex_braces(inner), "$$", ""])
                 continue
-            # Mixed prose + $$...$$ on the same line
+
             def _mixed_repl(m: re.Match[str]) -> str:
                 inner = _tighten_latex_braces(m.group(1).strip())
-                if len(inner) > 60 or r"\begin{" in inner or r"\\" in inner:
+                if len(inner) > 60 or MULTILINE_ENV_RE.search(inner):
                     return f"\n\n$$\n{inner}\n$$\n\n"
                 return f"${inner}$"
 
@@ -324,43 +389,61 @@ def normalize_latex_and_spacing(text: str) -> str:
     text = "\n".join(new_lines)
 
     # Step 2: Ensure blank lines around standalone $$...$$ display blocks
-    text = re.sub(
-        r"([^\n])\n(\s*\$\$\s*\n)",
-        r"\1\n\n\2",
-        text,
-    )
-    text = re.sub(
-        r"(\n\s*\$\$\s*)\n([^\n])",
-        r"\1\n\n\2",
-        text,
-    )
+    text = re.sub(r"([^\n])\n(\s*\$\$\s*\n)", r"\1\n\n\2", text)
+    text = re.sub(r"(\n\s*\$\$\s*)\n([^\n])", r"\1\n\n\2", text)
 
-    # Step 3: Trim inner spaces of inline $ ... $ and tighten ^ { } / _ { }
+    # Step 3: Trim inner spaces of inline $...$, tighten braces, replace \{/\},
+    # and promote inline $...$ containing \\ or matrix/cases envs to display blocks
     def _inline_repl(m: re.Match[str]) -> str:
         inner = m.group(1).strip()
         if not inner:
             return ""
         inner = _tighten_latex_braces(inner)
+        inner, n_br = _replace_braces_in_math(inner)
+        counts["lbrace_rbrace"] += n_br
+        if MULTILINE_ENV_RE.search(inner):
+            counts["inline_promoted"] += 1
+            return f"\n\n$$\n{inner}\n$$\n\n"
         return f"${inner}$"
 
     text = SINGLE_MATH_RE.sub(_inline_repl, text)
 
-    # Step 4: Tighten ^ { } / _ { } inside multi-line $$...$$ blocks too
+    # Step 4: Tighten braces, replace \{/\}, and convert \\ blocks to ```math fences
     def _block_repl(m: re.Match[str]) -> str:
-        return f"$$\n{_tighten_latex_braces(m.group(1).strip())}\n$$"
+        inner = _tighten_latex_braces(m.group(1).strip())
+        inner, n_br = _replace_braces_in_math(inner)
+        counts["lbrace_rbrace"] += n_br
+        if MULTILINE_ENV_RE.search(inner):
+            counts["math_fences"] += 1
+            return f"\n\n```math\n{inner}\n```\n\n"
+        return f"$$\n{inner}\n$$"
 
     text = re.sub(r"\$\$\s*\n(.*?)\n\s*\$\$", _block_repl, text, flags=re.S)
 
-    # Step 5: Split inline-stuck numbered questions (e.g. "。 11. 计算积分")
+    # Step 5: Add space between CJK characters and inline $ delimiters
+    text, n_sp = _add_cjk_dollar_spaces(text)
+    counts["cjk_dollar_spaces"] = n_sp
+
+    # Step 6: Split inline-stuck numbered questions (e.g. "。 11. 计算积分")
     text = INLINE_STUCK_Q_RE.sub(r"\1\n\n", text)
 
-    # Step 6: Ensure blank lines around Markdown headings and between questions
+    # Step 7: Ensure blank lines around headings, fenced blocks, and between questions
     out_lines: List[str] = []
+    in_fence = False
     for line in text.splitlines():
         s = line.strip()
+        if s.startswith("```"):
+            if not in_fence and out_lines and out_lines[-1].strip():
+                out_lines.append("")
+            out_lines.append(line)
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            out_lines.append(line)
+            continue
         if out_lines and out_lines[-1].strip():
             prev = out_lines[-1].strip()
-            if s.startswith("#") or prev.startswith("#"):
+            if s.startswith("#") or prev.startswith("#") or prev.startswith("```"):
                 out_lines.append("")
             elif QUESTION_START_RE.match(s) and prev != "$$":
                 out_lines.append("")
@@ -368,7 +451,7 @@ def normalize_latex_and_spacing(text: str) -> str:
 
     text = "\n".join(out_lines)
     text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
+    return text.strip(), counts
 
 
 def clean_body_lines(lines: List[str]) -> Tuple[str, Dict[str, int]]:
@@ -386,7 +469,8 @@ def clean_body_lines(lines: List[str]) -> Tuple[str, Dict[str, int]]:
     text, counts = clean_html_and_control(text)
     text, mj_counts = normalize_mathjax_macros(text)
     counts.update(mj_counts)
-    text = normalize_latex_and_spacing(text)
+    text, sp_counts = normalize_latex_and_spacing(text)
+    counts.update(sp_counts)
     return text, counts
 
 
@@ -640,17 +724,20 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
             if CONTROL_CHARS_RE.search(body):
                 ctrl_files.append(label)
             no_esc = body.replace(r"\$", "")
-            no_dd = re.sub(r"\$\$.*?\$\$", "", no_esc, flags=re.S)
+            no_fence = re.sub(r"```math.*?```", "", no_esc, flags=re.S)
+            no_dd = re.sub(r"\$\$.*?\$\$", "", no_fence, flags=re.S)
             if no_dd.count("$") % 2 == 1:
                 odd_dollar_files.append(f"{label} ($={no_dd.count('$')})")
             if HTML_TAG_RE.search(body):
                 html_files.append(label)
 
-            # Check \left / \right balance per math block
+            # Check \left / \right balance per math block (including ```math fences)
             for m in re.finditer(
-                r"\$\$(.*?)\$\$|(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", body, flags=re.S
+                r"```math\s*\n(.*?)\n\s*```|\$\$(.*?)\$\$|(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)",
+                body,
+                flags=re.S,
             ):
-                expr = m.group(1) if m.group(1) is not None else m.group(2)
+                expr = next(g for g in m.groups() if g is not None)
                 nl = len(re.findall(r"\\left(?![a-zA-Z])", expr))
                 nr = len(re.findall(r"\\right(?![a-zA-Z])", expr))
                 if nl != nr:
@@ -696,6 +783,10 @@ def main() -> int:
         "operatorname": 0,
         "cases_converted": 0,
         "single_array_stripped": 0,
+        "inline_promoted": 0,
+        "math_fences": 0,
+        "lbrace_rbrace": 0,
+        "cjk_dollar_spaces": 0,
     }
 
     for cfg in SOURCES:
@@ -740,7 +831,11 @@ def main() -> int:
         f"html_tags_stripped={grand_counts['html_stripped']}, "
         f"operatorname_replaced={grand_counts['operatorname']}, "
         f"cases_converted={grand_counts['cases_converted']}, "
-        f"single_array_stripped={grand_counts['single_array_stripped']}"
+        f"single_array_stripped={grand_counts['single_array_stripped']}, "
+        f"inline_promoted={grand_counts['inline_promoted']}, "
+        f"math_fences={grand_counts['math_fences']}, "
+        f"lbrace_rbrace={grand_counts['lbrace_rbrace']}, "
+        f"cjk_dollar_spaces={grand_counts['cjk_dollar_spaces']}"
     )
     qc_lines.extend(run_formula_health_check(all_papers))
     print("\n".join(qc_lines))
