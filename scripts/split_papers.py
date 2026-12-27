@@ -110,6 +110,42 @@ SCHOOL_ALIASES: Dict[str, str] = {
     "福州师范大学": "福建师范大学",
 }
 
+# Verified manual OCR patches (applied after auto-normalization so re-runs keep them)
+MANUAL_PATCHES: Dict[str, List[Tuple[str, str]]] = {
+    "高等代数/上海大学.md": [
+        (
+            "```math\nA = \\left( \\begin{array}{c c c c c c}",
+            "2. 设\n\n```math\nA = \\left( \\begin{array}{c c c c c c}",
+        ),
+    ],
+    "高等代数/江西师范大学.md": [
+        (
+            "的逆矩阵 = 。",
+            "的逆矩阵 = ____。",
+        ),
+        (
+            "{ } & { } & { } & { } & { a _{n - 1} } & { }",
+            "{ } & { b _{n - 1} } & { } & { } & { a _{n - 1} } & { }",
+        ),
+        (
+            "的行列式等于\n",
+            "的行列式等于 ____。\n",
+        ),
+        (
+            "4. 设集合 $P = \\lbrace A$ 是4 阶复矩阵 $\\mid A ^{2} = 0 \\rbrace$ ，那么把集合 P 中的矩阵等价分类共有类。",
+            "4. 设集合 $P = \\lbrace A \\text{ 是 4 阶复矩阵} \\mid A^2 = 0 \\rbrace$，那么把集合 $P$ 中的矩阵等价分类共有 ____ 类。",
+        ),
+        (
+            "4. 设集合 $P = \\lbrace  A$ 是4 阶复矩阵 $\\mid A ^{2} = 0 \\rbrace$ ，那么把集合 P 中的矩阵等价分类共有类。",
+            "4. 设集合 $P = \\lbrace A \\text{ 是 4 阶复矩阵} \\mid A^2 = 0 \\rbrace$，那么把集合 $P$ 中的矩阵等价分类共有 ____ 类。",
+        ),
+        (
+            "则 W 的维数为 。",
+            "则 $W$ 的维数为 ____。",
+        ),
+    ],
+}
+
 
 @dataclass
 class Paper:
@@ -309,9 +345,11 @@ def _replace_braces_in_math(expr: str) -> Tuple[str, int]:
     n_l = expr.count(r"\{")
     n_r = expr.count(r"\}")
     if n_l:
-        expr = expr.replace(r"\{", r"\lbrace ")
+        expr = re.sub(r"\\\{(?=[A-Za-z])", r"\\lbrace ", expr)
+        expr = expr.replace(r"\{", r"\lbrace")
     if n_r:
-        expr = expr.replace(r"\}", r"\rbrace ")
+        expr = re.sub(r"\\\}(?=[A-Za-z])", r"\\rbrace ", expr)
+        expr = expr.replace(r"\}", r"\rbrace")
     return expr, n_l + n_r
 
 
@@ -400,6 +438,7 @@ def normalize_latex_and_spacing(text: str) -> Tuple[str, Dict[str, int]]:
             return ""
         inner = _tighten_latex_braces(inner)
         inner, n_br = _replace_braces_in_math(inner)
+        inner = inner.strip()
         counts["lbrace_rbrace"] += n_br
         if MULTILINE_ENV_RE.search(inner):
             counts["inline_promoted"] += 1
@@ -623,6 +662,11 @@ def split_single_source(
         body_text, img_count = rewrite_and_copy_images(
             body_text, parsed_dir, out_images_dir
         )
+        # Apply verified manual OCR patches if any
+        patch_key = f"{base_subject}/{fname}"
+        for old_str, new_str in MANUAL_PATCHES.get(patch_key, []):
+            if old_str in body_text:
+                body_text = body_text.replace(old_str, new_str)
         paper.image_count = img_count
         paper.char_count = len(body_text)
         paper.line_count = len(body_text.splitlines())
@@ -711,6 +755,8 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
         r"\mathscr",
     ]
     bs_dollar_count = 0
+    lead_ws_count = 0
+    trail_ws_count = 0
 
     for subject, papers in all_papers.items():
         for p in papers:
@@ -728,6 +774,12 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
             no_dd = re.sub(r"\$\$.*?\$\$", "", no_fence, flags=re.S)
             if no_dd.count("$") % 2 == 1:
                 odd_dollar_files.append(f"{label} ($={no_dd.count('$')})")
+            for im in re.finditer(r"(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)", no_dd):
+                inner = im.group(1)
+                if inner != inner.lstrip():
+                    lead_ws_count += 1
+                if inner != inner.rstrip():
+                    trail_ws_count += 1
             if HTML_TAG_RE.search(body):
                 html_files.append(label)
 
@@ -767,6 +819,7 @@ def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:
         + (f" -> {', '.join(html_files)}" if html_files else ""),
         f"  - Unmatched \\left / \\right: {len(unmatched_lr)}"
         + (f" -> {', '.join(unmatched_lr[:10])}" if unmatched_lr else ""),
+        f"  - Inline math edge whitespace: leading={lead_ws_count}, trailing={trail_ws_count}",
         f"  - Notable macros remaining: {macro_summary}; \\\\$={bs_dollar_count}",
     ]
     return lines
