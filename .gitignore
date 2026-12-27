@@ -34,3 +34,8 @@ tmp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Node.js / VitePress
+node_modules/
+.vitepress/cache/
+.vitepress/dist/

@@ -1,0 +1,15 @@
+{
+  "name": "math-kaoyan-papers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "公益开源数学系考研真题库（数学分析 / 高等代数）",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^1.6.3"
+  }
+}
