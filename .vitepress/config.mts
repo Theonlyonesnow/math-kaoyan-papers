@@ -5,6 +5,66 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PAPERS_DIR = path.join(ROOT_DIR, 'papers')
+const TOPICS_DIR = path.join(ROOT_DIR, 'topics')
+
+function buildTopicsSidebar(): DefaultTheme.SidebarItem[] {
+  if (!fs.existsSync(TOPICS_DIR)) return []
+
+  const sidebar: DefaultTheme.SidebarItem[] = []
+  if (fs.existsSync(path.join(TOPICS_DIR, 'README.md'))) {
+    sidebar.push({
+      text: '按考点刷题总览',
+      link: '/topics/',
+    })
+  }
+
+  const preferredOrder = ['数学分析', '高等代数', '其他科目']
+  const categories = fs
+    .readdirSync(TOPICS_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .sort((a, b) => {
+      const ia = preferredOrder.indexOf(a)
+      const ib = preferredOrder.indexOf(b)
+      if (ia !== -1 && ib !== -1) return ia - ib
+      if (ia !== -1) return -1
+      if (ib !== -1) return 1
+      return a.localeCompare(b, 'zh-CN')
+    })
+
+  for (const cat of categories) {
+    const catPath = path.join(TOPICS_DIR, cat)
+    const files = fs
+      .readdirSync(catPath, { withFileTypes: true })
+      .filter(
+        (f) =>
+          f.isFile() &&
+          f.name.endsWith('.md') &&
+          f.name.toLowerCase() !== 'readme.md'
+      )
+      .map((f) => f.name.replace(/\.md$/, ''))
+      .sort((a, b) => {
+        if (a === '待分类') return 1
+        if (b === '待分类') return -1
+        if (a === '其他') return 1
+        if (b === '其他') return -1
+        return a.localeCompare(b, 'zh-CN')
+      })
+
+    if (files.length === 0) continue
+
+    sidebar.push({
+      text: `${cat}（${files.length}）`,
+      collapsed: false,
+      items: files.map((name) => ({
+        text: name,
+        link: `/topics/${cat}/${name}`,
+      })),
+    })
+  }
+
+  return sidebar
+}
 
 function buildSidebar(): DefaultTheme.SidebarItem[] {
   if (!fs.existsSync(PAPERS_DIR)) return []
@@ -109,6 +169,10 @@ export default defineConfig({
     'README.md',
   ],
 
+  rewrites: {
+    'topics/README.md': 'topics/index.md',
+  },
+
   markdown: {
     math: true,
     config(md) {
@@ -132,6 +196,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
+      { text: '按考点刷题', link: '/topics/' },
       { text: '2026 数学分析', link: getFirstPaperLink('2026', '数学分析') },
       { text: '2026 高等代数', link: getFirstPaperLink('2026', '高等代数') },
       {
@@ -140,7 +205,10 @@ export default defineConfig({
       },
     ],
 
-    sidebar: buildSidebar(),
+    sidebar: {
+      '/topics/': buildTopicsSidebar(),
+      '/': buildSidebar(),
+    },
 
     search: {
       provider: 'local',
