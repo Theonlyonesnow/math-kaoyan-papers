@@ -9,7 +9,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 计算下列极限\n\n$$\n\\lim _{x \\to 0} \\frac {1 + \\cos x - \\cos x \\cos (2 x) - \\sqrt [ 3 ]{\\cos x}}{\\ln (1 - x) + \\ln (1 + x)}.\n$$",
     "incomplete": false,
@@ -79,7 +79,7 @@
     "qnum": "5",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "5. 证明: 若函数 f(x) 在 R 上有定义, 并且满足: $\\forall x \\in \\mathbb { R } , \\exists \\delta _{x} > 0$ , 当 $x _{1} , x _{2} \\in$ $( x - \\delta _{x} , x + \\delta _{x} )$ 且 $x _{1} < x < x _{2}$ 时, 必有 $f \\left( x _{1} \\right) > f \\left( x \\right) > f \\left( x _{2} \\right)$ , 则 $f \\left( x \\right)$ 在 R 上是严格单调减少函数.",
     "incomplete": false,
@@ -421,7 +421,7 @@
     "qnum": "二-7",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "7. 设\n\n```math\nf \\left(x\\right) = \\begin{cases} {p,} & {x = \\frac {p}{q} \\left(p \\in \\mathbb {N} ^{+}, q \\in \\mathbb {Z} \\setminus \\lbrace0 \\rbrace, p, q \\text {互素}\\right),} \\\\ {1,} & {x = 0,} \\\\ {0,} & {x \\text {是无理数}.} \\end{cases}\n```\n\n证明: f(x) 在任意区间上无界.",
     "incomplete": false,
@@ -489,7 +489,7 @@
     "qnum": "二-11",
     "score": 10,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "11. 设\n\n```math\nf \\left(x, y\\right) = \\begin{cases} x y \\cos \\frac {1}{\\sqrt {x ^{2} + y ^{2}}}, & (x, y) \\neq (0, 0), \\\\ 0, & (x, y) = (0, 0). \\end{cases}\n```",
     "incomplete": false,
@@ -524,9 +524,9 @@
     "qnum": "1",
     "score": 15,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
-    "stem": "1. (15 分) 求极限 $\\lim _{n  \\infty} [ \\ln ( 1 + { \\frac { 1 } { n } } ) ^{n} ] ^{n}$",
+    "stem": "1. (15 分) 求极限 $\\lim _{n \\to \\infty} [ \\ln ( 1 + { \\frac { 1 } { n } } ) ^{n} ] ^{n}$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -592,9 +592,9 @@
     "qnum": "5",
     "score": 15,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
-    "stem": "5. (15 分) 叙述定义: $x \\to + \\infty$ 时 $f ( x )  - \\infty ; x  0 ^{+}$ 时, $f \\left( x \\right)$ 不以 A 为极限.",
+    "stem": "5. (15 分) 叙述定义: $x \\to + \\infty$ 时 $f ( x ) \\to  - \\infty ; x \\to 0 ^{+}$ 时, $f \\left( x \\right)$ 不以 A 为极限.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -660,9 +660,26 @@
     "qnum": "9",
     "score": 15,
     "topics": [
+      "微分中值定理与导数应用"
+    ],
+    "stem": "9. (15 分) 设 $f \\left( x \\right)$ 为 $[ a , b ]$ 上的二阶可导函数, 且 $f ^{\\prime \\prime} \\left( x \\right) \\leq 0 , f \\left( x \\right) \\geq 0$ , 证明:\n\n$$\n\\max _{x \\in [ a, b ]} f (x) \\leq \\frac {2}{b - a} \\int_{a} ^{b} f (x) \\mathrm{d} x.\n$$\n\n 是互质正整数",
+    "incomplete": false,
+    "ai_solution": null,
+    "verified": false
+  },
+  {
+    "id": "2026-数学分析-东北大学-10",
+    "year": 2026,
+    "subject": "数学分析",
+    "school": "东北大学",
+    "source_type": "整卷",
+    "source_path": "papers/2026/数学分析/东北大学.md",
+    "qnum": "10",
+    "score": 15,
+    "topics": [
       "函数极限与连续"
     ],
-    "stem": "9. (15 分) 设 $f \\left( x \\right)$ 为 $[ a , b ]$ 上的二阶可导函数, 且 $f ^{\\prime \\prime} \\left( x \\right) \\leq 0 , f \\left( x \\right) \\geq 0$ , 证明:\n\n$$\n\\max _{x \\in [ a, b ]} f (x) \\leq \\frac {2}{b - a} \\int_{a} ^{b} f (x) \\mathrm{d} x.\n$$\n\n```math\nf \\left( x \\right) = \\begin{cases} { \\frac { 1 } { n } , } & { x = \\frac { m } { n } \\left( m , n \\right. } \\\\ { 0 , } & { x \\left. \\mathcal { A } \\mathcal { \\bar { A } } \\mathcal { \\bar { Z } } \\mathcal { \\bar { L } } \\mathcal { \\underline { { H } } } \\mathcal { \\underline { { H } } } \\mathcal { \\underline { { H } } } . \\right. } \\end{cases}\n```\n\n 是互质正整数10. (15 分) 证明: 在无理点连续, 在有理点不连续.",
+    "stem": "10. (15 分) 证明: \n    \n    $$\n    f \\left( x \\right) = \\begin{cases} { \\frac { 1 } { n } , } & { x = \\frac { m } { n } \\left( m , n  \\ 是互质正整数\\right). } \\\\ { 0 , } & { x \\left.为无理数 . \\right. } \\end{cases}\n    $$\n    \n    在无理点连续, 在有理点不连续.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -677,7 +694,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "(注. 题目来自考生回忆, 部分表述或数据可能有误) 一. 计算题. 每题 6 分, 共 30分.",
     "incomplete": false,
@@ -711,7 +728,7 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. 求极限 $\\lim _{x \\to 0} \\left( { \\frac { 1 ^{x} + 2 ^{x} + \\cdots + 2 0 2 6 ^{x} } { 2 0 2 6 } } \\right) ^ { \\frac { 1 } { \\sin { x } } }$",
     "incomplete": false,
@@ -745,7 +762,7 @@
     "qnum": "4",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "4. 想不起来了.",
     "incomplete": false,
@@ -915,9 +932,9 @@
     "qnum": "一-1",
     "score": 8,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
-    "stem": "1. 求极限 $\\lim _{n  \\infty} \\sum _{i = 1} ^{n} \\sin ( { \\frac { i } { n ^{2} } } ) \\ln ( 1 + { \\frac { i } { n } } )$",
+    "stem": "1. 求极限 $\\lim _{n \\to \\infty} \\sum _{i = 1} ^{n} \\sin ( { \\frac { i } { n ^{2} } } ) \\ln ( 1 + { \\frac { i } { n } } )$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -932,7 +949,7 @@
     "qnum": "一-2",
     "score": 8,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. 求极限 $\\lim _{x \\to 0} { \\frac { 1 } { x } } \\left( { \\frac { 1 } { x } } - \\cot x \\right)$",
     "incomplete": false,
@@ -983,7 +1000,7 @@
     "qnum": "一-5",
     "score": 8,
     "topics": [
-      "待分类"
+      "曲线与曲面积分"
     ],
     "stem": "5. 求积分 $\\bigoplus _{\\sum} \\frac { x \\mathrm { ~ d } y \\mathrm { ~ d } z + y \\mathrm { ~ d } z \\mathrm { ~ d } x + z \\mathrm { ~ d } x \\mathrm { ~ d } y } { ( x ^{2} + u ^{2} + z ^{2} ) ^ { \\frac { 3 } { 2 } } }$ , 其中 $\\displaystyle \\sum$ 为椭球面 $x ^{2} + 2 y ^{2} + 3 z ^{2} = 6$ 的内侧.",
     "incomplete": false,
@@ -1119,7 +1136,7 @@
     "qnum": "一-1",
     "score": 10,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "1. 设 $x = 1 + t ^{3} , y = \\ln \\left( 1 + t \\right)$ , 求 $\\left. \\frac { \\mathrm { d } y } { \\mathrm { d } x } \\right| _{t = 1}$",
     "incomplete": false,
@@ -1170,7 +1187,7 @@
     "qnum": "一-4",
     "score": 10,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "4. 求级数 $\\sum _{n = 1} ^{\\infty} { \\frac { 1 } { n ( n + 2 ) } }$ 的和.",
     "incomplete": false,
@@ -1327,7 +1344,7 @@
     "topics": [
       "数列极限"
     ],
-    "stem": "2.（15 分）设 $a _{n} > 0 , n = 1 , 2 , \\cdots$ ，且 $\\overline { { \\lim } } _{n \\to \\infty} { \\frac { a _{n + 1} } { a _{n} } } < + \\infty$ ，证明： $\\overline { { \\mathrm { l i m } } } _{n  \\infty} \\sqrt [ n ] { a _{n} } \\leq$ $\\scriptstyle { \\overline { { \\lim } } } _{n \\to \\infty} { \\frac { a _{n + 1} } { a _{n} } }$",
+    "stem": "2.（15 分）设 $a _{n} > 0 , n = 1 , 2 , \\cdots$ ，且 $\\overline { { \\lim } } _{n \\to \\infty} { \\frac { a _{n + 1} } { a _{n} } } < + \\infty$ ，证明： $\\overline { { \\mathrm { l i m } } } _{n \\to \\infty} \\sqrt [ n ] { a _{n} } \\leq$ $\\scriptstyle { \\overline { { \\lim } } } _{n \\to \\infty} { \\frac { a _{n + 1} } { a _{n} } }$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -1342,7 +1359,7 @@
     "qnum": "3",
     "score": 15,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "3.（15 分）证明：对任意的 $x \\in [ 0 , 1 ]$ ，有 $1 + x ^{2} \\leq 2 ^{x}$",
     "incomplete": false,
@@ -1464,7 +1481,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 已知函数 f(x) 在区间 (a,b) 上单调递增，证明对于任意的 $x _{0} \\in ( a , b ) , \\ \\lim _ { x \\to x _{0} ^{-} } f ( x )$ 与 $\\scriptstyle \\lim _ { x \\to x _{0} ^{+} } f ( x )$ 均存在，且\n\n$$\n\\lim _ {x \\to x _{0} ^{-}} f (x) \\leq f (x _{0}) \\leq \\lim _ {x \\to x _{0} ^{+}} f (x).\n$$",
     "incomplete": false,
@@ -1481,7 +1498,7 @@
     "qnum": "一-2",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "2. 已知\n\n$$\np (x) = 1 - x + \\frac {x ^{2}}{2} + \\dots + (- 1) ^{n} \\frac {x ^{n}}{n},\n$$\n\n证明：若 n 为奇数时无实根，n 为偶数时仅有一个实根。",
     "incomplete": false,
@@ -1532,7 +1549,7 @@
     "qnum": "一-5",
     "score": null,
     "topics": [
-      "待分类"
+      "重积分与含参变量积分"
     ],
     "stem": "5. 已知\n\n$$\nF (r) = \\int_{0} ^{2 \\pi} e ^{r \\cos \\theta} \\cos (r \\sin \\theta) d \\theta ,\n$$\n\n证明： $F ( r ) \\equiv 2 \\pi$ C",
     "incomplete": false,
@@ -1549,7 +1566,7 @@
     "qnum": "一-6",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "6. 已知函数 $u = u ( x , y , z )$ 满足\n\n$$\n\\frac {x ^{2}}{a ^{2} + u} + \\frac {y ^{2}}{b ^{2} + u} + \\frac {z ^{2}}{c ^{2} + u} = 1,\n$$\n\n证明：\n\n$$\n(u _{x} + u _{y} + u _{z}) ^{2} = x u _{x} + y u _{y} + z u _{z}.\n$$",
     "incomplete": false,
@@ -1566,7 +1583,8 @@
     "qnum": "一-7",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续",
+      "重积分与含参变量积分"
     ],
     "stem": "7. 计算\n\n$$\n\\lim _ {x \\to 0 ^{+}} \\frac {\\int_{0} ^{x} \\frac {e ^{- x y} - 1}{y ^{2}} d y}{\\ln (1 + x)}.\n$$",
     "incomplete": false,
@@ -1600,7 +1618,7 @@
     "qnum": "一-9",
     "score": null,
     "topics": [
-      "待分类"
+      "反常积分"
     ],
     "stem": "9. 设函数 $y = f ( x )$ 满足\n\n$$\n\\int_{- \\infty} ^{+ \\infty} f (x) d x = 1, \\quad f (x) \\geq 0, \\quad x \\in \\mathbb {R},\n$$\n\n且\n\n$$\nf _{\\varepsilon} (x) = \\frac {1}{\\varepsilon} f \\left(\\frac {x}{\\varepsilon}\\right).\n$$\n\n记 $\\varphi ( x )$ 是一有界非负函数，证明：\n\n$$\n\\lim _ {\\varepsilon \\rightarrow 0 ^{+}} \\int_{- \\infty} ^{+ \\infty} \\varphi (x) f _{\\varepsilon} (x) d x = \\varphi (0).\n$$",
     "incomplete": false,
@@ -1668,7 +1686,8 @@
     "qnum": "3",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限",
+      "微分中值定理与导数应用"
     ],
     "stem": "3. 解答如下问题:\n\n(1) (可能有误) 若 $\\lim _{n \\searrow \\infty} { \\frac { a _{1} + a _{2} + \\cdots + a _{n} } { n } } = a$ , 则 $\\lim _ { \\mathrm { ~ \\tiny ~ { ~ a ~ n ~ } ~ } } a _{n} = a$\n\nn→∞( 2 ) 若 f (x) 在 $[ \\stackrel { \\cdot } { a } , + \\infty )$ $\\lim _ { x \\to a ^{+} } { \\ddot { f } } \\left( { \\bar { x } } \\right) = \\lim _{x \\to + \\infty} f \\left( x \\right) = A$ ( A 为有限数)，则存在 $\\xi \\in ( a , + \\infty )$ ，使得 $f ^{\\prime} \\left( \\xi \\right) = 0$",
     "incomplete": false,
@@ -1754,7 +1773,7 @@
     "qnum": "一-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 当 $x \\to - \\infty$ 时, f (x) 不趋于 a 的定义为 ( ).A. $\\exists M > 0$ , 对 $\\forall \\varepsilon > 0 , \\forall x < - M , \\vert f \\left( x \\right) - a \\vert \\ge \\varepsilon$ B. $\\exists M > 0$ , 对 $\\forall \\varepsilon > 0 , \\exists x _{0} < - M , | f \\left( x _{0} \\right) - a | \\ge \\varepsilon$ C. $\\exists \\varepsilon _{0} > 0$ , 对 $\\forall M > 0 , \\exists x _{0} < - M , | f \\left( x \\right) - a | < \\varepsilon _{0}$ D. $\\exists \\varepsilon _{0} > 0$ , 对 $\\forall M > 0 , \\exists x _{0} < - M , | f \\left( x \\right) - a | \\ge \\varepsilon _{0}$",
     "incomplete": false,
@@ -1839,7 +1858,7 @@
     "qnum": "二-6",
     "score": 5,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "6. 求 $f \\left( x \\right) = \\left( x - 1 \\right) x ^ { \\frac { 2 } { 3 } }$ 的极小值",
     "incomplete": false,
@@ -1856,9 +1875,9 @@
     "qnum": "二-7",
     "score": 5,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
-    "stem": "7. 求极限 $\\underset { n  \\infty } { \\lim } [ ( n ^{2} + 1 ) ^ { \\frac { 1 } { n } } - 1 ] \\sin \\frac { n \\pi } { 2 } =$",
+    "stem": "7. 求极限 $\\underset { n \\to \\infty } { \\lim } [ ( n ^{2} + 1 ) ^ { \\frac { 1 } { n } } - 1 ] \\sin \\frac { n \\pi } { 2 } =$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -1907,7 +1926,7 @@
     "qnum": "三-10",
     "score": 15,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "10. 设 f(x) 在 x = 0 的某邻域内有定义, 且 $\\lim _{x \\to 0} { \\frac { f ( x ) } { x ^{2} } } = 1$ , 求 $\\lim _{x \\to 0} \\left( 1 + { \\frac { f ( x ) } { x } } \\right) ^ { \\frac { 1 } { x } }$",
     "incomplete": false,
@@ -1942,7 +1961,7 @@
     "qnum": "三-12",
     "score": 15,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "12. \n\n```math\nf \\left( x , y \\right) = \\begin{cases} { \\frac { x y \\left( x ^{2} - y ^{2} \\right) } { x ^{2} + y ^{2} } , } & { \\left( x , y \\right) \\neq \\left( 0 , 0 \\right) } \\\\ { 0 , } & { \\left( x , y \\right) = \\left( 0 , 0 \\right) } \\end{cases}\n```\n\n , 求 $f _{x y} \\left( 0 , 0 \\right)$ 和 $f _{y x} \\left( 0 , 0 \\right)$\n\n四. 证明题. 每题 15 分, 共 60 分.",
     "incomplete": false,
@@ -2044,7 +2063,7 @@
     "qnum": "一-2",
     "score": null,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "2. $\\sum _{n = 1} ^{\\infty} ( - 1 ) ^{n} { \\frac { 2 n - 1 } { ( 2 n + 3 ) ! } } =$",
     "incomplete": false,
@@ -2368,7 +2387,7 @@
     "qnum": "一-3",
     "score": 10,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "3. 设 $f \\left( x \\right) = \\ln \\frac { 1 + x } { 1 - x }$ , 求 $f ^{( n )} \\left( 0 \\right)$",
     "incomplete": false,
@@ -2522,7 +2541,7 @@
     "qnum": "八",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "八. (10 分) 设 $f : [ 0 , 1 ]  [ 0 , 1 ]$ 满足\n\n$$\n\\left| f (x) - f (y) \\right| <   | x - y |, \\forall x, y \\in [ 0, 1 ], x \\neq y.\n$$\n\n证明: 存在唯一的 $\\xi \\in [ 0 , 1 ]$ , 使得 $f \\left( \\xi \\right) = \\xi$",
     "incomplete": false,
@@ -2693,9 +2712,9 @@
     "qnum": "10",
     "score": null,
     "topics": [
-      "不定积分与定积分"
+      "数列极限"
     ],
-    "stem": "10. 证明: $\\underset { n  \\infty } { \\lim } \\int _{a} ^{b} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{a} ^{b} f ( x ) \\mathrm { d } x$",
+    "stem": "10. 证明: $\\underset { n \\to \\infty } { \\lim } \\int _{a} ^{b} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{a} ^{b} f ( x ) \\mathrm { d } x$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -2710,7 +2729,7 @@
     "qnum": "一-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求极限 $\\lim _ { x \\to 0 ^{+} } \\left( { \\frac { \\sin x } { x } } \\right) ^ { \\frac { 1 } { x ^{2} } } =$",
     "incomplete": false,
@@ -2880,7 +2899,8 @@
     "qnum": "一-11",
     "score": 5,
     "topics": [
-      "待分类"
+      "函数项级数与一致收敛",
+      "傅里叶级数"
     ],
     "stem": "11. 设 $S \\left( x \\right) = \\sum _{n = 1} ^{\\infty} { \\frac { \\sin 2 n x } { n } }$ , 则 S π6 =",
     "incomplete": false,
@@ -3170,7 +3190,8 @@
     "qnum": "10",
     "score": null,
     "topics": [
-      "待分类"
+      "数项级数",
+      "函数项级数与一致收敛"
     ],
     "stem": "10. 求 $\\sum _{n = 1} ^{\\infty} { \\frac { n ^{2} } { ( 1 + a ) ^{n} } }$ , 其中 $a > 0$",
     "incomplete": false,
@@ -3221,7 +3242,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "1. 应用柯西准则证明 $\\lbrace 1 + { \\textstyle \\frac { 1 } { 1 ! } } + { \\textstyle \\frac { 1 } { 2 ! } } + \\cdot \\cdot \\cdot + { \\textstyle \\frac { 1 } { n ! } } \\rbrace$ 收敛并求极限.",
     "incomplete": false,
@@ -3289,7 +3310,7 @@
     "qnum": "5",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "5. 设 \n\n```math\nf \\left( x , y \\right) = \\begin{cases} { \\frac { x y \\left( x ^{2} - y ^{2} \\right) } { x ^{2} + y ^{2} } , } & { x ^{2} + y ^{2} \\neq 0 , } \\\\ { 0 , } & { x ^{2} + y ^{2} = 0 . } \\end{cases}\n```\n\n 求 $f _{x y} ^{\\prime \\prime} \\left( 0 , 0 \\right)$ 和 $f _{y x} ^{\\prime \\prime} \\left( 0 , 0 \\right)$",
     "incomplete": false,
@@ -3374,7 +3395,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "$$\n1 - \\frac {1}{2} + \\frac {1}{3} - \\frac {1}{4} + \\dots + \\frac {1}{2 0 2 5} - \\frac {1}{2 0 2 6} <   \\frac {\\sqrt {2}}{2}.\n$$",
     "incomplete": false,
@@ -3391,7 +3412,7 @@
     "qnum": "二",
     "score": 15,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "二. (15 分) 设 f : R × R → R 满足对任意的 $a \\in \\mathbb { R }$ , 有 $f \\left( 0 , a \\right) \\leq f \\left( 0 , 0 \\right) \\leq f \\left( a , 0 \\right)$ . 证明:\n\n$$\n\\sup _ {b \\in \\mathbb {R}} \\inf _ {a \\in \\mathbb {R}} f (a, b) = \\inf _ {a \\in \\mathbb {R}} \\sup _ {b \\in \\mathbb {R}} f (a, b).\n$$",
     "incomplete": false,
@@ -3408,7 +3429,7 @@
     "qnum": "三",
     "score": 15,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "三. (15 分) 求极限 $\\lim _{x \\to + \\infty} x ^{2} \\left[ \\left( { \\frac { 3 x ^{3} - 7 } { 3 x ^{3} - x } } \\right) ^ { \\frac { 1 } { 5 } } - x \\sin { \\frac { 1 } { x } } \\right]$",
     "incomplete": false,
@@ -3544,7 +3565,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求极限 $\\lim _ { x  ( { \\frac { \\pi } { 2 } } ) ^{-} } ( \\cos x ) ^ { { \\frac { \\pi } { 2 } } - x }$",
     "incomplete": false,
@@ -3886,7 +3907,7 @@
     "qnum": "十",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "十. 设 f (x) 在 (0, +∞) 上满足 $f \\left( x \\right) = f \\left( x ^{2} \\right)$ , 且 $\\lim _ { x  0 ^{+} } f ( x ) = \\lim _{x  + \\infty} f ( x ) = f ( 1 )$ 2证明:\n\n$$\nf (x) \\equiv f (1), x \\in (0, + \\infty).\n$$",
     "incomplete": false,
@@ -3971,7 +3992,7 @@
     "qnum": "十五",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "十五. 设函数 f (x) 在区间 [a, b] 上无界, 证明:\n\n(1) 存在 $\\lbrace x _{n} \\rbrace \\subset [ 0 , 1 ]$ , 使得 $\\lim _{.} \\ f \\left( x _{n} \\right) = \\infty$\n\n(2) 存在 $c \\in ( a , b )$ ，使得对任意的 $\\delta > 0 , f \\left( x \\right)$ 在 $( c - \\delta , c + \\delta ) \\cap [ a , b ]$ 无界.",
     "incomplete": false,
@@ -3988,7 +4009,7 @@
     "qnum": "一-1",
     "score": 8,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "1. 计算 $\\sum _{n = 1} ^{\\infty} { \\frac { 2 n - 1 } { 2 ^{n} } } =$",
     "incomplete": false,
@@ -4005,7 +4026,7 @@
     "qnum": "一-2",
     "score": 8,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. 计算 $\\lim _ { x \\to 0 ^{+} } { \\sqrt [ { x } ] { \\sec { \\sqrt { 2 x } } } } =$",
     "incomplete": false,
@@ -4024,7 +4045,7 @@
     "topics": [
       "不定积分与定积分"
     ],
-    "stem": "3. 计算 $\\int _{0} ^{1} \\int _{0} ^ { \\sqrt { 1 - x ^{2} } } \\int \\displaylimits _ { \\sqrt { x ^{2} + y ^{2} } } ^ { \\sqrt { 2 - x ^{2} - y ^{2} } } x y \\mathrm { ~ d } z \\mathrm { ~ d } y \\mathrm { ~ d } x =$",
+    "stem": "3. 计算 $\\int _{0} ^{1} \\int _{0} ^ { \\sqrt { 1 - x ^{2} } } \\int \\limits _ { \\sqrt { x ^{2} + y ^{2} } } ^ { \\sqrt { 2 - x ^{2} - y ^{2} } } x y \\mathrm { ~ d } z \\mathrm { ~ d } y \\mathrm { ~ d } x =$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -4091,7 +4112,8 @@
     "qnum": "一-7",
     "score": 8,
     "topics": [
-      "待分类"
+      "傅里叶级数",
+      "函数项级数与一致收敛"
     ],
     "stem": "7. 设 $\\ 0 < x < 2 \\pi , a \\neq 0$ , 则 $\\frac { 1 } { 2 a } + \\displaystyle \\sum _{n = 1} ^{\\infty} \\frac { a \\cos n x - n \\sin n x } { n ^{2} + a ^{2} } =$",
     "incomplete": false,
@@ -4687,7 +4709,7 @@
     "qnum": "2",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. (10 分) 求极限 $\\lim _{x \\to 0} { \\frac { \\tan ( \\tan x ) - \\sin ( \\sin x ) } { ( 2 0 2 6 ^{x} - 1 ) \\ln ( 1 + x ^{2} ) } }$",
     "incomplete": false,
@@ -4738,7 +4760,7 @@
     "qnum": "5",
     "score": 10,
     "topics": [
-      "待分类"
+      "曲线与曲面积分"
     ],
     "stem": "5. (10 分) 设点 $A \\left( 0 , 0 \\right) , B \\left( \\pi , \\pi ^ { \\frac { 2 } { 3 } } \\right)$ ,Γ 是由 A 沿 $y = x ^ { \\frac { 2 } { 3 } }$ 到 B 的曲线段, 试求\n\n$$\n\\int_{\\Gamma} \\frac {\\cos y}{\\sqrt {x ^{2} + 1}} \\mathrm{d} x - \\ln \\left(x + \\sqrt {x ^{2} + 1}\\right) \\sin y \\mathrm{d} y.\n$$",
     "incomplete": false,
@@ -4823,9 +4845,9 @@
     "qnum": "10",
     "score": 15,
     "topics": [
-      "不定积分与定积分"
+      "数列极限"
     ],
-    "stem": "10. (15 分) 设 $f \\left( x \\right) \\in C \\left[ a , b \\right]$ , 证明: $\\underset { n  \\infty } { \\lim } \\frac { 1 } { n } \\ln ( \\int _{a} ^{b} e ^{- n f ( x )} \\mathrm { d } x ) = - \\underset { x \\in [ a , b ] } { \\min } f ( x )$",
+    "stem": "10. (15 分) 设 $f \\left( x \\right) \\in C \\left[ a , b \\right]$ , 证明: $\\underset { n \\to \\infty } { \\lim } \\frac { 1 } { n } \\ln ( \\int _{a} ^{b} e ^{- n f ( x )} \\mathrm { d } x ) = - \\underset { x \\in [ a , b ] } { \\min } f ( x )$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -4857,7 +4879,8 @@
     "qnum": "12",
     "score": 15,
     "topics": [
-      "待分类"
+      "不定积分与定积分",
+      "微分中值定理与导数应用"
     ],
     "stem": "12. (15 分) 一个巨麻烦的积分不等式证明.",
     "incomplete": true,
@@ -4995,7 +5018,8 @@
     "qnum": "一-8",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分",
+      "微分中值定理与导数应用"
     ],
     "stem": "8. 记区域 $D : 0 \\leq x \\leq 1 , 0 \\leq y \\leq 1$ , 证明: $e ^{x y} + \\ln { ( 1 + x y ) } \\geq 1 + x y$ , 并说明取等 条件.",
     "incomplete": false,
@@ -5029,7 +5053,7 @@
     "qnum": "二-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求 $\\lim _{x \\to 0} { \\frac { ( 5 + x ) ^{x} - 5 ^{x} } { x ^{2} } }$",
     "incomplete": false,
@@ -5046,7 +5070,7 @@
     "qnum": "二-2",
     "score": null,
     "topics": [
-      "待分类"
+      "曲线与曲面积分"
     ],
     "stem": "2. 求\n\n$$\nI = \\int_{L} \\left(x ^{2} + z ^{2}\\right) \\mathrm{d} y + \\left(y ^{2} + x ^{2}\\right) \\mathrm{d} z.\n$$\n\nL 是 $x ^{2} + y ^{2} + z ^{2} = 2 a x$ 与 $y ^{2} + x ^{2} = 2 b x$ 的交线, 方向是经由 $y > 0$ 的方向再回到原点 $( a > b )$",
     "incomplete": false,
@@ -5422,9 +5446,10 @@
     "qnum": "8",
     "score": null,
     "topics": [
-      "曲线与曲面积分"
+      "曲线与曲面积分",
+      "重积分与含参变量积分"
     ],
-    "stem": "8. 求曲面积分\n\n$$\n\\oiint_{\\Omega} \\frac {x}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} y \\mathrm{d} z + \\frac {y}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} z \\mathrm{d} x + \\frac {z}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} x \\mathrm{d} y.\n$$\n\n其中 Ω 是区域 $| x | \\leq 3 , | y | \\leq 5 , | z | \\leq 4$ 的表面, 方向向外.",
+    "stem": "8. 求曲面积分\n\n$$\n\\iint_{\\Omega} \\frac {x}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} y \\mathrm{d} z + \\frac {y}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} z \\mathrm{d} x + \\frac {z}{(x ^{2} + y ^{2} + z ^{2}) ^ {\\frac {3}{2}}} \\mathrm{d} x \\mathrm{d} y.\n$$\n\n其中 Ω 是区域 $| x | \\leq 3 , | y | \\leq 5 , | z | \\leq 4$ 的表面, 方向向外.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -5507,7 +5532,7 @@
     "qnum": "4",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "4. 解答如下问题:\n\n(1) 未知.\n\n(2) $f \\left( x \\right) = \\frac { x + 2 } { x + 1 } , a _{1} = 1 , a _{n + 1} = f \\left( a _{n} \\right)$ , 证明: $\\left\\lbrace a _{n} \\right\\rbrace$ 收敛, 并求极限.",
     "incomplete": false,
@@ -5749,7 +5774,7 @@
     "topics": [
       "数列极限"
     ],
-    "stem": "6. 设数列 $\\left\\lbrace \\lambda _{n} \\right\\rbrace$ 满足 $\\lambda _{n} \\in \\left( \\frac { 1 } { e } , + \\infty \\right) , n = 1 , 2 , \\cdots$ ，且 $\\varlimsup _{n \\to \\infty} \\lambda _{n} > \\frac { 1 } { e }$ ．令\n\n$$\nf _{0} (x) = x, \\quad f _{n} (x) = \\lambda_{n} e ^ {f _{n - 1} (x)}, \\quad n = 1, 2, \\dots\n$$\n\n证明：对任意的 $x > 0$ ，都有 $\\lim _{n  \\infty} f _{n} ( x ) = + \\infty$",
+    "stem": "6. 设数列 $\\left\\lbrace \\lambda _{n} \\right\\rbrace$ 满足 $\\lambda _{n} \\in \\left( \\frac { 1 } { e } , + \\infty \\right) , n = 1 , 2 , \\cdots$ ，且 $\\varlimsup _{n \\to \\infty} \\lambda _{n} > \\frac { 1 } { e }$ ．令\n\n$$\nf _{0} (x) = x, \\quad f _{n} (x) = \\lambda_{n} e ^ {f _{n - 1} (x)}, \\quad n = 1, 2, \\dots\n$$\n\n证明：对任意的 $x > 0$ ，都有 $\\lim _{n \\to \\infty} f _{n} ( x ) = + \\infty$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -5781,7 +5806,8 @@
     "qnum": "8",
     "score": null,
     "topics": [
-      "待分类"
+      "函数项级数与一致收敛",
+      "数项级数"
     ],
     "stem": "8. 证明无穷乘积 $\\scriptstyle \\prod _{n = 1} ^{\\infty} \\left( 1 + { \\frac { x } { n ^{2} } } \\right)$ 对于任意的 $x > 0$ 都收敛，并求极限\n\n$$\n\\lim _{x \\rightarrow + \\infty} \\frac {\\ln \\left(\\prod_{n = 1} ^{\\infty} \\left(1 + \\frac {x}{n ^{2}}\\right)\\right)}{\\sqrt {x}}\n$$",
     "incomplete": false,
@@ -5798,7 +5824,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 计算极限 $\\lim _{x \\to 0} { \\frac { x e ^ { x ^{2} } - \\sin x } { \\tan x - \\sin x } }$",
     "incomplete": false,
@@ -5970,7 +5996,7 @@
     "qnum": "1",
     "score": 15,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "1. (15 分) 设 $a _{n} \\ > \\ 0 ( n = 1 , 2 , \\cdot \\cdot \\cdot )$ , 级数 $\\sum _{n = 1} ^{\\infty} a _{n}$ 发散, 证明: $\\sum _{n = 1} ^{\\infty} { \\frac { a _{n} } { S _{n} } }$ 发散, 其中 $S _{n} = a _{1} + a _{2} + \\cdots + a _{n}$",
     "incomplete": false,
@@ -5987,7 +6013,7 @@
     "qnum": "2",
     "score": 15,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "2. (15 分) 设 $x _{n} = 1 + \\frac { 1 } { 2 } + \\cdots + \\frac { 1 } { n } - \\ln \\left( n + 1 \\right) \\left( n = 1 , 2 , \\cdot \\cdot \\cdot \\right)$ , 证明: $\\lim _{m} x _{n}$ 存在.",
     "incomplete": false,
@@ -6346,9 +6372,9 @@
     "qnum": "一-5",
     "score": null,
     "topics": [
-      "不定积分与定积分"
+      "数列极限"
     ],
-    "stem": "5. $\\lim _{n  \\infty} n \\int _{0} ^{1} x ^{n} \\ln ( 1 + x ) \\mathrm { d } x$",
+    "stem": "5. $\\lim _{n \\to \\infty} n \\int _{0} ^{1} x ^{n} \\ln ( 1 + x ) \\mathrm { d } x$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -6502,7 +6528,7 @@
     "topics": [
       "函数极限与连续"
     ],
-    "stem": "七. 假设 f(x) 在 [0,2] 上四次连续可微, 设\n\n$$\ng (x) = \\frac {f (0)}{2} (x - 1) (x - 2) - f (1) x (x - 2) + \\frac {f (2)}{2} x (x - 1).\n$$\n\n(1) 证明: 任给 $x \\in [ 0 , 2 ]$ , 都存在 $\\xi \\in ( 0 , 2 )$ , 使得\n\n$$\nf (x) - g (x) = \\frac {f ^{\\prime \\prime \\prime} (\\xi)}{6} x (x - 1) (x - 2).\n$$\n\n(2) 证明: 存在 $\\eta \\in ( 0 , 2 )$ , 使得 $\\int _{0} ^{2} \\left[ f \\left( x \\right) - g \\left( x \\right) \\right] \\mathrm { d } x = - \\frac { 1 } { 9 0 } f ^{\\prime \\prime \\prime \\prime} \\left( \\eta \\right)$\n\n(3) 定义\n\n$$\n\\varepsilon_{n} = \\int_{0} ^{2} f (x) \\mathrm{d} x - \\frac {1}{3 n} \\sum_{i = 1} ^{n} \\left[ f \\left(\\frac {2 (i - 1)}{n}\\right) + 4 f \\left(\\frac {2 i - 1}{n}\\right) + f \\left(\\frac {2 i}{n}\\right) \\right].\n$$\n\n证明: $\\lim _{n  \\infty} n ^{4} \\varepsilon _{n} = - \\frac { 1 } { 1 8 0 } [ f ^{\\prime \\prime \\prime} ( 2 ) - f ^{\\prime \\prime \\prime} ( 0 ) ]$",
+    "stem": "七. 假设 f(x) 在 [0,2] 上四次连续可微, 设\n\n$$\ng (x) = \\frac {f (0)}{2} (x - 1) (x - 2) - f (1) x (x - 2) + \\frac {f (2)}{2} x (x - 1).\n$$\n\n(1) 证明: 任给 $x \\in [ 0 , 2 ]$ , 都存在 $\\xi \\in ( 0 , 2 )$ , 使得\n\n$$\nf (x) - g (x) = \\frac {f ^{\\prime \\prime \\prime} (\\xi)}{6} x (x - 1) (x - 2).\n$$\n\n(2) 证明: 存在 $\\eta \\in ( 0 , 2 )$ , 使得 $\\int _{0} ^{2} \\left[ f \\left( x \\right) - g \\left( x \\right) \\right] \\mathrm { d } x = - \\frac { 1 } { 9 0 } f ^{\\prime \\prime \\prime \\prime} \\left( \\eta \\right)$\n\n(3) 定义\n\n$$\n\\varepsilon_{n} = \\int_{0} ^{2} f (x) \\mathrm{d} x - \\frac {1}{3 n} \\sum_{i = 1} ^{n} \\left[ f \\left(\\frac {2 (i - 1)}{n}\\right) + 4 f \\left(\\frac {2 i - 1}{n}\\right) + f \\left(\\frac {2 i}{n}\\right) \\right].\n$$\n\n证明: $\\lim _{n \\to \\infty} n ^{4} \\varepsilon _{n} = - \\frac { 1 } { 1 8 0 } [ f ^{\\prime \\prime \\prime} ( 2 ) - f ^{\\prime \\prime \\prime} ( 0 ) ]$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -6517,7 +6543,8 @@
     "qnum": "1",
     "score": 10,
     "topics": [
-      "待分类"
+      "多元函数微分",
+      "函数极限与连续"
     ],
     "stem": "1. (10 分) 判断极限\n\n$$\n\\lim _{(x, y) \\to (0, 0)} \\frac {\\sin \\left(x + y ^{2}\\right) + \\tan \\left(x ^{2} + y\\right) - x - y}{\\arcsin \\left(x ^{2} + y ^{2}\\right)}\n$$\n\n是否存在, 若存在求出极限, 若不存在, 说明理由.",
     "incomplete": false,
@@ -6551,7 +6578,8 @@
     "qnum": "3",
     "score": 15,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用",
+      "不定积分与定积分"
     ],
     "stem": "3. (15 分) 设 $f \\left( x \\right) \\in C ^{2} \\left[ a , b \\right]$ , 证明梯形求积公式误差满足\n\n$$\n\\int_{a} ^{b} f (x) \\mathrm{d} x - \\frac {b - a}{2} [ f (a) + f (b) ] = - \\frac {(b - a) ^{3}}{1 2} f ^{\\prime \\prime} (\\xi).\n$$\n\n其中 $\\xi \\in [ a , b ]$",
     "incomplete": false,
@@ -6568,7 +6596,8 @@
     "qnum": "4",
     "score": 20,
     "topics": [
-      "待分类"
+      "函数极限与连续",
+      "微分中值定理与导数应用"
     ],
     "stem": "4. (20 分) 设 T (r) 是定义在 $\\left[ r _{0} , + \\infty \\right) \\left( r _{0} > 0 \\right)$ 上的一个单调递增函数, 且 $T \\left( r _{0} \\right) \\geq 1$ . 证明:\n\n(1) 若 $T \\left( r \\right) \\in C ^{0} \\left[ r _{0} , + \\infty \\right)$ , 则存在 $\\lbrace r _{n} \\rbrace \\subset [ r _{0} , + \\infty )$ 满足 $r _{n} \\to + \\infty$ , 使得\n\n$$\nT \\left(r _{n} + \\frac {1}{T (r _{n})}\\right) <   2 T (r _{n}).\n$$\n\n(2) 若 $T \\left( r \\right) \\in C ^{1} \\left[ r _{0} , + \\infty \\right)$ , 则存在 $\\lbrace r _{n} \\rbrace \\subset [ r _{0} , + \\infty )$ , 满足 $r _{n} \\to + \\infty$ , 使得\n\n$$\nT ^{\\prime} \\left(r _{n}\\right) <   T ^{1 + \\varepsilon} \\left(r _{n}\\right), \\varepsilon > 0.\n$$",
     "incomplete": false,
@@ -6758,7 +6787,8 @@
     "qnum": "一-5",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续",
+      "多元函数微分"
     ],
     "stem": "5. 设函数 $f \\left( x , y \\right)$ 在 (0,0) 处的所有方向极限都存在且相等, 则 $\\lim _{( x , y ) \\to ( 0 , 0 )} f \\left( x , y \\right)$ 存在.",
     "incomplete": false,
@@ -6775,7 +6805,8 @@
     "qnum": "6",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续",
+      "一致连续"
     ],
     "stem": "(1) 证明: 如果函数 f (x) 满足: 对任意的 $x \\in [ a , b ]$ , 存在 $\\delta _{x} > 0$ 与 $M _{x} > 0$ , 使得\n\n$$\n\\left| f (t) \\right| <   M _{x}, \\forall t \\in \\left(x - \\delta_{x}, x + \\delta_{x}\\right) \\cap [ a, b ].\n$$\n\n则 f (x) 在 [a, b] 上有界.\n\n(2) 如果 (1) 中 [a,b] 换成 (a,b) , 结论是否成立? 成立给出证明, 不成立给出反例.\n\n(3) 如果函数 f (x) 满足在闭区间 [a, b] 上任意一点都存在极限, f (x) 在 [a, b] 上是否有界? 肯定给出证明, 否定给出反例.",
     "incomplete": false,
@@ -6962,7 +6993,8 @@
     "qnum": "3",
     "score": 12,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用",
+      "多元函数微分"
     ],
     "stem": "3. (12 分) 要做一个容器为 $\\mathrm { 1 ~ m ^{3} }$ 的无盖铝圆桶, 什么样的尺寸才能使用料最省?",
     "incomplete": false,
@@ -6979,7 +7011,7 @@
     "qnum": "4",
     "score": 12,
     "topics": [
-      "待分类"
+      "曲线与曲面积分"
     ],
     "stem": "4. (12 分) 计算\n\n$$\n\\int_{L} (x - y) \\mathrm{d} x + z ^{3} \\mathrm{d} z\n$$\n\n其中 L 是 $x ^{2} + y ^{2} + z ^{2} = 1$ 与 $z = c ( | c | < 1 )$ 的交线, 从 z 轴的正向往负向看去是逆时针方向.",
     "incomplete": false,
@@ -7047,7 +7079,7 @@
     "qnum": "8",
     "score": 12,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "8. (12 分) 证明: 方程 $e ^{x} = x ^{2} + 5 x + 1$ 的实根不超过 3 个.",
     "incomplete": false,
@@ -7150,7 +7182,7 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "2. 已知 $A ^{3} = 2 E , B = A ^{2} - 2 A + 2 E$ , 求 $B ^{- 1}$",
     "incomplete": false,
@@ -7184,7 +7216,7 @@
     "qnum": "4",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "4. 未知.",
     "incomplete": false,
@@ -7269,7 +7301,7 @@
     "qnum": "9",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "9. 证明: $a _{n} = \\sum _{k = 1} ^{n} { \\frac { 1 } { n + k } }$ 收敛.",
     "incomplete": false,
@@ -7321,7 +7353,7 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "不定积分与定积分"
     ],
     "stem": "2. 计算积分\n\n$$\n\\int_{0} ^{\\infty} \\left(\\frac {x ^{2}}{1 + x ^{4}}\\right) ^{2} \\mathrm{d} x.\n$$",
     "incomplete": false,
@@ -7474,7 +7506,7 @@
     "qnum": "11",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "11. 已知 f(z) 在区域 Ω 上全纯，且成立 $\\sin ( f ( z ) ) = f ( z )$ 。证明 f(z) 为常值函数。",
     "incomplete": false,
@@ -7491,7 +7523,7 @@
     "qnum": "12",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "12. 已知 f(z) 在复平面 C 上全纯，且对任意 $\\Re z \\neq 0$ 的 z，都有 $| f ( z ) | < \\frac { 1 } { | \\Re z | } \\circ$ 。证明 $f \\equiv 0$ C",
     "incomplete": false,
@@ -7734,7 +7766,7 @@
     "qnum": "一-2",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. 计算极限 $\\lim _ { r \\to 0 ^{+} } { \\frac { \\sqrt { e ^{x} - 1 } - e \\sqrt [ x ] { x } } { \\sqrt [ x ] { x } } }$",
     "incomplete": false,
@@ -7802,7 +7834,7 @@
     "qnum": "一-6",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "6. 计算极限 $\\lim _{x \\to \\infty \\atop y \\to \\infty} { \\frac { 2 x - 3 y } { x ^{2} - 2 x y + 3 y ^{2} } }$",
     "incomplete": false,
@@ -7838,7 +7870,7 @@
     "topics": [
       "不定积分与定积分"
     ],
-    "stem": "8. 计算极限 $\\underset { x  \\infty } { \\lim } \\int \\displaylimits _{0} ^{\\pi} \\mathrm { m a x } \\lbrace 1 , y \\rbrace \\mathrm { s i n } ^{2} ( x y ) \\mathrm { d } y$",
+    "stem": "8. 计算极限 $\\underset { x \\to \\infty } { \\lim } \\int \\limits _{0} ^{\\pi} \\mathrm { m a x } \\lbrace 1 , y \\rbrace \\mathrm { s i n } ^{2} ( x y ) \\mathrm { d } y$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -7853,7 +7885,7 @@
     "qnum": "一-9",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "9. 证明: $\\sin x > { \\frac { 2 } { \\pi } } x , 0 < x < { \\frac { \\pi } { 2 } }$",
     "incomplete": false,
@@ -7870,9 +7902,9 @@
     "qnum": "一-10",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
-    "stem": "10. $\\lbrace a _{n} \\rbrace$ 收敛当且仅当对任给的正整数 p , 有 $\\lim _{n  \\infty} | a _{n + p} - a _{n} | = 0$ , 此命题是否正确? 为什么?",
+    "stem": "10. $\\lbrace a _{n} \\rbrace$ 收敛当且仅当对任给的正整数 p , 有 $\\lim _{n \\to \\infty} | a _{n + p} - a _{n} | = 0$ , 此命题是否正确? 为什么?",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -8009,244 +8041,6 @@
       "不定积分与定积分"
     ],
     "stem": "5. 设 f (x) 在 [1, +∞) 上非负递减, 且 $\\textstyle { \\int _{1} ^{+ \\infty} x ^{a} f ( x ) \\mathrm { d } x }$ 收敛, 证明: $\\lim _{x  + \\infty} { x ^{a + 1} f ( x ) } =$ 0 .",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-19",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "三-6",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "6. 大连理工大学 2026 年高等代数试卷",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-20",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "一-1",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "1. 计算行列式\n\n```math\n\\left| \\begin{array}{c c c c} 1 & 1 & 1 & 1 \\\\ x _{1} & x _{2} & x _{3} & x _{4} \\\\ x _{1} ^{2} & x _{2} ^{2} & x _{3} ^{2} & x _{4} ^{2} \\\\ x _{1} ^{4} & x _{2} ^{4} & x _{3} ^{4} & x _{4} ^{4} \\end{array} \\right|.\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-21",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "一-2",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "2. 用正交线性替换化二次型\n\n$$\nf \\left(x _{1}, x _{2}, x _{3}\\right) = - 3 x _{2} ^{2} - 3 x _{3} ^{2} - 4 x _{1} x _{2} + 4 x _{1} x _{3} + 8 x _{2} x _{3}\n$$\n\n为标准形.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-22",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "一-3",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "3. 若矩阵\n\n```math\nA = \\left( \\begin{array}{c c c c c} 1 & 1 & & & \\\\ & 2 & 2 & & \\\\ & & 3 & \\ddots & \\\\ & & & \\ddots & n - 1 \\\\ & & & & n \\end{array} \\right)\n```\n\n的若尔当标准形 J .",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-23",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-1",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "1. 证明方程组 $A X = \\beta$ 有解的充要条件是 \n\n```math\n\\left( { \\begin{array} { l } { A ^ { \\mathrm { T } } } \\\\ { \\beta ^ { \\mathrm { T } } } \\end{array} } \\right) X = { \\left( \\begin{array} { l } { 0 } \\\\ { 1 } \\end{array} \\right) }\n```\n\n 无解.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-24",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-2",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "2. 证明 $f \\left( x \\right) = 3 x ^{4} + 6 x ^{3} - 3 x + 8$ 在有理数域上不可约.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-25",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-3",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "3. 设 $a < 0 , X$ 为 n−1 维实列向量, B 是 n−1 阶正定矩阵, 证明: $A = { \\binom { a } { X } } \\quad B \\quad$ 的正惯性指数为 n−1 .",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-26",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-4",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "4. 设 V 为 n 维欧氏空间, $\\alpha _{1} , \\alpha _{2} , \\cdot \\cdot \\cdot , \\alpha _{n - 1}$ 为 V 中线性无关的向量, $\\beta _{1} , \\beta _{2} \\in V$ 与 $\\alpha _{i} \\left( 1 \\leq i \\leq n - 1 \\right)$ 正交, 证明: $\\beta _{1} , \\beta _{2}$ 线性相关.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-27",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-5",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "5. 设 A 为 n 维线性空间 V 上的线性变换, 证明:\n\n$$\n\\mathrm{Im} \\mathcal {A} ^{n} = \\mathrm{Im} \\mathcal {A} ^{n + 1} = \\mathrm{Im} \\mathcal {A} ^{n + 2} = \\dots .\n$$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-28",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-6",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "6. 设 A 为 n 阶幂等矩阵, 即 $A ^{2} = A$ , 证明: A 的秩等于迹.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-29",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-7",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "7. 设 A 是 n 维线性空间 V 上的线性变换, 且 A 存在 n 个不同的特征值, 证明: A有且仅有 $2^{n}$ 个不变子空间.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-30",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "二-8",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "8. 设 A, B 为 n 阶可逆矩阵, 证明: 存在多项式 f (x) , 使得 $f \\left( A \\right) = A ^{- 1} , f \\left( B \\right) =$ $B ^{- 1}$ .",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-31",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "三-9",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "9. 设 $A = \\left( a _{i j} \\right) _{n \\times n}$ , 其中 $a _{i j} = \\min \\lbrace i , j \\rbrace , 1 \\le i , j \\le n$\n\n(1) 计算 A 的 k 阶顺序主子式.\n\n(2) 证明: A 正定.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-大连理工大学-32",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "大连理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/大连理工大学.md",
-    "qnum": "三-2",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "2. 设 V 是数域 P 上的 n 维线性空间, Hom(V) 表示 V 上所有线性变换构成的线性空间. 任取 $\\mathcal { A } \\in \\mathrm{Hom} \\left( V \\right)$\n\n(1) 令 $C \\left( { \\mathcal { A } } \\right) = \\left\\lbrace { \\mathcal { B } } \\in { \\mathrm { H o m } } \\left( V \\right) \\mid { \\mathcal { A } } { \\mathcal { B } } = { \\mathcal { B } } { \\mathcal { A } } \\right\\rbrace$ , 证明: $C \\left( \\mathcal { A } \\right)$ 是 $\\mathrm{Hom} \\left( V \\right)$ 的子空间.\n\n(2) 设 A 在 P 中有 n 个不同的特征值, 求 $C \\left( \\mathcal { A } \\right)$ 的维数和一组基.\n\n( 3 ) 写出 Hom(V) 上的一个线性变换 σ ，使得 $\\mathrm{Ker} \\sigma = C \\left( { \\mathcal { A } } \\right)$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -8399,7 +8193,7 @@
     "topics": [
       "数列极限"
     ],
-    "stem": "9.（20 分）设 $\\left\\lbrace b _{n} \\right\\rbrace$ 是严格单调递增趋于 +∞ 的数列，且 $\\lim _{n \\to \\infty} \\frac { a _{n} - a _{n - 1} } { b _{n} - b _{n - 1} } = A ( A \\in \\mathbb { R } )$\n\n(1) 证明： $\\lim _{n  \\infty} \\frac { a _{n} } { b _{n} } = A$\n\n(2) 计算 $\\lim _{n \\to \\infty} \\frac { 1 ^{k} + 2 ^{k} + \\cdots + n ^{k} } { n ^{k + 1} }$ ，其中 k 为正整数",
+    "stem": "9.（20 分）设 $\\left\\lbrace b _{n} \\right\\rbrace$ 是严格单调递增趋于 +∞ 的数列，且 $\\lim _{n \\to \\infty} \\frac { a _{n} - a _{n - 1} } { b _{n} - b _{n - 1} } = A ( A \\in \\mathbb { R } )$\n\n(1) 证明： $\\lim _{n \\to \\infty} \\frac { a _{n} } { b _{n} } = A$\n\n(2) 计算 $\\lim _{n \\to \\infty} \\frac { 1 ^{k} + 2 ^{k} + \\cdots + n ^{k} } { n ^{k + 1} }$ ，其中 k 为正整数",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -8414,7 +8208,7 @@
     "qnum": "10",
     "score": 15,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "10.（15 分）证明：自然数 e 是无理数",
     "incomplete": false,
@@ -8448,7 +8242,7 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "2. 求极限 $\\lim _{x \\to 0} { \\frac { \\tan ( \\tan x ) - \\sin ( \\sin x ) } { x ^{2} \\arctan 2 x } }$",
     "incomplete": false,
@@ -8895,9 +8689,9 @@
     "qnum": "5",
     "score": null,
     "topics": [
-      "不定积分与定积分"
+      "数列极限"
     ],
-    "stem": "5. 已知 $f \\left( x \\right) \\in C \\left[ 0 , 2 \\pi \\right]$ , 证明: $\\underset { n  \\infty } { \\lim } \\int _{0} ^{2 \\pi} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{0} ^{2 \\pi} f ( x ) \\mathrm { d } x$",
+    "stem": "5. 已知 $f \\left( x \\right) \\in C \\left[ 0 , 2 \\pi \\right]$ , 证明: $\\underset { n \\to \\infty } { \\lim } \\int _{0} ^{2 \\pi} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{0} ^{2 \\pi} f ( x ) \\mathrm { d } x$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -8929,7 +8723,7 @@
     "qnum": "7",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "7. 设 $f \\left( x \\right) = x ^{3} \\left( e ^ { \\frac { 1 } { x } } + e ^ { - \\frac { 1 } { x } } - c \\right)$ 满足 $\\lim _{x \\to \\infty} \\left[ f \\left( x \\right) - \\left( a x + b \\right) \\right] = 0$ , 求 $a , b , c$ , 并说明 其几何意义.",
     "incomplete": false,
@@ -9014,7 +8808,7 @@
     "qnum": "一-3",
     "score": 10,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "3. $\\textstyle \\sum _{n = 1} ^{\\infty} { \\frac { 2 n - 1 } { 2 ^{n} } }$",
     "incomplete": false,
@@ -9031,7 +8825,8 @@
     "qnum": "一-4",
     "score": 10,
     "topics": [
-      "待分类"
+      "多元函数微分",
+      "函数极限与连续"
     ],
     "stem": "4. $\\lim _{( x , y ) \\to ( + \\infty , + \\infty )} \\left( 1 + \\frac { 1 } { x y } \\right) ^{x \\sin y} .$",
     "incomplete": false,
@@ -9373,7 +9168,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求极限 $\\lim _{x \\to 0} \\frac { e ^{x} \\cdot \\sin x - x ( 1 + x ) } { x ^{3} }$。",
     "incomplete": false,
@@ -9884,7 +9679,7 @@
     "qnum": "二-10",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "10. 设 y = y(x) 由方程 $x ^{2} y - \\cos x + e ^{y} + 1 = 0$ 确定，则 ${ \\frac { d y } { d x } } =$",
     "incomplete": false,
@@ -9901,7 +9696,7 @@
     "qnum": "三-11",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "11. 求 $\\lim _{x  + \\infty} [ \\frac { 1 } { e } ( 1 + \\frac { 1 } { x } ) ^{x} ] ^{x}$",
     "incomplete": false,
@@ -10139,7 +9934,7 @@
     "qnum": "5",
     "score": 10,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "5.（10 分）已知 $x > 0$ ，证明：\n\n$$\n\\sqrt {x + 3} - \\sqrt {x} = \\frac {3}{2 \\sqrt {x + \\theta (x)}},\n$$\n\n其中 $\\frac { 3 } { 4 } \\leq \\theta ( x ) \\leq \\frac { 3 } { 2 }$。",
     "incomplete": false,
@@ -10156,7 +9951,7 @@
     "qnum": "6",
     "score": 10,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "6.（10 分）设函数 $y = y ( x )$ 由\n\n```math\n\\begin{cases} x = \\cos^{4} t \\\\ y = \\sin^{4} t \\end{cases}\n```\n\n确定，求 $\\left. { \\frac { d ^{2} y } { d x ^{2} } } \\right| _ { x = { \\frac { \\pi } { 4 } } }$ 。",
     "incomplete": false,
@@ -10241,7 +10036,7 @@
     "qnum": "11",
     "score": 10,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "11.（10 分）已知函数 $y = f ( x )$ 由方程\n\n$$\ne ^{x} + 2 y - e ^{y} = 0\n$$\n\n所确定，求 $\\textstyle { \\frac { d ^{2} y } { d x ^{2} } }$ 。",
     "incomplete": false,
@@ -10360,7 +10155,7 @@
     "qnum": "一-3",
     "score": 8,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "3. 求极限\n\n$$\n\\lim _{x \\rightarrow 0} \\left(\\frac {\\ln (1 + x) ^{1 + x}}{x ^{2}} - \\frac {1}{x}\\right).\n$$",
     "incomplete": false,
@@ -10377,7 +10172,7 @@
     "qnum": "一-4",
     "score": 8,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "4. 设 y 是 x 的函数，满足\n\n$$\n\\ln {\\sqrt {x ^{2} + y ^{2}}} = \\arctan {\\frac {x}{y}},\n$$\n\n求 $\\textstyle { \\frac { d y } { d x } }$ 。",
     "incomplete": false,
@@ -10445,7 +10240,7 @@
     "qnum": "三",
     "score": 15,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "三、（15 分）\n\n设 $u _{1} = 2 , u _{n + 1} = \\frac { 1 } { 2 } \\Big ( u _{n} + \\frac { 1 } { u _{n} } \\Big ) , n = 1 , 2 , 3 , . . . \\circ$",
     "incomplete": false,
@@ -10687,7 +10482,7 @@
     "qnum": "二-5",
     "score": 5,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "5. 写出“当 $x \\to + \\infty$ 时, 函数 $f \\left( x \\right)$ 的极限为负无穷大”的否定命题的分析表述.",
     "incomplete": false,
@@ -10756,7 +10551,7 @@
     "qnum": "三-9",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "9. 计算极限 $\\lim _{x \\to + \\infty} \\left( { \\sqrt [ { 3 } ] { x ^{3} + 2 x ^{2} + 1 } } - { \\sqrt [ { 5 } ] { x ^{5} + 3 x ^{4} - 2 } } \\right)$",
     "incomplete": false,
@@ -10911,7 +10706,7 @@
     "qnum": "一",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "一、计算题. 需给出计算过程或依据. 共 40 分.",
     "incomplete": false,
@@ -11406,7 +11201,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 极限 $\\lim _{x \\to 0} { \\frac { 1 } { x ^{2} } } \\ln { \\frac { \\sin x } { x } } = - \\qquad$",
     "incomplete": false,
@@ -11440,7 +11235,7 @@
     "qnum": "一-3",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "3. 设 $\\textstyle f \\left( x \\right) = { \\frac { x ^{4} } { 1 - x ^{2} } }$ , 则 $f ^{( 2 0 2 6 )} \\left( 0 \\right) =$",
     "incomplete": false,
@@ -11525,7 +11320,8 @@
     "qnum": "一-8",
     "score": null,
     "topics": [
-      "待分类"
+      "数项级数",
+      "函数项级数与一致收敛"
     ],
     "stem": "8. 级数 $\\sum _{n = 0} ^{\\infty} { \\frac { ( - 1 ) ^{n} } { ( 2 n ) ! } } =$",
     "incomplete": false,
@@ -11803,7 +11599,7 @@
     "topics": [
       "函数项级数与一致收敛"
     ],
-    "stem": "7. (20 分) 设 $S _{n} \\left( x \\right) = n ^{\\alpha} x e ^{- n x}$ , 其中 α 是参数, 求 α 的取值范围, 使得函数列 $\\lbrace S _{n} \\left( x \\right) \\rbrace$ 在 [0, 1] 上:\n\n(1) (6 分) 一致收敛.\n\n(2) (6 分) 积分运算与极限运算可以交换, 即 $\\underset { n  \\infty } { \\lim } \\int _{0} ^{1} S _{n} ( x ) \\mathrm { d } x = \\int _{0} ^{1} \\underset { n  \\infty } { \\lim } S _{n} ( x ) \\mathrm { d } x$\n\n(3) ( 8 分) 求导运算与极限运算可以交换, 即对一切 $x \\in [ 0 , 1 ]$ , 成立 $\\lim _{n  \\infty} \\frac { \\mathrm { d } } { \\mathrm { d } x } S _{n} ( x ) =$ ${ \\frac { \\mathrm { d } } { \\mathrm { d } x } } \\lim _{n  \\infty} S _{n} ( x )$",
+    "stem": "7. (20 分) 设 $S _{n} \\left( x \\right) = n ^{\\alpha} x e ^{- n x}$ , 其中 α 是参数, 求 α 的取值范围, 使得函数列 $\\lbrace S _{n} \\left( x \\right) \\rbrace$ 在 [0, 1] 上:\n\n(1) (6 分) 一致收敛.\n\n(2) (6 分) 积分运算与极限运算可以交换, 即 $\\underset { n \\to \\infty } { \\lim } \\int _{0} ^{1} S _{n} ( x ) \\mathrm { d } x = \\int _{0} ^{1} \\underset { n \\to \\infty } { \\lim } S _{n} ( x ) \\mathrm { d } x$\n\n(3) ( 8 分) 求导运算与极限运算可以交换, 即对一切 $x \\in [ 0 , 1 ]$ , 成立 $\\lim _{n \\to \\infty} \\frac { \\mathrm { d } } { \\mathrm { d } x } S _{n} ( x ) =$ ${ \\frac { \\mathrm { d } } { \\mathrm { d } x } } \\lim _{n \\to \\infty} S _{n} ( x )$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -11818,7 +11614,8 @@
     "qnum": "8",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数项级数与一致收敛",
+      "傅里叶级数"
     ],
     "stem": "8. (10 分) 求 cosx 的全部零点的倒数平方之和.",
     "incomplete": false,
@@ -11886,7 +11683,7 @@
     "qnum": "一-4",
     "score": 5,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "4. 令 $u = \\ln { ( x + y ) }$ , 则 $\\mathrm { d } u | _{( 1 , 2 )} =$",
     "incomplete": false,
@@ -12091,7 +11888,7 @@
     "qnum": "一",
     "score": 20,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "一. (20 分) 计算极限 $\\lim _{x \\to 1} { \\frac { e ^ { - { \\frac { ( x - 1 ) ^{2} } { 2 } } } - \\cos ( x - 1 ) } { ( x - 1 ) ^{2} { \\sqrt { 2 x - x ^{2} } } } }$",
     "incomplete": false,
@@ -12193,7 +11990,7 @@
     "qnum": "一-1",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求极限 $\\lim _{x \\to 0} ( \\cos x - \\frac { x ^{2} } { 2 } ) ^ { \\frac { 1 } { x ^{2} } }$（10 分）",
     "incomplete": false,
@@ -12210,7 +12007,7 @@
     "qnum": "2",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "设 f(x) 是 $[ - \\frac { \\pi } { 2 } , \\frac { \\pi } { 2 } ]$ 上的偶函数。（10 分）",
     "incomplete": false,
@@ -12280,7 +12077,7 @@
     "qnum": "三-1",
     "score": 7,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "1. 取 $x _{1} \\in ( 0 , 1 ) , \\ x _{n + 1} = f ( x _{n} )$ ，证明 $\\lbrace x _{n} \\rbrace$ 收敛。（7 分）",
     "incomplete": false,
@@ -12297,7 +12094,7 @@
     "qnum": "三-2",
     "score": 8,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "2. 问 $\\lbrace n x _{n} \\rbrace$ 是否收敛？（8 分）",
     "incomplete": false,
@@ -12314,7 +12111,7 @@
     "qnum": "8",
     "score": 10,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "证明 $\\forall x \\in ( 0 , 1 )$ ，\n\n$$\n\\frac {1 - \\ln 2}{\\ln 2} <   \\frac {1}{\\ln (1 + x)} - \\frac {1}{x} <   \\frac {1}{2}.\n$$\n\n（10 分）",
     "incomplete": false,
@@ -12331,7 +12128,7 @@
     "qnum": "9",
     "score": 15,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "已知\n\n```math\nf (x, y) = \\begin{cases} x y \\ln (x ^{2} + y ^{2}), & (x, y) \\neq (0, 0) \\\\ 0, & (x, y) = (0, 0) \\end{cases}\n```\n\n（15 分）",
     "incomplete": false,
@@ -12416,7 +12213,7 @@
     "qnum": "十-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "1. 证明： $\\textstyle a _{n + 2} + a _{n} = { \\frac { 1 } { n + 1 } } { \\boldsymbol { \\mathrm { ~ } } }$ 。（5 分）",
     "incomplete": false,
@@ -12467,7 +12264,7 @@
     "qnum": "十-2",
     "score": 8,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "2. 证明：存在唯一的 $x _{0} \\in ( 0 , 1 )$ 使得 $f ( x _{0} ) = \\ln 2$ 。（8 分）",
     "incomplete": false,
@@ -12569,7 +12366,7 @@
     "qnum": "3",
     "score": 15,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "3. (15 分) 证明: 在 0, π 上, 有 $\\sin x \\ge \\frac { 2 } { \\pi } x + \\textstyle { \\frac { 1 } { 1 2 \\pi } } x ( \\pi ^{2} - 4 x ^{2} )$",
     "incomplete": false,
@@ -12588,7 +12385,7 @@
     "topics": [
       "函数极限与连续"
     ],
-    "stem": "4. (15 分) 解答如下问题:\n\n(1) 设 f (x) 连续, 证明: $\\underset { n  \\infty } { \\lim } \\int _{0} ^{\\pi} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{0} ^{\\pi} f ( x ) \\mathrm { d } x$\n\n(2) 设 f (x) 连续, 证明: $\\underset { n  \\infty } { \\lim } ( \\int _{a} ^{b} \\lvert f ( x ) \\rvert ^{n} \\mathrm { d } x ) ^ { \\frac { 1 } { n } } = \\underset { x \\in [ a , b ] } { \\max } | f ( x ) |$",
+    "stem": "4. (15 分) 解答如下问题:\n\n(1) 设 f (x) 连续, 证明: $\\underset { n \\to \\infty } { \\lim } \\int _{0} ^{\\pi} f ( x ) | \\sin n x | \\mathrm { d } x = \\frac { 2 } { \\pi } \\int _{0} ^{\\pi} f ( x ) \\mathrm { d } x$\n\n(2) 设 f (x) 连续, 证明: $\\underset { n \\to \\infty } { \\lim } ( \\int _{a} ^{b} \\lvert f ( x ) \\rvert ^{n} \\mathrm { d } x ) ^ { \\frac { 1 } { n } } = \\underset { x \\in [ a , b ] } { \\max } | f ( x ) |$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -12689,7 +12486,7 @@
     "qnum": "1",
     "score": 15,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1.（15 分）求\n\n$$\n\\lim _ {x \\to 1 ^{+}} (1 - x ^{2}) ^ {\\frac {1}{\\ln (1 - x)}}.\n$$",
     "incomplete": false,
@@ -12740,7 +12537,7 @@
     "qnum": "4",
     "score": 15,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "4.（15 分）证明：\n\n$$\n\\lim _ {x \\to x _{0}} R (x) = 0,\n$$\n\n其中\n\n```math\nR (x) = \\begin{cases} \\frac {1}{q}, & x = \\frac {p}{q}, p, q \\text {互质} \\\\ 0, & x \\text {为无理数} \\end{cases}\n```\n\n（黎曼函数）。",
     "incomplete": false,
@@ -12896,7 +12693,7 @@
     "topics": [
       "数列极限"
     ],
-    "stem": "(1) 证明: 若 $\\lim _{n  \\infty} ( a _{n + 1} - a _{n} ) = a$ , 则 $\\lim _{n \\to \\infty} { \\frac { a _{n} } { n } } = a$ .\n\n(2) 已知 $0 < x _{1} < 1 , x _{n + 1} = x _{n} \\left( 1 - x _{n} \\right)$ , 证明: $\\lim _{n \\to \\infty} n x _{n} = 1$",
+    "stem": "(1) 证明: 若 $\\lim _{n \\to \\infty} ( a _{n + 1} - a _{n} ) = a$ , 则 $\\lim _{n \\to \\infty} { \\frac { a _{n} } { n } } = a$ .\n\n(2) 已知 $0 < x _{1} < 1 , x _{n + 1} = x _{n} \\left( 1 - x _{n} \\right)$ , 证明: $\\lim _{n \\to \\infty} n x _{n} = 1$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -12928,7 +12725,7 @@
     "qnum": "五",
     "score": 15,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "五. (15 分) 求 $\\textstyle \\sum _{k = 1} ^{\\infty} \\left( { \\frac { ( - 1 ) ^{k} } { 2 n + 1 } } + { \\frac { 1 } { k ( k + 1 ) } } \\right)$",
     "incomplete": false,
@@ -13594,7 +13391,7 @@
     "qnum": "一-6",
     "score": 7,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "6. 设 \n\n```math\nf \\left( x \\right) = \\begin{cases} { x , } & { x \\leq 0 , } \\\\ { \\frac { 1 } { n } , } & { \\frac { 1 } { n + 1 } < x \\leq \\frac { 1 } { n } , n = 1 , 2 , \\cdot \\cdot \\cdot } \\end{cases}\n```\n\n 求 $f ^{\\prime} \\left( 0 \\right)$",
     "incomplete": false,
@@ -13781,7 +13578,7 @@
     "qnum": "1",
     "score": 10,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. (10 分) 求极限 $\\lim _ { x \\to 0 ^{+} } \\ln { \\left( 2 0 2 6 x \\right) } \\ln { \\frac { \\ln 2 0 2 6 x } { \\ln { \\frac { x } { 2 0 2 6 } } } }$",
     "incomplete": false,
@@ -13968,7 +13765,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 求极限 $\\lim _{x \\to + \\infty} \\frac { \\ln \\sqrt { x } + \\sin ^{2} x } { x }$",
     "incomplete": false,
@@ -14002,7 +13799,7 @@
     "qnum": "一-3",
     "score": null,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "3. 求极限 $\\lim _{x  + \\infty} [ x - x ^{3} \\ln ( 1 + \\frac { 1 } { x ^{2} } ) ]$",
     "incomplete": false,
@@ -14019,7 +13816,8 @@
     "qnum": "一-4",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限",
+      "不定积分与定积分"
     ],
     "stem": "4. 求极限\n\n$$\n\\lim _{n \\rightarrow \\infty} \\left(\\frac {1}{\\sqrt {n ^{2} + 1 ^{2}}} + \\frac {1}{\\sqrt {n ^{2} + 2 ^{2}}} + \\dots + \\frac {1}{\\sqrt {n ^{2} + n ^{2}}}\\right).\n$$",
     "incomplete": false,
@@ -14121,9 +13919,10 @@
     "qnum": "一-10",
     "score": null,
     "topics": [
-      "曲线与曲面积分"
+      "曲线与曲面积分",
+      "重积分与含参变量积分"
     ],
-    "stem": "10. 求曲面积分\n\n$$\n\\oiint_{S} x \\mathrm{d} y \\mathrm{d} z + y \\mathrm{d} z \\mathrm{d} x + z \\mathrm{d} x \\mathrm{d} y.\n$$\n\n其中 S 为曲面 $z = { \\sqrt { x ^{2} + y ^{2} } }$ 与 $x ^{2} + y ^{2} + z ^{2} = 2$ 所围立体的表面, 方向取外侧.",
+    "stem": "10. 求曲面积分\n\n$$\n\\iint_{S} x \\mathrm{d} y \\mathrm{d} z + y \\mathrm{d} z \\mathrm{d} x + z \\mathrm{d} x \\mathrm{d} y.\n$$\n\n其中 S 为曲面 $z = { \\sqrt { x ^{2} + y ^{2} } }$ 与 $x ^{2} + y ^{2} + z ^{2} = 2$ 所围立体的表面, 方向取外侧.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -14155,7 +13954,7 @@
     "qnum": "二-12",
     "score": null,
     "topics": [
-      "待分类"
+      "数列极限"
     ],
     "stem": "12. 点 $M _{1} ( x _{1} , y _{1} ) , M _{2} ( x _{2} , y _{2} )$ 的距离定义为\n\n$$\nd _{1} (M _{1}, M _{2}) = \\sqrt {| x _{2} - x _{1} | ^{2} + (y _{2} - y _{1}) ^{2}};\n$$\n\n$$\nd _{2} (M _{1}, M _{2}) = | x _{2} - x _{1} | + | y _{2} - y _{1} |.\n$$\n\n证明: 平面点列 $\\left\\lbrace \\left( x _{n} , y _{n} \\right) \\right\\rbrace$ 按距离 $d _{1}$ 收敛到 $( x _{0} , y _{0} )$ 的充要条件是 $\\left\\lbrace \\left( x _{n} , y _{n} \\right) \\right\\rbrace$ 按距离 $d _{2}$ 收敛到 $( x _{0} , y _{0} )$",
     "incomplete": false,
@@ -14172,7 +13971,7 @@
     "qnum": "二-13",
     "score": null,
     "topics": [
-      "待分类"
+      "微分中值定理与导数应用"
     ],
     "stem": "13. 设 $a > 1$ , 证明不等式: $2 a ^ { \\frac { 1 } { 2 } } \\leq a ^{x} + a ^{1 - x} \\leq 1 + a , x \\in [ 0 , 1 ] .$",
     "incomplete": false,
@@ -14223,7 +14022,7 @@
     "qnum": "一-1",
     "score": 12,
     "topics": [
-      "待分类"
+      "函数极限与连续"
     ],
     "stem": "1. 计算极限 $\\lim _{x \\to 0} { \\frac { \\cos \\left( { \\sqrt { 2 } } x \\right) - e ^ { - x ^{2} } + { \\frac { x ^{4} } { 3 } } } { x ^{6} } }$",
     "incomplete": false,
@@ -14427,7 +14226,8 @@
     "qnum": "一-2",
     "score": 6,
     "topics": [
-      "待分类"
+      "多元函数微分",
+      "微分中值定理与导数应用"
     ],
     "stem": "2. 设函数 $y = y \\left( x \\right)$ 由参数方程 \n\n```math\n\\begin{cases} { { x = 2 e ^{t} + t + 1 } } \\\\ { { y = 4 \\left( t - 1 \\right) e ^{t} + t ^{2} } } \\end{cases}\n```\n\n 确定, 计算 $\\textstyle { \\frac { \\mathrm { d } ^{2} y } { \\mathrm { d } x ^{2} } }$",
     "incomplete": false,
@@ -14444,7 +14244,7 @@
     "qnum": "一-3",
     "score": 6,
     "topics": [
-      "待分类"
+      "不定积分与定积分"
     ],
     "stem": "3. 设 f(x) 的一个原函数为 $F \\left( x \\right) > 0$ , 且 $F \\left( 0 \\right) = 1$ , 当 $x \\geq 0$ 时, 有 $f \\left( x \\right) F \\left( x \\right) =$ $\\sin ^{2} 2 x$ , 求 f (x) .",
     "incomplete": false,
@@ -14804,7 +14604,7 @@
     "topics": [
       "函数项级数与一致收敛"
     ],
-    "stem": "十. (10 分) 设函数列 $f _{n} \\left( x \\right) \\geq 0 \\left( n = 1 , 2 , \\cdots \\right)$ 与函数 $g \\left( x \\right)$ 在区间 $[ a , b ]$ 上有界且黎曼可积, 对任意的 $c \\in ( a , b )$ , 当 $n \\to \\infty$ 时, $\\lbrace f _{n} \\left( x \\right) \\rbrace$ 在区间 [c, b] 上一致收敛于 0, 且\n\n$$\n\\lim _{n \\to \\infty} \\int_{a} ^{b} f _{n} (x) \\mathrm{d} x = 1, \\lim _ {x \\to a ^{+}} g (x) = A.\n$$\n\n证明: $\\underset { n  \\infty } { \\lim } \\int _{a} ^{b} g ( x ) f _{n} ( x ) \\mathrm { d } x = A$",
+    "stem": "十. (10 分) 设函数列 $f _{n} \\left( x \\right) \\geq 0 \\left( n = 1 , 2 , \\cdots \\right)$ 与函数 $g \\left( x \\right)$ 在区间 $[ a , b ]$ 上有界且黎曼可积, 对任意的 $c \\in ( a , b )$ , 当 $n \\to \\infty$ 时, $\\lbrace f _{n} \\left( x \\right) \\rbrace$ 在区间 [c, b] 上一致收敛于 0, 且\n\n$$\n\\lim _{n \\to \\infty} \\int_{a} ^{b} f _{n} (x) \\mathrm{d} x = 1, \\lim _ {x \\to a ^{+}} g (x) = A.\n$$\n\n证明: $\\underset { n \\to \\infty } { \\lim } \\int _{a} ^{b} g ( x ) f _{n} ( x ) \\mathrm { d } x = A$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15220,7 +15020,7 @@
     "qnum": "三-1",
     "score": null,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "1. a,b 为何值时, 方程组有解?",
     "incomplete": false,
@@ -15237,7 +15037,7 @@
     "qnum": "三-2",
     "score": null,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "2. 当方程组有解时, 求出所有解.",
     "incomplete": false,
@@ -15481,7 +15281,8 @@
     "qnum": "九",
     "score": 20,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "九. (20 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 1 } & { - 1 } & { 0 } & { 1 } \\\\ { 1 } & { 1 } & { 1 } & { 0 } \\\\ { 0 } & { - 1 } & { 1 } & { 1 } \\\\ { 1 } & { 0 } & { 1 } & { 1 } \\end{array} \\right) }\n```",
     "incomplete": false,
@@ -15758,7 +15559,7 @@
     "qnum": "2",
     "score": 10,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "2. (10 分) 求同余方程组\n\n```math\n\\begin{cases} x \\equiv 1 \\pmod {4} \\\\ x \\equiv - 3 \\pmod {7} \\\\ x \\equiv 2 \\pmod {1 5} \\end{cases}\n```",
     "incomplete": false,
@@ -15950,7 +15751,8 @@
     "qnum": "三",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "三. (15 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 2 } & { 1 } & { 1 } & { - 1 } \\\\ { 1 } & { - 1 } & { 2 } & { 1 } \\\\ { 1 } & { 3 } & { - 2 } & { 1 } \\end{array} \\right) }\n```\n\n \n\n```math\nB = \\left( \\begin{array} { c } { { 2 a + b } } \\\\ { { a - b } } \\\\ { { c } } \\end{array} \\right) , X = \\left( \\begin{array} { c } { { x _{1} } } \\\\ { { x _{2} } } \\\\ { { x _{3} } } \\\\ { { x _{4} } } \\end{array} \\right)\n```",
     "incomplete": false,
@@ -16018,7 +15820,8 @@
     "qnum": "四-3",
     "score": 10,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "3. (10 分) 证明: $r \\left( A \\right) \\leq 1$ 当且仅当存在列向量 $\\alpha \\in K ^{m} , \\beta \\in K ^{n}$ , 使得 $A = \\alpha \\beta ^ { \\mathrm { T } }$",
     "incomplete": false,
@@ -16052,7 +15855,7 @@
     "qnum": "五",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "五. (15 分) 设 \n\n```math\nB = \\left( \\begin{array} { r r r } { { 1 } } & { { 2 0 2 6 } } & { { 1 } } \\\\ { { 0 } } & { { 1 } } & { { 1 } } \\\\ { { 0 } } & { { 0 } } & { { 1 } } \\end{array} \\right)\n```",
     "incomplete": false,
@@ -16297,7 +16100,7 @@
     "qnum": "4",
     "score": 16,
     "topics": [
-      "待分类"
+      "二次型"
     ],
     "stem": "4. (16 分) 已知整数 $n \\geq 3$ , 实数 $x _{1} , x _{2} , \\cdots , x _{n}$ 满足 $x _{1} + x _{2} + \\cdot \\cdot \\cdot + x _{n} = 0 , x _{1} ^{2} +$ $x _{2} ^{2} + \\cdots + x _{n} ^{2} = 1$ , 证明:\n\n$$\nx _{1} x _{2} + x _{2} x _{3} + \\dots + x _{n - 1} x _{n} + x _{n} x _{1} \\leq \\cos {\\frac {2 \\pi}{n}}.\n$$",
     "incomplete": false,
@@ -16611,7 +16414,7 @@
     "qnum": "二",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "二、高等代数部分",
     "incomplete": false,
@@ -16662,7 +16465,8 @@
     "qnum": "二-5",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "5.（15 分）设 A 是 n 阶方阵，证明：\n\n$$\n(A ^{*}) ^{k} = | A | ^{n - 2} A.\n$$",
     "incomplete": false,
@@ -16767,7 +16571,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "1. (可能有误) 若 $f \\left( x \\right) = x ^{3} + \\left( 1 - \\mathrm { i } \\right) x ^{2} + 2 \\mathrm { i } x - 1 0 - 2 \\mathrm { i }$ 有实数根, 求 $f \\left( x \\right)$ 的所有实数根.",
     "incomplete": false,
@@ -16818,7 +16622,7 @@
     "qnum": "4",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "4. 已知 $A = { \\binom { O \\quad A _{1} } { A _{2} \\quad O } }$ ! , 其中 $A _{1} = \\mathrm { d i a g } \\left\\lbrace 1 , { \\textstyle { \\frac { 1 } { 2 } } } , \\cdots , { \\textstyle { \\frac { 1 } { n - 1 } } } \\right\\rbrace , A _{2} = { \\textstyle { \\frac { 1 } { n } } }$ . 求 $\\sum _{i = 1} ^{n} \\sum _{j = 1} ^{n} A _{i j}$",
     "incomplete": false,
@@ -16973,7 +16777,7 @@
     "qnum": "一-4",
     "score": 5,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "4. 设 $\\alpha , \\beta$ 为 3 维列向量, 且 \n\n```math\n\\alpha \\beta ^ { \\mathrm { { T } } } = { \\left( \\begin{array} { l l l } { { \\frac { 1 } { 2 } } } & { - { \\frac { 1 } { 2 } } } & { { \\frac { 1 } { 2 } } } \\\\ { - { \\frac { 1 } { 3 } } } & { { \\frac { 1 } { 3 } } } & { - { \\frac { 1 } { 3 } } } \\\\ { { \\frac { 1 } { 6 } } } & { - { \\frac { 1 } { 6 } } } & { { \\frac { 1 } { 6 } } } \\end{array} \\right) }\n```\n\n , 则 $\\beta ^ { \\mathrm { T } } \\alpha =$",
     "incomplete": false,
@@ -17325,7 +17129,7 @@
     "qnum": "八",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "八. 未知.",
     "incomplete": false,
@@ -17411,7 +17215,7 @@
     "qnum": "一-3",
     "score": null,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "3. 设 \n\n```math\n| A | = \\left| \\begin{array} { c c c c } { 1 } & { 2 } & { 1 } & { - 7 } \\\\ { 2 } & { 7 } & { 2 } & { 4 } \\\\ { 1 } & { 1 } & { 0 } & { - 2 } \\\\ { 1 7 } & { 1 6 } & { 1 9 } & { 1 1 } \\end{array} \\right|\n```\n\n , 求 $A _{4 1} + A _{4 2} + A _{4 3} + A _{4 4} =$",
     "incomplete": false,
@@ -17637,7 +17441,7 @@
     "qnum": "二-6",
     "score": null,
     "topics": [
-      "待分类"
+      "二次型"
     ],
     "stem": "6. 设 A 为元素全为整数的对称方阵, 且对任意非零行向量 z (其分量均为非负整数), 总有 $z A z ^ { \\mathrm { T } } \\geq 0$\n\n(1) 证明: 对任意非零行向量 z (其分量均为非负实数), 总有 $z A z ^ { \\mathrm { T } } \\geq 0$\n\n(2) 判断: 是否存在非零行向量 z (其分量均为非负整数)，使得 $z A z ^ { \\mathrm { T } } = 0$",
     "incomplete": false,
@@ -18003,7 +17807,7 @@
     "qnum": "一-3",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "3. 若 \n\n```math\nA = { \\left( \\begin{array} { l l l } { 0 } & { - 1 } & { 0 } \\\\ { 1 } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { - 1 } \\end{array} \\right) }\n```\n\n , 则 $A ^{2 0 2 6} =$",
     "incomplete": false,
@@ -18371,7 +18175,7 @@
     "qnum": "七-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "解析几何与综合"
     ],
     "stem": "1. 点 $P \\left( 2 , - 1 , 3 \\right)$ 关于直线 $\\textstyle L : { \\frac { x - 1 } { 1 } } = { \\frac { y } { 2 } } = { \\frac { z + 2 } { - 2 } }$ 的对称点的坐标为",
     "incomplete": false,
@@ -18490,7 +18294,7 @@
     "qnum": "一",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "一、填空题. 每空 5 分, 共 75 分.",
     "incomplete": false,
@@ -18507,7 +18311,8 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "1. A 为 2026 阶方阵, 对角线元素为 4, 其余元素为 3 或 2026, 求 rank (A) =",
     "incomplete": false,
@@ -18524,7 +18329,8 @@
     "qnum": "一-2",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "行列式"
     ],
     "stem": "2. $A \\in M _{3} \\left( \\mathbb { R } \\right) , A ^{*} = 2 A ^ { \\mathrm { T } }$ , 则 $| A | =$",
     "incomplete": false,
@@ -18576,7 +18382,8 @@
     "qnum": "一-5",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "5. A, $B , C \\in M _{n} \\left( \\mathbb { R } \\right) , A B - B A = C C ^ { \\mathrm { T } }$ ，则 $r \\left( C C ^ { \\mathrm { T } } \\right) = .$ ，C =",
     "incomplete": false,
@@ -18714,7 +18521,7 @@
     "qnum": "六",
     "score": 10,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "六. (10 分) 分别写出 $x ^{6} - 1$ 在 C 与 R 上的标准因式分解, 其中 C 表示复数域, R表示实数域.",
     "incomplete": false,
@@ -18784,7 +18591,8 @@
     "qnum": "3",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "Jordan标准型与λ-矩阵"
     ],
     "stem": "已知 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 2 } & { 4 } & { 0 } & { 0 } \\\\ { 1 } & { 2 } & { 0 } & { 0 } \\\\ { 0 } & { 0 } & { 2 } & { 0 } \\\\ { 0 } & { 0 } & { 4 } & { 2 } \\end{array} \\right) }\n```\n\n , 求 $A ^{2 0 2 6}$",
     "incomplete": false,
@@ -19161,7 +18969,7 @@
     "qnum": "一-6",
     "score": 5,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "6.\n\n```math\n\\left| \\begin{array}{c c c c c c c c} 1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\\\ 1 & 2 & 3 & 4 & 0 & 1 & 0 & 0 \\\\ 1 & 4 & 9 & 1 6 & 0 & 0 & 1 & 0 \\\\ 1 & 8 & 2 7 & 6 4 & 0 & 0 & 0 & 1 \\\\ 1 & 8 & 2 7 & 6 4 & 0 & 0 & 0 & 1 \\\\ 2 & 4 & 6 & 8 & 0 & 1 & 0 & 0 \\\\ 2 & 8 & 1 8 & 3 2 & 0 & 0 & 1 & 0 \\\\ 2 & 1 6 & 5 4 & 1 2 8 & 0 & 0 & 0 & 1 \\end{array} \\right| =\n```",
     "incomplete": false,
@@ -19371,7 +19179,7 @@
     "qnum": "三",
     "score": null,
     "topics": [
-      "待分类"
+      "欧氏空间与酉空间"
     ],
     "stem": "三. 设 $\\alpha , \\beta$ 为不同的 n 维实列向量, 若 $\\parallel { \\boldsymbol { \\alpha } } \\parallel = \\parallel { \\boldsymbol { \\beta } } \\parallel$ , 证明: 存在 n 阶方阵 $H = I _{n} - 2 u u ^{\\prime}$ , 使得 $H \\alpha = \\beta$ , 其中 u 为某个单位向量.",
     "incomplete": false,
@@ -19439,7 +19247,8 @@
     "qnum": "七",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "特征值与对角化"
     ],
     "stem": "七. 设\n\n```math\nA = \\left( \\begin{array}{c c c} 1 & a & b \\\\ 0 & \\omega & c \\\\ 0 & 0 & \\omega^{2} \\end{array} \\right).\n```\n\n其中 $a , b , c$ 为任意数, $\\textstyle \\omega = { \\frac { - 1 + { \\sqrt { - 3 } } } { 2 } }$ , 求 $A ^{1 0 0}$ 及 $A ^{- 1}$",
     "incomplete": false,
@@ -19544,7 +19353,8 @@
     "qnum": "一-3",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "特征值与对角化"
     ],
     "stem": "3. 设 A,B 为 n 阶方阵, $A B - B A = A$ , 则 $\\mathrm{tr} \\left( A ^{2 0 2 6} \\right) =$",
     "incomplete": false,
@@ -19907,7 +19717,7 @@
     "qnum": "4",
     "score": 20,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "4. (20 分) 设 $\\alpha _{1} = \\left( 1 , 4 , 0 , 2 \\right) , \\alpha _{2} = \\left( 2 , 7 , 1 , 3 \\right) , \\alpha _{3} = \\left( 0 , 1 , - 1 , a \\right) , \\beta = \\left( 3 , 1 0 , b , 4 \\right)$ 求:\n\n(1) $a , b$ 取何值时, $\\beta$ 不能被 $\\alpha _{1} , \\alpha _{2} , \\alpha _{3}$ 线性表示?\n\n(2) $a , b$ 取何值时, $\\beta$ 可由 $\\alpha _{1} , \\alpha _{2} , \\alpha _{3}$ 线性表示? 并写出表达式.",
     "incomplete": false,
@@ -20183,7 +19993,7 @@
     "qnum": "一-2",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "2. 未知.",
     "incomplete": false,
@@ -20234,7 +20044,7 @@
     "qnum": "一-5",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "5. 未知.",
     "incomplete": false,
@@ -20251,7 +20061,8 @@
     "qnum": "一-6",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "特征值与对角化"
     ],
     "stem": "6. \n\n```math\nA = { \\left( \\begin{array} { l l } { { \\frac { \\sqrt { 3 } } { 2 } } } & { - { \\frac { 1 } { 2 } } } \\\\ { { \\frac { 1 } { 2 } } } & { { \\frac { \\sqrt { 3 } } { 2 } } } \\end{array} \\right) }\n```\n\n , 满足 $A ^{n} = E _{2}$ 的最小正整数 n 为",
     "incomplete": false,
@@ -20864,7 +20675,8 @@
     "qnum": "一-4",
     "score": 5,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "4. 设 n 阶方阵 A 满足 $R \\left( A \\right) = 4 , R \\left( A ^{3} \\right) = 1$ ，且 $R \\left( A ^{2} \\right) > R \\left( A ^{3} \\right)$ ，则 $R \\left( A ^{2} \\right) =$",
     "incomplete": false,
@@ -20987,7 +20799,8 @@
     "qnum": "二",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "二. (15 分) 设\n\n```math\nP = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{array} \\right), Q = \\left( \\begin{array}{c c c} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{array} \\right)\n```\n\n满足 $P X P + Q X Q = P X Q + Q X P + P ^{2} - P Q$ , 求 X .",
     "incomplete": false,
@@ -21095,7 +20908,8 @@
     "qnum": "八",
     "score": 10,
     "topics": [
-      "待分类"
+      "矩阵",
+      "Jordan标准型与λ-矩阵"
     ],
     "stem": "八. (10 分) 证明: 对任意的正整数 $m , n$ , 必存在 2025 阶方阵 X , 使得\n\n```math\nX ^{m} + X ^{n} = \\left( \\begin{array}{c c c c c c} 2 & & & & & \\\\ 2 & 2 & & & & \\\\ 3 & 2 & 2 & & & \\\\ \\vdots & \\ddots & \\ddots & \\ddots & & \\\\ 2 0 2 4 & \\ddots & 3 & 2 & 2 & \\\\ 2 0 2 5 & 2 0 2 4 & \\dots & 3 & 2 & 2 \\end{array} \\right).\n```",
     "incomplete": false,
@@ -21112,7 +20926,7 @@
     "qnum": "1",
     "score": null,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "其中 $x _{1} x _{2} \\cdot \\cdot \\cdot x _{n} \\neq 0$",
     "incomplete": false,
@@ -21376,7 +21190,7 @@
     "qnum": "六",
     "score": null,
     "topics": [
-      "待分类"
+      "解析几何与综合"
     ],
     "stem": "六. 在空间直角坐标系下, 求平面 Π : $x + y + z = 2$ 内与直线 \n\n```math\nL : \\begin{cases} { x + 2 y - 2 = 0 } \\\\ { x + z - 1 = 0 } \\end{cases}\n```\n\n 垂直相交的直线的一般方程.",
     "incomplete": false,
@@ -21461,7 +21275,8 @@
     "qnum": "四",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性变换"
     ],
     "stem": "四. 求平方为零的全体三阶实方阵.",
     "incomplete": false,
@@ -21513,7 +21328,7 @@
     "qnum": "七",
     "score": null,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "七. 判断如下命题是否成立, 并说明理由: 存在不全为零的有理数 $a , b , c , d$ , 使得\n\n$$\nx ^{3} + 6 x + 1 \\mid a + b x ^{2} + c x ^{4} + d x ^{6}.\n$$",
     "incomplete": false,
@@ -21530,7 +21345,7 @@
     "qnum": "八",
     "score": null,
     "topics": [
-      "待分类"
+      "二次型"
     ],
     "stem": "八. 设实数 $a , b , c$ 满足 $a + 2 b + 2 c = 1$ , 求 $a ^{2} + b ^{2} + c ^{2}$ 的取值范围.",
     "incomplete": false,
@@ -21547,7 +21362,7 @@
     "qnum": "九",
     "score": null,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "九. 设实数域上方阵 $A = ( a _{i j} ) _{8 \\times 8}$ 满足 $| a _{i j} | \\leq 1$ , 其中 $i , j = 1 , 2 , \\cdots , 8$ , 求 $| A |$ 的最大值.",
     "incomplete": false,
@@ -21564,7 +21379,7 @@
     "qnum": "十",
     "score": null,
     "topics": [
-      "待分类"
+      "欧氏空间与酉空间"
     ],
     "stem": "十. 判断如下命题是否成立? 并说明理由: 若实数域上方阵 A 的行向量两两正交,则其列向量也两两正交.",
     "incomplete": false,
@@ -21668,7 +21483,8 @@
     "qnum": "二-2",
     "score": null,
     "topics": [
-      "待分类"
+      "多项式",
+      "线性方程组与向量空间"
     ],
     "stem": "2. 设 n,m 是正整数且 $n > m$ ，设 $b _{0} , b _{1} , \\ldots , b _{m}$ 是数域 F 中的数，且 $b _{m} \\neq 0$ 。证明：对任意的 $a _{0} , a _{1} , \\ldots , a _{n} \\in \\mathbb { F }$ ，关于 $x _{0} , x _{1} , \\dotsc , x _{n - m} , y _{0} , y _{1} , \\dotsc , y _{m - 1}$ 的方程组\n\n```math\n\\begin{cases} y _{i} + \\sum_{j + k = i} b _{j} x _{k} = a _{i}, \\quad i = 0, 1, \\dots , m - 1, \\\\ \\sum_{j + k = i} b _{j} x _{k} = a _{i}, \\quad i = m, m + 1, \\dots , n \\end{cases}\n```\n\n有唯一解。",
     "incomplete": false,
@@ -21932,7 +21748,8 @@
     "qnum": "二-1",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "1. 证明方程组 $A X = \\beta$ 有解的充要条件是 \n\n```math\n\\left( { \\begin{array} { l } { A ^ { \\mathrm { T } } } \\\\ { \\beta ^ { \\mathrm { T } } } \\end{array} } \\right) X = { \\left( \\begin{array} { l } { 0 } \\\\ { 1 } \\end{array} \\right) }\n```\n\n 无解.",
     "incomplete": false,
@@ -22122,7 +21939,8 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "行列式",
+      "矩阵"
     ],
     "stem": "2. 已知 A,B,C,D 均为 n 阶方阵，证明：\n\n(1) \n\n```math\n{ \\left| \\begin{array} { l l } { A } & { B } \\\\ { B } & { A } \\end{array} \\right| } = | A + B | | A - B | .\n```\n\n```math\n\\left| \\begin{array}{c c c c} A & B & C & D \\\\ B & A & D & C \\\\ C & D & A & B \\\\ D & C & B & A \\end{array} \\right| = | A + B + C + D \\| A + B - C - D \\| A - B + C - D \\| A - B - C + D |.\n```",
     "incomplete": false,
@@ -22506,7 +22324,7 @@
     "qnum": "二",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "二、辨析题.",
     "incomplete": false,
@@ -22787,7 +22605,8 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "特征值与对角化"
     ],
     "stem": "2. 已知 A 为 n 阶方阵.\n\n(1) 若 $r \\left( A \\right) = 1$ , 证明: A 可以写作 \n\n```math\n{ \\left( \\begin{array} { l } { a _{1} } \\\\ { a _{2} } \\\\ { \\vdots } \\\\ { a _{n} } \\end{array} \\right) } { \\left( \\begin{array} { l l l l } { b _{1} } & { b _{2} } & { \\cdots } & { b _{n} } \\end{array} \\right) }\n```\n\n(2) 若 $r \\left( A \\right) = 1$ , 证明: 存在常数 k , 使得 $A ^{2} = k A$\n\n(3) 若 $r \\left( A \\right) = 1$ , 且存在 $m \\geq 2$ 满足 $A ^{m} = O$ , 证明: $A ^{2} = O$",
     "incomplete": false,
@@ -22959,7 +22778,8 @@
     "qnum": "一",
     "score": 20,
     "topics": [
-      "待分类"
+      "多项式",
+      "矩阵"
     ],
     "stem": "一、（20 分）\n\n设\n\n```math\nf (x) = x ^{4} - 3 x ^{3} + 3 x ^{2} - 3 x + 2, \\qquad A = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{array} \\right), \\qquad B = \\left( \\begin{array}{c c c} 5 & 0 & 0 \\\\ 0 & 5 & 1 \\\\ 0 & 1 & 5 \\end{array} \\right).\n```",
     "incomplete": false,
@@ -23061,7 +22881,7 @@
     "qnum": "二-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "1.（5 分）求 $D _{3}$ ；",
     "incomplete": false,
@@ -23078,7 +22898,7 @@
     "qnum": "二-2",
     "score": 10,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "2.（10 分）求 $D _{n}$ ，其中 $n \\geq 4$",
     "incomplete": false,
@@ -23146,7 +22966,7 @@
     "qnum": "三-3",
     "score": 8,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "3.（8 分）在有解的情况下，求一般解。",
     "incomplete": false,
@@ -23198,7 +23018,7 @@
     "qnum": "五-1",
     "score": 5,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "1.（5 分）求 A；",
     "incomplete": false,
@@ -23612,7 +23432,7 @@
     "qnum": "3",
     "score": null,
     "topics": [
-      "待分类"
+      "多元函数微分"
     ],
     "stem": "3. 已知 $4 \\textstyle { \\frac { \\partial ^{2} f } { \\partial u ^{2} } } - { \\frac { \\partial ^{2} f } { \\partial v ^{2} } } = 1$ , 二元函数 $g \\left( x , y \\right) = f \\left( x ^{2} + y ^{2} , x y \\right)$ , 证明: $\\frac { \\partial ^{2} g } { \\partial x ^{2} } - \\frac { \\partial ^{2} g } { \\partial y ^{2} } = x ^{2} - y ^{2}$",
     "incomplete": false,
@@ -23629,7 +23449,7 @@
     "qnum": "4",
     "score": null,
     "topics": [
-      "待分类"
+      "数项级数"
     ],
     "stem": "4. 讨论级数 $\\sum _{n = 1} ^{\\infty} { \\frac { ( - 1 ) ^{n} } { n { \\sqrt [ { n } ] { n } } } }$ 的敛散性, 如果收敛, 是绝对收敛还是条件收敛?",
     "incomplete": false,
@@ -23646,7 +23466,7 @@
     "qnum": "5",
     "score": null,
     "topics": [
-      "待分类"
+      "重积分与含参变量积分"
     ],
     "stem": "5. 已知二元函数\n\n```math\nf (x, y) = \\begin{cases} e ^{- (x + y)}, & x y > 0; \\\\ 1, & x y \\leq 0. \\end{cases}\n```\n\n积分区域 $D = \\lbrace ( x , y ) | 0 \\leq | x | + | y | \\leq 1 \\rbrace$ , 求 $\\iint _{D} f \\left( x , y \\right) \\mathrm { d } x \\ \\mathrm { d } y$",
     "incomplete": false,
@@ -23680,7 +23500,8 @@
     "qnum": "8",
     "score": null,
     "topics": [
-      "待分类"
+      "反常积分",
+      "微分中值定理与导数应用"
     ],
     "stem": "8. 设函数 f 在 $[ 0 , + \\infty )$ 上连续可导, $f \\left( 0 \\right) > 0$ 且 $f ^{\\prime} \\left( x \\right) \\geq 0 , x \\in \\left[ 0 , + \\infty \\right)$ , 证明: 若 $\\int _{0} ^{+ \\infty} \\frac { 1 } { f ( x ) + f ^{\\prime} ( x ) } \\mathrm { d } x$ 收敛，则反常积分 $\\textstyle \\int _{0} ^{+ \\infty} { \\frac { 1 } { f ( x ) } } \\mathrm { d } x$ 也收敛.",
     "incomplete": false,
@@ -23697,7 +23518,7 @@
     "qnum": "9",
     "score": null,
     "topics": [
-      "待分类"
+      "其他"
     ],
     "stem": "9. 西南财经大学 2026 年高等代数试卷",
     "incomplete": false,
@@ -23887,7 +23708,7 @@
     "qnum": "3",
     "score": null,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间"
     ],
     "stem": "3. 设向量\n\n```math\n\\alpha_{1} = \\left( \\begin{array}{c} a \\\\ a \\\\ a \\end{array} \\right), \\alpha_{2} = \\left( \\begin{array}{c} b + 1 \\\\ 2 b + 1 \\\\ b + 1 \\end{array} \\right), \\alpha_{2} = \\left( \\begin{array}{c} 2 \\\\ 3 \\\\ b + 4 \\end{array} \\right), \\beta = \\left( \\begin{array}{c} 1 \\\\ 1 \\\\ 2 b + 1 \\end{array} \\right).\n```\n\n(1) $a , b$ 为何值时, $\\beta$ 不可以表示成 $\\alpha _{1} , \\alpha _{2} , \\alpha _{3}$ 的线性组合?\n\n(2) $a , b$ 为何值时, $\\beta$ 可由 $\\alpha _{1} , \\alpha _{2} , \\alpha _{3}$ 线性表出? 并写出线性表达式.",
     "incomplete": false,
@@ -24024,7 +23845,7 @@
     "qnum": "二-2",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "2. 设 A,B 为 2 阶实方阵，满足\n\n$$\n(A + B) ^{4} = (A + 2 B) ^{4} = (A + 3 B) ^{4},\n$$\n\n证明： $A B + B A = 0$",
     "incomplete": false,
@@ -24547,7 +24368,8 @@
     "qnum": "五-1",
     "score": 10,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "1.（10 分）证明： $r ( A ) = r ( A ^ { \\mathrm { T } } A )$ ；",
     "incomplete": false,
@@ -24634,7 +24456,8 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "特征值与对角化"
     ],
     "stem": "1. 设 \n\n```math\nA = { \\left( \\begin{array} { l l l } { 1 } & { 0 } & { 1 } \\\\ { 0 } & { 2 } & { 0 } \\\\ { 1 } & { 0 } & { 1 } \\end{array} \\right) }\n```\n\n , 若 $n \\geq 2$ 为正整数, 则 $A ^{n} - 2 A ^{n - 1} =$",
     "incomplete": false,
@@ -25078,7 +24901,7 @@
     "qnum": "1",
     "score": 15,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "1.（15 分） $( x - 1 ) \\mid f ( x ^{n} )$ ，证明：若 $d \\mid n$ ，则 $( x ^{d} - 1 ) \\mid f ( x ^{n} )$ 0",
     "incomplete": false,
@@ -25168,7 +24991,7 @@
     "qnum": "2",
     "score": null,
     "topics": [
-      "待分类"
+      "行列式"
     ],
     "stem": "2. 设 $f _{k} \\left( x \\right) = 1 + x + \\cdot \\cdot \\cdot + x ^{k - 1}$ , 求\n\n```math\nD _{n} = | f _{i} (j) | = \\left| \\begin{array}{c c c c} f _{1} (1) & f _{1} (2) & \\dots & f _{1} (n) \\\\ f _{2} (1) & f _{2} (2) & \\dots & f _{2} (n) \\\\ \\vdots & \\vdots & & \\vdots \\\\ f _{n} (1) & f _{n} (2) & \\dots & f _{n} (n) \\end{array} \\right|.\n```",
     "incomplete": false,
@@ -26276,7 +26099,8 @@
     "qnum": "4",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵",
+      "线性方程组与向量空间"
     ],
     "stem": "4.（15 分）设 A 为 n 阶实方阵，证明： $r ( A ^ { \\mathrm { T } } A ) = r ( A )$ 。若 A 为 n 阶复方阵，结论是否仍成立？",
     "incomplete": false,
@@ -26940,7 +26764,8 @@
     "qnum": "二-7",
     "score": null,
     "topics": [
-      "待分类"
+      "矩阵",
+      "欧氏空间与酉空间"
     ],
     "stem": "7. 设 A, B 为同阶正交阵.\n\n(1) 若 $| A | + | B | = 0$ , 证明: $| A + B | = 0$\n\n(2) 若 n 为奇数, 证明: $| ( A - B ) \\left( A + B \\right) | = 0$",
     "incomplete": false,
@@ -27693,7 +27518,7 @@
     "qnum": "二-9",
     "score": null,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "9. 设 $m , n , q , r$ 为非负整数, 且 $m = n q + r$ , 其中 $0 \\leq r < n$\n\n(1) 证明: $( x ^{m} - 1 , x ^{n} - 1 ) = ( x ^{n} - 1 , x ^{r} - 1 )$\n\n(2) 证明: $( x ^{m} - 1 , x ^{n} - 1 ) = x ^{d} - 1$ , 其中 $d = ( m , n )$ 为 m,n 的最大公因数.",
     "incomplete": false,
@@ -27727,7 +27552,8 @@
     "qnum": "二-11",
     "score": null,
     "topics": [
-      "待分类"
+      "线性方程组与向量空间",
+      "解析几何与综合"
     ],
     "stem": "11. 给定 2 维平面 $\\mathbb { R } ^{2}$ 上 3 条不同的直线\n\n$$\nL _{1}: a x + b y = c, L _{2}: b x + c y = a, L _{3}: c x + a y = b.\n$$\n\n证明: 三条直线相交于一点当且仅当 $a + b + c = 0$",
     "incomplete": false,
@@ -27831,7 +27657,8 @@
     "qnum": "一-3",
     "score": 5,
     "topics": [
-      "待分类"
+      "行列式",
+      "矩阵"
     ],
     "stem": "3. 设 A 为 3 阶方阵, 且 $\\textstyle | A | = { \\frac { 1 } { 2 } }$ , 则 $\\left| \\left( 3 A \\right) ^{- 1} - 2 A ^{*} \\right| =$",
     "incomplete": false,
@@ -27885,7 +27712,7 @@
     "qnum": "一-6",
     "score": 5,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "6. n 阶方阵 A 满足 $A ^{3} = 2 E , B = A ^{2} - 2 A + 2 E$ , 则 $B ^{- 1}$",
     "incomplete": false,
@@ -27988,7 +27815,7 @@
     "qnum": "七",
     "score": 15,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "七. (15 分) 设 A 为 n 阶方阵, A 的每一行每一列恰好有一个元素等于 1, 其余元素均为 0, 证明: 存在正整数 k , 使得 $A ^{k} = E$",
     "incomplete": false,
@@ -28058,7 +27885,7 @@
     "qnum": "1",
     "score": 10,
     "topics": [
-      "待分类"
+      "多项式"
     ],
     "stem": "1. (10 分) 设 $f \\left( x \\right) = x ^{4} + x ^{3} + 3 x ^{2} - 4 x - 1 , g \\left( x \\right) = x ^{3} + x ^{2} - x - 1$ , 求 $( f \\left( x \\right) , g \\left( x \\right) )$ , 并求 $u \\left( x \\right) , v \\left( x \\right)$ , 使得 $u \\left( x \\right) f \\left( x \\right) + v \\left( x \\right) g \\left( x \\right) = \\left( f \\left( x \\right) , g \\left( x \\right) \\right)$",
     "incomplete": false,
@@ -28196,7 +28023,7 @@
     "qnum": "9",
     "score": 20,
     "topics": [
-      "待分类"
+      "矩阵"
     ],
     "stem": "9. (20 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l } { 1 } & { 0 } & { 2 } \\\\ { 0 } & { - 1 } & { 1 } \\\\ { 0 } & { 1 } & { 0 } \\end{array} \\right) }\n```\n\n , 求 $2 A ^{8} - 3 A ^{5} + A ^{4} + A ^{2} - 4 E$",
     "incomplete": false,
