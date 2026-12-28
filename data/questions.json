@@ -753,23 +753,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-东北师范大学-05",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "东北师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "4",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "4. 想不起来了.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-东北师范大学-06",
     "year": 2026,
     "subject": "数学分析",
@@ -2100,7 +2083,7 @@
       "函数极限与连续"
     ],
     "stem": "4. 高阶无穷小问题",
-    "incomplete": false,
+    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -5535,7 +5518,7 @@
       "数列极限"
     ],
     "stem": "4. 解答如下问题:\n\n(1) 未知.\n\n(2) $f \\left( x \\right) = \\frac { x + 2 } { x + 1 } , a _{1} = 1 , a _{n + 1} = f \\left( a _{n} \\right)$ , 证明: $\\left\\lbrace a _{n} \\right\\rbrace$ 收敛, 并求极限.",
-    "incomplete": false,
+    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -7207,23 +7190,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析与高等代数-国防科技大学-04",
-    "year": 2026,
-    "subject": "数学分析与高等代数",
-    "school": "国防科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/国防科技大学_数学分析与高等代数.md",
-    "qnum": "4",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "4. 未知.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析与高等代数-国防科技大学-05",
     "year": 2026,
     "subject": "数学分析与高等代数",
@@ -7506,7 +7472,7 @@
     "qnum": "11",
     "score": null,
     "topics": [
-      "函数极限与连续"
+      "复变函数"
     ],
     "stem": "11. 已知 f(z) 在区域 Ω 上全纯，且成立 $\\sin ( f ( z ) ) = f ( z )$ 。证明 f(z) 为常值函数。",
     "incomplete": false,
@@ -7523,7 +7489,7 @@
     "qnum": "12",
     "score": null,
     "topics": [
-      "函数极限与连续"
+      "复变函数"
     ],
     "stem": "12. 已知 f(z) 在复平面 C 上全纯，且对任意 $\\Re z \\neq 0$ 的 z，都有 $| f ( z ) | < \\frac { 1 } { | \\Re z | } \\circ$ 。证明 $f \\equiv 0$ C",
     "incomplete": false,
@@ -7540,7 +7506,7 @@
     "qnum": "13",
     "score": null,
     "topics": [
-      "多元函数微分"
+      "实变函数"
     ],
     "stem": "13. 已知 $f ( x ) , g ( x ) \\in L ^{1} ( \\mathbb R )$ 。证明 $\\mathbb { R } ^{2}$ 上的二元函数 $F ( x , y ) = f ( x ) g ( x + y )$ 是 $\\mathbb { R } ^{2}$ 上的Lebesgue 可测函数，且 $F ( x , y ) \\in L ^{1} ( \\mathbb { R } ^{2} )$",
     "incomplete": false,
@@ -7557,7 +7523,7 @@
     "qnum": "14",
     "score": null,
     "topics": [
-      "多项式"
+      "实变函数"
     ],
     "stem": "14. 已知 f(x) 是 [0, 1] 上的可测函数， $g ( x )$ 是R上周期为1的周期函数且 $g ( x ) \\in L [ 0 , 1 ]$ 。证明\n\n$$\n\\lim _{n \\to \\infty} \\int_{a} ^{b} f (x) g (n x) \\mathrm{d} x = \\int_{a} ^{b} f (x) \\mathrm{d} x \\int_{0} ^{1} g (x) \\mathrm{d} x.\n$$",
     "incomplete": false,
@@ -7661,7 +7627,7 @@
     "qnum": "20",
     "score": null,
     "topics": [
-      "近世代数"
+      "近世代数（抽象代数）"
     ],
     "stem": "20. 问是否存在 80 阶单群，并说明理由。",
     "incomplete": false,
@@ -7678,7 +7644,7 @@
     "qnum": "21",
     "score": null,
     "topics": [
-      "近世代数"
+      "近世代数（抽象代数）"
     ],
     "stem": "21. 设\n\n$$\nA = \\left\\lbrace\\frac {s}{r} \\in \\mathbb {Q} \\mid r, s \\in \\mathbb {Z}, \\gcd (2 0 2 5, r) = 1 \\right\\rbrace \\subseteq \\mathbb {Q}.\n$$\n\n证明 A 是 Q 的子环。进一步求 A 的素理想，并求 A 关于每个素理想的商环。",
     "incomplete": false,
@@ -7695,8 +7661,7 @@
     "qnum": "22",
     "score": null,
     "topics": [
-      "近世代数",
-      "多项式"
+      "近世代数（抽象代数）"
     ],
     "stem": "22. 问 $x ^{4} + { \\bar { 1 } }$ 是否是 $\\mathbb { F } _{5} [ x ]$ 上的不可约多项式？并求 $x ^{4} + { \\bar { 1 } }$ 在 $\\mathbb { F } _{5} [ x ]$ 上分裂域的元素个数。",
     "incomplete": false,
@@ -7713,7 +7678,7 @@
     "qnum": "23",
     "score": null,
     "topics": [
-      "微分中值定理与导数应用"
+      "微分几何"
     ],
     "stem": "23. 设 $\\phi : \\mathbb { R } ^{2} \\to \\mathbb { R } ^{3}$ 是映射 $( x , y ) \\mapsto ( x , y , f ( x , y ) )$ ，具有常平均曲率，其中 $f$ 是 $\\mathbb { R } ^{2}$ 上的光滑函数。证明此时常平均曲率恒为零，且 $\\phi ( \\mathbb { R } ^{2} ) \\subseteq \\mathbb { R } ^{3}$ 是平面。",
     "incomplete": false,
@@ -7730,9 +7695,7 @@
     "qnum": "24",
     "score": null,
     "topics": [
-      "线性方程组与向量空间",
-      "线性变换",
-      "曲线与曲面积分"
+      "微分几何"
     ],
     "stem": "24. 设 $\\Sigma ~ \\subseteq ~ \\mathbb { R } ^{3}$ 是 Gauss 曲率 $K \\equiv 0$ 的曲面。证明 K 一定非紧，且存在开覆盖 $\\Sigma = \\cup _{\\lambda \\in \\Lambda} \\Sigma _{\\lambda}$ ，使得对于局部坐标变换 $\\phi _{\\lambda} : D _{\\lambda} \\to \\Sigma _{\\lambda} ~ ( \\lambda \\in \\Lambda )$ 和 $\\Sigma _{\\lambda} \\cap \\Sigma _{\\mu} \\neq \\emptyset$ ，成立\n\n$$\n\\phi_{\\mu} ^{- 1} \\circ \\phi_{\\lambda}: \\phi_{\\lambda} ^{- 1} (\\Sigma_{\\lambda} \\cap \\Sigma_{\\mu}) \\to \\phi_{\\mu} ^{- 1} (\\Sigma_{\\lambda} \\cap \\Sigma_{\\mu})\n$$\n\n是仿射变换（即线性变换和平移的复合）。",
     "incomplete": false,
@@ -13467,23 +13430,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-西安电子科技大学-11",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "西安电子科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/西安电子科技大学.md",
-    "qnum": "11",
-    "score": null,
-    "topics": [
-      "一致连续"
-    ],
-    "stem": "在 R 上一致连续.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-西安电子科技大学-12",
     "year": 2026,
     "subject": "数学分析",
@@ -15666,7 +15612,7 @@
     "qnum": "8",
     "score": 15,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "8. (15 分) 已知直线 \n\n```math\n\\left\\lbrace { \\begin{array} { l } { x - y + z - 1 = 0 , } \\\\ { 2 x - y + z - 2 = 0 . } \\end{array} } \\right.\n```\n\n 平面 Π : $x + y + z - 2 = 0$\n\n(1) 求直线 L 与平面 Π 夹角的正弦值.\n\n(2) 求直线 L 在平面 Π 上的射影直线方程.",
     "incomplete": false,
@@ -16354,23 +16300,6 @@
     "verified": false
   },
   {
-    "id": "2026-解析几何与高等代数-中国地质大学（武汉）-01",
-    "year": 2026,
-    "subject": "解析几何与高等代数",
-    "school": "中国地质大学（武汉）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国地质大学（武汉）_解析几何与高等代数.md",
-    "qnum": "一",
-    "score": null,
-    "topics": [
-      "解析几何与综合"
-    ],
-    "stem": "一、解析几何部分",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-解析几何与高等代数-中国地质大学（武汉）-02",
     "year": 2026,
     "subject": "解析几何与高等代数",
@@ -16380,7 +16309,7 @@
     "qnum": "一-1",
     "score": 15,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "1.（15 分）求通过直线\n\n```math\n\\begin{cases} x + 5 y + z = 0 \\\\ x - 2 z + 4 = 0 \\end{cases}\n```\n\n且与平面 $c x - 4 y + 8 z + 1 2 = 0$ 成 $\\frac { \\pi } { 4 }$ 角的平面方程。",
     "incomplete": false,
@@ -16400,23 +16329,6 @@
       "微分中值定理与导数应用"
     ],
     "stem": "2.（15 分）求二次曲线\n\n$$\n3 x ^{2} + 4 x y + 5 y ^{2} - 7 x - 8 y - 3 = 0\n$$\n\n在点 (2, 1) 处的切线方程。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-解析几何与高等代数-中国地质大学（武汉）-04",
-    "year": 2026,
-    "subject": "解析几何与高等代数",
-    "school": "中国地质大学（武汉）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国地质大学（武汉）_解析几何与高等代数.md",
-    "qnum": "二",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "二、高等代数部分",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -17120,23 +17032,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-中国矿业大学（北京）-07",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "中国矿业大学（北京）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国矿业大学（北京）.md",
-    "qnum": "八",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "八. 未知.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-中国矿业大学（北京）-08",
     "year": 2026,
     "subject": "高等代数",
@@ -17181,7 +17076,7 @@
     "qnum": "一-1",
     "score": null,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "1. 直线 \n\n```math\n\\left\\lbrace { \\begin{array} { l } { 6 x - 2 y + 3 z = 9 , } \\\\ { 3 x - 3 y + z = 6 . } \\end{array} } \\right.\n```\n\n 求点 (0,0,0) 到该直线的距离",
     "incomplete": false,
@@ -18175,7 +18070,7 @@
     "qnum": "七-1",
     "score": 5,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "1. 点 $P \\left( 2 , - 1 , 3 \\right)$ 关于直线 $\\textstyle L : { \\frac { x - 1 } { 1 } } = { \\frac { y } { 2 } } = { \\frac { z + 2 } { - 2 } }$ 的对称点的坐标为",
     "incomplete": false,
@@ -18192,7 +18087,7 @@
     "qnum": "七-2",
     "score": 5,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "2. 直线 $L _{1} : \\frac { x - 1 } { 2 } = \\frac { y } { - 1 } = \\frac { z + 1 } { 3 }$ 与直线 $L _{2} : \\frac { x } { 1 } = \\frac { y - 1 } { 2 } = \\frac { z - 2 } { - 1 }$ 之间的距离为",
     "incomplete": false,
@@ -18226,7 +18121,7 @@
     "qnum": "七-4",
     "score": 5,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "4. 方程 $f \\left( x + y + z , 2 x - 3 y \\right) = 0$ 表示空间中的一个柱面, 其母线的单位方向向量为",
     "incomplete": false,
@@ -18260,7 +18155,7 @@
     "qnum": "九",
     "score": 13,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "九. (13 分) 设有两条异面直线 $L _{1} : \\frac { x - 1 } { 2 } = \\frac { y + 1 } { 1 } = \\frac { z - 2 } { 0 }$ 与 $\\textstyle L _{2} : { \\frac { x } { 1 } } = { \\frac { y - 2 } { - 1 } } = { \\frac { z - 1 } { 2 } }$ , 求 $L _{2}$ 绕 $L _{1}$ 所得的旋转曲面方程.",
     "incomplete": false,
@@ -18277,7 +18172,7 @@
     "qnum": "十",
     "score": 20,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "十. ( 20 分) 已知二次曲面方程 $2 x ^{2} + 5 y ^{2} + 5 z ^{2} + 4 x y - 4 x z - 8 y z - 9 = 0$ , 使用直角坐标变换将其化为标准方程, 并判断该曲面的类型 (要求写出所用的坐标变换及得到这一变换的详细过程).",
     "incomplete": false,
@@ -18365,7 +18260,7 @@
     "qnum": "一-4",
     "score": null,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "4. $f \\left( x , y , z \\right) = x ^{2} + 4 y ^{2} + z ^{2} - 4 x y - 4 y z - 8 x z$ , 则 f = 1 表示的二次曲面类型是",
     "incomplete": false,
@@ -19984,23 +19879,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-南京理工大学-02",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "一-2",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "2. 未知.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-南京理工大学-03",
     "year": 2026,
     "subject": "高等代数",
@@ -20030,23 +19908,6 @@
       "矩阵"
     ],
     "stem": "4. A 为 3 阶可逆矩阵, $A ^{*} = 2 A ^ { \\mathrm { T } }$ , 求 $| A | =$ \\_ \\_\\_\\_\\_.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京理工大学-05",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "一-5",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "5. 未知.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -21190,7 +21051,7 @@
     "qnum": "六",
     "score": null,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "六. 在空间直角坐标系下, 求平面 Π : $x + y + z = 2$ 内与直线 \n\n```math\nL : \\begin{cases} { x + 2 y - 2 = 0 } \\\\ { x + z - 1 = 0 } \\end{cases}\n```\n\n 垂直相交的直线的一般方程.",
     "incomplete": false,
@@ -21224,7 +21085,7 @@
     "qnum": "八",
     "score": null,
     "topics": [
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "八. 在空间直角坐标系下, 设双曲抛物面 S 的一般方程为 $x ^{2} - 4 y ^{2} = 2 z$\n\n(1) 证明: 对 $S$ 中任意一点, 有两条直母线经过它.\n\n(2) 求 S 中所有垂直相交的直母线的交点构成的图形的方程.",
     "incomplete": false,
@@ -22315,23 +22176,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-安徽大学-07",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "安徽大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/安徽大学.md",
-    "qnum": "二",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "二、辨析题.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-安徽大学-08",
     "year": 2026,
     "subject": "高等代数",
@@ -23406,23 +23250,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-新疆大学-11",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "新疆大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/新疆大学.md",
-    "qnum": "11",
-    "score": 15,
-    "topics": [
-      "欧氏空间与酉空间"
-    ],
-    "stem": "11. (15 分) 设 A 是 n 维欧氏空间 V 上的一个线性变换, 证明: 如果 A 满足下列条件中的任意两个, 则它必满足剩余的另一个条件.\n\n(1) A 是正交变换.\n\n(2) A 是对称变换.\n\n(3) $\\mathcal { A } ^{2} = \\mathcal { E } , \\mathcal { E }$ 为 V 上的恒等变换.\n\n63. 西南财经大学 2026 年数学分析试卷\n\n64. 求极限 $\\lim _{n \\to \\infty} \\left( 1 - { \\frac { 1 } { 2 ^{2} + 2 } } \\right) ^ { \\frac { 1 } { n } } \\left( 1 - { \\frac { 1 } { 3 ^{2} + 3 } } \\right) ^ { \\frac { 1 } { n } } \\cdot \\cdot \\cdot \\left( 1 - { \\frac { 1 } { n ^{2} + n } } \\right) ^ { \\frac { 1 } { n } }$\n\n65. 求 $z = \\frac { 1 } { 2 } ( \\overline { { x ^{4} } } + y ^{4} )$ 在条件 $x + y = a \\left( x , y \\geq 0 \\right)$ 下的最小值, 并在此基础上证明不等式:\n\n$$\n\\frac {x ^{4} + y ^{4}}{2} \\geq \\left(\\frac {x + y}{2}\\right) ^{4}.\n$$",
-    "incomplete": true,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-新疆大学-12",
     "year": 2026,
     "subject": "高等代数",
@@ -23504,23 +23331,6 @@
       "微分中值定理与导数应用"
     ],
     "stem": "8. 设函数 f 在 $[ 0 , + \\infty )$ 上连续可导, $f \\left( 0 \\right) > 0$ 且 $f ^{\\prime} \\left( x \\right) \\geq 0 , x \\in \\left[ 0 , + \\infty \\right)$ , 证明: 若 $\\int _{0} ^{+ \\infty} \\frac { 1 } { f ( x ) + f ^{\\prime} ( x ) } \\mathrm { d } x$ 收敛，则反常积分 $\\textstyle \\int _{0} ^{+ \\infty} { \\frac { 1 } { f ( x ) } } \\mathrm { d } x$ 也收敛.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-新疆大学-17",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "新疆大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/新疆大学.md",
-    "qnum": "9",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "9. 西南财经大学 2026 年高等代数试卷",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -25663,7 +25473,7 @@
     "score": 5,
     "topics": [
       "线性方程组与向量空间",
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "3. ( 5 分) 设 $\\alpha = \\left( 1 , 1 , 1 , 1 \\right) ^ { \\mathrm { T } } \\in \\mathbb { R } ^{4}$ , 子空间\n\n$$\nW = \\left\\lbrace\\left(x _{1}, x _{2}, x _{3}, x _{4}\\right) ^ {\\mathrm{T}} \\mid x _{1} + x _{2} + x _{3} + x _{4} = 0 \\right\\rbrace.\n$$\n\n则 α 到 W 的距离为",
     "incomplete": false,
@@ -27553,7 +27363,7 @@
     "score": null,
     "topics": [
       "线性方程组与向量空间",
-      "解析几何与综合"
+      "解析几何"
     ],
     "stem": "11. 给定 2 维平面 $\\mathbb { R } ^{2}$ 上 3 条不同的直线\n\n$$\nL _{1}: a x + b y = c, L _{2}: b x + c y = a, L _{3}: c x + a y = b.\n$$\n\n证明: 三条直线相交于一点当且仅当 $a + b + c = 0$",
     "incomplete": false,
