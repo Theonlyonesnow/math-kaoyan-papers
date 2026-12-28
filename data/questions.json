@@ -4387,41 +4387,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "七. 已知 F 有二阶连续导数, $z = z \\left( x , y \\right)$ 是由 $F \\left( z + { \\textstyle { \\frac { 1 } { x } } } , z - { \\textstyle { \\frac { 1 } { y } } } \\right) = 0$ 确定的隐函数.且 z 有连续二阶偏导数. 证明:",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-华东理工大学-12",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "华东理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/华东理工大学.md",
-    "qnum": "七-1",
-    "score": null,
-    "topics": [
-      "多元函数微分"
-    ],
-    "stem": "1. $x ^{2} \\frac { \\partial z } { \\partial x } - y ^{2} \\frac { \\partial z } { \\partial y } = 1$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-华东理工大学-13",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "华东理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/华东理工大学.md",
-    "qnum": "七-2",
-    "score": null,
-    "topics": [
-      "多元函数微分"
-    ],
-    "stem": "2. $x ^{3} \\frac { \\partial ^{2} z } { \\partial x ^{2} } + x y \\left( x - y \\right) \\frac { \\partial ^{2} z } { \\partial x \\partial y } - y ^{3} \\frac { \\partial ^{2} z } { \\partial y ^{2} } + 2 = 0$",
+    "stem": "七. 已知 F 有二阶连续导数, $z = z \\left( x , y \\right)$ 是由 $F \\left( z + { \\textstyle { \\frac { 1 } { x } } } , z - { \\textstyle { \\frac { 1 } { y } } } \\right) = 0$ 确定的隐函数.且 z 有连续二阶偏导数. 证明:\n\n1. $x ^{2} \\frac { \\partial z } { \\partial x } - y ^{2} \\frac { \\partial z } { \\partial y } = 1$\n\n2. $x ^{3} \\frac { \\partial ^{2} z } { \\partial x ^{2} } + x y \\left( x - y \\right) \\frac { \\partial ^{2} z } { \\partial x \\partial y } - y ^{3} \\frac { \\partial ^{2} z } { \\partial y ^{2} } + 2 = 0$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -10203,43 +10169,10 @@
     "qnum": "三",
     "score": 15,
     "topics": [
-      "数列极限"
-    ],
-    "stem": "三、（15 分）\n\n设 $u _{1} = 2 , u _{n + 1} = \\frac { 1 } { 2 } \\Big ( u _{n} + \\frac { 1 } { u _{n} } \\Big ) , n = 1 , 2 , 3 , . . . \\circ$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-江西师范大学-09",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/江西师范大学.md",
-    "qnum": "三-1",
-    "score": null,
-    "topics": [
-      "数列极限"
-    ],
-    "stem": "1. 证明：数列 $\\lbrace u _{n} \\rbrace$ 收敛，并求其极限；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-江西师范大学-10",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/江西师范大学.md",
-    "qnum": "三-2",
-    "score": null,
-    "topics": [
+      "数列极限",
       "数项级数"
     ],
-    "stem": "2. 判断级数\n\n$$\n\\sum_{n = 1} ^{\\infty} \\left(\\frac {u _{n}}{u _{n + 1}} - 1\\right)\n$$\n\n的敛散性并证明。",
+    "stem": "三、（15 分）\n\n设 $u _{1} = 2 , u _{n + 1} = \\frac { 1 } { 2 } \\Big ( u _{n} + \\frac { 1 } { u _{n} } \\Big ) , n = 1 , 2 , 3 , . . . \\circ$\n\n1. 证明：数列 $\\lbrace u _{n} \\rbrace$ 收敛，并求其极限；\n\n2. 判断级数\n\n$$\n\\sum_{n = 1} ^{\\infty} \\left(\\frac {u _{n}}{u _{n + 1}} - 1\\right)\n$$\n\n的敛散性并证明。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -10274,41 +10207,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "五、（15 分）\n\n设二元函数\n\n```math\nf (x, y) = \\begin{cases} (x ^{2} + y ^{2}) ^{a} \\ln \\frac {1}{x ^{2} + y ^{2}}, & x ^{2} + y ^{2} \\neq 0 \\\\ b, & x ^{2} + y ^{2} = 0 \\end{cases}\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-江西师范大学-13",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/江西师范大学.md",
-    "qnum": "五-1",
-    "score": null,
-    "topics": [
-      "多元函数微分"
-    ],
-    "stem": "1. $a , b$ 取何值时，f(x, y) 在 $\\mathbb { R } ^{2}$ 上连续；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-江西师范大学-14",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/江西师范大学.md",
-    "qnum": "五-2",
-    "score": null,
-    "topics": [
-      "多元函数微分"
-    ],
-    "stem": "2. $a , b$ 取何值时，f(x, y) 在 (0, 0) 处可微。",
+    "stem": "五、（15 分）\n\n设二元函数\n\n```math\nf (x, y) = \\begin{cases} (x ^{2} + y ^{2}) ^{a} \\ln \\frac {1}{x ^{2} + y ^{2}}, & x ^{2} + y ^{2} \\neq 0 \\\\ b, & x ^{2} + y ^{2} = 0 \\end{cases}\n```\n\n1. $a , b$ 取何值时，f(x, y) 在 $\\mathbb { R } ^{2}$ 上连续；\n\n2. $a , b$ 取何值时，f(x, y) 在 (0, 0) 处可微。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -10655,23 +10554,6 @@
       "数项级数"
     ],
     "stem": "17. 设 $a _{n} \\neq 0 ( n = 1 , 2 , \\cdots )$ , 对级数 $\\sum _{n = 1} ^{\\infty} a _{n}$ 加括号得到\n\n$$\n(a _{1} + a _{2} + \\dots + a _ {n _{1}}) + (a _ {n _{1} + 1} + a _ {n _{1} + 2} + \\dots + a _ {n _{2}}) + \\dots + (a _ {n _{k - 1} + 1} + a _ {n _{k - 1} + 2} + \\dots + a _ {n _{k}}) +\n$$\n\n其中每个括号内的 $a _{n}$ 具有相同的符号, 相邻括号内 $a _{n}$ 的符号不同. 记 $n _{0} = 0$ , 且\n\n$$\nb _{k} = \\sum_ {j = n _{k - 1} + 1} ^ {n _{k}} a _{j} (k = 1, 2, \\dots).\n$$\n\n(1) 证明: $\\sum _{n = 1} ^{\\infty} a _{n}$ 和 $\\sum _{n = 1} ^{\\infty} b _{n}$ 具有相同的敛散性.\n\n(2) 证明: $\\sum _{n = 1} ^{\\infty} { \\frac { ( - 1 ) ^ { \\left[ { \\sqrt { n } } \\right] } } { n } }$ 是收敛的, 其中 $[ x ]$ 是取整函数, 表示不超过 x 的最大整数.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-浙江大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "浙江大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/浙江大学.md",
-    "qnum": "一",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "一、计算题. 需给出计算过程或依据. 共 40 分.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -13422,9 +13304,10 @@
     "qnum": "二-4",
     "score": 6,
     "topics": [
-      "函数极限与连续"
+      "函数极限与连续",
+      "一致连续"
     ],
-    "stem": "4. 若函数 f 在任一闭区间 [a, b] 上能取到介于 f(a) 与 f(b) 之间的每一个值, 则 f在 R 上连续.",
+    "stem": "4. 若函数 f 在任一闭区间 [a, b] 上能取到介于 f(a) 与 f(b) 之间的每一个值, 则 f在 R 上连续.\n\n在 $\\mathbb{R}$ 上一致连续。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -14951,41 +14834,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "三. (15 分) 设 a,b 是常数, 且有下列线性方程组\n\n```math\n\\begin{cases} x _{1} + 3 x _{2} - a x _{3} = 2, \\\\ x _{1} + 4 x _{2} + a x _{3} = 3 + 2 b, \\\\ 3 x _{1} + 1 1 x _{2} + (3 - 2 a) x _{3} = 8 + b. \\end{cases}\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-03",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "三-1",
-    "score": null,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "1. a,b 为何值时, 方程组有解?",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-04",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "三-2",
-    "score": null,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "2. 当方程组有解时, 求出所有解.",
+    "stem": "三. (15 分) 设 a,b 是常数, 且有下列线性方程组\n\n```math\n\\begin{cases} x _{1} + 3 x _{2} - a x _{3} = 2, \\\\ x _{1} + 4 x _{2} + a x _{3} = 3 + 2 b, \\\\ 3 x _{1} + 1 1 x _{2} + (3 - 2 a) x _{3} = 8 + b. \\end{cases}\n```\n\n1. a,b 为何值时, 方程组有解?\n\n2. 当方程组有解时, 求出所有解.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15018,45 +14867,10 @@
     "qnum": "五",
     "score": 15,
     "topics": [
-      "矩阵"
-    ],
-    "stem": "五. (15 分) 设 $M _{n} \\left( \\mathbb { R } \\right)$ 是实数域 R 上 n 阶矩阵全体.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-07",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "五-1",
-    "score": null,
-    "topics": [
       "矩阵",
       "线性方程组与向量空间"
     ],
-    "stem": "1. 令 W 是 $M _{n} \\left( \\mathbb { R } \\right)$ 中的第一行元素全为 0 的矩阵构成的集合, 求证: $W$ 是 $M _{n} \\left( \\mathbb { R } \\right)$ 的子空间.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-08",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "五-2",
-    "score": null,
-    "topics": [
-      "矩阵",
-      "线性方程组与向量空间"
-    ],
-    "stem": "2. 设 V 是 $M _{n} \\left( \\mathbb { R } \\right)$ 的子空间, 且 V 中的非零矩阵可逆, 求证: V 的维数小于等于 n .",
+    "stem": "五. (15 分) 设 $M _{n} \\left( \\mathbb { R } \\right)$ 是实数域 R 上 n 阶矩阵全体.\n\n1. 令 W 是 $M _{n} \\left( \\mathbb { R } \\right)$ 中的第一行元素全为 0 的矩阵构成的集合, 求证: $W$ 是 $M _{n} \\left( \\mathbb { R } \\right)$ 的子空间.\n\n2. 设 V 是 $M _{n} \\left( \\mathbb { R } \\right)$ 的子空间, 且 V 中的非零矩阵可逆, 求证: V 的维数小于等于 n .",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15071,44 +14885,10 @@
     "qnum": "六",
     "score": 15,
     "topics": [
-      "二次型"
-    ],
-    "stem": "六. (15分)假设a,b,c是不全为零的实数,已知二次型 $f ( x _{1} , x _{2} , x _{3} ) = ( x _{1} + x _{2} + x _{3} ) ( a x _{1} + b x _{2} + c$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-10",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "六-1",
-    "score": null,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "1. 求证: $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的秩等于 2 当且仅当 $a , b , c$ 不全相等.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-11",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "六-2",
-    "score": null,
-    "topics": [
       "二次型",
       "矩阵"
     ],
-    "stem": "2. 当 $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的秩等于 2 时, 求 $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的正、负惯性指数.",
+    "stem": "六. (15分)假设a,b,c是不全为零的实数,已知二次型 $f ( x _{1} , x _{2} , x _{3} ) = ( x _{1} + x _{2} + x _{3} ) ( a x _{1} + b x _{2} + c$\n\n1. 求证: $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的秩等于 2 当且仅当 $a , b , c$ 不全相等.\n\n2. 当 $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的秩等于 2 时, 求 $f \\left( x _{1} , x _{2} , x _{3} \\right)$ 的正、负惯性指数.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15123,44 +14903,12 @@
     "qnum": "七",
     "score": 15,
     "topics": [
-      "多项式"
-    ],
-    "stem": "七. (15 分) 设 A 是 n 阶实方阵, A 和 $A ^{*}$ 都满足多项式 $f \\left( x \\right) = x ^{3} - x ^{2} - x + 1$ , 且 $| A | < 0$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-13",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "七-1",
-    "score": null,
-    "topics": [
-      "行列式"
-    ],
-    "stem": "1. 求 |A| .",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-14",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "七-2",
-    "score": null,
-    "topics": [
+      "多项式",
+      "行列式",
       "特征值与对角化",
       "矩阵"
     ],
-    "stem": "2. 求证: 矩阵 A 可以对角化.",
+    "stem": "七. (15 分) 设 A 是 n 阶实方阵, A 和 $A ^{*}$ 都满足多项式 $f \\left( x \\right) = x ^{3} - x ^{2} - x + 1$ , 且 $| A | < 0$\n\n1. 求 |A| .\n\n2. 求证: 矩阵 A 可以对角化.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15175,44 +14923,10 @@
     "qnum": "八",
     "score": 15,
     "topics": [
-      "矩阵"
-    ],
-    "stem": "八. (15 分) 设 $V \\ = \\ M _{n} \\left( \\mathbb { R } \\right)$ 是实数域 R 上 n 阶矩阵全体, 定义 $\\sigma : V \\times V$ R, $\\sigma \\left( A , B \\right) = \\mathrm { t r } \\left( A B ^ { \\mathrm { T } } \\right)$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-16",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "八-1",
-    "score": null,
-    "topics": [
-      "欧氏空间与酉空间"
-    ],
-    "stem": "1. 证明: V 是 $\\sigma$ 下构成的一个 R 上的内积空间.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-17",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "八-2",
-    "score": null,
-    "topics": [
       "矩阵",
       "欧氏空间与酉空间"
     ],
-    "stem": "2. 设 $V _{1}$ 是由全体对称矩阵构成的子空间, $V _{2}$ 是由全体反对称矩阵构成的子空间, 证明: $V _{1}$ 是 $V _{2}$ 的正交补空间.",
+    "stem": "八. (15 分) 设 $V \\ = \\ M _{n} \\left( \\mathbb { R } \\right)$ 是实数域 R 上 n 阶矩阵全体, 定义 $\\sigma : V \\times V$ R, $\\sigma \\left( A , B \\right) = \\mathrm { t r } \\left( A B ^ { \\mathrm { T } } \\right)$\n\n1. 证明: V 是 $\\sigma$ 下构成的一个 R 上的内积空间.\n\n2. 设 $V _{1}$ 是由全体对称矩阵构成的子空间, $V _{2}$ 是由全体反对称矩阵构成的子空间, 证明: $V _{1}$ 是 $V _{2}$ 的正交补空间.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15228,61 +14942,11 @@
     "score": 20,
     "topics": [
       "矩阵",
-      "线性方程组与向量空间"
+      "线性方程组与向量空间",
+      "Jordan标准型与λ-矩阵",
+      "多项式"
     ],
-    "stem": "九. (20 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 1 } & { - 1 } & { 0 } & { 1 } \\\\ { 1 } & { 1 } & { 1 } & { 0 } \\\\ { 0 } & { - 1 } & { 1 } & { 1 } \\\\ { 1 } & { 0 } & { 1 } & { 1 } \\end{array} \\right) }\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-19",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "九-1",
-    "score": null,
-    "topics": [
-      "Jordan标准型与λ-矩阵"
-    ],
-    "stem": "1. 求 A 的 Jordan 标准型 J.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-20",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "九-2",
-    "score": null,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "2. 求可逆矩阵 $P$ , 使得 $P ^{- 1} A P = J$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-21",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "九-3",
-    "score": null,
-    "topics": [
-      "多项式",
-      "Jordan标准型与λ-矩阵"
-    ],
-    "stem": "3. 求 A 的极小多项式.",
+    "stem": "九. (20 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 1 } & { - 1 } & { 0 } & { 1 } \\\\ { 1 } & { 1 } & { 1 } & { 0 } \\\\ { 0 } & { - 1 } & { 1 } & { 1 } \\\\ { 1 } & { 0 } & { 1 } & { 1 } \\end{array} \\right) }\n```\n\n1. 求 A 的 Jordan 标准型 J.\n\n2. 求可逆矩阵 $P$ , 使得 $P ^{- 1} A P = J$\n\n3. 求 A 的极小多项式.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15700,41 +15364,7 @@
       "矩阵",
       "线性方程组与向量空间"
     ],
-    "stem": "三. (15 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 2 } & { 1 } & { 1 } & { - 1 } \\\\ { 1 } & { - 1 } & { 2 } & { 1 } \\\\ { 1 } & { 3 } & { - 2 } & { 1 } \\end{array} \\right) }\n```\n\n \n\n```math\nB = \\left( \\begin{array} { c } { { 2 a + b } } \\\\ { { a - b } } \\\\ { { c } } \\end{array} \\right) , X = \\left( \\begin{array} { c } { { x _{1} } } \\\\ { { x _{2} } } \\\\ { { x _{3} } } \\\\ { { x _{4} } } \\end{array} \\right)\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-05",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "三-1",
-    "score": 9,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "1. ( 9 分) 更改 A 中的一个数得到矩阵 C , 使得齐次线性方程组 $C X = 0$ 的基础解系含有 2 个向量.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-06",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "三-2",
-    "score": 6,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "2. ( 6 分) 求 $a , b , c$ , 使线性方程组 $A X = B$ 有解 $x _{1} = 1 , x _{2} = a , x _{3} = b , x _{4} = c$ .",
+    "stem": "三. (15 分) 设 \n\n```math\nA = { \\left( \\begin{array} { l l l l } { 2 } & { 1 } & { 1 } & { - 1 } \\\\ { 1 } & { - 1 } & { 2 } & { 1 } \\\\ { 1 } & { 3 } & { - 2 } & { 1 } \\end{array} \\right) }\n```\n\n \n\n```math\nB = \\left( \\begin{array} { c } { { 2 a + b } } \\\\ { { a - b } } \\\\ { { c } } \\end{array} \\right) , X = \\left( \\begin{array} { c } { { x _{1} } } \\\\ { { x _{2} } } \\\\ { { x _{3} } } \\\\ { { x _{4} } } \\end{array} \\right)\n```\n\n1. ( 9 分) 更改 A 中的一个数得到矩阵 C , 使得齐次线性方程组 $C X = 0$ 的基础解系含有 2 个向量.\n\n2. ( 6 分) 求 $a , b , c$ , 使线性方程组 $A X = B$ 有解 $x _{1} = 1 , x _{2} = a , x _{3} = b , x _{4} = c$ .",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15801,45 +15431,11 @@
     "qnum": "五",
     "score": 15,
     "topics": [
-      "矩阵"
-    ],
-    "stem": "五. (15 分) 设 \n\n```math\nB = \\left( \\begin{array} { r r r } { { 1 } } & { { 2 0 2 6 } } & { { 1 } } \\\\ { { 0 } } & { { 1 } } & { { 1 } } \\\\ { { 0 } } & { { 0 } } & { { 1 } } \\end{array} \\right)\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-11",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "五-1",
-    "score": 10,
-    "topics": [
+      "矩阵",
       "Jordan标准型与λ-矩阵",
-      "二次型",
-      "矩阵"
+      "二次型"
     ],
-    "stem": "1. (10 分) 求可逆矩阵 T , 使得 $T ^{- 1} B T = J$ 为 Jordan 标准形.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-12",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "五-2",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "2. (5 分) 证明: 矩阵方程组 $X ^{2} + E = B$ 无解, 其中 E 是单位矩阵.",
+    "stem": "五. (15 分) 设 \n\n```math\nB = \\left( \\begin{array} { r r r } { { 1 } } & { { 2 0 2 6 } } & { { 1 } } \\\\ { { 0 } } & { { 1 } } & { { 1 } } \\\\ { { 0 } } & { { 0 } } & { { 1 } } \\end{array} \\right)\n```\n\n1. (10 分) 求可逆矩阵 T , 使得 $T ^{- 1} B T = J$ 为 Jordan 标准形.\n\n2. (5 分) 证明: 矩阵方程组 $X ^{2} + E = B$ 无解, 其中 E 是单位矩阵.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15889,43 +15485,10 @@
     "score": 20,
     "topics": [
       "线性变换",
-      "线性方程组与向量空间"
-    ],
-    "stem": "七. (20 分) 设 A, B 和 $\\mathcal { A } _{1} , \\mathcal { A } _{2} , \\cdots , \\mathcal { A } _{s}$ 是 n 维线性空间 V 上的线性变换, E 是 V 上的单位变换.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-16",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "七-1",
-    "score": 8,
-    "topics": [
+      "线性方程组与向量空间",
       "矩阵"
     ],
-    "stem": "1. (8 分) 若 A,B 是幂等变换, 即 $\\mathcal { A } ^{2} = \\mathcal { A } , B ^{2} = \\mathcal { B }$ , 证明: $A + B$ 是幂等变换的充要条件是\n\n$$\n\\mathcal {A B} = \\mathcal {B A} = \\mathcal {O}.\n$$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-17",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "七-2",
-    "score": 12,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "2. (12 分) 若 $\\mathcal { A } _{1} + \\mathcal { A } _{2} + \\cdot \\cdot \\cdot + \\mathcal { A } _{s} = \\mathcal { E } , r \\left( \\mathcal { A } _{1} \\right) + r \\left( \\mathcal { A } _{2} \\right) + \\cdot \\cdot \\cdot + r \\left( \\mathcal { A } _{s} \\right) = n$ , 其中 $r \\left( \\mathcal { A } _{i} \\right)$ 表示 $\\mathbf { \\mathcal { A } } _{i}$ 的矩阵的秩, 证明: $\\mathbf { \\mathcal { A } } _{i}$ 都是幂等变换, 且 $\\mathcal { A } _{i} \\mathcal { A } _{j} = \\mathcal { O } \\left( 1 \\leq i \\neq j \\leq s \\right)$",
+    "stem": "七. (20 分) 设 A, B 和 $\\mathcal { A } _{1} , \\mathcal { A } _{2} , \\cdots , \\mathcal { A } _{s}$ 是 n 维线性空间 V 上的线性变换, E 是 V 上的单位变换.\n\n1. (8 分) 若 A,B 是幂等变换, 即 $\\mathcal { A } ^{2} = \\mathcal { A } , B ^{2} = \\mathcal { B }$ , 证明: $A + B$ 是幂等变换的充要条件是\n\n$$\n\\mathcal {A B} = \\mathcal {B A} = \\mathcal {O}.\n$$\n\n2. (12 分) 若 $\\mathcal { A } _{1} + \\mathcal { A } _{2} + \\cdot \\cdot \\cdot + \\mathcal { A } _{s} = \\mathcal { E } , r \\left( \\mathcal { A } _{1} \\right) + r \\left( \\mathcal { A } _{2} \\right) + \\cdot \\cdot \\cdot + r \\left( \\mathcal { A } _{s} \\right) = n$ , 其中 $r \\left( \\mathcal { A } _{i} \\right)$ 表示 $\\mathbf { \\mathcal { A } } _{i}$ 的矩阵的秩, 证明: $\\mathbf { \\mathcal { A } } _{i}$ 都是幂等变换, 且 $\\mathcal { A } _{i} \\mathcal { A } _{j} = \\mathcal { O } \\left( 1 \\leq i \\neq j \\leq s \\right)$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -15940,47 +15503,12 @@
     "qnum": "八",
     "score": 25,
     "topics": [
-      "矩阵"
-    ],
-    "stem": "八. ( 25 分) 设线性空间 $V = M _{n} \\left( \\mathbb { R } \\right)$ , 即实数域上 n 阶方阵全体, 给定 $A \\in V$ , 且 $A ^ { \\mathrm { T } } = A$ , 对任意的 $X , Y \\in V$ , 定义二元函数 $f : V \\times V$ R, $f \\left( X , Y \\right) = \\mathrm{Tr} \\left( X ^ { \\mathrm { T } } A Y \\right)$ Tr 表示矩阵的迹.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-19",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "八-1",
-    "score": 10,
-    "topics": [
+      "矩阵",
       "欧氏空间与酉空间",
       "二次型",
-      "矩阵"
-    ],
-    "stem": "1. (10 分) 证明: 若 A 是正定矩阵, 则 $f \\left( X , Y \\right)$ 成为 V 上的内积.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-东华大学-20",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/东华大学.md",
-    "qnum": "八-2",
-    "score": 15,
-    "topics": [
-      "二次型",
-      "矩阵",
       "线性方程组与向量空间"
     ],
-    "stem": "2. (15 分) 若 A 是半正定或半负定矩阵, 证明: $M = \\lbrace X \\in V \\mid f \\left( X , X \\right) = 0 \\rbrace$ 是 V的一个子空间, 并求 dimM , 举例说明若 A 是不定矩阵, 则 M 不是线性空间.",
+    "stem": "八. ( 25 分) 设线性空间 $V = M _{n} \\left( \\mathbb { R } \\right)$ , 即实数域上 n 阶方阵全体, 给定 $A \\in V$ , 且 $A ^ { \\mathrm { T } } = A$ , 对任意的 $X , Y \\in V$ , 定义二元函数 $f : V \\times V$ R, $f \\left( X , Y \\right) = \\mathrm{Tr} \\left( X ^ { \\mathrm { T } } A Y \\right)$ Tr 表示矩阵的迹.\n\n1. (10 分) 证明: 若 A 是正定矩阵, 则 $f \\left( X , Y \\right)$ 成为 V 上的内积.\n\n2. (15 分) 若 A 是半正定或半负定矩阵, 证明: $M = \\lbrace X \\in V \\mid f \\left( X , X \\right) = 0 \\rbrace$ 是 V的一个子空间, 并求 dimM , 举例说明若 A 是不定矩阵, 则 M 不是线性空间.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -18175,23 +17703,6 @@
       "解析几何"
     ],
     "stem": "十. ( 20 分) 已知二次曲面方程 $2 x ^{2} + 5 y ^{2} + 5 z ^{2} + 4 x y - 4 x z - 8 y z - 9 = 0$ , 使用直角坐标变换将其化为标准方程, 并判断该曲面的类型 (要求写出所用的坐标变换及得到这一变换的详细过程).",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-北京理工大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "北京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/北京理工大学.md",
-    "qnum": "一",
-    "score": null,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "一、填空题. 每空 5 分, 共 75 分.",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22625,75 +22136,7 @@
       "多项式",
       "矩阵"
     ],
-    "stem": "一、（20 分）\n\n设\n\n```math\nf (x) = x ^{4} - 3 x ^{3} + 3 x ^{2} - 3 x + 2, \\qquad A = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{array} \\right), \\qquad B = \\left( \\begin{array}{c c c} 5 & 0 & 0 \\\\ 0 & 5 & 1 \\\\ 0 & 1 & 5 \\end{array} \\right).\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-02",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "一-1",
-    "score": 6,
-    "topics": [
-      "多项式"
-    ],
-    "stem": "1.（6 分）求 f(x) 的全部有理根；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-03",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "一-2",
-    "score": 4,
-    "topics": [
-      "多项式"
-    ],
-    "stem": "2.（4 分）将 f(x) 分解为实数域上不可约多项式的乘积；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-04",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "一-3",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "3.（5 分）判断 f(A) 是否可逆，并说明理由；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-05",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "一-4",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "4.（5 分）判断 f(B) 是否可逆，并说明理由。",
+    "stem": "一、（20 分）\n\n设\n\n```math\nf (x) = x ^{4} - 3 x ^{3} + 3 x ^{2} - 3 x + 2, \\qquad A = \\left( \\begin{array}{c c c} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{array} \\right), \\qquad B = \\left( \\begin{array}{c c c} 5 & 0 & 0 \\\\ 0 & 5 & 1 \\\\ 0 & 1 & 5 \\end{array} \\right).\n```\n\n1.（6 分）求 f(x) 的全部有理根；\n\n2.（4 分）将 f(x) 分解为实数域上不可约多项式的乘积；\n\n3.（5 分）判断 f(A) 是否可逆，并说明理由；\n\n4.（5 分）判断 f(B) 是否可逆，并说明理由。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22710,41 +22153,7 @@
     "topics": [
       "行列式"
     ],
-    "stem": "二、（15 分）\n\n设 n 阶行列式 \n\n```math\n\\mathrm { D } _{n} = { \\left| \\begin{array} { l l l l l l } { 5 } & { 1 } & { 0 } & { \\dots } & { 0 } \\\\ { 6 } & { 5 } & { 1 } & { \\dots } & { 0 } \\\\ { \\vdots } & { \\vdots } & { \\ddots } & { \\ddots } & { \\vdots } \\\\ { 0 } & { 0 } & { \\dots } & { 5 } & { 1 } \\\\ { 0 } & { 0 } & { \\dots } & { 6 } & { 5 } \\end{array} \\right| }\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-07",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "二-1",
-    "score": 5,
-    "topics": [
-      "行列式"
-    ],
-    "stem": "1.（5 分）求 $D _{3}$ ；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-08",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "二-2",
-    "score": 10,
-    "topics": [
-      "行列式"
-    ],
-    "stem": "2.（10 分）求 $D _{n}$ ，其中 $n \\geq 4$",
+    "stem": "二、（15 分）\n\n设 n 阶行列式 \n\n```math\n\\mathrm { D } _{n} = { \\left| \\begin{array} { l l l l l l } { 5 } & { 1 } & { 0 } & { \\dots } & { 0 } \\\\ { 6 } & { 5 } & { 1 } & { \\dots } & { 0 } \\\\ { \\vdots } & { \\vdots } & { \\ddots } & { \\ddots } & { \\vdots } \\\\ { 0 } & { 0 } & { \\dots } & { 5 } & { 1 } \\\\ { 0 } & { 0 } & { \\dots } & { 6 } & { 5 } \\end{array} \\right| }\n```\n\n1.（5 分）求 $D _{3}$ ；\n\n2.（10 分）求 $D _{n}$ ，其中 $n \\geq 4$",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22761,58 +22170,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "三、（20 分）\n\n线性方程组 \n\n```math\n\\begin{cases} { 7 x _{1} + 5 x _{2} + 3 x _{3} + 3 x _{4} - 5 x _{5} = 1 + 2 a } \\\\ { 3 x _{1} + 2 x _{2} + x _{3} + x _{4} - 3 x _{5} = a } \\\\ { 5 x _{1} + 5 x _{2} + 5 x _{3} + 5 x _{4} + 5 x _{5} = 3 + b } \\\\ { 4 x _{1} + 3 x _{2} + 2 x _{3} + 2 x _{4} - 2 x _{5} = - 1 + b } \\end{cases}\n```",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-10",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "三-1",
-    "score": 6,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "1.（6 分）a,b 取什么值时，上述线性方程组无解；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-11",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "三-2",
-    "score": 6,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "2.（6 分）a,b 取什么值时，上述线性方程组有解；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-12",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "三-3",
-    "score": 8,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "3.（8 分）在有解的情况下，求一般解。",
+    "stem": "三、（20 分）\n\n线性方程组 \n\n```math\n\\begin{cases} { 7 x _{1} + 5 x _{2} + 3 x _{3} + 3 x _{4} - 5 x _{5} = 1 + 2 a } \\\\ { 3 x _{1} + 2 x _{2} + x _{3} + x _{4} - 3 x _{5} = a } \\\\ { 5 x _{1} + 5 x _{2} + 5 x _{3} + 5 x _{4} + 5 x _{5} = 3 + b } \\\\ { 4 x _{1} + 3 x _{2} + 2 x _{3} + 2 x _{4} - 2 x _{5} = - 1 + b } \\end{cases}\n```\n\n1.（6 分）a,b 取什么值时，上述线性方程组无解；\n\n2.（6 分）a,b 取什么值时，上述线性方程组有解；\n\n3.（8 分）在有解的情况下，求一般解。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22845,60 +22203,10 @@
     "score": 20,
     "topics": [
       "矩阵",
-      "二次型"
-    ],
-    "stem": "五、（20 分）\n\n实二次型\n\n$$\nf (x _{1}, x _{2}, x _{3}) = x _{1} ^{2} + x _{2} ^{2} + 4 x _{3} ^{2} + 2 x _{1} x _{2} - 2 x _{1} x _{3} - 8 x _{2} x _{3},\n$$\n\n其对应的实对称矩阵为 A。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-15",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "五-1",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "1.（5 分）求 A；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-16",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "五-2",
-    "score": 5,
-    "topics": [
+      "二次型",
       "特征值与对角化"
     ],
-    "stem": "2.（5 分）求 A 的所有特征值；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-17",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "五-3",
-    "score": 10,
-    "topics": [
-      "二次型"
-    ],
-    "stem": "3.（10 分）求出使得 $t E - A$ 正定的最小正整数 t。",
+    "stem": "五、（20 分）\n\n实二次型\n\n$$\nf (x _{1}, x _{2}, x _{3}) = x _{1} ^{2} + x _{2} ^{2} + 4 x _{3} ^{2} + 2 x _{1} x _{2} - 2 x _{1} x _{3} - 8 x _{2} x _{3},\n$$\n\n其对应的实对称矩阵为 A。\n\n1.（5 分）求 A；\n\n2.（5 分）求 A 的所有特征值；\n\n3.（10 分）求出使得 $t E - A$ 正定的最小正整数 t。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22915,75 +22223,7 @@
     "topics": [
       "矩阵"
     ],
-    "stem": "六、（20 分）\n\n设 A,B 是两个 n 阶实矩阵，证明：",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-19",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "六-1",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "1.（5 分）矩阵 $A A ^ { \\mathrm { T } }$ 的秩等于矩阵 A 的秩；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-20",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "六-2",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "2.（5 分）矩阵 $\\binom { A } { B A }$ 的秩等于矩阵 A 的秩；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-21",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "六-3",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "3.（5 分）矩阵 \n\n```math\n\\left( \\begin{array} { l l } { A } & { 0 } \\\\ { B A } & { A A ^ { \\mathrm { T } } } \\end{array} \\right)\n```\n\n 的秩等于矩阵 A 的秩的 2 倍；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-22",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "六-4",
-    "score": 5,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "4.（5 分）举出两个 2 阶矩阵 A,B，使 $r ( A ) = 1$ ，且\n\n```math\n\\left( \\begin{array}{c c} A & B A \\\\ 0 & A A ^ {\\mathrm{T}} \\end{array} \\right)\n```\n\n的秩为 3。",
+    "stem": "六、（20 分）\n\n设 A,B 是两个 n 阶实矩阵，证明：\n\n1.（5 分）矩阵 $A A ^ { \\mathrm { T } }$ 的秩等于矩阵 A 的秩；\n\n2.（5 分）矩阵 $\\binom { A } { B A }$ 的秩等于矩阵 A 的秩；\n\n3.（5 分）矩阵 \n\n```math\n\\left( \\begin{array} { l l } { A } & { 0 } \\\\ { B A } & { A A ^ { \\mathrm { T } } } \\end{array} \\right)\n```\n\n 的秩等于矩阵 A 的秩的 2 倍；\n\n4.（5 分）举出两个 2 阶矩阵 A,B，使 $r ( A ) = 1$ ，且\n\n```math\n\\left( \\begin{array}{c c} A & B A \\\\ 0 & A A ^ {\\mathrm{T}} \\end{array} \\right)\n```\n\n的秩为 3。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22999,62 +22239,11 @@
     "score": 20,
     "topics": [
       "线性变换",
-      "多项式"
-    ],
-    "stem": "七、（20 分）\n\n设 V 是 R 上所有次数小于 3 的多项式构成的线性空间， $\\sigma$ 是 V 上的线性变换，满足\n\n$$\n\\sigma (f (x)) = 2 f ^{\\prime} (x) + 3 f ^{\\prime \\prime} (x).\n$$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-24",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "七-1",
-    "score": 4,
-    "topics": [
+      "多项式",
       "矩阵",
       "线性方程组与向量空间"
     ],
-    "stem": "1.（4 分）求 σ 在基 $1 , x , x ^{2}$ 下的矩阵；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-25",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "七-2",
-    "score": 8,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "2.（8 分）求 σ 的核的维数及一组基；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-山西师范大学-26",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "七-3",
-    "score": 8,
-    "topics": [
-      "线性变换",
-      "线性方程组与向量空间"
-    ],
-    "stem": "3.（8 分）求 σ 的值域的维数及一组基。",
+    "stem": "七、（20 分）\n\n设 V 是 R 上所有次数小于 3 的多项式构成的线性空间， $\\sigma$ 是 V 上的线性变换，满足\n\n$$\n\\sigma (f (x)) = 2 f ^{\\prime} (x) + 3 f ^{\\prime \\prime} (x).\n$$\n\n1.（4 分）求 σ 在基 $1 , x , x ^{2}$ 下的矩阵；\n\n2.（8 分）求 σ 的核的维数及一组基；\n\n3.（8 分）求 σ 的值域的维数及一组基。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -24161,45 +23350,11 @@
     "qnum": "五",
     "score": 20,
     "topics": [
-      "矩阵"
-    ],
-    "stem": "五、（20 分）\n\n设 A 是 m×n 阶实矩阵。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-江西师范大学-13",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/江西师范大学.md",
-    "qnum": "五-1",
-    "score": 10,
-    "topics": [
       "矩阵",
-      "线性方程组与向量空间"
+      "线性方程组与向量空间",
+      "二次型"
     ],
-    "stem": "1.（10 分）证明： $r ( A ) = r ( A ^ { \\mathrm { T } } A )$ ；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-江西师范大学-14",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/江西师范大学.md",
-    "qnum": "五-2",
-    "score": 10,
-    "topics": [
-      "二次型",
-      "矩阵"
-    ],
-    "stem": "2.（10 分）存在半正定矩阵 B，使得 $B ^{2} = A ^ { \\mathrm { T } } A$ C",
+    "stem": "五、（20 分）\n\n设 A 是 m×n 阶实矩阵。\n\n1.（10 分）证明： $r ( A ) = r ( A ^ { \\mathrm { T } } A )$ ；\n\n2.（10 分）存在半正定矩阵 B，使得 $B ^{2} = A ^ { \\mathrm { T } } A$ C",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -24232,26 +23387,10 @@
     "score": 10,
     "topics": [
       "特征值与对角化",
-      "线性方程组与向量空间"
-    ],
-    "stem": "1.（10 分）求 A 的特征值和特征子空间的维数；",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-江西师范大学-17",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "江西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/江西师范大学.md",
-    "qnum": "六-2",
-    "score": 10,
-    "topics": [
+      "线性方程组与向量空间",
       "行列式"
     ],
-    "stem": "2.（10 分）求行列式 $| E + A |$。",
+    "stem": "七、（20 分）设 $ 阶矩阵 $ 满足 ^2 = A$，且 (A) = r$。\n\n1.（10 分）求 A 的特征值和特征子空间的维数；\n\n2.（10 分）求行列式 $| E + A |$。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
