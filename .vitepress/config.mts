@@ -167,6 +167,7 @@ export default defineConfig({
     'CONTRIBUTING.md',
     'requirements.txt',
     'README.md',
+    'ISSUES_INDEX.md',
   ],
 
   rewrites: {
