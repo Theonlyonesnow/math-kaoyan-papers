@@ -123,23 +123,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-上海大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "上海大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/上海大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-上海大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -709,23 +692,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-东北师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "东北师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-东北师范大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -773,23 +739,6 @@
     ],
     "stem": "3. 计算重积分 $\\iint_{D}\\left(x^{2}+y^{2}\\right)\\,\\mathrm{d}x\\,\\mathrm{d}y$，其中 $D$ 由椭圆 $9x^{2}+y^{2}=1$ 所围成。（6 分）",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-东北师范大学-05",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "东北师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "一-4",
-    "score": 6,
-    "topics": [
-      "其他"
-    ],
-    "stem": "4. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）（6 分）",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -994,23 +943,6 @@
       "数列极限"
     ],
     "stem": "1. 设正数列 $\\lbrace a_{n}\\rbrace$ 满足\n\n$$\na_{n+1}\\leq a_{n}+\\frac{1}{2026^{n}}.\n$$\n\n(1) 证明数列 $\\lbrace a_{n}\\rbrace$ 有界；\n\n(2) 证明数列 $\\lbrace a_{n}\\rbrace$ 收敛。（10 分）",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-东华大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "东华大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东华大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -1223,23 +1155,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-中南大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中南大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中南大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-中南大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -1429,23 +1344,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-中国人民大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中国人民大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中国人民大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-中国人民大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -1619,23 +1517,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-中国地质大学（武汉）-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中国地质大学（武汉）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中国地质大学（武汉）.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-中国地质大学（武汉）-02",
     "year": 2026,
     "subject": "数学分析",
@@ -1802,23 +1683,6 @@
       "函数极限与连续"
     ],
     "stem": "10. 设函数 $f(u)$ 在区间 $[A,B]$ 上连续，$u=\\varphi(t)$ 在区间 $(a,b)$ 上可积，当 $t\\in(a,b)$ 时，$A\\le\\varphi(t)\\le B$，证明：$f(\\varphi(t))$ 在 $(a,b)$ 上可积。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-中国海洋大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中国海洋大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中国海洋大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "待分类"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -2223,23 +2087,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-中国矿业大学（北京）-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中国矿业大学（北京）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中国矿业大学（北京）.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-中国矿业大学（北京）-02",
     "year": 2026,
     "subject": "数学分析",
@@ -2598,23 +2445,6 @@
       "微分中值定理与导数应用"
     ],
     "stem": "12. （10 分）设 $f:[0,1]\\to[0,1]$ 满足\n\n$$|f(x)-f(y)|<|x-y|,\\quad \\forall x,y\\in[0,1],\\ x\\ne y.$$\n\n证明：存在唯一的 $\\xi\\in[0,1]$，使得 $f(\\xi)=\\xi$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-中国科学院大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "中国科学院大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/中国科学院大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -3096,23 +2926,6 @@
       "微分中值定理与导数应用"
     ],
     "stem": "18. （15 分）令 $B_R=\\lbrace (x_1,x_2)\\in\\mathbb{R}^2\\mid x_1^2+x_2^2\\le R^2\\rbrace$ 是 $\\mathbb{R}^2$ 中的半径为 $R$ 的闭球，$R>0$。设 $f(\\mathbf{x})$ 是 $B_2$ 上的连续函数，满足条件：对任意的 $\\mathbf{x},\\mathbf{y}\\in B_2$，成立 $\\frac{f(\\mathbf{x})+f(\\mathbf{y})}{2}\\ge f\\left(\\frac{\\mathbf{x}+\\mathbf{y}}{2}\\right)$。证明：\n\n(1) 对任意的 $\\mathbf{x},\\mathbf{y}\\in B_2$ 和任意的 $\\lambda\\in(0,1)$，成立 $\\lambda f(\\mathbf{x})+(1-\\lambda)f(\\mathbf{y})\\ge f(\\lambda\\mathbf{x}+(1-\\lambda)\\mathbf{y})$。\n\n(2) 存在一个常数 $C>0$，使得如下不等式成立：\n\n$$\n|f(\\mathbf{x})-f(\\mathbf{y})|\\le C\\|\\mathbf{x}-\\mathbf{y}\\|,\\quad \\forall \\mathbf{x},\\mathbf{y}\\in B_1.\n$$\n\n这里 $\\|\\mathbf{x}-\\mathbf{y}\\|$ 表示 $\\mathbf{x}=(x_1,x_2)$ 和 $\\mathbf{y}=(y_1,y_2)$ 之间的距离 $\\sqrt{(x_1-y_1)^2+(x_2-y_2)^2}$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-北京交通大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "北京交通大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/北京交通大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -4521,23 +4334,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-华中师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "华中师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/华中师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-华中师范大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -4708,23 +4504,6 @@
       "数列极限"
     ],
     "stem": "10. 设函数 $f(x)$ 在 $(0,+\\infty)$ 上有界且连续，若对任意的 $c\\in\\mathbb{R}$，函数 $f(x)-c$ 在 $(0,+\\infty)$ 上至多有有限个零点，证明： $\\lim_{x\\to+\\infty}f(x)$ 存在。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-华中科技大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "华中科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/华中科技大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -4914,23 +4693,6 @@
     ],
     "stem": "11. （15 分）证明：$\\sum_{n=1}^{\\infty} \\frac{\\sin nx}{n} \\arctan x$ 在 $[0, 1]$ 上一致收敛。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-华中科技大学-13",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "华中科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/华中科技大学.md",
-    "qnum": "12",
-    "score": 15,
-    "topics": [
-      "不定积分与定积分"
-    ],
-    "stem": "12. （15 分） **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）\n\n> **[AI 校对说明]** 原题仅记录为“一个巨麻烦的积分不等式证明”，未给出具体积分式与不等式两端，无法还原题干。",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -5136,23 +4898,6 @@
       "曲线与曲面积分"
     ],
     "stem": "3. **[疑似有误]** 已知 $f(x,y,z)=x^2+y^2-z$，$\\Sigma$ 是一光滑封闭曲面，$(x_0,y_0,z_0)$ 是单位球体上的一点，$\\mathbf n$ 是 $\\Sigma$ 的单位外法向量，计算\n\n$$\nI=\\iint_{\\Sigma}\\left(f\\frac{\\cos\\left(\\widehat{\\mathbf r,\\mathbf n}\\right)}{r^2}+\\frac{1}{r}\\frac{\\partial f}{\\partial \\mathbf n}\\right)\\mathrm{d}S.\n$$\n\n其中 $\\mathbf r=(x-x_0,y-y_0,z-z_0)$，$r=|\\mathbf r|$。\n\n> **[AI 校对说明]** 原题标注“可能有误”，并注明 $I$ 应无误，其余关于 $\\Sigma$、$\\mathbf n$ 等有关叙述可能不够准确；本整理仅将曲面符号统一为 $\\Sigma$，其余保持原文，建议人工复核。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-南京师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "南京师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/南京师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -5381,23 +5126,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-南京理工大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/南京理工大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-南京理工大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -5554,23 +5282,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-南京航空航天大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "南京航空航天大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/南京航空航天大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-南京航空航天大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -5619,23 +5330,6 @@
     ],
     "stem": "3. 压缩数列满足 $\\left| x_n - x_{n-1} \\right| \\le r \\left| x_{n-1} - x_{n-2} \\right|$，其中 $r \\in (0,1)$，证明：$\\lbrace x_n \\rbrace$ 一定收敛。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-南京航空航天大学-05",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "南京航空航天大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/南京航空航天大学.md",
-    "qnum": "4",
-    "score": null,
-    "topics": [
-      "数列极限"
-    ],
-    "stem": "4. 解答如下问题：**[回忆不全]**\n\n(1) **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）\n\n(2) $f(x) = \\frac{x+2}{x+1}$，$a_1 = 1$，$a_{n+1} = f(a_n)$，证明：$\\lbrace a_n \\rbrace$ 收敛，并求极限。\n\n> **[AI 校对说明]** 本题第 (1) 问题干缺失，暂无法还原；第 (2) 问按原文保留。",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -5919,23 +5613,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-南方科技大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "南方科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/南方科技大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-南方科技大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -6110,23 +5787,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-厦门大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "厦门大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/厦门大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-厦门大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -6261,23 +5921,6 @@
       "数项级数"
     ],
     "stem": "8. （20 分）设 $f(x)$ 在 $[-\\pi, \\pi]$ 上连续，$a_n$（$n = 0, 1, \\cdots$），$b_n$（$n = 1, 2, \\cdots$）为 $f$ 的 Fourier 系数。证明：级数 $\\sum_{n=1}^{\\infty} \\dfrac{a_n}{n}$ 和 $\\sum_{n=1}^{\\infty} \\dfrac{b_n}{n}$ 均收敛。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-合肥工业大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "合肥工业大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/合肥工业大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -7260,23 +6903,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析与高等代数-国防科技大学-01",
-    "year": 2026,
-    "subject": "数学分析与高等代数",
-    "school": "国防科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/国防科技大学_数学分析与高等代数.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析与高等代数-国防科技大学-02",
     "year": 2026,
     "subject": "数学分析与高等代数",
@@ -7326,23 +6952,6 @@
     ],
     "stem": "3. 给定 $P^3$ 的两组基\n\n$$\n\\alpha_1=(1,0,1),\\quad \\alpha_2=(2,1,0),\\quad \\alpha_3=(1,1,1),\n$$\n\n$$\n\\beta_1=(1,2,-1),\\quad \\beta_2=(2,2,-1),\\quad \\beta_3=(2,-1,-1).\n$$\n\n线性变换 $\\sigma$ 满足 $\\sigma(\\alpha_i)=\\beta_i\\ (i=1,2,3)$。\n\n(1) 求由基 $\\alpha_1,\\alpha_2,\\alpha_3$ 到 $\\beta_1,\\beta_2,\\beta_3$ 的过渡矩阵。\n\n(2) 写出 $\\sigma$ 在基 $\\alpha_1,\\alpha_2,\\alpha_3$ 下的矩阵。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析与高等代数-国防科技大学-05",
-    "year": 2026,
-    "subject": "数学分析与高等代数",
-    "school": "国防科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/国防科技大学_数学分析与高等代数.md",
-    "qnum": "4",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "4. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -9313,23 +8922,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-曲阜师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "曲阜师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/曲阜师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-曲阜师范大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -11021,23 +10613,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-浙江工业大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "浙江工业大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/浙江工业大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-浙江工业大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -11328,23 +10903,6 @@
       "重积分与含参变量积分"
     ],
     "stem": "9. 求 $I = \\iiint_{D} (x + y) \\,\\mathrm{d}x \\,\\mathrm{d}y \\,\\mathrm{d}z$，其中 $D$ 为 $x = 0$，$x = 1$，$x^{2} + 1 = \\frac{y^{2}}{a^{2}} + \\frac{z^{2}}{b^{2}}$ $(a,b > 0)$ 围成的区域。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-湖南师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "湖南师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/湖南师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -12040,23 +11598,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-福州大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "福州大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/福州大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-福州大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -12173,23 +11714,6 @@
     ],
     "stem": "7. （25 分）讨论函数\n\n$$\nI(\\alpha) = \\int_0^{+\\infty} \\frac{\\cos x^2}{x^{\\alpha}} \\,\\mathrm{d}x\n$$\n\n在 $\\alpha \\in (-1, 1)$ 的连续性。\n\n> **[AI 校对说明]** 第 6 题原文“流过曲面 的流量”中曲面积分符号缺失，此处按上下文补为 $\\Sigma$（原稿中的 $\\sum$ 应为 $\\Sigma$ 的 OCR 误识）。第 7 题原稿积分式末尾缺少微元，此处补为 $\\mathrm{d}x$；被积函数及积分区间均未改动。",
     "incomplete": true,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-福建师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "福建师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/福建师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
     "ai_solution": null,
     "verified": false
   },
@@ -12728,23 +12252,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-西北大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "西北大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/西北大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-西北大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -13087,23 +12594,6 @@
       "微分中值定理与导数应用"
     ],
     "stem": "10. （5 分） **[疑似有误]** 函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上各阶可导，且存在 $M>0$，使得\n\n$$\n\\left| f^{(k)}(x) \\right| \\leq M,\\quad \\forall x \\in (-\\infty,+\\infty),\\ k=1,2,\\dots.\n$$\n\n如果在一无限有界集 $E$ 上， $f(x) \\equiv 0$，证明：在 $(-\\infty,+\\infty)$ 上， $f(x) \\equiv 0$。\n\n> **[AI 校对说明]** 题干条件疑似不足：仅由无限有界集 $E$ 上 $f(x)\\equiv 0$ 及各阶导数有界，一般不能推出 $f$ 恒为零；可能缺少“$f$ 为实解析函数”或“$f$ 的各阶导数在 $E$ 上均为 $0$（且 $E$ 有聚点）”等条件。此处保留原题，未作改动。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-西南交通大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "西南交通大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/西南交通大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "数列极限"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -13741,7 +13231,8 @@
     "qnum": "二-16",
     "score": 14,
     "topics": [
-      "待分类"
+      "重积分与含参变量积分",
+      "反常积分"
     ],
     "stem": "16. （14 分）设 $F_1(t)=\\sqrt{\\pi}\\int_0^t e^{-x^2}\\,\\mathrm{d}x$，$F_2(t)=\\int_0^{+\\infty}\\dfrac{\\sin(tx)}{x}e^{-\\frac{x^2}{4}}\\,\\mathrm{d}x$，证明：$F_1(t)=F_2(t)$，$t\\in\\mathbb{R}$。",
     "incomplete": false,
@@ -13936,23 +13427,6 @@
       "重积分与含参变量积分"
     ],
     "stem": "11. （20 分）设 $f(x)$ 在 $[0,+\\infty)$ 上连续，常数 $a,b>0$。\n\n(1) 若 $\\lim_{x\\to+\\infty} f(x)=k$，证明：$\\int_0^{+\\infty}\\frac{f(ax)-f(bx)}{x}\\,\\mathrm{d}x=[f(0)-k]\\ln\\frac{b}{a}$。\n\n(2) 计算 $\\int_0^{+\\infty}\\frac{\\arctan(2x^2)-\\arctan(x^2)}{x}\\,\\mathrm{d}x$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-数学分析-重庆统考-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "重庆统考",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/重庆统考.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "函数极限与连续"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -14649,23 +14123,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-首都师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "首都师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/首都师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-首都师范大学-02",
     "year": 2026,
     "subject": "数学分析",
@@ -15019,23 +14476,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-上海大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-上海大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -15224,23 +14664,6 @@
       "线性方程组与向量空间"
     ],
     "stem": "4. 设 $W_i$ $(i=1,2,\\cdots,k)$ 是 $V$ 的任意 $k$ 个真子空间，$V$ 是 $\\mathbb{C}$ 上的线性空间，$t_i$ 是 $V$ 中任意 $k$ 个向量，记 $t_i+W_i=\\lbrace t_i+w_i \\mid w_i\\in W_i\\rbrace$。证明：\n\n(1) $V\\neq \\bigcup_{i=1}^{k}W_i$\n\n(2) $V\\neq \\bigcup_{i=1}^{k}(t_i+W_i)$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-上海财经大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "上海财经大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/上海财经大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -16384,23 +15807,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-中国海洋大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "中国海洋大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国海洋大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-中国海洋大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -16856,23 +16262,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-中国矿业大学（北京）-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "中国矿业大学（北京）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国矿业大学（北京）.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-中国矿业大学（北京）-02",
     "year": 2026,
     "subject": "高等代数",
@@ -16990,24 +16379,6 @@
     ],
     "stem": "7. $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3$ 是线性空间 $V$ 的一组基，线性变换 $\\sigma$ 满足\n\n$$\n\\sigma(\\varepsilon_1)=2\\varepsilon_1+2\\varepsilon_2-\\varepsilon_3,\\quad\n\\sigma(\\varepsilon_2)=-\\varepsilon_1-\\varepsilon_2+\\varepsilon_3,\\quad\n\\sigma(\\varepsilon_3)=-\\varepsilon_1-2\\varepsilon_2+2\\varepsilon_3.\n$$\n\n求 $V$ 的一组基，使得 $\\sigma$ 在这组基下的矩阵为 Jordan 标准形。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-中国矿业大学（北京）-09",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "中国矿业大学（北京）",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国矿业大学（北京）.md",
-    "qnum": "一-8",
-    "score": null,
-    "topics": [
-      "欧氏空间与酉空间",
-      "线性变换"
-    ],
-    "stem": "8. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -17323,23 +16694,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-中国科学院大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "中国科学院大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/中国科学院大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-中国科学院大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -17648,23 +17002,6 @@
       "线性变换"
     ],
     "stem": "10. （15 分）记 $E_{ij}$ 是 $(i,j)$ 元素是 $1$ 其余元素是 $0$ 的 $n$ 阶实矩阵。设 $\\varphi$ 是实列向量空间 $\\mathbb{R}^n$ 上的线性变换，定义映射\n\n```math\n\\begin{aligned}\nf_{\\varphi}: \\mathbb{R}^n &\\to \\mathbb{R}^n, \\\\\n\\alpha &\\mapsto \\sum_{i,j=1}^n E_{ij}\\varphi(E_{ji}\\alpha).\n\\end{aligned}\n```\n\n求证：存在常数 $c_{\\varphi}$，满足 $f_{\\varphi} = c_{\\varphi}\\mathrm{Id}$，$\\mathrm{Id}$ 为 $\\mathbb{R}^n$ 上的恒等变换。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-云南大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "云南大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/云南大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -18144,23 +17481,6 @@
       "二次型"
     ],
     "stem": "10. （20 分）已知二次曲面方程 $2x^2+5y^2+5z^2+4xy-4xz-8yz-9=0$，使用直角坐标变换将其化为标准方程，并判断该曲面的类型（要求写出所用的坐标变换及得到这一变换的详细过程）。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-北京理工大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "北京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/北京理工大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -18741,23 +18061,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-华东师范大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "华东师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/华东师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-华东师范大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -19182,23 +18485,6 @@
       "二次型"
     ],
     "stem": "10. 判定实二次型 $f(x_1,x_2,x_3)=5x_1^2+x_2^2+5x_3^2+4x_1x_2-8x_1x_3-4x_2x_3$ 是否正定。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-华中师范大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "华中师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/华中师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "矩阵"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -19714,23 +19000,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-南京师范大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-南京师范大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -19795,23 +19064,6 @@
     ],
     "stem": "4. 求矩阵\n\n```math\n\\begin{pmatrix}\n1 & 2 & 2 \\\\\n2 & 1 & 2 \\\\\n2 & 2 & 1\n\\end{pmatrix}\n```\n\n的特征值及重数。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京师范大学-06",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京师范大学.md",
-    "qnum": "一-5",
-    "score": null,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "5. 非齐次线性方程组问题。 **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）\n\n> **[AI 校对说明]** 原卷此处仅给出“非齐次线性方程组问题”的题型提示，具体题干缺失，欢迎提交 PR 补充。",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -19904,23 +19156,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-南京理工大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-南京理工大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -19934,40 +19169,6 @@
     ],
     "stem": "1. 多项式 $x^{n}+2026=a_{0}+a_{1}(x+1)+\\cdots+a_{n}(x+1)^{n}$，则 $a_{0}+a_{1}+\\cdots+a_{n}=$ ______。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京理工大学-03",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "一-2",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "2. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）",
-    "incomplete": true,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京理工大学-04",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "一-3",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "3. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -20002,23 +19203,6 @@
     ],
     "stem": "5. 设 $A$ 为 3 阶可逆矩阵，$A^{*}=2A^{\\mathrm{T}}$，求 $|A|=$ ______。",
     "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京理工大学-07",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京理工大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京理工大学.md",
-    "qnum": "一-6",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "6. **[题目缺失]** （暂无回忆，欢迎提交 PR 补充）",
-    "incomplete": true,
     "ai_solution": null,
     "verified": false
   },
@@ -20191,23 +19375,6 @@
       "特征值与对角化"
     ],
     "stem": "16. $A$ 是 $n$ 阶矩阵，$1,-1$ 不是 $A$ 的特征值。\n\n(1) 求证：$A^{2}-E$ 是可逆矩阵。\n\n(2) 证明：存在次数小于等于 $n-1$ 的多项式 $f(x)$，满足 $f(A)=(A^{2}-E)^{-1}$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南京航空航天大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南京航空航天大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南京航空航天大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -20492,23 +19659,6 @@
       "矩阵"
     ],
     "stem": "8. 已知 $n$ 阶复方阵 $A$ 与 $B$ 的秩相等，且 $A^2B = A$，证明： $B^2A = B$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-南方科技大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "南方科技大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/南方科技大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -22851,23 +22001,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-山西师范大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "山西师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山西师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "多项式"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-山西师范大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -23002,23 +22135,6 @@
       "欧氏空间与酉空间"
     ],
     "stem": "8.（20 分）设 $\\alpha_{1}, \\alpha_{2}, \\ldots, \\alpha_{m}$ 和 $\\beta_{1}, \\beta_{2}, \\ldots, \\beta_{m}$ 是 $n$ 维欧氏空间 $V$ 中的两个向量组，证明：存在一个正交变换 $\\sigma$，使\n\n$$\n\\sigma(\\alpha_{i}) = \\beta_{i}, \\quad i = 1, 2, \\ldots, m\n$$\n\n的充分必要条件为\n\n$$\n(\\alpha_{i}, \\alpha_{j}) = (\\beta_{i}, \\beta_{j}), \\quad i, j = 1, 2, \\ldots, m.\n$$",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-新疆大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "新疆大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/新疆大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "多项式"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -23539,23 +22655,6 @@
       "特征值与对角化"
     ],
     "stem": "10. **[疑似有误]** 设 $A$ 为实对称矩阵，证明：存在正定矩阵 $P,Q$，使\n\n```math\nPAQ = \\begin{pmatrix}\n\\lambda_1 & & & \\\\\n& \\lambda_2 & & \\\\\n& & \\ddots & \\\\\n& & & \\lambda_n\n\\end{pmatrix}\n```\n\n其中 $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\ge \\lambda_n>0$。\n\n> **[AI 校对说明]** 题干仅称 $A$ 为实对称矩阵，但结论要求所有 $\\lambda_i>0$，原题可能遗漏“$A$ 为正定矩阵”等条件，请核对。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-江苏师范大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "江苏师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/江苏师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "多项式"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -24480,23 +23579,6 @@
       "线性变换"
     ],
     "stem": "4. （20 分）**[疑似有误]** 设 $A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$A$ 和 $B$ 没有相同特征值。\n\n   (1) 若 $f(x)$ 为 $A$ 的特征多项式，证明： $f(B)$ 可逆；\n\n   (2) 设 $T(X)=XA-BX$，其中 $X$ 为 $m \\times n$ 阶矩阵，证明： $T$ 可逆。\n\n> **[AI 校对说明]** 第 (2) 问中 $X$ 为 $m \\times n$ 阶矩阵时，$XA$ 与 $BX$ 的矩阵乘法维数不匹配；若 $X$ 为 $n \\times m$ 阶则合法，或算子可能应为 $AX-XB$。疑为回忆或抄录误差，以上保留原题。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-湖南大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "湖南大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/湖南大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
@@ -26104,23 +25186,6 @@
     "verified": false
   },
   {
-    "id": "2026-高等代数-西南交通大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "西南交通大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/西南交通大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-高等代数-西南交通大学-02",
     "year": 2026,
     "subject": "高等代数",
@@ -26688,23 +25753,6 @@
       "线性变换"
     ],
     "stem": "11. （20 分）$\\sigma, \\tau$ 为 $n$ 维欧氏空间 $V$ 上的线性变换，对任意的 $\\alpha, \\beta \\in V$，若\n\n$$\n\\left(\\sigma(\\alpha), \\beta\\right) = \\left(\\alpha, \\tau(\\beta)\\right)\n$$\n\n则称 $\\tau$ 与 $\\sigma$ 互为共轭变换。\n\n(1) 证明：$\\sigma$ 与 $\\tau$ 互为共轭变换的充要条件是 $\\sigma, \\tau$ 在标准正交基下的矩阵互为转置矩阵。\n\n(2) 若 $\\sigma, \\tau$ 互为共轭变换，证明：$\\sigma$ 的值域是 $\\tau$ 的核空间的正交补，即 $\\mathrm{Im}\\,\\sigma = (\\mathrm{Ker}\\,\\tau)^{\\perp}$。",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
-    "id": "2026-高等代数-郑州大学-01",
-    "year": 2026,
-    "subject": "高等代数",
-    "school": "郑州大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/郑州大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "> 注：题目整理自考生回忆版，部分表述或数据可能存在误差。",
     "incomplete": false,
     "ai_solution": null,
     "verified": false
