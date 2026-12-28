@@ -685,23 +685,6 @@
     "verified": false
   },
   {
-    "id": "2026-数学分析-东北师范大学-01",
-    "year": 2026,
-    "subject": "数学分析",
-    "school": "东北师范大学",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "1",
-    "score": null,
-    "topics": [
-      "其他"
-    ],
-    "stem": "(注. 题目来自考生回忆, 部分表述或数据可能有误) 一. 计算题. 每题 6 分, 共 30分.",
-    "incomplete": false,
-    "ai_solution": null,
-    "verified": false
-  },
-  {
     "id": "2026-数学分析-东北师范大学-02",
     "year": 2026,
     "subject": "数学分析",
