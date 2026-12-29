@@ -406,7 +406,7 @@
     {
       "name": "函数极限的定义与性质",
       "subject": "数学分析",
-      "first_seen_in": "2026-数学分析-中南大学-09",
+      "first_seen_in": "2026-MA-CSU-08",
       "brief": "由 $f(x)-\\varphi(x)\\to0$ 选取充分大的 $A$，在尾部用 $f$ 的一致连续性控制 $\\varphi$ 的增量。"
     }
   ]

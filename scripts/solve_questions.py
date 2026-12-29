@@ -1,10 +1,17 @@
-"""Generate AI solutions and knowledge_points for data/questions.json in batches.
+"""Generate AI solutions and knowledge_points for ZiiMath v3 sharded data store.
 
-Supports delimiter-based batch output so LaTeX backslashes never break JSON parsing,
-with partial-success checkpointing when a response is truncated (finish_reason=length).
+Reads/writes:
+  data/<year>/questions.json
+  data/<year>/solutions/{MA,HA,MIX}.json
+  data/manifest.json
+  data/knowledge.json
+
+Never modifies or removes `human_solutions`. Only skips `incomplete` questions
+or questions that already have an AI solution (unless `--overwrite`).
 
 Example:
-  python scripts/solve_questions.py --topic 一致连续 --limit 5 --batch-size 5
+  python scripts/solve_questions.py --stats
+  python scripts/solve_questions.py --topic 一致连续 --limit 4 --batch-size 4
 """
 
 from __future__ import annotations
@@ -13,6 +20,7 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 from collections import defaultdict
 from datetime import datetime
@@ -20,11 +28,15 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent.parent
-QUESTIONS_PATH = ROOT / "data" / "questions.json"
-KNOWLEDGE_PATH = ROOT / "data" / "knowledge.json"
-TAXONOMY_PATH = ROOT / "data" / "taxonomy.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store as ds  # noqa: E402
+
+ROOT = ds.ROOT
 MODELSCOPE_BASE_URL = "https://api-inference.modelscope.cn/v1"
+
+JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.I)
+BLOCK_RE = re.compile(r"===QID:\s*([^\r\n=]+?)\s*===\s*(.*?)===END===", re.DOTALL)
+SECTION_RE = re.compile(r"===(DIFFICULTY|KNOWLEDGE_JSON|SOLUTION)===\s*")
 
 MODEL_AUTHOR_MAP: dict[str, str] = {
     "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto": "DeepSeek V4.1 Flash",
@@ -32,84 +44,13 @@ MODEL_AUTHOR_MAP: dict[str, str] = {
     "gemini-3.8-flash": "Gemini 3.8 Flash",
 }
 
-
-def friendly_model_name(model_id: str) -> str:
-    """Map full raw model ID to a concise, user-facing author name."""
-    if model_id in MODEL_AUTHOR_MAP:
-        return MODEL_AUTHOR_MAP[model_id]
-    short = model_id.split("/")[-1].split(":")[0]
-    short = re.sub(r"-\d{4,}$", "", short)
-    return short.replace("-", " ").strip() or model_id
-
-
-def print_stats(questions: list[dict]) -> None:
-    """Print solution coverage statistics by subject and topic without calling any API."""
-    total_all = len(questions)
-    incomplete_all = sum(1 for q in questions if q.get("incomplete"))
-    complete_all = total_all - incomplete_all
-    solved_all = sum(1 for q in questions if not q.get("incomplete") and q.get("ai_solution"))
-    unsolved_all = complete_all - solved_all
-    pct_all = (solved_all / complete_all * 100) if complete_all else 0.0
-
-    print("=== ZiiMath 解答进度统计 ===")
-    print(
-        f"总计：已解答 {solved_all} / 完整 {complete_all}（{pct_all:.1f}%）"
-        f" | 未解答 {unsolved_all} | 回忆不全 {incomplete_all} | 全库 {total_all}"
-    )
-
-    by_subj: dict[str, dict[str, int]] = defaultdict(lambda: {"solved": 0, "complete": 0, "inc": 0})
-    for q in questions:
-        subj = str(q.get("subject") or "未知科目")
-        if q.get("incomplete"):
-            by_subj[subj]["inc"] += 1
-        else:
-            by_subj[subj]["complete"] += 1
-            if q.get("ai_solution"):
-                by_subj[subj]["solved"] += 1
-
-    print("\n【按科目】")
-    print(f"{'科目':<18} {'已解答':>6} {'完整总计':>8} {'进度':>7} {'未解答':>6} {'回忆不全':>8}")
-    for subj, st in sorted(by_subj.items(), key=lambda kv: (-kv[1]["complete"], kv[0])):
-        comp = st["complete"]
-        sol = st["solved"]
-        unsol = comp - sol
-        pct = (sol / comp * 100) if comp else 0.0
-        print(f"{subj:<18} {sol:>6} {comp:>8} {pct:>6.1f}% {unsol:>6} {st['inc']:>8}")
-
-    taxonomy: dict[str, list[str]] = {}
-    if TAXONOMY_PATH.exists():
-        taxonomy = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
-
-    by_topic: dict[str, dict[str, int]] = defaultdict(lambda: {"solved": 0, "complete": 0, "inc": 0})
-    for q in questions:
-        topics = q.get("topics") or ["待分类"]
-        for t in topics:
-            if q.get("incomplete"):
-                by_topic[t]["inc"] += 1
-            else:
-                by_topic[t]["complete"] += 1
-                if q.get("ai_solution"):
-                    by_topic[t]["solved"] += 1
-
-    print("\n【按考点】")
-    for cat, topics in taxonomy.items():
-        print(f"\n  [{cat}]")
-        print(f"  {'考点':<22} {'已解答':>6} {'完整总计':>8} {'进度':>7} {'未解答':>6} {'回忆不全':>8}")
-        for t in topics:
-            st = by_topic.get(t)
-            if not st or (st["complete"] == 0 and st["inc"] == 0):
-                continue
-            comp = st["complete"]
-            sol = st["solved"]
-            unsol = comp - sol
-            pct = (sol / comp * 100) if comp else 0.0
-            print(f"  {t:<22} {sol:>6} {comp:>8} {pct:>6.1f}% {unsol:>6} {st['inc']:>8}")
-
-JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.I)
-BLOCK_RE = re.compile(r"===QID:\s*([^\r\n=]+?)\s*===\s*(.*?)===END===", re.DOTALL)
-SECTION_RE = re.compile(r"===(DIFFICULTY|KNOWLEDGE_JSON|SOLUTION)===\s*")
-
 SYSTEM_PROMPT = """你是数学系考研解题专家。请按顺序对每道题目给出严谨、完整、步骤清晰的参考解答，并提取每道题涉及的核心知识点（1～4 个）。
+
+【解答内容结构要求】
+每题 `===SOLUTION===` 正文请按以下小节组织：
+- `#### 解法一（常规方法）`：给出严谨完整的考研满分步骤；
+- `#### 解法二（若有明显不同的思路）`：仅在确实存在不同视角或更巧妙的方法时再写，**没有明显不同思路就不要硬凑，直接省略该小节**；
+- `#### 拓展与思考`：精炼 2～4 行，点出同类通用套路、条件弱化后的反例或高阶联系。
 
 【LaTeX 格式要求】
 - 行内公式用 `$...$`（内侧无空格，中文与 `$` 留空格）
@@ -126,7 +67,11 @@ SYSTEM_PROMPT = """你是数学系考研解题专家。请按顺序对每道题�
 ===KNOWLEDGE_JSON===
 [{"name": "知识点标准名", "brief": "一句话说明该知识点在本题中的用法"}]
 ===SOLUTION===
-完整参考解答（Markdown + LaTeX）
+#### 解法一（常规方法）
+...
+
+#### 拓展与思考
+...
 ===END===
 
 要求：
@@ -136,8 +81,81 @@ SYSTEM_PROMPT = """你是数学系考研解题专家。请按顺序对每道题�
 4. `SOLUTION` 直接输出 Markdown + LaTeX，无需 JSON 转义。"""
 
 
+def friendly_model_name(model_id: str) -> str:
+    """Map full raw model ID to a concise, user-facing author name."""
+    if model_id in MODEL_AUTHOR_MAP:
+        return MODEL_AUTHOR_MAP[model_id]
+    short = model_id.split("/")[-1].split(":")[0]
+    short = re.sub(r"-\d{4,}$", "", short)
+    return short.replace("-", " ").strip() or model_id
+
+
+def print_stats() -> None:
+    """Print solution coverage statistics from v3 shards & manifest without calling any API."""
+    manifest = ds.rebuild_manifest()
+    grand = manifest["totals"]
+    comp = grand["complete"]
+    sol = grand["solved"]
+    unsol = comp - sol
+    pct = (sol / comp * 100) if comp else 0.0
+
+    print("=== ZiiMath v3 解答进度统计 ===")
+    print(
+        f"总计：已解答 {sol} / 完整 {comp}（{pct:.1f}%）"
+        f" | 含人工解答 {grand['human_solved']} | 含 AI 解答 {grand['ai_solved']}"
+        f" | 未解答 {unsol} | 回忆不全 {grand['incomplete']} | 全库 {grand['total']}"
+    )
+
+    print("\n【按科目】")
+    print(f"{'科目':<18} {'已解':>5} {'人工':>5} {'AI':>5} {'完整':>6} {'进度':>7} {'未解':>5} {'残缺':>5}")
+    for subj, st in sorted(manifest["subjects"].items(), key=lambda kv: (-kv[1]["complete"], kv[0])):
+        c = st["complete"]
+        s = st["solved"]
+        p = (s / c * 100) if c else 0.0
+        print(
+            f"{subj:<18} {s:>5} {st['human_solved']:>5} {st['ai_solved']:>5} "
+            f"{c:>6} {p:>6.1f}% {c - s:>5} {st['incomplete']:>5}"
+        )
+
+    taxonomy: dict[str, list[str]] = {}
+    if ds.TAXONOMY_PATH.exists():
+        taxonomy = json.loads(ds.TAXONOMY_PATH.read_text(encoding="utf-8"))
+
+    all_qs, _ = ds.load_all_questions_and_solutions()
+    by_topic: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"solved": 0, "human": 0, "ai": 0, "complete": 0, "inc": 0}
+    )
+    for q in all_qs:
+        for t in q.get("topics") or ["待分类"]:
+            if q.get("incomplete"):
+                by_topic[t]["inc"] += 1
+            else:
+                by_topic[t]["complete"] += 1
+                if q.get("has_solution"):
+                    by_topic[t]["solved"] += 1
+            if q.get("has_human_solution"):
+                by_topic[t]["human"] += 1
+            if q.get("has_ai_solution"):
+                by_topic[t]["ai"] += 1
+
+    print("\n【按考点】")
+    for cat, topics in taxonomy.items():
+        print(f"\n  [{cat}]")
+        print(f"  {'考点':<22} {'已解':>5} {'人工':>5} {'AI':>5} {'完整':>6} {'进度':>7} {'未解':>5} {'残缺':>5}")
+        for t in topics:
+            st = by_topic.get(t)
+            if not st or (st["complete"] == 0 and st["inc"] == 0):
+                continue
+            c = st["complete"]
+            s = st["solved"]
+            p = (s / c * 100) if c else 0.0
+            print(
+                f"  {t:<22} {s:>5} {st['human']:>5} {st['ai']:>5} "
+                f"{c:>6} {p:>6.1f}% {c - s:>5} {st['inc']:>5}"
+            )
+
+
 def build_alias_map(knowledge: dict) -> tuple[dict[str, str], dict[str, str]]:
-    """Return (alias_or_name -> canonical_name, canonical_name -> subject)."""
     alias_to_canon: dict[str, str] = {}
     canon_to_subj: dict[str, str] = {}
     for subj, entries in knowledge.items():
@@ -159,7 +177,6 @@ def normalize_knowledge_points(
     qid: str,
     subject: str,
 ) -> list[dict]:
-    """Normalize names via aliases; log unseen names to pending_knowledge."""
     pending_names = {p["name"] for p in pending_list}
     normalized: list[dict] = []
     seen_canon: set[str] = set()
@@ -201,7 +218,6 @@ def parse_difficulty(text: str) -> int | None:
 
 
 def parse_batch_output(raw: str) -> list[dict]:
-    """Extract all complete ===QID: ...=== ... ===END=== blocks from model output."""
     results: list[dict] = []
     for match in BLOCK_RE.finditer(raw):
         qid = match.group(1).strip()
@@ -209,7 +225,6 @@ def parse_batch_output(raw: str) -> list[dict]:
 
         parts = SECTION_RE.split(body)
         sections: dict[str, str] = {}
-        # parts = [prefix, header1, content1, header2, content2, ...]
         for i in range(1, len(parts) - 1, 2):
             sections[parts[i].strip()] = parts[i + 1].strip()
 
@@ -254,9 +269,7 @@ def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 4)
                 max_tokens=16384,
             )
             choice = resp.choices[0]
-            content = choice.message.content or ""
-            finish_reason = choice.finish_reason or ""
-            return content, finish_reason
+            return choice.message.content or "", choice.finish_reason or ""
         except Exception as e:
             msg = str(e)
             if attempt == max_retries:
@@ -315,23 +328,36 @@ def build_batch_prompt(canon_list: list[str], batch: list[dict]) -> str:
     return header + "\n".join(items)
 
 
+def _qnum_sort_key(q: dict) -> tuple[int, str, str, int, str]:
+    raw_qnum = str(q.get("qnum") or "")
+    m = re.search(r"(\d+)", raw_qnum)
+    num = int(m.group(1)) if m else 9999
+    return (
+        -int(q.get("year") or 0),
+        str(q.get("school_code") or q.get("school") or ""),
+        str(q.get("subject_code") or q.get("subject") or ""),
+        num,
+        str(q.get("id") or ""),
+    )
+
+
 def main() -> None:
     load_dotenv(ROOT / ".env")
-    parser = argparse.ArgumentParser(description="批量为单题生成 AI 参考解答并提取关联知识点")
+    parser = argparse.ArgumentParser(description="批量为单题生成 AI 参考解答并写入 v3 分片结构")
     parser.add_argument("--provider", choices=["modelscope", "gemini"], default="modelscope")
     parser.add_argument("--model", default="", help="覆盖默认模型")
     parser.add_argument("--topic", default="", help="仅处理包含该考点的题目，如 一致连续")
-    parser.add_argument("--school", default="", help="仅处理指定学校的题目")
-    parser.add_argument("--limit", type=int, default=5, help="本次最多处理题数（默认 5，0 表示不限）")
-    parser.add_argument("--batch-size", type=int, default=5, help="单次请求打包题数（默认 5）")
+    parser.add_argument("--school", default="", help="仅处理指定学校（支持中文名或英文代码）")
+    parser.add_argument("--year", type=int, default=0, help="仅处理指定年份")
+    parser.add_argument("--limit", type=int, default=4, help="本次最多处理题数（默认 4，0 表示不限）")
+    parser.add_argument("--batch-size", type=int, default=4, help="单次请求打包题数（默认 4，防多解法截断）")
     parser.add_argument("--sleep", type=float, default=3.0, help="批次间等待秒数")
-    parser.add_argument("--overwrite", action="store_true", help="重新生成已有解答的题目")
+    parser.add_argument("--overwrite", action="store_true", help="覆盖同模型 AI 解答（绝不修改人工解答）")
     parser.add_argument("--stats", action="store_true", help="仅打印解答进度统计（不调用 API）")
     args = parser.parse_args()
 
-    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     if args.stats:
-        print_stats(questions)
+        print_stats()
         return
 
     batch_size = max(1, args.batch_size)
@@ -347,22 +373,44 @@ def main() -> None:
             raise SystemExit("未检测到有效的 GEMINI_API_KEY，请检查 .env。")
         model = args.model or "gemini-3.5-flash-lite"
 
-    knowledge = json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+    knowledge = json.loads(ds.KNOWLEDGE_PATH.read_text(encoding="utf-8"))
     alias_to_canon, _ = build_alias_map(knowledge)
     pending_knowledge: list[dict] = knowledge.setdefault("pending_knowledge", [])
     canon_list = sorted({v for v in alias_to_canon.values()})
 
-    candidates = []
-    for q in questions:
-        if q.get("incomplete"):
-            continue
-        if q.get("ai_solution") and not args.overwrite:
-            continue
-        if args.topic and args.topic not in (q.get("topics") or []):
-            continue
-        if args.school and args.school not in q.get("school", ""):
-            continue
-        candidates.append(q)
+    years = [args.year] if args.year else ds.list_data_years()
+    year_questions: dict[int, list[dict]] = {}
+    year_packs: dict[int, dict[str, dict[str, dict]]] = {}
+    candidates: list[dict] = []
+
+    school_filter = args.school.strip().lower()
+    for y in years:
+        qs = ds.load_year_questions(y)
+        packs = ds.load_year_solutions(y)
+        year_questions[y] = qs
+        year_packs[y] = packs
+        for q in qs:
+            if q.get("incomplete"):
+                continue
+            if args.topic and args.topic not in (q.get("topics") or []):
+                continue
+            if school_filter:
+                if (
+                    school_filter not in str(q.get("school", "")).lower()
+                    and school_filter != str(q.get("school_code", "")).lower()
+                ):
+                    continue
+            pack = q.get("solution_pack") or ds.get_solution_pack(q.get("subject", ""))
+            entry = packs.get(pack, {}).get(q["id"])
+            ai_list = (entry or {}).get("ai_solutions") or []
+            # Never skip questions solely because they have human_solutions!
+            # Only skip when ai_solutions already has an entry (same model when --overwrite is off)
+            if ai_list and not args.overwrite:
+                continue
+            candidates.append(q)
+
+    # Sort: year desc -> school_code -> subject_code -> qnum
+    candidates.sort(key=_qnum_sort_key)
 
     if args.limit > 0:
         candidates = candidates[: args.limit]
@@ -370,16 +418,17 @@ def main() -> None:
     batches = [candidates[i : i + batch_size] for i in range(0, len(candidates), batch_size)]
     print(
         f"后端：{args.provider} | 模型：{model} | 待解答：{len(candidates)} 题 | "
-        f"批大小：{batch_size} | 共 {len(batches)} 批（已自动跳过 incomplete 题）"
+        f"批大小：{batch_size} | 共 {len(batches)} 批（跳过 incomplete 与已有 AI 初稿，保留人工解答）"
     )
     if not candidates:
         return
 
+    author = friendly_model_name(model)
     total_saved = 0
+
     for b_idx, batch in enumerate(batches, 1):
         batch_map = {q["id"]: q for q in batch}
-        qids_str = ", ".join(batch_map.keys())
-        print(f"\n[批次 {b_idx}/{len(batches)}] 打包 {len(batch)} 题：{qids_str}")
+        print(f"\n[批次 {b_idx}/{len(batches)}] 打包 {len(batch)} 题：{', '.join(batch_map.keys())}")
         prompt = build_batch_prompt(canon_list, batch)
 
         raw, finish_reason = (
@@ -395,12 +444,17 @@ def main() -> None:
 
         parsed = parse_batch_output(raw)
         saved_ids: list[str] = []
+        touched_years: set[int] = set()
+        now_iso = datetime.now().astimezone().isoformat(timespec="seconds")
+
         for item in parsed:
             qid = item["id"]
             if qid not in batch_map:
                 print(f"  [警告] 返回了未知/非本批 QID：{qid}，忽略")
                 continue
             q = batch_map[qid]
+            y = int(q["year"])
+            pack = q.get("solution_pack") or ds.get_solution_pack(q.get("subject", ""))
             kps = normalize_knowledge_points(
                 item["knowledge_points"],
                 alias_to_canon,
@@ -408,27 +462,61 @@ def main() -> None:
                 qid,
                 q.get("subject", ""),
             )
-            now_iso = datetime.now().astimezone().isoformat(timespec="seconds")
-            q["ai_solution"] = item["solution"]
-            q["knowledge_points"] = kps
+
+            pack_map = year_packs[y].setdefault(pack, {})
+            existing = pack_map.get(qid) or {
+                "human_solutions": [],
+                "ai_solutions": [],
+                "knowledge_points": [],
+                "difficulty": None,
+            }
+            # Preserve human_solutions untouched!
+            human_sols = existing.get("human_solutions") or []
+            ai_sols = list(existing.get("ai_solutions") or [])
+            new_ai_obj = {
+                "model": model,
+                "author": author,
+                "solved_at": now_iso,
+                "verified": False,
+                "content": item["solution"],
+            }
+            if args.overwrite:
+                replaced = False
+                for idx_a, old_a in enumerate(ai_sols):
+                    if old_a.get("model") == model:
+                        ai_sols[idx_a] = new_ai_obj
+                        replaced = True
+                        break
+                if not replaced:
+                    ai_sols.append(new_ai_obj)
+            else:
+                ai_sols.append(new_ai_obj)
+
+            existing["human_solutions"] = human_sols
+            existing["ai_solutions"] = ai_sols
+            existing["knowledge_points"] = kps or existing.get("knowledge_points") or []
             if item["difficulty"] is not None:
-                q["difficulty"] = item["difficulty"]
-            q["solution_model"] = model
-            q["solution_author"] = friendly_model_name(model)
-            q["solution_source"] = "ai"
-            q["solution_solved_at"] = now_iso
-            q["verified"] = bool(q.get("verified", False))
+                existing["difficulty"] = item["difficulty"]
+            pack_map[qid] = existing
+
+            # Sync lightweight flags on question metadata
+            q["has_human_solution"] = bool(human_sols)
+            q["has_ai_solution"] = bool(ai_sols)
+            q["has_solution"] = bool(human_sols or ai_sols)
+            q["verified"] = ds.entry_is_verified(existing)
+
+            touched_years.add(y)
             saved_ids.append(qid)
             print(f"  ✓ {qid} | 难度 {item['difficulty']} | 知识点：{[k['name'] for k in kps]}")
 
         if saved_ids:
-            # Checkpoint write immediately after each batch (including partial success)
-            QUESTIONS_PATH.write_text(
-                json.dumps(questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
-            KNOWLEDGE_PATH.write_text(
+            for y in touched_years:
+                ds.save_year_solutions(y, year_packs[y])
+                ds.save_year_questions(y, year_questions[y])
+            ds.KNOWLEDGE_PATH.write_text(
                 json.dumps(knowledge, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
+            ds.rebuild_manifest()
             total_saved += len(saved_ids)
 
         missing_ids = [qid for qid in batch_map if qid not in saved_ids]

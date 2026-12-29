@@ -1,12 +1,12 @@
-"""Build all derived VitePress pages from data/questions.json, data/knowledge.json, and papers/.
+"""Build all derived VitePress pages from ZiiMath v3 sharded data store.
 
 Generates / updates:
-1. topics/<分类>/<考点>.md + topics/README.md (skips empty 其他.md / 待分类.md)
-   - Syncs wiki links inside single-question <details> solution blocks when knowledge_points exist
-2. papers/<year>/README.md (reads real YAML frontmatter status & proofread_model)
+1. topics/<分类>/<考点>.md + topics/README.md (lightweight cards: NO duplicated long
+   solution bodies in SSR! Links directly to `/filter?id=<new_id>` for lazy solutions.)
+2. papers/<year>/README.md (real YAML frontmatter status + proofread_model + solution progress)
 3. wiki/<科目>/<知识点>.md + wiki/README.md
    - Preserves any manual/AI explanation above `<!-- AUTO-QUESTIONS-START -->`
-   - Auto-refreshes associated question table (year/school/qnum/brief/link) without copying full stems
+   - Auto-refreshes associated question table (year/school/qnum/brief/link)
 """
 
 from __future__ import annotations
@@ -14,14 +14,17 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent
-TAXONOMY_PATH = ROOT / "data" / "taxonomy.json"
-QUESTIONS_PATH = ROOT / "data" / "questions.json"
-KNOWLEDGE_PATH = ROOT / "data" / "knowledge.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store as ds  # noqa: E402
+
+ROOT = ds.ROOT
+TAXONOMY_PATH = ds.TAXONOMY_PATH
+KNOWLEDGE_PATH = ds.KNOWLEDGE_PATH
 PAPERS_ROOT = ROOT / "papers"
 TOPICS_DIR = ROOT / "topics"
 WIKI_DIR = ROOT / "wiki"
@@ -82,45 +85,34 @@ def ensure_display_math_blank_lines(md_text: str) -> str:
 
     for line in lines:
         stripped = line.strip()
-
         if stripped.startswith("```"):
             in_fence = not in_fence
             out.append(line)
             continue
-
         if in_fence:
             out.append(line)
             continue
-
         if stripped == "$$":
             if not in_display_math:
-                # Opening $$: ensure blank line before
                 if out and out[-1].strip() != "":
                     out.append("")
                 out.append(line)
                 in_display_math = True
             else:
-                # Closing $$: ensure blank line after (next non-blank line triggers or append now)
                 out.append(line)
                 out.append("")
                 in_display_math = False
             continue
-
-        # Single-line block math: $$...$$
         if not in_display_math and stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
             if out and out[-1].strip() != "":
                 out.append("")
             out.append(line)
             out.append("")
             continue
-
-        # Avoid duplicate blank lines right after a closing $$
         if stripped == "" and out and out[-1] == "":
             continue
-
         out.append(line)
 
-    # Trim trailing blank lines
     while out and out[-1] == "":
         out.pop()
     return "\n".join(out)
@@ -151,45 +143,35 @@ def read_frontmatter_fields(md_path: Path) -> dict[str, str]:
     return fields
 
 
-def format_solution_meta(q: dict) -> tuple[str, str]:
-    """Return (summary_label, callout_line) showing author and date only."""
-    author = str(q.get("solution_author") or "").strip()
-    date_str = str(q.get("solution_solved_at") or "").strip()[:10]
-    if q.get("verified"):
-        parts = ["已人工核验"]
-        if author:
-            parts.append(author)
-        if date_str:
-            parts.append(date_str)
-        label = " · ".join(parts)
-        return label, f"> ✅ **{label}**"
-    parts = ["AI 参考解答"]
-    if author:
-        parts.append(author)
-    if date_str:
-        parts.append(date_str)
-    parts.append("待人工核验")
-    label = " · ".join(parts)
-    return label, f"> ⚠️ **{label}**"
-
-
 def format_question_block(
     q: dict,
+    sol_entry: dict | None,
     alias_to_canon: dict[str, str],
     canon_to_subj: dict[str, str],
 ) -> str:
+    """Render a lightweight topic question entry (no duplicated full solution body in SSR)."""
     year = q["year"]
     school = q["school"]
     qnum = q["qnum"]
     score = q.get("score")
     score_str = f"（{score}分）" if score is not None else ""
-    incomplete_badge = " `回忆不全`" if q.get("incomplete") else ""
     tags_str = "、".join(q.get("topics", [])) or "待分类"
     link = paper_link(q)
 
+    badges: list[str] = []
+    if q.get("incomplete"):
+        badges.append("`回忆不全`")
+    if ds.entry_has_human(sol_entry):
+        badges.append("`人工已核验`")
+    elif ds.entry_is_verified(sol_entry):
+        badges.append("`人工已核验`")
+    elif ds.entry_has_any_solution(sol_entry):
+        badges.append("`已解答`")
+    badge_str = (" " + " ".join(badges)) if badges else ""
+
     # Build wiki links for knowledge points if present
     kp_links: list[str] = []
-    for kp in q.get("knowledge_points") or []:
+    for kp in (sol_entry or {}).get("knowledge_points") or []:
         raw_name = kp.get("name", "").strip() if isinstance(kp, dict) else str(kp).strip()
         if not raw_name:
             continue
@@ -201,48 +183,25 @@ def format_question_block(
         else:
             kp_links.append(canon)
 
+    stem_clean = ensure_display_math_blank_lines(str(q.get("stem", "")).strip())
+
     lines: list[str] = [
-        f"### [{year}] {school} · 第 {qnum} 题{score_str}{incomplete_badge}",
+        f"### [{year}] {school} · 第 {qnum} 题{score_str}{badge_str}",
         "",
-        f"> 来源：[原整卷（{year} {school} · {q['subject']}）]({link}) · 标签：{tags_str} · ID：`{q['id']}`",
+        f"> 来源：[原整卷（{year} {school} · {q['subject']}）]({link}) · 标签：{tags_str}",
         "",
-        q["stem"].strip(),
+        stem_clean,
         "",
     ]
 
-    ai_sol = q.get("ai_solution")
-    if ai_sol:
-        meta_label, callout_line = format_solution_meta(q)
-        lines.extend(
-            [
-                "<details>",
-                f"<summary>查看参考解答（{meta_label}）</summary>",
-                "",
-                callout_line,
-                "",
-            ]
-        )
-        if kp_links:
-            lines.append(f"**涉及知识点：** {' · '.join(kp_links)}")
-            lines.append("")
-        lines.extend(
-            [
-                ensure_display_math_blank_lines(str(ai_sol).strip()),
-                "",
-                "</details>",
-            ]
-        )
+    if kp_links:
+        lines.append(f"**涉及知识点：** {' · '.join(kp_links)}")
+        lines.append("")
+
+    if ds.entry_has_any_solution(sol_entry):
+        lines.append(f"[查看解答与拓展 →](/filter?id={q['id']})")
     else:
-        lines.extend(
-            [
-                "<details>",
-                "<summary>查看参考解答（待补充）</summary>",
-                "",
-                "暂无解答，欢迎在 GitHub 提交 PR 补充或勘误。",
-                "",
-                "</details>",
-            ]
-        )
+        lines.append(f"[查看单题详情 →](/filter?id={q['id']}) · _暂无解答，欢迎在 GitHub 提交 PR 补充_")
 
     lines.extend(["", "---", ""])
     return "\n".join(lines)
@@ -251,6 +210,7 @@ def format_question_block(
 def build_topics(
     taxonomy: dict[str, list[str]],
     questions: list[dict],
+    sol_map: dict[str, dict],
     alias_to_canon: dict[str, str],
     canon_to_subj: dict[str, str],
 ) -> int:
@@ -276,7 +236,6 @@ def build_topics(
     generated_pages = 0
     for cat in list(taxonomy.keys()):
         topics_order = [t for t in taxonomy.get(cat, []) if t != "其他"]
-        # Only include 其他 / 待分类 if they actually contain questions
         for extra in ("其他", "待分类"):
             if buckets.get(cat, {}).get(extra):
                 topics_order.append(extra)
@@ -287,9 +246,17 @@ def build_topics(
                 continue
             items_sorted = sorted(
                 items,
-                key=lambda x: (-int(x["year"]) if str(x["year"]).isdigit() else 0, x["school"], x["id"]),
+                key=lambda x: (
+                    -int(x["year"]) if str(x["year"]).isdigit() else 0,
+                    x["school"],
+                    x["id"],
+                ),
             )
             incomplete_cnt = sum(1 for x in items_sorted if x.get("incomplete"))
+            solved_cnt = sum(
+                1 for x in items_sorted if not x.get("incomplete") and ds.entry_has_any_solution(sol_map.get(x["id"]))
+            )
+            comp_cnt = len(items_sorted) - incomplete_cnt
             page_dir = TOPICS_DIR / cat
             page_dir.mkdir(parents=True, exist_ok=True)
             page_path = page_dir / f"{topic}.md"
@@ -298,14 +265,17 @@ def build_topics(
                 f"# {cat} · {topic}",
                 "",
                 f"共收录 **{len(items_sorted)}** 道题"
-                + (f"（其中回忆不全 **{incomplete_cnt}** 道）" if incomplete_cnt else "")
-                + "。",
+                f"（已解答 **{solved_cnt} / {comp_cnt}**"
+                + (f"，回忆不全 **{incomplete_cnt}** 道" if incomplete_cnt else "")
+                + "）。",
+                "",
+                "> 为保持极速浏览，本页仅展示题干、状态与知识点双链；点击任意题目「查看解答与拓展 →」即可懒加载完整多解法与拓展思考。",
                 "",
                 "[← 返回按考点刷题总览](/topics/)",
                 "",
             ]
             for q in items_sorted:
-                content.append(format_question_block(q, alias_to_canon, canon_to_subj))
+                content.append(format_question_block(q, sol_map.get(q["id"]), alias_to_canon, canon_to_subj))
 
             page_path.write_text("\n".join(content), encoding="utf-8")
             generated_pages += 1
@@ -315,14 +285,18 @@ def build_topics(
     unclassified_q = sum(1 for q in questions if not q.get("topics") or "待分类" in q.get("topics", []))
     classified_q = total_q - unclassified_q
     incomplete_q = sum(1 for q in questions if q.get("incomplete"))
+    solved_q = sum(
+        1 for q in questions if not q.get("incomplete") and ds.entry_has_any_solution(sol_map.get(q["id"]))
+    )
 
     readme: list[str] = [
         "# 按考点刷题总览",
         "",
-        "本页由 `scripts/build_pages.py` 根据 `data/questions.json` 自动生成，支持按科目与考点浏览单题（一题可属于多个考点）。",
+        "本页由 `scripts/build_pages.py` 根据 ZiiMath v3 分片题库自动生成，支持按科目与考点浏览单题（一题可属于多个考点）。",
         "",
         f"- 收录总题数：**{total_q}**",
         f"- 已标注考点：**{classified_q}**（{classified_q / total_q * 100:.1f}%）" if total_q else "- 已标注考点：**0**",
+        f"- 已解答进度：**{solved_q} / {total_q - incomplete_q}**",
         f"- 待分类：**{unclassified_q}**",
         f"- 回忆不全：**{incomplete_q}**",
         "",
@@ -347,7 +321,9 @@ def build_topics(
             cnt = len(items)
             inc = sum(1 for x in items if x.get("incomplete"))
             comp = cnt - inc
-            solved = sum(1 for x in items if not x.get("incomplete") and x.get("ai_solution"))
+            solved = sum(
+                1 for x in items if not x.get("incomplete") and ds.entry_has_any_solution(sol_map.get(x["id"]))
+            )
             progress = f"{solved} / {comp}" if comp > 0 else "—"
             if cnt > 0:
                 topic_url = encode_md_url(f"/topics/{cat}/{topic}")
@@ -360,7 +336,7 @@ def build_topics(
     return generated_pages
 
 
-def build_year_readmes(questions: list[dict]) -> int:
+def build_year_readmes(questions: list[dict], sol_map: dict[str, dict]) -> int:
     """Refresh papers/<year>/README.md from real YAML frontmatter and solution progress."""
     if not PAPERS_ROOT.exists():
         return 0
@@ -371,7 +347,7 @@ def build_year_readmes(questions: list[dict]) -> int:
         if not sp or q.get("incomplete"):
             continue
         paper_progress[sp][1] += 1
-        if q.get("ai_solution"):
+        if ds.entry_has_any_solution(sol_map.get(q["id"])):
             paper_progress[sp][0] += 1
 
     years_updated = 0
@@ -445,7 +421,7 @@ def _render_wiki_auto_block(q_rows: list[tuple[dict, str]]) -> str:
         [
             f"共关联 **{len(q_rows)}** 道已解答真题（按年份倒序）：",
             "",
-            "| 年份 | 学校 | 题号 | 一句话用法 | 原卷链接 |",
+            "| 年份 | 学校 | 题号 | 一句话用法 | 解析链接 |",
             "| :---: | :--- | :---: | :--- | :--- |",
         ]
     )
@@ -455,16 +431,14 @@ def _render_wiki_auto_block(q_rows: list[tuple[dict, str]]) -> str:
     )
     for q, brief in q_rows_sorted:
         brief_clean = (brief or "—").replace("|", "\\|").replace("\n", " ")
-        link = paper_link(q)
         lines.append(
-            f"| {q['year']} | {q['school']} | {q['qnum']} | {brief_clean} | [原整卷]({link}) |"
+            f"| {q['year']} | {q['school']} | {q['qnum']} | {brief_clean} | [查看解析](/filter?id={q['id']}) |"
         )
     lines.extend(["", AUTO_END])
     return "\n".join(lines)
 
 
 def _extract_wiki_status(text: str) -> str:
-    """Read status label from a wiki page header line, defaulting to '待撰写'."""
     match = re.search(r"状态：`([^`]+)`", text)
     if not match:
         return "待撰写"
@@ -493,15 +467,18 @@ def _default_wiki_skeleton(subj: str, name: str, aliases: list[str]) -> str:
 def build_wiki(
     knowledge: dict,
     questions: list[dict],
+    sol_map: dict[str, dict],
     alias_to_canon: dict[str, str],
-    canon_to_subj: dict[str, str],
 ) -> int:
     """Create/update wiki/<科目>/<知识点>.md while preserving manual content above AUTO_START."""
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
 
     kp_to_questions: dict[str, list[tuple[dict, str]]] = defaultdict(list)
     for q in questions:
-        for kp in q.get("knowledge_points") or []:
+        entry = sol_map.get(q["id"])
+        if not entry:
+            continue
+        for kp in entry.get("knowledge_points") or []:
             raw_name = kp.get("name", "").strip() if isinstance(kp, dict) else str(kp).strip()
             brief = kp.get("brief", "").strip() if isinstance(kp, dict) else ""
             if not raw_name:
@@ -596,14 +573,13 @@ def build_wiki(
     if other_count > 0:
         status_bullet += f" · 其他 **{other_count}** 个"
 
-    # Generate wiki/README.md dynamically from actual page statuses
     wiki_readme = [
         "# 知识点讲解 Wiki",
         "",
         f"> **当前状态：{status_summary}**",
         ">",
         "> 每个知识点页面分为两部分：上方为「核心定义与基本定理 / 高频题型与解题套路 / 易错点与经典反例」（人工或 AI 撰写，脚本重跑**不会覆盖**）；"
-        "下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 `data/questions.json` 汇总关联真题表（仅存年份/学校/题号/一句话用法/链接，节省站点构建内存）。",
+        "下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。",
         "",
         f"- 预置核心知识点：**{total_kps}** 个",
         status_bullet,
@@ -612,7 +588,7 @@ def build_wiki(
         "## 如何使用",
         "",
         "1. 运行 `scripts/solve_questions.py` 为单题生成 AI 参考解答与 `knowledge_points`；",
-        "2. 运行 `scripts/build_pages.py` 自动刷新本目录真题关联表及单题折叠块里的知识点双链；",
+        "2. 运行 `scripts/build_pages.py` 自动刷新本目录真题关联表及单题知识点双链；",
         "3. 欢迎提交 PR 完善任意知识点的定义、定理证明与常见反例。",
         "",
     ]
@@ -623,19 +599,20 @@ def build_wiki(
 
 def main() -> None:
     taxonomy: dict[str, list[str]] = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
-    questions: list[dict] = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
     knowledge: dict = (
         json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
         if KNOWLEDGE_PATH.exists()
         else {"pending_knowledge": []}
     )
+    ds.rebuild_manifest()
+    questions, sol_map = ds.load_all_questions_and_solutions()
     alias_to_canon, canon_to_subj = build_knowledge_index(knowledge)
 
-    topic_pages = build_topics(taxonomy, questions, alias_to_canon, canon_to_subj)
-    years_updated = build_year_readmes(questions)
-    wiki_pages = build_wiki(knowledge, questions, alias_to_canon, canon_to_subj)
+    topic_pages = build_topics(taxonomy, questions, sol_map, alias_to_canon, canon_to_subj)
+    years_updated = build_year_readmes(questions, sol_map)
+    wiki_pages = build_wiki(knowledge, questions, sol_map, alias_to_canon)
 
-    print(f"已生成 topics/ 考点页：{topic_pages} 页 + topics/README.md")
+    print(f"已生成 topics/ 考点页：{topic_pages} 页 + topics/README.md（轻量化卡片模式）")
     print(f"已同步 papers/<year>/README.md：{years_updated} 个年份目录")
     print(f"已生成/更新 wiki/ 知识点页：{wiki_pages} 页 + wiki/README.md")
 

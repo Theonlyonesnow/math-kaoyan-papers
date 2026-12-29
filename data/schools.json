@@ -1,0 +1,695 @@
+[
+  {
+    "code": "SJTU",
+    "name": "上海交通大学",
+    "aliases": [
+      "上海交大",
+      "上交",
+      "交大",
+      "SJTU",
+      "Shanghai Jiao Tong University"
+    ]
+  },
+  {
+    "code": "SHU",
+    "name": "上海大学",
+    "aliases": [
+      "上大",
+      "SHU",
+      "Shanghai University"
+    ]
+  },
+  {
+    "code": "SUFE",
+    "name": "上海财经大学",
+    "aliases": [
+      "上财",
+      "SUFE",
+      "Shanghai University of Finance and Economics"
+    ]
+  },
+  {
+    "code": "NEU",
+    "name": "东北大学",
+    "aliases": [
+      "东大",
+      "NEU",
+      "Northeastern University"
+    ]
+  },
+  {
+    "code": "NENU",
+    "name": "东北师范大学",
+    "aliases": [
+      "东北师大",
+      "NENU",
+      "Northeast Normal University"
+    ]
+  },
+  {
+    "code": "DHU",
+    "name": "东华大学",
+    "aliases": [
+      "东华",
+      "DHU",
+      "Donghua University"
+    ]
+  },
+  {
+    "code": "CSU",
+    "name": "中南大学",
+    "aliases": [
+      "中南",
+      "CSU",
+      "Central South University"
+    ]
+  },
+  {
+    "code": "RUC",
+    "name": "中国人民大学",
+    "aliases": [
+      "人大",
+      "RUC",
+      "Renmin University of China"
+    ]
+  },
+  {
+    "code": "CUG",
+    "name": "中国地质大学（武汉）",
+    "aliases": [
+      "地大",
+      "武汉地大",
+      "中国地质大学",
+      "CUG",
+      "China University of Geosciences"
+    ]
+  },
+  {
+    "code": "OUC",
+    "name": "中国海洋大学",
+    "aliases": [
+      "海大",
+      "中海大",
+      "OUC",
+      "Ocean University of China"
+    ]
+  },
+  {
+    "code": "CUMT",
+    "name": "中国矿业大学",
+    "aliases": [
+      "矿大",
+      "徐州矿大",
+      "CUMT",
+      "China University of Mining and Technology"
+    ]
+  },
+  {
+    "code": "CUMTB",
+    "name": "中国矿业大学（北京）",
+    "aliases": [
+      "矿大北京",
+      "中国矿大北京",
+      "CUMTB",
+      "China University of Mining and Technology Beijing"
+    ]
+  },
+  {
+    "code": "USTC",
+    "name": "中国科学技术大学",
+    "aliases": [
+      "中科大",
+      "科大",
+      "USTC",
+      "University of Science and Technology of China"
+    ]
+  },
+  {
+    "code": "UCAS",
+    "name": "中国科学院大学",
+    "aliases": [
+      "国科大",
+      "中科院",
+      "UCAS",
+      "University of Chinese Academy of Sciences"
+    ]
+  },
+  {
+    "code": "SYSU",
+    "name": "中山大学",
+    "aliases": [
+      "中大",
+      "SYSU",
+      "Sun Yat-sen University"
+    ]
+  },
+  {
+    "code": "YNU",
+    "name": "云南大学",
+    "aliases": [
+      "云大",
+      "YNU",
+      "Yunnan University"
+    ]
+  },
+  {
+    "code": "BJTU",
+    "name": "北京交通大学",
+    "aliases": [
+      "北交",
+      "北交大",
+      "BJTU",
+      "Beijing Jiaotong University"
+    ]
+  },
+  {
+    "code": "BJUT",
+    "name": "北京工业大学",
+    "aliases": [
+      "北工大",
+      "BJUT",
+      "Beijing University of Technology"
+    ]
+  },
+  {
+    "code": "BNU",
+    "name": "北京师范大学",
+    "aliases": [
+      "北师",
+      "北师大",
+      "北京师大",
+      "BNU",
+      "Beijing Normal University"
+    ]
+  },
+  {
+    "code": "BIT",
+    "name": "北京理工大学",
+    "aliases": [
+      "北理",
+      "北理工",
+      "BIT",
+      "Beijing Institute of Technology"
+    ]
+  },
+  {
+    "code": "USTB",
+    "name": "北京科技大学",
+    "aliases": [
+      "北科",
+      "北科大",
+      "USTB",
+      "University of Science and Technology Beijing"
+    ]
+  },
+  {
+    "code": "BUPT",
+    "name": "北京邮电大学",
+    "aliases": [
+      "北邮",
+      "BUPT",
+      "Beijing University of Posts and Telecommunications"
+    ]
+  },
+  {
+    "code": "ECNU",
+    "name": "华东师范大学",
+    "aliases": [
+      "华师",
+      "华师大",
+      "华东师大",
+      "ECNU",
+      "East China Normal University"
+    ]
+  },
+  {
+    "code": "ECUST",
+    "name": "华东理工大学",
+    "aliases": [
+      "华理",
+      "ECUST",
+      "East China University of Science and Technology"
+    ]
+  },
+  {
+    "code": "CCNU",
+    "name": "华中师范大学",
+    "aliases": [
+      "华师",
+      "华中师大",
+      "CCNU",
+      "Central China Normal University"
+    ]
+  },
+  {
+    "code": "HUST",
+    "name": "华中科技大学",
+    "aliases": [
+      "华科",
+      "华科大",
+      "HUST",
+      "Huazhong University of Science and Technology"
+    ]
+  },
+  {
+    "code": "SCUT",
+    "name": "华南理工大学",
+    "aliases": [
+      "华工",
+      "华南理工",
+      "SCUT",
+      "South China University of Technology"
+    ]
+  },
+  {
+    "code": "NNU",
+    "name": "南京师范大学",
+    "aliases": [
+      "南师",
+      "南师大",
+      "南京师大",
+      "NNU",
+      "Nanjing Normal University"
+    ]
+  },
+  {
+    "code": "NJUST",
+    "name": "南京理工大学",
+    "aliases": [
+      "南理",
+      "南理工",
+      "NJUST",
+      "Nanjing University of Science and Technology"
+    ]
+  },
+  {
+    "code": "NUAA",
+    "name": "南京航空航天大学",
+    "aliases": [
+      "南航",
+      "NUAA",
+      "Nanjing University of Aeronautics and Astronautics"
+    ]
+  },
+  {
+    "code": "NKU",
+    "name": "南开大学",
+    "aliases": [
+      "南开",
+      "NKU",
+      "Nankai University"
+    ]
+  },
+  {
+    "code": "SUSTECH",
+    "name": "南方科技大学",
+    "aliases": [
+      "南科",
+      "南科大",
+      "SUSTech",
+      "SUSTECH",
+      "Southern University of Science and Technology"
+    ]
+  },
+  {
+    "code": "XMU",
+    "name": "厦门大学",
+    "aliases": [
+      "厦大",
+      "XMU",
+      "Xiamen University"
+    ]
+  },
+  {
+    "code": "HFUT",
+    "name": "合肥工业大学",
+    "aliases": [
+      "合工大",
+      "HFUT",
+      "Hefei University of Technology"
+    ]
+  },
+  {
+    "code": "JLU",
+    "name": "吉林大学",
+    "aliases": [
+      "吉大",
+      "JLU",
+      "Jilin University"
+    ]
+  },
+  {
+    "code": "TJU",
+    "name": "同济大学",
+    "aliases": [
+      "同济",
+      "Tongji",
+      "Tongji University",
+      "TJU"
+    ]
+  },
+  {
+    "code": "HIT",
+    "name": "哈尔滨工业大学",
+    "aliases": [
+      "哈工大",
+      "HIT",
+      "Harbin Institute of Technology"
+    ]
+  },
+  {
+    "code": "SCU",
+    "name": "四川大学",
+    "aliases": [
+      "川大",
+      "SCU",
+      "Sichuan University"
+    ]
+  },
+  {
+    "code": "NUDT",
+    "name": "国防科技大学",
+    "aliases": [
+      "国防科大",
+      "NUDT",
+      "National University of Defense Technology"
+    ]
+  },
+  {
+    "code": "FDU",
+    "name": "复旦大学",
+    "aliases": [
+      "复旦",
+      "FDU",
+      "Fudan University"
+    ]
+  },
+  {
+    "code": "DLUT",
+    "name": "大连理工大学",
+    "aliases": [
+      "大工",
+      "大连理工",
+      "DLUT",
+      "Dalian University of Technology"
+    ]
+  },
+  {
+    "code": "TIJU",
+    "name": "天津大学",
+    "aliases": [
+      "天大",
+      "TJU",
+      "Tianjin University",
+      "TIJU"
+    ]
+  },
+  {
+    "code": "TYUT",
+    "name": "太原理工大学",
+    "aliases": [
+      "太理",
+      "太原理工",
+      "TYUT",
+      "Taiyuan University of Technology"
+    ]
+  },
+  {
+    "code": "AHU",
+    "name": "安徽大学",
+    "aliases": [
+      "安大",
+      "AHU",
+      "Anhui University"
+    ]
+  },
+  {
+    "code": "SDU",
+    "name": "山东大学",
+    "aliases": [
+      "山大",
+      "SDU",
+      "Shandong University"
+    ]
+  },
+  {
+    "code": "SXNU",
+    "name": "山西师范大学",
+    "aliases": [
+      "山西师大",
+      "SXNU",
+      "Shanxi Normal University"
+    ]
+  },
+  {
+    "code": "XJU",
+    "name": "新疆大学",
+    "aliases": [
+      "新大",
+      "XJU",
+      "Xinjiang University"
+    ]
+  },
+  {
+    "code": "QFNU",
+    "name": "曲阜师范大学",
+    "aliases": [
+      "曲师",
+      "曲师大",
+      "QFNU",
+      "Qufu Normal University"
+    ]
+  },
+  {
+    "code": "WHUT",
+    "name": "武汉理工大学",
+    "aliases": [
+      "武理",
+      "武理工",
+      "WHUT",
+      "Wuhan University of Technology"
+    ]
+  },
+  {
+    "code": "JNU",
+    "name": "江南大学",
+    "aliases": [
+      "江大",
+      "JNU",
+      "Jiangnan University"
+    ]
+  },
+  {
+    "code": "JSNU",
+    "name": "江苏师范大学",
+    "aliases": [
+      "江苏师大",
+      "JSNU",
+      "Jiangsu Normal University"
+    ]
+  },
+  {
+    "code": "JXNU",
+    "name": "江西师范大学",
+    "aliases": [
+      "江西师大",
+      "JXNU",
+      "Jiangxi Normal University"
+    ]
+  },
+  {
+    "code": "HHU",
+    "name": "河海大学",
+    "aliases": [
+      "河海",
+      "HHU",
+      "Hohai University"
+    ]
+  },
+  {
+    "code": "ZJU",
+    "name": "浙江大学",
+    "aliases": [
+      "浙大",
+      "ZJU",
+      "Zhejiang University"
+    ]
+  },
+  {
+    "code": "ZJUT",
+    "name": "浙江工业大学",
+    "aliases": [
+      "浙工大",
+      "ZJUT",
+      "Zhejiang University of Technology"
+    ]
+  },
+  {
+    "code": "HNU",
+    "name": "湖南大学",
+    "aliases": [
+      "湖大",
+      "HNU",
+      "Hunan University"
+    ]
+  },
+  {
+    "code": "HUNNU",
+    "name": "湖南师范大学",
+    "aliases": [
+      "湖南师大",
+      "HUNNU",
+      "Hunan Normal University"
+    ]
+  },
+  {
+    "code": "XTU",
+    "name": "湘潭大学",
+    "aliases": [
+      "湘大",
+      "XTU",
+      "Xiangtan University"
+    ]
+  },
+  {
+    "code": "UESTC",
+    "name": "电子科技大学",
+    "aliases": [
+      "成电",
+      "电子科大",
+      "UESTC",
+      "University of Electronic Science and Technology of China"
+    ]
+  },
+  {
+    "code": "FZU",
+    "name": "福州大学",
+    "aliases": [
+      "福大",
+      "FZU",
+      "Fuzhou University"
+    ]
+  },
+  {
+    "code": "FJNU",
+    "name": "福建师范大学",
+    "aliases": [
+      "福师",
+      "福师大",
+      "FJNU",
+      "Fujian Normal University"
+    ]
+  },
+  {
+    "code": "SUDA",
+    "name": "苏州大学",
+    "aliases": [
+      "苏大",
+      "SUDA",
+      "Soochow University"
+    ]
+  },
+  {
+    "code": "USTS",
+    "name": "苏州科技大学",
+    "aliases": [
+      "苏科",
+      "苏科大",
+      "USTS",
+      "Suzhou University of Science and Technology"
+    ]
+  },
+  {
+    "code": "NWU",
+    "name": "西北大学",
+    "aliases": [
+      "西大",
+      "NWU",
+      "Northwest University"
+    ]
+  },
+  {
+    "code": "NWPU",
+    "name": "西北工业大学",
+    "aliases": [
+      "西工大",
+      "NWPU",
+      "Northwestern Polytechnical University"
+    ]
+  },
+  {
+    "code": "SWJTU",
+    "name": "西南交通大学",
+    "aliases": [
+      "西南交大",
+      "SWJTU",
+      "Southwest Jiaotong University"
+    ]
+  },
+  {
+    "code": "SWUFE",
+    "name": "西南财经大学",
+    "aliases": [
+      "西财",
+      "西南财大",
+      "SWUFE",
+      "Southwestern University of Finance and Economics"
+    ]
+  },
+  {
+    "code": "XDU",
+    "name": "西安电子科技大学",
+    "aliases": [
+      "西电",
+      "XDU",
+      "Xidian University"
+    ]
+  },
+  {
+    "code": "ZZU",
+    "name": "郑州大学",
+    "aliases": [
+      "郑大",
+      "ZZU",
+      "Zhengzhou University"
+    ]
+  },
+  {
+    "code": "CQTK",
+    "name": "重庆统考",
+    "aliases": [
+      "重庆联考",
+      "CQTK",
+      "Chongqing Unified Exam"
+    ]
+  },
+  {
+    "code": "CHD",
+    "name": "长安大学",
+    "aliases": [
+      "长大",
+      "CHD",
+      "Chang'an University"
+    ]
+  },
+  {
+    "code": "SNNU",
+    "name": "陕西师范大学",
+    "aliases": [
+      "陕师",
+      "陕师大",
+      "SNNU",
+      "Shaanxi Normal University"
+    ]
+  },
+  {
+    "code": "CNU",
+    "name": "首都师范大学",
+    "aliases": [
+      "首师",
+      "首师大",
+      "CNU",
+      "Capital Normal University"
+    ]
+  }
+]

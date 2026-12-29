@@ -2,29 +2,40 @@
 import { ref, computed, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 
-interface QuestionBrief {
-  source_path?: string
-  incomplete?: boolean
-  ai_solution?: string | null
-  year?: number
-  school?: string
-  subject?: string
+interface ManifestPaper {
+  year: number
+  subject: string
+  subject_code: string
+  solution_pack: string
+  school: string
+  code: string
+  source_path: string
+  total: number
+  complete: number
+  incomplete: number
+  solved: number
+  human_solved: number
+  ai_solved: number
 }
 
-let cachedPromise: Promise<QuestionBrief[]> | null = null
+interface Manifest {
+  schema_version?: number
+  papers?: ManifestPaper[]
+}
 
-function fetchQuestionsOnce(): Promise<QuestionBrief[]> {
-  if (!cachedPromise) {
-    cachedPromise = fetch(withBase('/data/questions.json'))
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => (Array.isArray(data) ? data : []))
-      .catch(() => [])
+let cachedManifestPromise: Promise<Manifest | null> | null = null
+
+function fetchManifestOnce(): Promise<Manifest | null> {
+  if (!cachedManifestPromise) {
+    cachedManifestPromise = fetch(withBase('/data/manifest.json'))
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
   }
-  return cachedPromise
+  return cachedManifestPromise
 }
 
 const { page, frontmatter } = useData()
-const questions = ref<QuestionBrief[]>([])
+const manifest = ref<Manifest | null>(null)
 const loaded = ref(false)
 
 const isPaperPage = computed(() => {
@@ -39,31 +50,27 @@ watch(
   async (active) => {
     if (!active || loaded.value) return
     if (typeof window === 'undefined') return
-    questions.value = await fetchQuestionsOnce()
+    manifest.value = await fetchManifestOnce()
     loaded.value = true
   },
   { immediate: true }
 )
 
 const stats = computed(() => {
-  if (!isPaperPage.value || !loaded.value) return null
+  if (!isPaperPage.value || !loaded.value || !manifest.value?.papers) return null
   const rel = (page.value.relativePath || '').replace(/\\/g, '/')
-  const matched = questions.value.filter(
-    (q) => (q.source_path || '').replace(/\\/g, '/') === rel
+  const p = manifest.value.papers.find(
+    (item) => (item.source_path || '').replace(/\\/g, '/') === rel
   )
-  if (matched.length === 0) return null
-
-  const complete = matched.filter((q) => !q.incomplete)
-  const solved = complete.filter((q) => Boolean(q.ai_solution && String(q.ai_solution).trim()))
-  const incomplete = matched.length - complete.length
-  const sample = matched[0]
+  if (!p) return null
   return {
-    solved: solved.length,
-    complete: complete.length,
-    incomplete,
-    year: String(frontmatter.value.year ?? sample.year ?? ''),
-    school: String(frontmatter.value.school ?? sample.school ?? ''),
-    subject: String(frontmatter.value.subject ?? sample.subject ?? ''),
+    solved: p.solved,
+    complete: p.complete,
+    incomplete: p.incomplete,
+    humanSolved: p.human_solved,
+    year: String(frontmatter.value.year ?? p.year ?? ''),
+    school: String(frontmatter.value.school ?? p.school ?? ''),
+    subject: String(frontmatter.value.subject ?? p.subject ?? ''),
   }
 })
 
@@ -81,6 +88,9 @@ const filterHref = computed(() => {
   <div v-if="stats" class="zii-paper-bar">
     <span class="zii-paper-bar-text">
       本卷解答进度：<strong>已解答 {{ stats.solved }} / {{ stats.complete }} 题</strong>
+      <span v-if="stats.humanSolved > 0" class="zii-paper-bar-human">
+        （含 {{ stats.humanSolved }} 题人工解答）
+      </span>
       <span v-if="stats.incomplete > 0" class="zii-paper-bar-muted">
         （另 {{ stats.incomplete }} 题回忆不全）
       </span>
@@ -109,6 +119,16 @@ const filterHref = computed(() => {
 
 .zii-paper-bar-text strong {
   color: var(--vp-c-text-1);
+}
+
+.zii-paper-bar-human {
+  color: #15803d;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.dark .zii-paper-bar-human {
+  color: #4ade80;
 }
 
 .zii-paper-bar-muted {

@@ -5,12 +5,15 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store as ds  # noqa: E402
+
+ROOT = ds.ROOT
 PAPERS_DIR = ROOT / "papers"
-QUESTIONS_PATH = ROOT / "data" / "questions.json"
 REPORT_PATH = ROOT / "_parsed" / "lint_report.md"
 
 BAD_MACROS_RE = re.compile(
@@ -205,31 +208,66 @@ def scan_file(path: Path, add_issue) -> None:
 
 
 def scan_questions_json(add_issue) -> int:
-    if not QUESTIONS_PATH.exists():
-        add_issue("warn", "missing_questions_json", "data/questions.json", 0, "未找到 data/questions.json")
+    years = ds.list_data_years()
+    if not years:
+        add_issue("warn", "missing_questions_shards", "data/manifest.json", 0, "未找到 data/<year>/questions.json 分片")
         return 0
-    qs = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
-    for idx, q in enumerate(qs, 1):
-        qid = q.get("id", f"#{idx}")
-        stem = str(q.get("stem", "")).strip()
-        topics = q.get("topics") or []
 
-        if stem.startswith("> 注：") or re.search(r"(?m)^>\s*注[：:]", stem):
-            add_issue("error", "q_contains_note", "data/questions.json", idx, f"{qid} 混入 `> 注：` 行")
+    total = 0
+    seen_ids: set[str] = set()
+    for year in years:
+        rel = f"data/{year}/questions.json"
+        qs = ds.load_year_questions(year)
+        packs = ds.load_year_solutions(year)
+        sol_flat: dict[str, dict] = {}
+        for pm in packs.values():
+            sol_flat.update(pm)
 
-        if PURE_SECTION_HEADER_RE.match(stem):
-            add_issue("error", "q_pure_section_header", "data/questions.json", idx, f"{qid} 是纯章节标题: {snippet(stem)}")
+        for idx, q in enumerate(qs, 1):
+            total += 1
+            qid = q.get("id", f"#{idx}")
+            if qid in seen_ids:
+                add_issue("error", "q_duplicate_id", rel, idx, f"重复题目 ID: {qid}")
+            seen_ids.add(qid)
 
-        if STUB_MISSING_RE.match(stem):
-            add_issue("warn", "q_missing_stub", "data/questions.json", idx, f"{qid} 是纯 [题目缺失] 占坑题")
+            stem = str(q.get("stem", "")).strip()
+            topics = q.get("topics") or []
 
-        if "待分类" in topics:
-            add_issue("warn", "q_unclassified", "data/questions.json", idx, f"{qid} 残留 `待分类` 标签")
+            if stem.startswith("> 注：") or re.search(r"(?m)^>\s*注[：:]", stem):
+                add_issue("error", "q_contains_note", rel, idx, f"{qid} 混入 `> 注：` 行")
 
-        if "其他" in topics:
-            add_issue("warn", "q_other_topic", "data/questions.json", idx, f"{qid} 残留 `其他` 标签")
+            if PURE_SECTION_HEADER_RE.match(stem):
+                add_issue("error", "q_pure_section_header", rel, idx, f"{qid} 是纯章节标题: {snippet(stem)}")
 
-    return len(qs)
+            if STUB_MISSING_RE.match(stem):
+                add_issue("warn", "q_missing_stub", rel, idx, f"{qid} 是纯 [题目缺失] 占坑题")
+
+            if "待分类" in topics:
+                add_issue("warn", "q_unclassified", rel, idx, f"{qid} 残留 `待分类` 标签")
+
+            if "其他" in topics:
+                add_issue("warn", "q_other_topic", rel, idx, f"{qid} 残留 `其他` 标签")
+
+            # Ensure no long solution body leaked into questions.json shard
+            if "ai_solution" in q:
+                add_issue("error", "q_unsharded_solution", rel, idx, f"{qid} 残留未分片的 ai_solution 字段")
+
+        # Validate solution pack entries have required structure
+        for pack_name, pack_map in packs.items():
+            srel = f"data/{year}/solutions/{pack_name}.json"
+            for qid, entry in pack_map.items():
+                if qid not in seen_ids:
+                    add_issue("warn", "sol_orphan_id", srel, 0, f"解答条目 {qid} 未匹配到对应题目")
+                if not isinstance(entry, dict):
+                    add_issue("error", "sol_invalid_entry", srel, 0, f"{qid} 解答条目不是对象")
+                    continue
+                if "human_solutions" not in entry or "ai_solutions" not in entry:
+                    add_issue("warn", "sol_missing_lists", srel, 0, f"{qid} 缺少 human_solutions 或 ai_solutions 字段")
+
+    if not ds.MANIFEST_PATH.exists():
+        add_issue("warn", "missing_manifest", "data/manifest.json", 0, "缺少 data/manifest.json")
+
+    return total
 
 
 def main() -> None:

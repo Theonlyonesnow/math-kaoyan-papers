@@ -10,24 +10,46 @@ const WIKI_DIR = path.join(ROOT_DIR, 'wiki')
 const DATA_DIR = path.join(ROOT_DIR, 'data')
 const PUBLIC_DATA_DIR = path.join(ROOT_DIR, 'public', 'data')
 
+function copyIfChanged(src: string, dst: string): void {
+  if (!fs.existsSync(src)) return
+  fs.mkdirSync(path.dirname(dst), { recursive: true })
+  if (fs.existsSync(dst)) {
+    const s = fs.statSync(src)
+    const d = fs.statSync(dst)
+    if (s.size === d.size && s.mtimeMs <= d.mtimeMs) return
+  }
+  fs.copyFileSync(src, dst)
+}
+
 function syncPublicData(): void {
-  const files = ['questions.json', 'taxonomy.json']
   if (!fs.existsSync(DATA_DIR)) return
   fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true })
-  for (const name of files) {
-    const src = path.join(DATA_DIR, name)
-    const dst = path.join(PUBLIC_DATA_DIR, name)
-    if (!fs.existsSync(src)) continue
-    let needCopy = true
-    if (fs.existsSync(dst)) {
-      const srcStat = fs.statSync(src)
-      const dstStat = fs.statSync(dst)
-      if (srcStat.size === dstStat.size && srcStat.mtimeMs <= dstStat.mtimeMs) {
-        needCopy = false
+
+  // Remove stale v2 monolithic questions.json if present
+  const staleV2 = path.join(PUBLIC_DATA_DIR, 'questions.json')
+  if (fs.existsSync(staleV2)) {
+    fs.unlinkSync(staleV2)
+  }
+
+  // Top-level lightweight metadata files
+  for (const name of ['manifest.json', 'schools.json', 'taxonomy.json', 'knowledge.json']) {
+    copyIfChanged(path.join(DATA_DIR, name), path.join(PUBLIC_DATA_DIR, name))
+  }
+
+  // Per-year sharded questions + solution packs
+  for (const entry of fs.readdirSync(DATA_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory() || !/^\d{4}$/.test(entry.name)) continue
+    const yearDir = path.join(DATA_DIR, entry.name)
+    const dstYearDir = path.join(PUBLIC_DATA_DIR, entry.name)
+    copyIfChanged(path.join(yearDir, 'questions.json'), path.join(dstYearDir, 'questions.json'))
+
+    const solDir = path.join(yearDir, 'solutions')
+    if (fs.existsSync(solDir)) {
+      for (const f of fs.readdirSync(solDir, { withFileTypes: true })) {
+        if (f.isFile() && f.name.endsWith('.json')) {
+          copyIfChanged(path.join(solDir, f.name), path.join(dstYearDir, 'solutions', f.name))
+        }
       }
-    }
-    if (needCopy) {
-      fs.copyFileSync(src, dst)
     }
   }
 }

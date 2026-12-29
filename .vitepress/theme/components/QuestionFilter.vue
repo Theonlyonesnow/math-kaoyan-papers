@@ -2,11 +2,45 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { withBase } from 'vitepress'
 
+interface ManifestYear {
+  year: number
+  total: number
+  complete: number
+  incomplete: number
+  solved: number
+  human_solved: number
+  ai_solved: number
+  packs: string[]
+}
+
+interface Manifest {
+  schema_version?: number
+  years?: ManifestYear[]
+  totals?: {
+    total: number
+    complete: number
+    incomplete: number
+    solved: number
+    human_solved: number
+    ai_solved: number
+  }
+}
+
+interface SchoolEntry {
+  code: string
+  name: string
+  aliases?: string[]
+}
+
 interface Question {
   id: string
+  legacy_id?: string
   year: number
   subject: string
+  subject_code?: string
+  solution_pack?: string
   school: string
+  school_code?: string
   source_type?: string
   source_path?: string
   qnum?: string | number
@@ -14,16 +48,46 @@ interface Question {
   topics?: string[]
   stem?: string
   incomplete?: boolean
-  ai_solution?: string | null
-  solution_model?: string
-  solution_author?: string
-  solution_source?: string
-  solution_solved_at?: string
-  difficulty?: number | null
+  has_solution?: boolean
+  has_human_solution?: boolean
+  has_ai_solution?: boolean
   verified?: boolean
 }
 
+interface HumanSolution {
+  author?: string
+  solved_at?: string
+  verified?: boolean
+  content: string
+}
+
+interface AiSolution {
+  model?: string
+  author?: string
+  solved_at?: string
+  verified?: boolean
+  content: string
+}
+
+interface KnowledgePointRef {
+  name: string
+  brief?: string
+}
+
+interface SolutionEntry {
+  human_solutions?: HumanSolution[]
+  ai_solutions?: AiSolution[]
+  knowledge_points?: KnowledgePointRef[]
+  difficulty?: number | null
+}
+
+interface KnowledgeEntry {
+  name: string
+  aliases?: string[]
+}
+
 type Taxonomy = Record<string, string[]>
+type KnowledgeJson = Record<string, KnowledgeEntry[] | unknown>
 
 interface KatexLike {
   renderToString: (
@@ -33,12 +97,26 @@ interface KatexLike {
 }
 
 const loading = ref(true)
+const loadingExtraYears = ref(false)
 const error = ref('')
 const katexReady = ref(false)
 let katexLib: KatexLike | null = null
 
-const questions = ref<Question[]>([])
+const manifest = ref<Manifest | null>(null)
+const schoolsList = ref<SchoolEntry[]>([])
 const taxonomy = ref<Taxonomy>({})
+const wikiMap = ref<Record<string, string>>({}) // canonical/alias lower -> '/wiki/<subj>/<name>'
+
+// Sharded caches (in-memory per browser session)
+const yearQuestionsCache = new Map<number, Question[]>()
+const loadedYears = ref<number[]>([])
+const solutionPackCache = new Map<string, Record<string, SolutionEntry>>()
+const solutionPackVersion = ref(0) // bump to trigger reactivity when a pack finishes loading
+const loadingSolutionFor = ref<Record<string, boolean>>({})
+const solutionLoadError = ref<Record<string, string>>({})
+
+// Flattened questions from all currently loaded years
+const questions = ref<Question[]>([])
 
 // Filter states
 const selectedYear = ref<string>('all')
@@ -60,7 +138,7 @@ const currentPage = ref(1)
 const randomQuestion = ref<Question | null>(null)
 const randomEmptyMsg = ref('')
 
-// Expanded AI solutions set (by question id)
+// Expanded solutions set (by canonical question id)
 const openSolutions = ref<Record<string, boolean>>({})
 
 const schoolBoxRef = ref<HTMLElement | null>(null)
@@ -85,23 +163,170 @@ async function loadKatex() {
   }
 }
 
-async function loadData() {
+function getPackName(q: Question): string {
+  if (q.solution_pack) return q.solution_pack
+  const code = q.subject_code || ''
+  if (code === 'MA' || q.subject === '数学分析') return 'MA'
+  if (code === 'HA' || q.subject === '高等代数') return 'HA'
+  return 'MIX'
+}
+
+function getCachedSolution(q: Question): SolutionEntry | null {
+  // Read reactive counter so Vue updates when a lazy pack resolves
+  void solutionPackVersion.value
+  const key = `${q.year}/${getPackName(q)}`
+  const pack = solutionPackCache.get(key)
+  if (!pack) return null
+  return pack[q.id] || null
+}
+
+async function ensureSolutionPack(year: number, packName: string): Promise<Record<string, SolutionEntry>> {
+  const key = `${year}/${packName}`
+  const existing = solutionPackCache.get(key)
+  if (existing) return existing
+  const res = await fetch(withBase(`/data/${year}/solutions/${packName}.json`))
+  if (!res.ok) {
+    throw new Error(`加载解答分包失败（${year}/${packName}.json，HTTP ${res.status}）`)
+  }
+  const data = (await res.json()) as Record<string, SolutionEntry>
+  solutionPackCache.set(key, data && typeof data === 'object' ? data : {})
+  solutionPackVersion.value += 1
+  return solutionPackCache.get(key)!
+}
+
+function rebuildQuestionsList() {
+  const sortedYears = [...loadedYears.value].sort((a, b) => b - a)
+  const merged: Question[] = []
+  for (const y of sortedYears) {
+    const list = yearQuestionsCache.get(y)
+    if (list) merged.push(...list)
+  }
+  questions.value = merged
+}
+
+async function ensureYearLoaded(year: number): Promise<void> {
+  if (yearQuestionsCache.has(year)) return
+  const res = await fetch(withBase(`/data/${year}/questions.json`))
+  if (!res.ok) {
+    throw new Error(`加载 ${year} 年题干数据失败（HTTP ${res.status}）`)
+  }
+  const data = (await res.json()) as Question[]
+  yearQuestionsCache.set(year, Array.isArray(data) ? data : [])
+  if (!loadedYears.value.includes(year)) {
+    loadedYears.value = [...loadedYears.value, year].sort((a, b) => b - a)
+  }
+  rebuildQuestionsList()
+}
+
+async function ensureAllYearsLoaded(): Promise<void> {
+  const allYears = availableYears.value
+  const missing = allYears.filter((y) => !yearQuestionsCache.has(y))
+  if (missing.length === 0) return
+  loadingExtraYears.value = true
+  try {
+    await Promise.all(missing.map((y) => ensureYearLoaded(y)))
+  } finally {
+    loadingExtraYears.value = false
+  }
+}
+
+function buildWikiLookup(raw: KnowledgeJson) {
+  const map: Record<string, string> = {}
+  for (const [subj, entries] of Object.entries(raw)) {
+    if (subj === 'pending_knowledge' || !Array.isArray(entries)) continue
+    for (const entry of entries as KnowledgeEntry[]) {
+      if (!entry?.name) continue
+      const canon = entry.name.trim()
+      const href = withBase(
+        `/wiki/${encodeURIComponent(subj)}/${encodeURIComponent(canon)}`
+      )
+      map[canon.toLowerCase()] = href
+      for (const al of entry.aliases || []) {
+        if (al) map[al.trim().toLowerCase()] = href
+      }
+    }
+  }
+  wikiMap.value = map
+}
+
+function parseYearFromId(qid: string): number | null {
+  const m = qid.match(/^(\d{4})-/)
+  return m ? Number(m[1]) : null
+}
+
+function findQuestionByIdOrLegacy(qid: string): Question | undefined {
+  if (!qid) return undefined
+  return questions.value.find((q) => q.id === qid || q.legacy_id === qid)
+}
+
+async function loadInitialData() {
   loading.value = true
   error.value = ''
   try {
-    const [qRes, tRes] = await Promise.all([
-      fetch(withBase('/data/questions.json')),
+    const [mRes, sRes, tRes, kRes] = await Promise.all([
+      fetch(withBase('/data/manifest.json')),
+      fetch(withBase('/data/schools.json')),
       fetch(withBase('/data/taxonomy.json')),
+      fetch(withBase('/data/knowledge.json')).catch(() => null),
     ])
-    if (!qRes.ok) {
-      throw new Error(`加载 questions.json 失败（HTTP ${qRes.status}）`)
+    if (!mRes.ok) {
+      throw new Error(`加载 manifest.json 失败（HTTP ${mRes.status}）`)
     }
-    const qData = await qRes.json()
-    questions.value = Array.isArray(qData) ? qData : []
+    manifest.value = (await mRes.json()) as Manifest
 
+    if (sRes.ok) {
+      const sData = await sRes.json()
+      schoolsList.value = Array.isArray(sData) ? sData : []
+    }
     if (tRes.ok) {
       const tData = await tRes.json()
       taxonomy.value = tData && typeof tData === 'object' ? tData : {}
+    }
+    if (kRes && kRes.ok) {
+      const kData = (await kRes.json()) as KnowledgeJson
+      if (kData && typeof kData === 'object') buildWikiLookup(kData)
+    }
+
+    const years = (manifest.value?.years || [])
+      .map((y) => y.year)
+      .sort((a, b) => b - a)
+
+    // Load only the target year on first paint (lazy-load others on demand)
+    let initialYears: number[] = []
+    if (targetQuestionId.value) {
+      const idYear = parseYearFromId(targetQuestionId.value)
+      if (idYear && years.includes(idYear)) {
+        initialYears = [idYear]
+      } else {
+        initialYears = years
+      }
+    } else if (selectedYear.value !== 'all' && years.includes(Number(selectedYear.value))) {
+      initialYears = [Number(selectedYear.value)]
+    } else if (years.length > 0) {
+      initialYears = [years[0]]
+    }
+
+    await Promise.all(initialYears.map((y) => ensureYearLoaded(y)))
+
+    // If ?school= came in as an alias or code (e.g. ?school=BNU), normalize to canonical name
+    if (selectedSchool.value) {
+      const matched = resolveSchoolByAliasOrCode(selectedSchool.value)
+      if (matched) {
+        selectedSchool.value = matched.name
+        schoolQuery.value = matched.name
+      }
+    }
+
+    // If ?id= is set, resolve legacy_id -> canonical id and lazy-load its solution pack
+    if (targetQuestionId.value) {
+      const found = findQuestionByIdOrLegacy(targetQuestionId.value)
+      if (found) {
+        targetQuestionId.value = found.id
+        if (hasSolution(found)) {
+          openSolutions.value[found.id] = true
+          await loadSolutionForQuestion(found)
+        }
+      }
     }
   } catch (err) {
     error.value = err instanceof Error ? err.message : '数据加载失败，请稍后重试。'
@@ -133,7 +358,6 @@ function applyUrlQuery() {
   if (qid) {
     targetQuestionId.value = qid
     hideIncomplete.value = false
-    openSolutions.value[qid] = true
   }
 }
 
@@ -141,10 +365,10 @@ onMounted(() => {
   document.addEventListener('click', handleClickOutside)
   applyUrlQuery()
   loadKatex()
-  loadData().then(() => {
+  loadInitialData().then(() => {
     if (targetQuestionId.value && typeof window !== 'undefined') {
       requestAnimationFrame(() => {
-        const el = document.getElementById(`q-${targetQuestionId.value}`)
+        const el = document.querySelector(`[data-qid="${CSS.escape(targetQuestionId.value)}"]`)
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       })
     }
@@ -155,14 +379,38 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
 })
 
-// Filter option lists
-const years = computed(() => {
-  const set = new Set<number>()
-  for (const q of questions.value) {
-    if (typeof q.year === 'number') set.add(q.year)
-  }
-  return Array.from(set).sort((a, b) => b - a)
+const availableYears = computed(() => {
+  const fromManifest = (manifest.value?.years || []).map((y) => y.year)
+  return Array.from(new Set(fromManifest)).sort((a, b) => b - a)
 })
+
+const schoolByName = computed(() => {
+  const map = new Map<string, SchoolEntry>()
+  for (const s of schoolsList.value) {
+    if (s?.name) map.set(s.name, s)
+  }
+  return map
+})
+
+function resolveSchoolByAliasOrCode(raw: string): SchoolEntry | undefined {
+  const q = raw.trim().toLowerCase()
+  if (!q) return undefined
+  return schoolsList.value.find((s) => {
+    if (s.name.toLowerCase() === q) return true
+    if ((s.code || '').toLowerCase() === q) return true
+    return (s.aliases || []).some((a) => a.toLowerCase() === q)
+  })
+}
+
+function schoolMatchesQuery(schoolName: string, rawQuery: string): boolean {
+  const kw = rawQuery.trim().toLowerCase()
+  if (!kw) return true
+  if (schoolName.toLowerCase().includes(kw)) return true
+  const entry = schoolByName.value.get(schoolName)
+  if (!entry) return false
+  if ((entry.code || '').toLowerCase().includes(kw)) return true
+  return (entry.aliases || []).some((a) => a.toLowerCase().includes(kw))
+}
 
 const subjects = computed(() => {
   const counts = new Map<string, number>()
@@ -184,9 +432,9 @@ const schools = computed(() => {
 })
 
 const matchedSchools = computed(() => {
-  const kw = schoolQuery.value.trim().toLowerCase()
+  const kw = schoolQuery.value.trim()
   if (!kw) return schools.value
-  return schools.value.filter((s) => s.toLowerCase().includes(kw))
+  return schools.value.filter((s) => schoolMatchesQuery(s, kw))
 })
 
 const groupedTopics = computed(() => {
@@ -198,7 +446,6 @@ const groupedTopics = computed(() => {
       for (const t of list) used.add(t)
     }
   }
-  // Any topic present in questions.json but missing in taxonomy.json
   const extra = new Set<string>()
   for (const q of questions.value) {
     for (const t of q.topics || []) {
@@ -218,16 +465,22 @@ const totalIncompleteCount = computed(
   () => questions.value.filter((q) => q.incomplete).length
 )
 
+function hasSolution(q: Question): boolean {
+  return Boolean(q.has_solution || q.has_human_solution || q.has_ai_solution)
+}
+
 const filteredQuestions = computed(() => {
   const targetId = targetQuestionId.value
   if (targetId) {
-    return questions.value.filter((q) => q.id === targetId)
+    return questions.value.filter(
+      (q) => q.id === targetId || q.legacy_id === targetId
+    )
   }
 
   const yr = selectedYear.value
   const subj = selectedSubject.value
   const schoolExact = selectedSchool.value
-  const schoolFuzzy = schoolQuery.value.trim().toLowerCase()
+  const schoolFuzzy = schoolQuery.value.trim()
   const topic = selectedTopic.value
   const solFilter = solutionFilter.value
   const hideInc = hideIncomplete.value
@@ -239,7 +492,7 @@ const filteredQuestions = computed(() => {
     if (schoolExact) {
       if (q.school !== schoolExact) return false
     } else if (schoolFuzzy) {
-      if (!q.school || !q.school.toLowerCase().includes(schoolFuzzy)) return false
+      if (!q.school || !schoolMatchesQuery(q.school, schoolFuzzy)) return false
     }
     if (topic !== 'all') {
       if (!q.topics || !q.topics.includes(topic)) return false
@@ -248,11 +501,13 @@ const filteredQuestions = computed(() => {
     if (solFilter === 'unsolved' && hasSolution(q)) return false
     if (hideInc && q.incomplete) return false
     if (kw) {
+      const schEntry = q.school ? schoolByName.value.get(q.school) : undefined
       const hay = [
         q.stem || '',
         q.school || '',
+        schEntry?.code || '',
+        ...(schEntry?.aliases || []),
         q.subject || '',
-        q.id || '',
         (q.topics || []).join(' '),
       ]
         .join(' ')
@@ -274,6 +529,35 @@ const totalPages = computed(() =>
 const paginatedQuestions = computed(() => {
   const start = (currentPage.value - 1) * pageSize
   return filteredQuestions.value.slice(start, start + pageSize)
+})
+
+const targetQuestionLabel = computed(() => {
+  if (!targetQuestionId.value) return ''
+  const q = findQuestionByIdOrLegacy(targetQuestionId.value)
+  if (!q) return ''
+  const parts = [`${q.year} 年`, q.school, q.subject]
+  if (q.qnum) parts.push(`第 ${q.qnum} 题`)
+  return parts.filter(Boolean).join(' · ')
+})
+
+// Lazy-load year shard when user switches selectedYear
+watch(selectedYear, async (yr) => {
+  if (loading.value) return
+  if (yr === 'all') {
+    await ensureAllYearsLoaded()
+  } else {
+    const num = Number(yr)
+    if (!Number.isNaN(num)) {
+      loadingExtraYears.value = true
+      try {
+        await ensureYearLoaded(num)
+      } catch (err) {
+        error.value = err instanceof Error ? err.message : '加载年份数据失败'
+      } finally {
+        loadingExtraYears.value = false
+      }
+    }
+  }
 })
 
 watch(
@@ -361,8 +645,28 @@ function drawRandomQuestion() {
   openSolutions.value[picked.id] = false
 }
 
-function toggleSolution(id: string) {
-  openSolutions.value[id] = !openSolutions.value[id]
+async function loadSolutionForQuestion(q: Question) {
+  const packName = getPackName(q)
+  const key = `${q.year}/${packName}`
+  if (solutionPackCache.has(key)) return
+  loadingSolutionFor.value[q.id] = true
+  solutionLoadError.value[q.id] = ''
+  try {
+    await ensureSolutionPack(q.year, packName)
+  } catch (err) {
+    solutionLoadError.value[q.id] =
+      err instanceof Error ? err.message : '加载解答失败，请稍后重试。'
+  } finally {
+    loadingSolutionFor.value[q.id] = false
+  }
+}
+
+async function toggleSolution(q: Question) {
+  const next = !openSolutions.value[q.id]
+  openSolutions.value[q.id] = next
+  if (next) {
+    await loadSolutionForQuestion(q)
+  }
 }
 
 function getPaperUrl(q: Question): string | null {
@@ -382,6 +686,11 @@ function goToPage(page: number) {
   }
 }
 
+function getWikiLink(name: string): string | null {
+  if (!name) return null
+  return wikiMap.value[name.trim().toLowerCase()] || null
+}
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, '&amp;')
@@ -393,10 +702,17 @@ function escapeHtml(raw: string): string {
 
 function formatPlainText(raw: string): string {
   let out = escapeHtml(raw)
+  // Markdown headings (### / ####) inside solutions
+  out = out.replace(
+    /^(?:####|###)\s+(.+)$/gm,
+    '<h4 class="zii-sol-heading">$1</h4>'
+  )
   // Inline code
   out = out.replace(/`([^`\n]+)`/g, '<code class="zii-inline-code">$1</code>')
   // Bold
   out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+  // Remove redundant blank lines right around rendered headings
+  out = out.replace(/(<\/h4>)\s*\r?\n+/g, '$1')
   // Line breaks
   out = out.replace(/\r?\n{2,}/g, '<br><br>').replace(/\r?\n/g, '<br>')
   return out
@@ -407,7 +723,6 @@ const MATH_TOKEN_RE =
 
 function renderRichMath(raw?: string | null): string {
   if (!raw) return ''
-  // Touch reactive flag so Vue re-renders once KaTeX finishes loading
   const ready = katexReady.value
   const katex = ready ? katexLib : null
 
@@ -477,17 +792,19 @@ function renderRichMath(raw?: string | null): string {
   return parts.join('')
 }
 
-function hasSolution(q: Question): boolean {
-  return Boolean(q.ai_solution && String(q.ai_solution).trim().length > 0)
+function formatHumanTitle(sol: HumanSolution): string {
+  const author = (sol.author || '').trim()
+  const dateStr = (sol.solved_at || '').trim().slice(0, 10)
+  return ['✅ 人工解答', author, dateStr].filter(Boolean).join(' · ')
 }
 
-function formatSolutionTitle(q: Question): string {
-  const author = (q.solution_author || '').trim()
-  const dateStr = (q.solution_solved_at || '').trim().slice(0, 10)
-  if (q.verified) {
-    return ['已人工核验', author, dateStr].filter(Boolean).join(' · ')
+function formatAiTitle(sol: AiSolution): string {
+  const author = (sol.author || sol.model || '').trim()
+  const dateStr = (sol.solved_at || '').trim().slice(0, 10)
+  if (sol.verified) {
+    return ['✅ AI 解答（已人工核验）', author, dateStr].filter(Boolean).join(' · ')
   }
-  return ['AI 参考解答', author, dateStr, '待人工核验'].filter(Boolean).join(' · ')
+  return ['⚠️ AI 参考解答', author, dateStr, '待人工核验'].filter(Boolean).join(' · ')
 }
 </script>
 
@@ -497,7 +814,7 @@ function formatSolutionTitle(q: Question): string {
       <div class="zii-hero-main">
         <h1>交互式筛题与随机抽题</h1>
         <p class="zii-hero-desc">
-          按年份、科目、高校与考点精准筛选真题，支持题干关键词检索与「今日一练」随机抽题。数据在浏览器端按需加载，阅读体验清爽流畅。
+          按年份、科目、高校（支持简称与英文缩写如 <code>BNU</code> / <code>FDU</code> / <code>北师</code>）与考点精准筛选真题。题干与长解答分片存储，展开解答时按需加载。
         </p>
       </div>
       <div class="zii-hero-actions">
@@ -516,12 +833,12 @@ function formatSolutionTitle(q: Question): string {
     <!-- Loading / Error -->
     <div v-if="loading" class="zii-state-card">
       <div class="zii-spinner" aria-hidden="true"></div>
-      <p>正在加载题库索引与考点分类...</p>
+      <p>正在加载轻量化题库索引...</p>
     </div>
 
     <div v-else-if="error" class="zii-state-card zii-state-error">
       <p>{{ error }}</p>
-      <button type="button" class="zii-btn zii-btn-secondary" @click="loadData">
+      <button type="button" class="zii-btn zii-btn-secondary" @click="loadInitialData">
         重新加载
       </button>
     </div>
@@ -532,7 +849,12 @@ function formatSolutionTitle(q: Question): string {
         <p>{{ randomEmptyMsg }}</p>
       </section>
 
-      <section v-if="randomQuestion" class="zii-daily-card" aria-label="今日一练">
+      <section
+        v-if="randomQuestion"
+        class="zii-daily-card"
+        :data-qid="randomQuestion.id"
+        aria-label="今日一练"
+      >
         <div class="zii-daily-header">
           <div class="zii-daily-badge">今日一练 · 随机抽题</div>
           <div class="zii-daily-btns">
@@ -565,7 +887,13 @@ function formatSolutionTitle(q: Question): string {
             {{ randomQuestion.score }} 分
           </span>
           <span
-            v-if="hasSolution(randomQuestion)"
+            v-if="randomQuestion.has_human_solution"
+            class="zii-meta-pill zii-meta-human"
+          >
+            人工解答
+          </span>
+          <span
+            v-else-if="hasSolution(randomQuestion)"
             class="zii-meta-pill zii-meta-solved"
           >
             {{ randomQuestion.verified ? '已核验' : '已解答' }}
@@ -596,21 +924,75 @@ function formatSolutionTitle(q: Question): string {
             v-if="hasSolution(randomQuestion)"
             type="button"
             class="zii-btn zii-btn-sm zii-btn-secondary"
-            @click="toggleSolution(randomQuestion.id)"
+            @click="toggleSolution(randomQuestion)"
           >
-            {{ openSolutions[randomQuestion.id] ? '收起 AI 解答' : '查看 AI 解答' }}
+            {{ openSolutions[randomQuestion.id] ? '收起解答' : '查看解答' }}
           </button>
         </div>
 
         <div
           v-if="hasSolution(randomQuestion) && openSolutions[randomQuestion.id]"
-          class="zii-solution-box"
+          class="zii-solution-wrap"
         >
-          <div class="zii-solution-title">{{ formatSolutionTitle(randomQuestion) }}</div>
-          <div
-            class="zii-solution-body"
-            v-html="renderRichMath(randomQuestion.ai_solution)"
-          ></div>
+          <div v-if="loadingSolutionFor[randomQuestion.id]" class="zii-sol-loading">
+            正在按需加载解答分包...
+          </div>
+          <div v-else-if="solutionLoadError[randomQuestion.id]" class="zii-sol-error">
+            {{ solutionLoadError[randomQuestion.id] }}
+          </div>
+          <template v-else-if="getCachedSolution(randomQuestion)">
+            <!-- Human solutions FIRST -->
+            <div
+              v-for="(hSol, idx) in getCachedSolution(randomQuestion)?.human_solutions || []"
+              :key="`rh-${idx}`"
+              class="zii-solution-box zii-solution-human"
+            >
+              <div class="zii-solution-title zii-title-human">
+                {{ formatHumanTitle(hSol) }}
+              </div>
+              <div class="zii-solution-body" v-html="renderRichMath(hSol.content)"></div>
+            </div>
+
+            <!-- AI solutions AFTER -->
+            <div
+              v-for="(aSol, idx) in getCachedSolution(randomQuestion)?.ai_solutions || []"
+              :key="`ra-${idx}`"
+              class="zii-solution-box"
+            >
+              <div class="zii-solution-title">
+                {{ formatAiTitle(aSol) }}
+              </div>
+              <div class="zii-solution-body" v-html="renderRichMath(aSol.content)"></div>
+            </div>
+
+            <!-- Related knowledge points -->
+            <div
+              v-if="getCachedSolution(randomQuestion)?.knowledge_points?.length"
+              class="zii-kp-bar"
+            >
+              <span class="zii-kp-label">涉及知识点：</span>
+              <template
+                v-for="(kp, kIdx) in getCachedSolution(randomQuestion)?.knowledge_points || []"
+                :key="`rkp-${kIdx}`"
+              >
+                <a
+                  v-if="getWikiLink(kp.name)"
+                  :href="getWikiLink(kp.name)!"
+                  class="zii-kp-link"
+                  :title="kp.brief || kp.name"
+                >
+                  {{ kp.name }}
+                </a>
+                <span
+                  v-else
+                  class="zii-kp-plain"
+                  :title="kp.brief || '待补充 Wiki 词条'"
+                >
+                  {{ kp.name }}
+                </span>
+              </template>
+            </div>
+          </template>
         </div>
       </section>
 
@@ -633,7 +1015,7 @@ function formatSolutionTitle(q: Question): string {
             <label for="zii-year">年份</label>
             <select id="zii-year" v-model="selectedYear">
               <option value="all">全部年份</option>
-              <option v-for="y in years" :key="y" :value="String(y)">
+              <option v-for="y in availableYears" :key="y" :value="String(y)">
                 {{ y }} 年
               </option>
             </select>
@@ -650,16 +1032,16 @@ function formatSolutionTitle(q: Question): string {
             </select>
           </div>
 
-          <!-- School with fuzzy search -->
+          <!-- School with fuzzy alias/code search -->
           <div ref="schoolBoxRef" class="zii-field zii-school-field">
-            <label for="zii-school">学校（支持模糊搜索）</label>
+            <label for="zii-school">学校（支持简称 / 英文缩写）</label>
             <div class="zii-school-input-wrap">
               <input
                 id="zii-school"
                 v-model="schoolQuery"
                 type="text"
                 autocomplete="off"
-                placeholder="输入高校名称筛选..."
+                placeholder="如 北师 / BNU / FDU / ZZU"
                 @focus="schoolDropdownOpen = true"
                 @input="onSchoolInput"
               />
@@ -692,7 +1074,10 @@ function formatSolutionTitle(q: Question): string {
                 :class="{ active: selectedSchool === sch }"
                 @mousedown.prevent="selectSchool(sch)"
               >
-                {{ sch }}
+                <span>{{ sch }}</span>
+                <span v-if="schoolByName.get(sch)?.code" class="zii-school-code">
+                  {{ schoolByName.get(sch)?.code }}
+                </span>
               </li>
             </ul>
           </div>
@@ -726,7 +1111,9 @@ function formatSolutionTitle(q: Question): string {
         </div>
 
         <div v-if="targetQuestionId" class="zii-pin-banner">
-          <span>当前正在精确定位单题：<code>{{ targetQuestionId }}</code></span>
+          <span>
+            当前正在精确定位单题<template v-if="targetQuestionLabel">：<strong>{{ targetQuestionLabel }}</strong></template>
+          </span>
           <button
             type="button"
             class="zii-btn zii-btn-sm zii-btn-secondary"
@@ -740,11 +1127,12 @@ function formatSolutionTitle(q: Question): string {
           <label class="zii-checkbox">
             <input v-model="hideIncomplete" type="checkbox" />
             <span>
-              隐藏回忆不全题（当前题库共 {{ totalIncompleteCount }} 道）
+              隐藏回忆不全题（当前已加载 {{ totalIncompleteCount }} 道）
             </span>
           </label>
 
           <div class="zii-toolbar-right">
+            <span v-if="loadingExtraYears" class="zii-result-stat">加载中...</span>
             <span class="zii-result-stat">
               匹配 <strong>{{ filteredQuestions.length }}</strong> 题
               <template v-if="!hideIncomplete">
@@ -775,8 +1163,8 @@ function formatSolutionTitle(q: Question): string {
       <section v-else class="zii-q-list" aria-label="筛选结果">
         <article
           v-for="q in paginatedQuestions"
-          :id="`q-${q.id}`"
           :key="q.id"
+          :data-qid="q.id"
           class="zii-q-card"
           :class="{ 'is-incomplete': q.incomplete }"
         >
@@ -786,7 +1174,10 @@ function formatSolutionTitle(q: Question): string {
             <span class="zii-meta-pill">{{ q.subject }}</span>
             <span v-if="q.qnum" class="zii-meta-pill">第 {{ q.qnum }} 题</span>
             <span v-if="q.score != null" class="zii-meta-pill">{{ q.score }} 分</span>
-            <span v-if="hasSolution(q)" class="zii-meta-pill zii-meta-solved">
+            <span v-if="q.has_human_solution" class="zii-meta-pill zii-meta-human">
+              人工解答
+            </span>
+            <span v-else-if="hasSolution(q)" class="zii-meta-pill zii-meta-solved">
               {{ q.verified ? '已核验' : '已解答' }}
             </span>
             <span v-if="q.incomplete" class="zii-meta-pill zii-meta-warn">
@@ -821,21 +1212,75 @@ function formatSolutionTitle(q: Question): string {
               v-if="hasSolution(q)"
               type="button"
               class="zii-btn zii-btn-sm zii-btn-secondary"
-              @click="toggleSolution(q.id)"
+              @click="toggleSolution(q)"
             >
-              {{ openSolutions[q.id] ? '收起 AI 解答' : '查看 AI 解答' }}
+              {{ openSolutions[q.id] ? '收起解答' : '查看解答' }}
             </button>
           </div>
 
           <div
             v-if="hasSolution(q) && openSolutions[q.id]"
-            class="zii-solution-box"
+            class="zii-solution-wrap"
           >
-            <div class="zii-solution-title">{{ formatSolutionTitle(q) }}</div>
-            <div
-              class="zii-solution-body"
-              v-html="renderRichMath(q.ai_solution)"
-            ></div>
+            <div v-if="loadingSolutionFor[q.id]" class="zii-sol-loading">
+              正在按需加载解答分包...
+            </div>
+            <div v-else-if="solutionLoadError[q.id]" class="zii-sol-error">
+              {{ solutionLoadError[q.id] }}
+            </div>
+            <template v-else-if="getCachedSolution(q)">
+              <!-- Human solutions FIRST -->
+              <div
+                v-for="(hSol, idx) in getCachedSolution(q)?.human_solutions || []"
+                :key="`h-${idx}`"
+                class="zii-solution-box zii-solution-human"
+              >
+                <div class="zii-solution-title zii-title-human">
+                  {{ formatHumanTitle(hSol) }}
+                </div>
+                <div class="zii-solution-body" v-html="renderRichMath(hSol.content)"></div>
+              </div>
+
+              <!-- AI solutions AFTER -->
+              <div
+                v-for="(aSol, idx) in getCachedSolution(q)?.ai_solutions || []"
+                :key="`a-${idx}`"
+                class="zii-solution-box"
+              >
+                <div class="zii-solution-title">
+                  {{ formatAiTitle(aSol) }}
+                </div>
+                <div class="zii-solution-body" v-html="renderRichMath(aSol.content)"></div>
+              </div>
+
+              <!-- Related knowledge points -->
+              <div
+                v-if="getCachedSolution(q)?.knowledge_points?.length"
+                class="zii-kp-bar"
+              >
+                <span class="zii-kp-label">涉及知识点：</span>
+                <template
+                  v-for="(kp, kIdx) in getCachedSolution(q)?.knowledge_points || []"
+                  :key="`kp-${kIdx}`"
+                >
+                  <a
+                    v-if="getWikiLink(kp.name)"
+                    :href="getWikiLink(kp.name)!"
+                    class="zii-kp-link"
+                    :title="kp.brief || kp.name"
+                  >
+                    {{ kp.name }}
+                  </a>
+                  <span
+                    v-else
+                    class="zii-kp-plain"
+                    :title="kp.brief || '待补充 Wiki 词条'"
+                  >
+                    {{ kp.name }}
+                  </span>
+                </template>
+              </div>
+            </template>
           </div>
         </article>
       </section>
@@ -900,6 +1345,14 @@ function formatSolutionTitle(q: Question): string {
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--vp-c-text-2);
+}
+
+.zii-hero-desc code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.86rem;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--vp-c-bg-soft);
 }
 
 .zii-btn {
@@ -1141,6 +1594,10 @@ function formatSolutionTitle(q: Question): string {
 }
 
 .zii-school-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 7px 10px;
   border-radius: 7px;
   font-size: 0.88rem;
@@ -1152,6 +1609,12 @@ function formatSolutionTitle(q: Question): string {
 .zii-school-option.active {
   background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+}
+
+.zii-school-code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.76rem;
+  color: var(--vp-c-text-3);
 }
 
 .zii-filter-toolbar {
@@ -1251,14 +1714,21 @@ function formatSolutionTitle(q: Question): string {
   background: var(--vp-c-warning-soft);
 }
 
-.zii-meta-solved {
+.zii-meta-solved,
+.zii-meta-human {
   color: #15803d;
   border-color: rgba(22, 163, 74, 0.35);
   background: rgba(22, 163, 74, 0.1);
   font-weight: 600;
 }
 
-.dark .zii-meta-solved {
+.zii-meta-human {
+  border-color: rgba(22, 163, 74, 0.55);
+  background: rgba(22, 163, 74, 0.16);
+}
+
+.dark .zii-meta-solved,
+.dark .zii-meta-human {
   color: #4ade80;
   border-color: rgba(74, 222, 128, 0.35);
   background: rgba(74, 222, 128, 0.12);
@@ -1278,11 +1748,6 @@ function formatSolutionTitle(q: Question): string {
   font-size: 0.88rem;
 }
 
-.zii-pin-banner code {
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.84rem;
-}
-
 .zii-q-stem {
   font-size: 0.96rem;
   line-height: 1.75;
@@ -1290,7 +1755,8 @@ function formatSolutionTitle(q: Question): string {
   word-break: break-word;
 }
 
-.zii-q-stem :deep(.zii-math-display) {
+.zii-q-stem :deep(.zii-math-display),
+.zii-solution-body :deep(.zii-math-display) {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.55rem 0.25rem;
@@ -1298,11 +1764,13 @@ function formatSolutionTitle(q: Question): string {
   text-align: center;
 }
 
-.zii-q-stem :deep(.zii-math-display .katex-display) {
+.zii-q-stem :deep(.zii-math-display .katex-display),
+.zii-solution-body :deep(.zii-math-display .katex-display) {
   margin: 0;
 }
 
-.zii-q-stem :deep(.zii-math-fallback) {
+.zii-q-stem :deep(.zii-math-fallback),
+.zii-solution-body :deep(.zii-math-fallback) {
   font-family: var(--vp-font-family-mono);
   font-size: 0.86rem;
   padding: 2px 6px;
@@ -1311,7 +1779,8 @@ function formatSolutionTitle(q: Question): string {
   overflow-x: auto;
 }
 
-.zii-q-stem :deep(.zii-inline-code) {
+.zii-q-stem :deep(.zii-inline-code),
+.zii-solution-body :deep(.zii-inline-code) {
   font-family: var(--vp-font-family-mono);
   font-size: 0.86rem;
   padding: 1px 5px;
@@ -1368,12 +1837,47 @@ function formatSolutionTitle(q: Question): string {
   text-decoration: underline;
 }
 
-.zii-solution-box {
+/* Lazy solution area */
+.zii-solution-wrap {
   margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zii-sol-loading {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px dashed var(--vp-c-divider);
+  font-size: 0.86rem;
+  color: var(--vp-c-text-2);
+}
+
+.zii-sol-error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--vp-c-danger-soft);
+  border: 1px solid var(--vp-c-danger-2);
+  font-size: 0.86rem;
+  color: var(--vp-c-danger-1);
+}
+
+.zii-solution-box {
   padding: 14px 16px;
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
+}
+
+.zii-solution-human {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(22, 163, 74, 0.05);
+}
+
+.dark .zii-solution-human {
+  border-color: rgba(74, 222, 128, 0.38);
+  background: rgba(74, 222, 128, 0.06);
 }
 
 .zii-solution-title {
@@ -1383,11 +1887,74 @@ function formatSolutionTitle(q: Question): string {
   margin-bottom: 8px;
 }
 
+.zii-title-human {
+  color: #15803d;
+}
+
+.dark .zii-title-human {
+  color: #4ade80;
+}
+
 .zii-solution-body {
   font-size: 0.93rem;
   line-height: 1.75;
   color: var(--vp-c-text-1);
   overflow-x: auto;
+}
+
+.zii-solution-body :deep(.zii-sol-heading) {
+  margin: 12px 0 6px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.zii-solution-body :deep(.zii-sol-heading:first-child) {
+  margin-top: 2px;
+}
+
+/* Knowledge point backlinks */
+.zii-kp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  font-size: 0.82rem;
+}
+
+.zii-kp-label {
+  color: var(--vp-c-text-2);
+  font-weight: 600;
+}
+
+.zii-kp-link {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  text-decoration: none;
+  font-weight: 500;
+  transition: border-color 0.15s;
+}
+
+.zii-kp-link:hover {
+  border-color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+.zii-kp-plain {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
 }
 
 /* Pagination */

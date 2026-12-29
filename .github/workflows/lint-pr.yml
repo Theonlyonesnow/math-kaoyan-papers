@@ -1,0 +1,31 @@
+name: Lint papers and data shards
+
+on:
+  pull_request:
+    paths:
+      - 'papers/**'
+      - 'data/**'
+      - 'scripts/lint_papers.py'
+      - 'scripts/data_store.py'
+  push:
+    branches: [main]
+    paths:
+      - 'papers/**'
+      - 'data/**'
+      - 'scripts/lint_papers.py'
+      - 'scripts/data_store.py'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run lint_papers.py --check-questions
+        run: python scripts/lint_papers.py --check-questions
