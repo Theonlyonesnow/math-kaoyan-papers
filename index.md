@@ -41,6 +41,9 @@ features:
   - title: 透明标注 · 社区共建
     details: 对回忆不全或疑似有误的题目统一打标并保留原文，点击任意页面底部「在 GitHub 上编辑勘误」或查看问题总表即可参与补全。
     link: https://github.com/Theonlyonesnow/math-kaoyan-papers/blob/main/ISSUES_INDEX.md
+  - title: 开源流水线 · 持续扩容
+    details: 支持 PDF 与微信照片文件夹一键解析入库，自动串联 AI 初校、考点打标与 Wiki 关联真题刷新。
+    link: https://github.com/Theonlyonesnow/math-kaoyan-papers/blob/main/scripts/README.md
 ---
 
 <div class="zii-home-topics">

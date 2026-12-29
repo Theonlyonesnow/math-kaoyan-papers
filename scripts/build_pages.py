@@ -68,11 +68,16 @@ def infer_fallback_category(q: dict) -> str:
     return "其他科目"
 
 
+def encode_md_url(url: str) -> str:
+    """Percent-encode spaces in Markdown link targets so CommonMark parses them."""
+    return url.replace(" ", "%20")
+
+
 def paper_link(q: dict) -> str:
     sp = q.get("source_path", "")
     if sp.endswith(".md"):
-        return "/" + sp[:-3]
-    return f"/papers/{q['year']}/{q['subject']}/{q['school']}"
+        return encode_md_url("/" + sp[:-3])
+    return encode_md_url(f"/papers/{q['year']}/{q['subject']}/{q['school']}")
 
 
 def read_frontmatter_fields(md_path: Path) -> dict[str, str]:
@@ -116,7 +121,8 @@ def format_question_block(
         canon = alias_to_canon.get(raw_name.lower(), raw_name)
         subj = canon_to_subj.get(canon)
         if subj:
-            kp_links.append(f"[{canon}](/wiki/{subj}/{canon})")
+            kp_url = encode_md_url(f"/wiki/{subj}/{canon}")
+            kp_links.append(f"[{canon}]({kp_url})")
         else:
             kp_links.append(canon)
 
@@ -265,7 +271,8 @@ def build_topics(
             cnt = len(items)
             inc = sum(1 for x in items if x.get("incomplete"))
             if cnt > 0:
-                readme.append(f"| [{topic}](/topics/{cat}/{topic}) | {cnt} | {inc} |")
+                topic_url = encode_md_url(f"/topics/{cat}/{topic}")
+                readme.append(f"| [{topic}]({topic_url}) | {cnt} | {inc} |")
             else:
                 readme.append(f"| {topic} | 0 | 0 |")
         readme.append("")
@@ -425,7 +432,7 @@ def build_wiki(
         table_lines = [
             f"## {subj}（{len(entries)} 个核心知识点）",
             "",
-            "| 知识点 | 常见别名 | 状态 | 关联真题数 |",
+            "| 知识点 | 常见别名 | 状态 | 真题数 |",
             "| :--- | :--- | :---: | ---: |",
         ]
 
@@ -458,14 +465,16 @@ def build_wiki(
             updated_pages += 1
 
             alias_str = " / ".join(aliases) if aliases else "—"
+            wiki_url = encode_md_url(f"/wiki/{subj}/{name}")
+            status_cell = "AI初稿" if page_status == "AI 初稿" else page_status
             table_lines.append(
-                f"| [{name}](/wiki/{subj}/{name}) | {alias_str} | `{page_status}` | {len(q_rows)} |"
+                f"| [{name}]({wiki_url}) | {alias_str} | `{status_cell}` | {len(q_rows)} |"
             )
 
         summary_sections.append("\n".join(table_lines))
 
     verified_count = status_counts.get("已人工核验", 0) + status_counts.get("已核验", 0)
-    draft_count = status_counts.get("AI 初稿", 0)
+    draft_count = status_counts.get("AI 初稿", 0) + status_counts.get("AI初稿", 0)
     pending_count = status_counts.get("待撰写", 0)
     other_count = total_kps - verified_count - draft_count - pending_count
 
