@@ -780,6 +780,696 @@
       "subject": "高等代数与概率论",
       "first_seen_in": "2026-AP-BUPT-08",
       "brief": "利用独立随机变量和的卷积公式求 $Z=U+V$ 的密度。"
+    },
+    {
+      "name": "Taylor公式",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BNU-01",
+      "brief": "利用 ln(1+x) 的幂级数得到 ln2 的交错级数表示。"
+    },
+    {
+      "name": "上确界与下确界",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BNU-02",
+      "brief": "对上确界、下确界作不等式估计并夹逼。"
+    },
+    {
+      "name": "Minimax 不等式",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BNU-02",
+      "brief": "证明并利用 sup inf 不超过 inf sup 的通用不等式。"
+    },
+    {
+      "name": "离散型随机变量函数的分布",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-09",
+      "brief": "按 $X$ 模 $4$ 的余数分类计算 $Y=\\sin(\\pi X/2)$ 的取值概率。"
+    },
+    {
+      "name": "切比雪夫不等式",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-09",
+      "brief": "用 $D(Y)$ 控制样本均值偏离期望的概率并令其趋于零。"
+    },
+    {
+      "name": "中心极限定理",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-09",
+      "brief": "对独立同分布序列的标准化和求极限分布，得到所求概率的极限。"
+    },
+    {
+      "name": "指数分布",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-10",
+      "brief": "利用指数分布的密度、分布函数及无记忆性进行积分计算。"
+    },
+    {
+      "name": "随机变量极值的分布",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-10",
+      "brief": "由 $F_M=F_XF_Y$、$P(N>x)=P(X>x)P(Y>x)$ 求最大值、最小值的分布。"
+    },
+    {
+      "name": "特征函数",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-10",
+      "brief": "对 $N$ 的密度作傅里叶型积分 $E(e^{itN})$ 求其特征函数。"
+    },
+    {
+      "name": "连续型随机变量函数的分布",
+      "subject": "高等代数与概率论",
+      "first_seen_in": "2026-AP-BUPT-10",
+      "brief": "通过分布函数求导得到 $M=\\max\\{X,Y\\}$ 的概率密度。"
+    },
+    {
+      "name": "定积分定义（黎曼和）",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-01",
+      "brief": "将主要部分化为 $\\frac1n\\sum_{i=1}^n2^{i/n}$，识别为 $2^x$ 在 $[0,1]$ 上的右端点黎曼和。"
+    },
+    {
+      "name": "等价无穷小替换",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-02",
+      "brief": "把分母中的三个因子分别用等价无穷小替换，得到分母等价于 x 的五次方的一半"
+    },
+    {
+      "name": "多元函数无条件极值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-03",
+      "brief": "先求驻点并利用可微函数极值点的必要条件判断极值是否存在"
+    },
+    {
+      "name": "二重积分的极坐标变换",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-05",
+      "brief": "将圆盘平移后化为极坐标下的分离变量积分"
+    },
+    {
+      "name": "积分区域对称性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-05",
+      "brief": "利用区域关于 y 轴对称消去奇函数项的积分"
+    },
+    {
+      "name": "第二型曲线积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-06",
+      "brief": "将螺旋线参数化后代入第二型曲线积分计算"
+    },
+    {
+      "name": "定积分计算",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-06",
+      "brief": "利用三角函数在一个周期区间上的积分性质逐项求积分"
+    },
+    {
+      "name": "第一型曲面积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-07",
+      "brief": "对球面参数化后计算第一型曲面积分"
+    },
+    {
+      "name": "对称性化简",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-07",
+      "brief": "利用球心平移后的坐标对称性简化二次项与一次项的积分"
+    },
+    {
+      "name": "极限与对数的连续性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-08",
+      "brief": "由对数的极限推出原序列根值的极限"
+    },
+    {
+      "name": "夹逼准则",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-08",
+      "brief": "在极限为零时用定义估计并夹逼根值序列"
+    },
+    {
+      "name": "Lipschitz 条件",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-09",
+      "brief": "由原函数 Lipschitz 条件导出商函数的统一线性估计"
+    },
+    {
+      "name": "函数极限与迭代法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-10",
+      "brief": "由 f(x)=f(x^2) 反复迭代，并利用自变量分别趋于 0 与正无穷时的函数极限等于 f(1)"
+    },
+    {
+      "name": "函数列的一致收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-14",
+      "brief": "通过求上确界判别函数列在无穷区间上的一致收敛性"
+    },
+    {
+      "name": "指数函数与极值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-BUPT-14",
+      "brief": "利用 t e^{-t} 在 t=1 处取得最大值来确定上确界"
+    },
+    {
+      "name": "矩阵的迹与交换子",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CCNU-03",
+      "brief": "由交换子关系证明 A^k 与 B 的交换子等于 kA^k，再取迹消去。"
+    },
+    {
+      "name": "极限的保号性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-04",
+      "brief": "利用 ε(x)→0 在充分大处给出统一的局部小量估计。"
+    },
+    {
+      "name": "一致收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-07",
+      "brief": "利用函数列一致收敛的定义控制乘积全增量中的误差项"
+    },
+    {
+      "name": "一致有界性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-07",
+      "brief": "由一致收敛且每项有界推出整个函数列一致有界"
+    },
+    {
+      "name": "傅里叶系数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-08",
+      "brief": "通过平移代换求平移后函数的傅里叶系数"
+    },
+    {
+      "name": "周期函数积分性质",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-08",
+      "brief": "周期函数在长度为一个周期的区间上积分与区间起点无关"
+    },
+    {
+      "name": "可微性判定",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CCNU-09",
+      "brief": "验证全增量减去线性主部后为高阶无穷小"
+    },
+    {
+      "name": "秩一矩阵的幂",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CHD-10",
+      "brief": "利用 $\\alpha'\\alpha=30$ 化简 $(\\alpha\\alpha')^{2026}$。"
+    },
+    {
+      "name": "矩阵方程",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CHD-10",
+      "brief": "将含逆矩阵与转置的方程化简为一次矩阵方程并求逆。"
+    },
+    {
+      "name": "上三角矩阵的逆",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CHD-10",
+      "brief": "利用严格上三角幂零矩阵的二项式展开求逆。"
+    },
+    {
+      "name": "置换矩阵与置换分解",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CHD-12",
+      "brief": "每行每列恰有一个 $1$ 的矩阵对应一个有限集合上的置换，分解为互不相交的轮换。"
+    },
+    {
+      "name": "线性映射的维数公式",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CNU-09",
+      "brief": "由秩-零化度定理得到核空间维数等于 n-m"
+    },
+    {
+      "name": "反对称双线性型（辛空间）",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CNU-10",
+      "brief": "由题设公理验证双线性、反对称与非退化性"
+    },
+    {
+      "name": "基与维数",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CNU-10",
+      "brief": "利用归纳法构造辛标准基并推出维数必为偶数"
+    },
+    {
+      "name": "幂指函数极限",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-01",
+      "brief": "对幂指型极限取对数，再用等价无穷小或泰勒展开"
+    },
+    {
+      "name": "多元函数连续性与可微性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-04",
+      "brief": "先估计余项验证连续性，再按定义计算方向导数并用可微定义检验余项是否为高阶无穷小。"
+    },
+    {
+      "name": "Riemann–Lebesgue 引理",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-07",
+      "brief": "由 f' 绝对可积得 ∫ f'cos nx → 0，从而得 lim(-1)^{n-1} n b_n = c"
+    },
+    {
+      "name": "第二类曲线积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-08",
+      "brief": "参数化椭圆计算 ∮(Pdx+Qdy)，注意方向与奇点附近的取值"
+    },
+    {
+      "name": "对称性（球体对称）",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-09",
+      "brief": "球体关于球心对称，平移后一次项积分为零，得到重心坐标乘体积"
+    },
+    {
+      "name": "积分估计",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-10",
+      "brief": "利用非负性比较函数极限附近的主部积分与尾部积分"
+    },
+    {
+      "name": "反常积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-11",
+      "brief": "利用区间积分估计和单调性控制函数值"
+    },
+    {
+      "name": "单调函数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-11",
+      "brief": "在区间上以右端点函数值作为单调递减函数的下界"
+    },
+    {
+      "name": "三阶行列式的因式分解",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CQTK-11",
+      "brief": "计算循环行列式并利用实二次型判断退化情形"
+    },
+    {
+      "name": "欧氏空间与度量矩阵",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CQTK-13",
+      "brief": "内积在基坐标下由 Gram 矩阵表示"
+    },
+    {
+      "name": "对称变换",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CQTK-13",
+      "brief": "自伴条件等价于相应的矩阵等式对一切坐标向量成立"
+    },
+    {
+      "name": "内积与标准正交基",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CQTK-14",
+      "brief": "标准正交基下坐标平方和等于向量模的平方"
+    },
+    {
+      "name": "分段函数的连续可微性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-05",
+      "brief": "利用分界点处函数值连续、左右导数相等确定待定系数并写出导函数"
+    },
+    {
+      "name": "变限积分函数求导",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-06",
+      "brief": "由积分上限函数求导公式计算导函数"
+    },
+    {
+      "name": "分部积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-06",
+      "brief": "利用分部积分将所求积分化归为基本积分"
+    },
+    {
+      "name": "幂级数的收敛半径与收敛域",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-07",
+      "brief": "由比值法求收敛半径并检验端点收敛性"
+    },
+    {
+      "name": "幂级数求和函数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-07",
+      "brief": "借助对数函数的幂级数展开式求和"
+    },
+    {
+      "name": "一阶全微分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-08",
+      "brief": "由隐函数微分得到全微分"
+    },
+    {
+      "name": "第一类曲线积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-09",
+      "brief": "将三角形边界分段参数化，计算对弧长的曲线积分"
+    },
+    {
+      "name": "弧长微分与分段积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-09",
+      "brief": "直线上弧长微分分别取 dx、dy 或 √2 dx"
+    },
+    {
+      "name": "球坐标三重积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-10",
+      "brief": "用球坐标计算锥面与球面围成立体的体积"
+    },
+    {
+      "name": "定积分的换元法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-11",
+      "brief": "令 θ=sin u 计算 F 的积分并求特殊值"
+    },
+    {
+      "name": "偶函数对称性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-11",
+      "brief": "F(θ) 为偶函数，故 F'(0)=0"
+    },
+    {
+      "name": "度量空间中的点列收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-12",
+      "brief": "按距离极限定义证明两种距离诱导的收敛性一致"
+    },
+    {
+      "name": "不等式放缩",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-12",
+      "brief": "利用 d1≤d2≤√2 d1 比较两种距离"
+    },
+    {
+      "name": "函数单调性与最值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-13",
+      "brief": "通过求导确定辅助函数在区间上的单调区间并求最值"
+    },
+    {
+      "name": "偏导数与连续性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-14",
+      "brief": "求出非原点处偏导并沿特殊路径考察其极限，判断偏导不连续"
+    },
+    {
+      "name": "函数极限",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CQTK-15",
+      "brief": "利用极限定义中的任意小参数 ε 与阈值 M 完成严格估计"
+    },
+    {
+      "name": "参数方程求导",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-01",
+      "brief": "先分别求 x、y 对参数 t 的导数，再由 dy/dx=(dy/dt)/(dx/dt) 得到结果。"
+    },
+    {
+      "name": "变上限积分求导",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-02",
+      "brief": "对积分上下限分别求导，处理含变上下限的积分极限。"
+    },
+    {
+      "name": "洛必达法则",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-02",
+      "brief": "原极限为 0/0 型，求导后计算极限。"
+    },
+    {
+      "name": "分部积分法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-03",
+      "brief": "计算 ∫ ln u/u^2 du 的原函数。"
+    },
+    {
+      "name": "裂项相消法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-04",
+      "brief": "把 1/[n(n+2)] 拆成差的形式，求部分和。"
+    },
+    {
+      "name": "第二型曲面积分与通量",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CSU-11",
+      "brief": "计算点电荷电场的散度恒为零，并在以奇点为中心的球面上直接求通量。"
+    },
+    {
+      "name": "空间向量的内积与夹角",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-01",
+      "brief": "利用两平面法向量的内积与模长给出平面夹角条件，建立参数方程。"
+    },
+    {
+      "name": "二次曲线的切线方程",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-02",
+      "brief": "利用二次曲线在非奇异点的偏导确定切线法向量，从而写出切线方程。"
+    },
+    {
+      "name": "多元函数的梯度与法向量",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-02",
+      "brief": "曲线方程看成二元函数等值线，其梯度给出法向量。"
+    },
+    {
+      "name": "严格对角占优矩阵",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-04",
+      "brief": "选取最大模分量，比较第 k 行方程两端的模长导出矛盾。"
+    },
+    {
+      "name": "连续性与行列式符号",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-04",
+      "brief": "通过保持严格对角占优的连续形变，利用行列式连续且非零判定符号。"
+    },
+    {
+      "name": "矩阵多项式与连续性",
+      "subject": "解析几何与高等代数",
+      "first_seen_in": "2026-GA-CUG-05",
+      "brief": "对不可逆矩阵作平移扰动，利用多项式恒等式取极限得到一般情形。"
+    },
+    {
+      "name": "傅里叶级数展开",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-03",
+      "brief": "利用奇函数只含正弦项及正弦系数公式展开所给分段函数"
+    },
+    {
+      "name": "多元复合函数求导",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-06",
+      "brief": "对方程两边分别关于 x,y,z 求偏导并整理恒等式"
+    },
+    {
+      "name": "无穷小量比较",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-07",
+      "brief": "分析被积函数在 y 趋于 0 时的发散阶数"
+    },
+    {
+      "name": "二重积分与极坐标变换",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-08",
+      "brief": "把投影区域用极坐标表示并化体积为二重积分计算"
+    },
+    {
+      "name": "矩阵合同",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CUMT-05",
+      "brief": "合同变换满足 det(P^TAP)=det(P)^2det(A)，据此比较 A 与 -5A 的行列式符号。"
+    },
+    {
+      "name": "函数极限的 ε-M 定义与量词否定",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-01",
+      "brief": "写出 x→-∞ 时极限定义的否定形式并判断量词顺序"
+    },
+    {
+      "name": "左右极限与一元函数连续性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-02",
+      "brief": "分别计算 x=0 处的左右极限并与函数值比较"
+    },
+    {
+      "name": "变限积分求导与分部积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-03",
+      "brief": "先由变上限积分求导，再用分部积分计算原积分或高阶导数"
+    },
+    {
+      "name": "条件收敛与绝对收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-04",
+      "brief": "判断条件收敛级数加上绝对收敛级数后的收敛类型"
+    },
+    {
+      "name": "级数的线性运算与反证法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-04",
+      "brief": "利用三角不等式证明新级数不可能绝对收敛"
+    },
+    {
+      "name": "第二类曲线积分与奇点处理",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-05",
+      "brief": "被积函数在原点无定义，需用挖洞法或绕数法计算"
+    },
+    {
+      "name": "函数的单调性与极值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-06",
+      "brief": "通过导数符号变化确定极值点并求极小值"
+    },
+    {
+      "name": "不可导点的极值判断",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-06",
+      "brief": "在 x=0 处函数连续但不可导，需要结合左右单调性判断极值"
+    },
+    {
+      "name": "数列极限",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-07",
+      "brief": "判断指数型项与有界周期因子的乘积极限"
+    },
+    {
+      "name": "等价无穷小与有界量",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-07",
+      "brief": "先证明指数型部分趋于零，再乘有界量得极限为零"
+    },
+    {
+      "name": "二阶混合偏导数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-12",
+      "brief": "说明二阶混合偏导数不一定相等，检验混合偏导数连续这一条件。"
+    },
+    {
+      "name": "原函数存在定理",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-13",
+      "brief": "可导函数的导数具有介值性，跳跃间断不能成为某函数的导数。"
+    },
+    {
+      "name": "闭区间上连续函数的性质",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-14",
+      "brief": "利用连续性和闭区间保证极限点仍属于定义区间，从而得到最大值。"
+    },
+    {
+      "name": "指数函数与对数函数的极值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMT-15",
+      "brief": "对以 x 为变量的指数函数求极值，确定最大值的阶。"
+    },
+    {
+      "name": "行列式性质与初等行变换",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CUMTB-02-2",
+      "brief": "相邻两行相减不改变行列式，把原矩阵化为便于展开的形式。"
+    },
+    {
+      "name": "绝对收敛级数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-02",
+      "brief": "分母为阶乘，级数绝对收敛，可逐项拆分求和。"
+    },
+    {
+      "name": "有理函数积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-03",
+      "brief": "对剩余积分进行部分分式分解。"
+    },
+    {
+      "name": "参数方程与弧长微元",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-06",
+      "brief": "由参数方程求得 ds 的表达式并代入积分"
+    },
+    {
+      "name": "绝对收敛与条件收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-08",
+      "brief": "通过比较绝对值积分说明其不绝对收敛"
+    },
+    {
+      "name": "导数的几何意义",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-09",
+      "brief": "由公切线得到 f(1)=0 及 f'(1)=1"
+    },
+    {
+      "name": "导数应用与函数性态",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-03",
+      "brief": "利用一、二阶导数判断单调性、极值、凹凸区间与拐点"
+    },
+    {
+      "name": "渐近线",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-03",
+      "brief": "通过极限计算确定竖直渐近线与水平渐近线"
+    },
+    {
+      "name": "函数列一致收敛",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-06",
+      "brief": "通过求函数列在区间上的最大值判断其是否一致收敛于极限函数"
+    },
+    {
+      "name": "多元函数极值",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-09",
+      "brief": "可微函数在内部取得极值的必要条件为偏导数为零，先求驻点再判断。"
+    },
+    {
+      "name": "齐次函数的因式分解",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-09",
+      "brief": "把三次齐次式分解为线性因子与正定二次型的乘积，从而判断其符号变化。"
+    },
+    {
+      "name": "多项式函数与零点个数",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-DHU-06",
+      "brief": "由行列式多项式有无穷多个正整数零点推出其为恒零多项式，进而判断 C 的奇异性。"
+    },
+    {
+      "name": "极坐标变换",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-DHU-12",
+      "brief": "反演在极坐标中表现为半径取倒数、角度不变，从而简化二阶导数计算。"
+    },
+    {
+      "name": "导数与可微性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-DLUT-01",
+      "brief": "通过差商极限为 $0$ 验证函数在指定两点可导。"
+    },
+    {
+      "name": "函数的连续与间断",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-DLUT-01",
+      "brief": "利用有理点和无理点的稠密性证明除指定两点外处处不连续。"
+    },
+    {
+      "name": "Dirichlet 函数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-DLUT-01",
+      "brief": "用有理指示函数作为振荡因子控制连续与可微的位置。"
+    },
+    {
+      "name": "曲面积分的定向",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-DLUT-01-2",
+      "brief": "第一卦限球面的外侧法向量为 $(x,y,z)$，与题设曲线正向一致。"
     }
   ]
 }
