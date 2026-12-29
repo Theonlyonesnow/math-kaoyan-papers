@@ -4492,9 +4492,9 @@
     ],
     "stem": "1. 已知 $a_{1}, b_{1}$ 为正实数 $(a_{1}>b_{1})$，且满足\n\n$$\na_{n+1}=\\frac{a_n+b_n}{2},\\quad b_{n+1}=\\sqrt{b_n a_n}\\quad(n=1,2,\\dots).\n$$\n\n证明：$\\lim_{n\\to\\infty}a_n$ 与 $\\lim_{n\\to\\infty}b_n$ 存在且相等。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4516,9 +4516,9 @@
     ],
     "stem": "2. 假设 $f(x)$ 在区间 $I$ 上二阶可导，其中 $x_{0}\\in I$ 为 $f(x)$ 的极小值点，$f(x)$ 为 $I$ 上的严格凸函数，那么 $f(x)$ 在 $I$ 上有且仅有一个极小值点。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4540,9 +4540,9 @@
     ],
     "stem": "3. 证明：\n\n$$\n\\lim_{x\\to+\\infty}\\frac{1}{x}\\int_{0}^{x}f(t)\\,\\mathrm{d}t=\\frac{1}{p}\\int_{0}^{p}f(t)\\,\\mathrm{d}t,\n$$\n\n其中 $f(x)$ 是 $(-\\infty,+\\infty)$ 上的连续周期函数，周期 $p>0$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4564,9 +4564,9 @@
     ],
     "stem": "4. 求不定积分 $\\int \\sin^{4}x\\,\\mathrm{d}x$ 与 $\\int \\frac{x-5}{x^{2}-3x+4}\\,\\mathrm{d}x$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4588,9 +4588,9 @@
     ],
     "stem": "5. 设 $f(x,y)=|x-y|\\varphi(x,y)$，其中 $\\varphi(x,y)$ 在 $(0,0)$ 的某邻域内连续。\n\n(1) $\\varphi(x,y)$ 满足什么条件时，$f_{x}(0,0)$、$f_{y}(0,0)$ 存在？\n\n(2) $\\varphi(x,y)$ 满足什么条件时，$f(x,y)$ 在 $(0,0)$ 处可微？",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4638,9 +4638,9 @@
     ],
     "stem": "7. 求曲面 $z=\\sqrt{3(x^{2}+y^{2})}$ 与平面 $x+y+z=2$ 所围立体的表面积。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4662,9 +4662,9 @@
     ],
     "stem": "8. 设 $S$ 为一个封闭曲面，$\\mathbf{n}$ 为 $S$ 的单位外法向量，$\\mathbf{r}=(x,y,z)$，求证：\n\n```math\n\\iint_{S}\\frac{\\cos\\angle(\\mathbf{n},\\mathbf{r})}{\\|\\mathbf{r}\\|^{2}}\\,\\mathrm{d}S=\n\\begin{cases}\n0, & S\\text{ 所围区域不包含原点},\\\\\n4\\pi, & S\\text{ 所围区域包含原点}.\n\\end{cases}\n```",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4687,11 +4687,11 @@
     ],
     "stem": "9. 设函数列 $\\lbrace f_{n}(x)\\rbrace$ 在 $[a,b]$ 上有连续的导函数，且 $\\lbrace f_{n}(x)\\rbrace$ 在 $[a,b]$ 上收敛于 $f(x)$，$\\lbrace f_{n}'(x)\\rbrace$ 在 $[a,b]$ 上一致收敛于 $g(x)$，求证：$f(x)$ 在 $[a,b]$ 上处处可导，且 $f'(x)=g(x)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BJTU-10",
@@ -4711,11 +4711,11 @@
     ],
     "stem": "10. 求 $\\sum_{n=1}^{\\infty}\\frac{n^{2}}{(1+a)^{n}}$，其中 $a>0$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-MA-BJTU-11",
@@ -4735,11 +4735,11 @@
     ],
     "stem": "11. $\\lbrace f_{n}(x)\\rbrace$ 一致收敛于 $f(x)$，且每个 $f_{n}(x)$ 都有界，证明：$\\lbrace f_{n}(x)\\rbrace$ 在定义域上一致有界。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-MA-BJTU-12",
@@ -4759,11 +4759,11 @@
     ],
     "stem": "12. 证明：$\\sum_{n=1}^{\\infty}n e^{-nx}$ 在 $(0,+\\infty)$ 上不一致收敛，但和函数在 $(0,+\\infty)$ 上连续。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BJUT-01",
@@ -4784,11 +4784,11 @@
     ],
     "stem": "1. 应用柯西准则证明 $\\lbrace 1+\\frac{1}{1!}+\\frac{1}{2!}+\\cdots+\\frac{1}{n!}\\rbrace$ 收敛并求极限。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BJUT-02",
@@ -4808,9 +4808,9 @@
     ],
     "stem": "2. 设 $f(x)$ 在 $[-1,1]$ 上具有连续三阶导数，且 $f(-1)=0,\\ f(1)=1,\\ f'(0)=0$，证明：在 $(-1,1)$ 内至少存在一点 $\\xi$，使 $f'''(\\xi)=3$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4832,9 +4832,9 @@
     ],
     "stem": "3. 叙述致密性定理并证明：设 $D_1,D_2$ 是 $\\mathbb{R}^2$ 的两个非空闭集且 $D_1$ 有界，则存在 $x_0\\in D_1,\\ y_0\\in D_2$，使\n\n```math\n\\left\\| x_{0} - y_{0}\\right\\| = \\inf_{\\substack{x\\in D_{1}\\\\ y\\in D_{2}}}\\left\\| x - y \\right\\| .\n```\n\n其中 $\\|\\cdot\\|$ 表示 $\\mathbb{R}^2$ 中的欧氏距离。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4856,9 +4856,9 @@
     ],
     "stem": "4. 求幂级数 $\\sum_{n=1}^{\\infty}\\left(1+\\frac{1}{2}+\\frac{1}{3}+\\cdots+\\frac{1}{n}\\right)x^n$ 的收敛域与和函数。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4880,9 +4880,9 @@
     ],
     "stem": "5. 设\n\n```math\nf(x,y)=\n\\begin{cases}\n\\dfrac{xy(x^2-y^2)}{x^2+y^2}, & x^2+y^2\\neq 0,\\\\\n0, & x^2+y^2=0.\n\\end{cases}\n```\n\n求 $f''_{xy}(0,0)$ 和 $f''_{yx}(0,0)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -4904,11 +4904,11 @@
     ],
     "stem": "6. 证明 $\\sum_{n=0}^{\\infty}x^n(1-x)^2$ 在 $[0,1]$ 上一致收敛，但 $\\sum_{n=0}^{\\infty}x^n(1-x)$ 在 $[0,1]$ 上非一致收敛。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BJUT-07",
@@ -4929,11 +4929,11 @@
     ],
     "stem": "7. 设抛物线 $y=ax^2+bx$ 满足当 $x\\in[0,1]$ 时，$y\\ge 0$，已知该抛物线与 $x$ 轴及直线 $x=1$ 所围图形的面积为 $\\frac{1}{3}$，试确定 $a,b$ 使该抛物线与直线 $x=1$ 及 $x$ 轴所围图形绕 $x$ 轴旋转一周而成的旋转体的体积最小。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-MA-BJUT-08",
@@ -4953,11 +4953,11 @@
     ],
     "stem": "8. 利用三重积分计算椭球体 $\\Omega:(x+y)^2+(y+z)^2+(z+x)^2\\le 1$ 的体积。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-MA-BJUT-09",
@@ -4979,11 +4979,11 @@
     ],
     "stem": "9. 设一致连续的非负函数 $f(x)$ 满足 $\\int_1^{+\\infty}f(x)\\,\\mathrm{d}x<+\\infty$，证明：$\\lim_{x\\to+\\infty}f(x)=0$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BJUT-10",
@@ -5003,11 +5003,11 @@
     ],
     "stem": "10. **[疑似有误]** 计算\n\n$$I=\\iint_{\\Sigma}\\left(\\frac{2\\,\\mathrm{d}y\\,\\mathrm{d}z}{x\\cos^2 x}+\\frac{\\mathrm{d}z\\,\\mathrm{d}x}{\\cos^2 y}-\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{z\\cos^2 z}\\right),\\quad \\Sigma:x^2+y^2+z^2=1,$$\n\n取外侧。\n\n> **[AI 校对说明]** 原题第二项分母为 $\\cos^2 y$，疑漏因子 $y$；第一、三项分母含 $x\\cos^2x$ 与 $z\\cos^2z$，在球面 $\\Sigma$ 上可能为零，积分可能奇异，请核对原题。原曲面符号已由 $\\sum$ 规范为 $\\Sigma$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-MA-BNU-01",
@@ -5076,11 +5076,11 @@
     ],
     "stem": "3. （15 分）求极限 $\\lim_{x\\to+\\infty}x^{2}\\left[\\left(\\frac{3x^{3}-7}{3x^{3}-x}\\right)^{\\frac{1}{5}}-x\\sin\\frac{1}{x}\\right]$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BNU-04",
@@ -5101,11 +5101,11 @@
     ],
     "stem": "4. （15 分）已知 $f(x)=\\sum_{n=1}^{\\infty}\\frac{\\cos(nx)}{\\sqrt{n^{3}+n}}$。证明：\n\n(1)（7 分）$f(x)$ 在 $(-\\infty,+\\infty)$ 上连续。\n\n(2)（8 分）$\\frac{\\sqrt{2}}{2}-\\frac{1}{15}<\\int_{0}^{\\frac{\\pi}{2}}f(x)\\,\\mathrm{d}x<\\frac{\\sqrt{2}}{2}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-MA-BNU-05",
@@ -5126,11 +5126,11 @@
     ],
     "stem": "5. （15 分）设 $f(x)$ 在 $[1,+\\infty)$ 上非负单调递减，证明： $\\lim_{n\\to\\infty}\\left[\\sum_{k=1}^{n}f(k)-\\int_{1}^{n}f(x)\\,\\mathrm{d}x\\right]$ 收敛。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BNU-06",
@@ -5151,11 +5151,11 @@
     ],
     "stem": "6. （15 分）计算广义积分 $\\int_{1}^{+\\infty}\\frac{\\lbrace x\\rbrace}{x^{3}}\\,\\mathrm{d}x$，其中 $\\lbrace x\\rbrace$ 表示 $x$ 的小数部分，例如 $\\lbrace\\pi\\rbrace=\\pi-3$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-BNU-07",
@@ -5176,9 +5176,9 @@
     ],
     "stem": "7. （15 分）**[疑似有误]** 设 $\\delta\\in[0,+\\infty)$，讨论函数\n\n```math\nf(x,y)=\\begin{cases}\n\\dfrac{\\sin\\left(x^{1+\\delta}y\\right)}{x^{2}+y^{2}}, & (x,y)\\neq(0,0); \\\\[4pt]\n0, & (x,y)=(0,0).\n\\end{cases}\n```\n\n的连续性、可微性。\n\n> **[AI 校对说明]** 原题对 $\\delta\\in[0,+\\infty)$ 未限制 $\\delta$ 为整数，而 $x^{1+\\delta}$ 在 $x<0$ 且 $\\delta$ 非整数时一般无实定义；可能需要补充定义域限制或 $\\delta$ 的取值条件，请人工核对。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -5200,9 +5200,9 @@
     ],
     "stem": "8. （15 分）设 $f(x)$ 在 $[0,+\\infty)$ 上连续。\n\n$$\nf(t)=t+\\frac{1}{4\\pi}\\iiint_{x^{2}+y^{2}+z^{2}\\leq t^{2}}\\frac{f\\left(\\sqrt{x^{2}+y^{2}+z^{2}}\\right)}{x^{2}+y^{2}+z^{2}}\\,\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z,\\quad t\\in[0,+\\infty).\n$$\n\n求 $f(t)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -5224,9 +5224,9 @@
     ],
     "stem": "9. （15 分）求曲线积分\n\n$$\nI=\\int_{L}\\frac{(x-y)\\,\\mathrm{d}x+(x+4y)\\,\\mathrm{d}y}{x^{2}+4y^{2}}.\n$$\n\n其中 $L$ 从 $(1,0)$ 沿上半圆周 $x^{2}+y^{2}=1$ 到 $(-1,0)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -5249,9 +5249,9 @@
     ],
     "stem": "10. （15 分）在空间直角坐标系中，已知方程 $\\cos(3x+2z)=h(4y-z)$，且函数 $h$ 在 $\\mathbb{R}$ 上可微，证明：上述方程表示空间中的一个柱面。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -11992,9 +11992,9 @@
     ],
     "stem": "1. 设 $x_1=\\frac{1}{5}$，$x_n>0$，$n=1,2,\\cdots$，且成立等式 $x_{n+1}^2-5x_n-6=0$，证明：数列 $\\lbrace x_n\\rbrace$ 收敛，并求其极限。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12016,9 +12016,9 @@
     ],
     "stem": "计算下列极限：\n\n$\\lim_{x\\to 0}\\frac{\\sqrt{1+4x}-2\\ln(x+1)-1}{e^x-\\sin 3x+2x-1}$",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12040,9 +12040,9 @@
     ],
     "stem": "计算下列极限：\n\n$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{\\sin\\frac{\\pi}{n}}{2+\\cos\\frac{k\\pi}{n}}$",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12065,9 +12065,9 @@
     ],
     "stem": "3. 设广义积分 $\\int_{a}^{+\\infty}f(x)\\,\\mathrm{d}x$ 收敛，且导函数 $f'(x)$ 在 $[a,+\\infty)$ 上有界，证明：$\\lim_{x\\to+\\infty}f(x)=0$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12090,9 +12090,9 @@
     ],
     "stem": "4. **[疑似有误]** 设 $f(x)$ 在 $[a,b]$ 上具有连续导数，且 $f(a)=0$，证明：\n\n(1)\n\n$$\n\\int_{a}^{b}f^2(x)\\,\\mathrm{d}x\\leq \\frac{(b-a)^2}{2}\\int_{a}^{b}[f'(x)]^2\\,\\mathrm{d}x\n$$\n\n(2)\n\n$$\n\\int_{0}^{2\\pi}f(a\\cos x+b\\sin x)\\,\\mathrm{d}x=\\int_{0}^{2\\pi}f\\left(\\sqrt{a^2+b^2}\\sin x\\right)\\,\\mathrm{d}x\n$$\n\n> **[AI 校对说明]** 第 4(2) 中 $f$ 的定义区间为 $[a,b]$，但积分自变量含 $a\\cos x+b\\sin x$，且与题干条件 $f(a)=0$ 无直接关联，疑似回忆串题或缺少条件；此处保留原题照录。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12115,9 +12115,9 @@
     ],
     "stem": "5. 设函数 $f(x)$ 在区间 $(-1,1)$ 上有二阶连续导数，且 $\\lim_{x\\to 0}\\frac{f(x)}{x}=0$，$f''(x)\\neq 0$，证明：级数 $\\sum_{n=2}^{\\infty}f\\left(\\sqrt{\\sqrt[n]{2}-1}\\right)$ 发散。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12139,9 +12139,9 @@
     ],
     "stem": "6. 设 $u_n(x)$（$n=1,2,3,\\cdots$）在 $[a,b]$ 上单调，且函数项级数 $\\sum_{n=1}^{\\infty}u_n(x)$ 在 $x=a$ 和 $x=b$ 处收敛。\n\n(1) 证明：$\\sum_{n=1}^{\\infty}u_n(x)$ 在 $[a,b]$ 上一致收敛。\n\n(2) 证明：$\\sum_{n=2}^{\\infty}\\ln\\left(1+\\frac{x}{n\\ln^3 n}\\right)$ 在 $[-a,a]$ 上一致收敛，其中 $0<a<2\\ln^3 2$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12163,9 +12163,9 @@
     ],
     "stem": "7. 设一元函数 $y=\\varphi(x)$ 在 $x=0$ 附近有定义，$\\varphi(0)=0$，且在 $x=0$ 附近满足 $|\\varphi(x)|\\leq x^2$，定义二元函数\n\n```math\nf(x,y)=\n\\begin{cases}\n\\varphi\\left(\\frac{xy}{\\sqrt{x^2+y^2}}\\ln\\left(1+\\sqrt{x^2+y^2}\\right)\\right), & (x,y)\\neq(0,0),\\\\\n0, & (x,y)=(0,0).\n\\end{cases}\n```\n\n判断 $f(x,y)$ 在点 $(0,0)$ 处是否可微，并证明。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -12187,11 +12187,11 @@
     ],
     "stem": "8. 计算曲线积分\n\n$$\n\\oint_{L}\\left(\\frac{-y}{x^2+y^2}+2y\\right)\\mathrm{d}x+\\left(\\frac{x}{x^2+y^2}+3y\\right)\\mathrm{d}y.\n$$\n\n其中曲线 $L$ 的方程为 $\\frac{x^2}{9}+\\frac{y^2}{4}=1$，方向为逆时针方向。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-AHU-09",
@@ -12212,11 +12212,11 @@
     ],
     "stem": "9. 第一卦限中，在曲面 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$ 上求一点使得该点切平面与三个坐标平面所围成的立体体积最小。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-AHU-10",
@@ -12237,11 +12237,11 @@
     ],
     "stem": "10. 设区域 $\\Omega$ 由分片光滑的封闭曲面 $\\Sigma$ 围成，$u(x,y,z)$ 在 $\\overline{\\Omega}$ 上具有二阶连续偏导数，且在 $\\overline{\\Omega}$ 上满足\n\n$$\n\\frac{\\partial^2 u}{\\partial x^2}+\\frac{\\partial^2 u}{\\partial y^2}+\\frac{\\partial^2 u}{\\partial z^2}=0.\n$$\n\n(1) 证明：$\\iint_{\\Sigma}\\frac{\\partial u}{\\partial \\mathbf{n}}\\,\\mathrm{d}S=0$，其中 $\\mathbf{n}$ 是曲面 $\\Sigma$ 的单位外法向量。\n\n(2) 设 $(x_0,y_0,z_0)\\in\\Omega$ 为一定点，证明：\n\n$$\nu(x_0,y_0,z_0)=\\frac{1}{4\\pi}\\iint_{\\Sigma}\\left(u\\frac{\\cos(\\widehat{\\mathbf{r},\\mathbf{n}})}{r^2}+\\frac{1}{r}\\frac{\\partial u}{\\partial \\mathbf{n}}\\right)\\mathrm{d}S.\n$$\n\n其中 $\\mathbf{r}=(x-x_0,y-y_0,z-z_0)$，$r=\\sqrt{(x-x_0)^2+(y-y_0)^2+(z-z_0)^2}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-MA-AHU-11",
@@ -12262,11 +12262,11 @@
     ],
     "stem": "11. 计算积分 $\\int_{0}^{\\pi}\\ln\\left(1+\\frac{1}{2}\\cos x\\right)\\,\\mathrm{d}x$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-MA-SDU-01",
@@ -24699,11 +24699,11 @@
     ],
     "stem": "1. 计算 $n$ 阶行列式\n\n```math\nD_n = \\begin{vmatrix}\na & a+b & \\cdots & a+b & a+b \\\\\na-b & a & \\cdots & a+b & a+b \\\\\n\\vdots & \\vdots & & \\vdots & \\vdots \\\\\na-b & a-b & \\cdots & a & a+b \\\\\na-b & a-b & \\cdots & a-b & a\n\\end{vmatrix}.\n```",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-02",
@@ -24723,11 +24723,11 @@
     ],
     "stem": "2. 设 $4$ 阶方阵 $A$ 的秩是 $3$，$\\eta_1,\\eta_2,\\eta_3$ 是方程组 $AX=\\beta$ 的三个不同的解，且满足\n\n$$\n\\eta_1+\\eta_2+\\eta_3=(3,3,0,3)^{\\mathrm{T}},\\quad 2\\eta_2+3\\eta_3=(6,2,3,0)^{\\mathrm{T}}.\n$$\n\n(1) 证明：$\\beta \\neq 0$，即 $\\beta$ 不是零向量。\n\n(2) 求方程组 $AX=\\beta$ 的通解。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-03",
@@ -24747,11 +24747,11 @@
     ],
     "stem": "3. 设 $A$ 是 $n\\times n$ 阶矩阵（$n\\geq 2$），满足 $A^2=A$，$B,C$ 是 $m\\times n$ 阶矩阵。\n\n(1) 证明：$\\mathrm{rank}(A)+\\mathrm{rank}(A-E_n)=n$。\n\n(2) 若 $E_n+C^{\\mathrm{T}}B$ 可逆，则 $E_m+BC^{\\mathrm{T}}$ 可逆，并求 $E_m+BC^{\\mathrm{T}}$ 的逆。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-04",
@@ -24771,11 +24771,11 @@
     ],
     "stem": "4. 解答如下问题：\n\n(1) 设 $A,B$ 是 $n\\times n$ 阶实对称矩阵，且 $A$ 是正定矩阵，证明：存在 $n\\times n$ 阶可逆矩阵 $P$，使得 $P^{\\mathrm{T}}AP$，$P^{\\mathrm{T}}BP$ 同时为对角矩阵。\n\n(2) 设二次型 $f(x_1,x_2,x_3)=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2$，写出该二次型的矩阵，并用正交线性替换把该二次型化为标准型，判断该二次型是否正定。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-05",
@@ -24795,11 +24795,11 @@
     ],
     "stem": "5. 设 $P$ 是一个数域，记 $V_1$ 是由向量\n\n$$\n\\alpha_1=(1,2,1,0)^{\\mathrm{T}},\\quad \\alpha_2=(-1,1,1,1)^{\\mathrm{T}},\\quad \\alpha_3=(0,3,2,1)^{\\mathrm{T}}\n$$\n\n生成的 $P^4$ 的子空间，即 $V_1=L(\\alpha_1,\\alpha_2,\\alpha_3)$，记 $V_2$ 是由向量\n\n$$\n\\beta_1=(2,-1,0,1)^{\\mathrm{T}},\\quad \\beta_2=(1,-1,3,7)^{\\mathrm{T}}\n$$\n\n生成的 $P^4$ 的子空间，即 $V_2=L(\\beta_1,\\beta_2)$，分别求 $V_1\\cap V_2$，$V_1+V_2$ 的维数和一组基。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-06",
@@ -24819,11 +24819,11 @@
     ],
     "stem": "6. 记 $\\mathbb{C}^{2\\times 2}$ 是复数域 $\\mathbb{C}$ 上的全体 $2\\times 2$ 阶矩阵构成的线性空间，定义 $\\mathbb{C}^{2\\times 2}$ 上的线性变换 $\\sigma(X)=AX$，对任意的 $X\\in\\mathbb{C}^{2\\times 2}$，其中\n\n```math\nA = \\begin{pmatrix}\n1 & 2 \\\\\n2 & 4\n\\end{pmatrix}.\n```\n\n(1) 求 $\\sigma$ 在基\n\n```math\nE_{11}=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\\quad\nE_{12}=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\quad\nE_{21}=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix},\\quad\nE_{22}=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}\n```\n\n下的矩阵。\n\n(2) 求 $\\sigma$ 的值域的维数和一组基以及 $\\sigma$ 的核的维数和一组基。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BJUT-07",
@@ -24843,11 +24843,11 @@
     ],
     "stem": "7. 设 $V$ 是实数域 $\\mathbb{R}$ 上全体 $n\\times n$（$n\\geq 2$）阶实对称矩阵构成的线性空间，对任意 $A,B\\in V$，定义 $(A,B)=\\mathrm{tr}(AB)$，其中 $\\mathrm{tr}(AB)$ 表示 $AB$ 的迹。\n\n(1) 证明：$V$ 是欧氏空间。\n\n(2) $W=\\lbrace A\\in V\\mid \\mathrm{tr}(A)=0\\rbrace$。证明：$W$ 是 $V$ 的子空间，并求 $W$ 的维数。\n\n(3) 求 $W$ 的正交补空间 $W^{\\perp}$ 的维数。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AG-BNU-01",
@@ -24867,11 +24867,11 @@
     ],
     "stem": "1. （12 分）设矩阵 $P$ 如下：\n\n```math\nP = \\begin{pmatrix}\n0 & 1 & 0 \\\\\n1 & 0 & 0 \\\\\n0 & 0 & 1\n\\end{pmatrix}\n```\n\n考虑增广矩阵 $B=(A,P)$，其中 $A$ 是 3 阶方阵。若 $B$ 经过若干次初等行变换化为\n\n```math\n\\begin{pmatrix}\n1 & 0 & 0 & 2 & -3 & -3 \\\\\n0 & 1 & 0 & 1 & -1 & 2 \\\\\n0 & 0 & 1 & 0 & 0 & -1\n\\end{pmatrix}\n```\n\n证明：$A$ 可逆，并求 $A^{-1}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-AG-BNU-02",
@@ -24891,11 +24891,11 @@
     ],
     "stem": "2. （12 分）证明：$n$ 维向量空间 $\\mathbb{F}^n$ 的任意一个不等于 $\\mathbb{F}^n$ 的子空间都是若干个 $n-1$ 维子空间的交。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AG-BNU-03",
@@ -24915,11 +24915,11 @@
     ],
     "stem": "3. （15 分）设 $M$ 是秩为 $r$ 的 $m$ 阶方阵，$V$ 是全体 $m\\times n$ 矩阵构成的线性空间，定义 $V$ 上的变换 $\\varphi$ 为\n\n$$\n\\varphi(N)=MN,\\quad N\\in V.\n$$\n\n证明：$\\varphi$ 是线性变换，并求 $\\varphi$ 的像空间的维数。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-AG-BNU-04",
@@ -24940,11 +24940,11 @@
     ],
     "stem": "4. （16 分）设 $A$ 是如下的实对称矩阵：\n\n```math\nA = \\begin{pmatrix}\n2 & -1 & 0 & 1 \\\\\n-1 & 2 & 1 & 0 \\\\\n0 & 1 & 2 & -1 \\\\\n1 & 0 & -1 & 2\n\\end{pmatrix}\n```\n\n证明：$A$ 为半正定矩阵，并求半正定矩阵 $B$，满足 $B^2=A$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-AG-BNU-05",
@@ -24964,11 +24964,11 @@
     ],
     "stem": "5. （15 分）设 $A$ 是 $m\\times n$ 矩阵，若存在 $n\\times m$ 矩阵 $G$，满足 $AGA=A$，则称 $G$ 为 $A$ 的一个广义逆。若 $A$ 为 $m\\times n$ 矩阵，且满足\n\n```math\nA = P\n\\begin{pmatrix}\nI_r & O \\\\\nO & O\n\\end{pmatrix}\nQ,\n```\n\n其中 $P,Q$ 分别是 $m$ 阶和 $n$ 阶可逆矩阵。证明：$A$ 的全部广义逆可表示为\n\n```math\nG = Q^{-1}\n\\begin{pmatrix}\nI_r & C \\\\\nD & F\n\\end{pmatrix}\nP^{-1}.\n```\n\n其中 $C,D,F$ 分别是任意的 $r\\times(m-r)$、$(n-r)\\times r$、$(n-r)\\times(m-r)$ 矩阵。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AG-BNU-06",
@@ -24988,11 +24988,11 @@
     ],
     "stem": "6. （15 分）设 $f_1(x),f_2(x),f_3(x),f_4(x)\\in\\mathbb{C}[x]$，若多项式\n\n$$\nf_1(x^{2025})+x f_2(x^{2025})+x^2 f_3(x^{2025})+x^3 f_4(x^{2025})\n$$\n\n可以被 $1+x+x^2+x^3+x^4$ 整除，证明：$f_i(1)=0\\ (i=1,2,3,4)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AG-BNU-07-01",
@@ -25012,11 +25012,11 @@
     ],
     "stem": "填空题。每题 5 分。\n\n点 $P(2,-1,3)$ 关于直线 $L:\\frac{x-1}{1}=\\frac{y}{2}=\\frac{z+2}{-2}$ 的对称点的坐标为 $\\underline{\\qquad}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-AG-BNU-07-02",
@@ -25036,9 +25036,9 @@
     ],
     "stem": "填空题。每题 5 分。\n\n直线 $L_1:\\frac{x-1}{2}=\\frac{y}{-1}=\\frac{z+1}{3}$ 与直线 $L_2:\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{-1}$ 之间的距离为 $\\underline{\\qquad}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25060,9 +25060,9 @@
     ],
     "stem": "填空题。每题 5 分。\n\n平面曲线 $3x^2+4xy+5y^2-7x-8y-3=0$ 在点 $(1,1)$ 的切线方程为 $\\underline{\\qquad}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25084,9 +25084,9 @@
     ],
     "stem": "填空题。每题 5 分。\n\n方程 $f(x+y+z,2x-3y)=0$ 表示空间中的一个柱面，其母线的单位方向向量为 $\\underline{\\qquad}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25108,9 +25108,9 @@
     ],
     "stem": "8. （12 分）给定平面 $\\Sigma:x+y+1=0$，求平行于 $\\Sigma$ 且与直线 $L_1:\\frac{x-2}{1}=\\frac{y+3}{2}=\\frac{z-5}{1}$ 及直线 $L_2:\\frac{x}{1}=\\frac{y-2}{2}=\\frac{z+1}{0}$ 都相交的动直线形成的曲面方程。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25132,11 +25132,11 @@
     ],
     "stem": "9. （13 分）设有两条异面直线 $L_1:\\frac{x-1}{2}=\\frac{y+1}{1}=\\frac{z-2}{0}$ 与 $L_2:\\frac{x}{1}=\\frac{y-2}{-1}=\\frac{z-1}{2}$，求 $L_2$ 绕 $L_1$ 所得的旋转曲面方程。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AG-BNU-10",
@@ -25181,9 +25181,9 @@
     ],
     "stem": "1. **[疑似有误]** $A$ 为 2026 阶方阵，对角线元素为 4，其余元素为 3 或 2026，求 $\\mathrm{rank}(A)=$____。\n\n> **[AI 校对说明]** 第 1 题“其余元素为 3 或 2026”未说明两类元素的分布或个数，$\\mathrm{rank}(A)$ 无法由现有条件唯一确定；疑似回忆遗漏条件，已保留原文。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25206,9 +25206,9 @@
     ],
     "stem": "2. $A\\in M_3(\\mathbb{R})$，$A^*=2A^{\\mathrm T}$，则 $|A|=$____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25230,9 +25230,9 @@
     ],
     "stem": "3. 10 阶实对称矩阵的合同种类为____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25255,9 +25255,9 @@
     ],
     "stem": "4. $f(x,y,z)=x^2+4y^2+z^2-4xy-4yz-8xz$，则 $f=1$ 表示的二次曲面类型是____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25280,11 +25280,11 @@
     ],
     "stem": "5. $A,B,C\\in M_n(\\mathbb{R})$，$AB-BA=CC^{\\mathrm T}$，则 $\\mathrm{rank}(CC^{\\mathrm T})=$____，$C=$____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BIT-06",
@@ -25305,11 +25305,11 @@
     ],
     "stem": "6. 设 $1,x,y,x^2,y^2,xy$ 在实数域 $\\mathbb{R}$ 上生成的线性空间为 $V$，设线性变换 $A(f)=\\frac{\\partial f}{\\partial x}-\\frac{\\partial f}{\\partial y}$，$f\\in V$，则 $A$ 在上述基下的矩阵为____，$\\ker A=$____，$\\dim\\ker A=$____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BIT-07",
@@ -25329,11 +25329,11 @@
     ],
     "stem": "7. $A$ 为 5 阶方阵，特征多项式为 $f(\\lambda)=(\\lambda-9)^3(\\lambda+5)^2$，最小多项式为 $m(\\lambda)=(\\lambda-9)^2(\\lambda+5)^2$，则 $A$ 的 Jordan 标准形为____，$\\lambda=9$ 的特征子空间的维数为____，$\\mathrm{rank}(-5I-A)=$____。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BIT-08",
@@ -25378,11 +25378,11 @@
     ],
     "stem": "9. （15 分）$f(x)$ 为 $\\mathbb{R}$ 上无零点的实值连续函数，$f(2024)+f(2025)=2026$，证明：对任意的 $x_1,x_2,\\cdots,x_n\\in\\mathbb{R}$，矩阵\n\n```math\n\\begin{pmatrix}\n1+f(x_1) & f(x_2) & \\cdots & f(x_n) \\\\\nf(x_1) & 1+f(x_2) & \\cdots & f(x_n) \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\nf(x_1) & f(x_2) & \\cdots & 1+f(x_n)\n\\end{pmatrix}\n```\n\n为可逆矩阵。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BIT-10",
@@ -25403,11 +25403,11 @@
     ],
     "stem": "10. （15 分）对于方程组\n\n```math\n\\begin{cases}\nx_1+x_2+x_3=3,\\\\\nk x_1+x_2+x_3=2.\n\\end{cases}\n```\n\n问：$k$ 为何值时方程组无解？有无穷多解？并用基础解系表示。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-HA-BIT-11",
@@ -25428,11 +25428,11 @@
     ],
     "stem": "11. （15 分）$A$ 为 $n$ 阶正定矩阵，证明：对任意非零的 $\\alpha\\in\\mathbb{R}^n$，有\n\n```math\n\\det\\begin{pmatrix}\nA & \\alpha\\\\\n\\alpha^{\\mathrm T} & 0\n\\end{pmatrix}<0\n```",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-BIT-12",
@@ -25452,11 +25452,11 @@
     ],
     "stem": "12. （15 分）**[疑似有误]** 设 $\\mathbb{C}$ 上全体 $n$ 阶矩阵构成的线性空间为 $M_n(\\mathbb{C})$，$\\mathbb{C}$ 为复数域，$\\sigma$ 为 $M_n(\\mathbb{C})$ 上的线性变换，满足 $\\sigma(AB)=\\sigma(BA)$，证明：存在 $\\lambda\\in\\mathbb{C}$，满足 $\\sigma(A)=\\lambda\\mathrm{tr}(A)$，$\\forall A\\in M_n(\\mathbb{C})$。\n\n> **[AI 校对说明]** 第 12 题题干称 $\\sigma$ 为 $M_n(\\mathbb{C})$ 上的线性变换，但结论右侧 $\\lambda\\mathrm{tr}(A)$ 为标量，量纲不一致；若按矩阵值线性变换理解，且仅给定 $\\sigma(AB)=\\sigma(BA)$，结论也可能不成立。可能原题为 $\\mathbb{C}$ 值线性函数，或结论应为 $\\lambda\\mathrm{tr}(A)I$ 并另有条件；已保留原文，待人工核对。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-HA-BIT-13",
@@ -25477,11 +25477,11 @@
     ],
     "stem": "13. （10 分）分别写出 $x^6-1$ 在 $\\mathbb{C}$ 与 $\\mathbb{R}$ 上的标准因式分解，其中 $\\mathbb{C}$ 表示复数域，$\\mathbb{R}$ 表示实数域。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-HA-BIT-14",
@@ -25502,9 +25502,9 @@
     ],
     "stem": "14. （10 分）设 $V$ 是复数域 $\\mathbb{C}$ 上的 $n$ 维线性空间，$\\sigma$ 是 $V$ 上的线性变换，证明：存在 $\\alpha\\in V$，使得 $\\alpha,\\sigma(\\alpha),\\cdots,\\sigma^{n-1}(\\alpha)$ 为 $V$ 的一组基当且仅当 $\\sigma$ 的每个特征值的几何重数均为 1。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25746,11 +25746,11 @@
     ],
     "stem": "1. 设 $A,B$ 是 $n$ 阶实方阵，$A$ 可对角化，且 $BA^2=A+B$。证明：\n\n(1) $1$ 不是 $A$ 的特征值。\n\n(2) 存在可逆矩阵 $P$，使得 $P^{-1}AP$、$P^{-1}BP$ 均为对角矩阵。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-AP-BUPT-02",
@@ -25770,11 +25770,11 @@
     ],
     "stem": "2. 求一个矩阵 $A$，使得它的伴随矩阵是\n\n```math\nA^{*}=\\begin{pmatrix}\n1 & 1 & 1 \\\\\n2 & 2 & 2 \\\\\n3 & 3 & 3\n\\end{pmatrix}\n```",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-AP-BUPT-03",
@@ -25843,9 +25843,9 @@
     ],
     "stem": "5. 设 $V$ 是 $n$ 维欧氏空间，$\\sigma$ 是 $V$ 上的正交变换，设子空间\n\n$$\nV_1=\\lbrace \\alpha\\mid \\sigma(\\alpha)=\\alpha,\\ \\alpha\\in V\\rbrace,\\quad V_2=\\lbrace \\beta\\mid \\beta=\\alpha-\\sigma(\\alpha),\\ \\alpha\\in V\\rbrace.\n$$\n\n证明： $V=V_1\\oplus V_2$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25867,9 +25867,9 @@
     ],
     "stem": "6. 独立重复进行伯努利实验，假设每次实验结果为 $A$ 和 $\\bar{A}$，且满足 $P(A)=p\\in(0,1)$，设 $x_k$ 表示实验结果 $A$ 第 $k$ 次出现所需的试验次数，$k=1,2,\\cdots$，令 $m,n$ 为正整数。\n\n(1) 求概率 $P(x_1=n,x_3=m+n+1)$。\n\n(2) 求条件概率 $P(x_1=m\\mid x_2=m+n)$。\n\n(3) 求数学期望 $E[x_k]$ 和方差 $D[x_k]$，$k=1,2,\\cdots$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25891,9 +25891,9 @@
     ],
     "stem": "7. 设二维随机变量 $(X,Y)$ 的概率密度函数为\n\n```math\nf(x,y)=\\begin{cases}\nc(x+y), & 0\\le y\\le x\\le 1, \\\\\n0, & \\text{其他}.\n\\end{cases}\n```\n\n$c$ 为待定系数。\n\n(1) 求 $c$。\n\n(2) 求 $X,Y$ 的边缘密度函数。\n\n(3) 求协方差 $\\mathrm{cov}(X,Y)$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -25915,9 +25915,9 @@
     ],
     "stem": "8. 设\n\n```math\nf(x,y)=\\begin{cases}\ny e^{-y(1+x)}, & x>0,\\ y>0, \\\\\n0, & \\text{其他}.\n\\end{cases}\n```\n\n```math\n\\begin{cases}\nU=XY, \\\\\nV=Y.\n\\end{cases}\n```\n\n(1) 求 $(U,V)$ 的概率密度函数 $g(u,v)$。\n\n(2) 求 $U,V$ 的边缘概率密度函数 $g_U(u)$ 和 $g_V(v)$，并判别 $U,V$ 的独立性。\n\n(3) 求 $Z=U+V$ 的概率密度函数。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
     "difficulty": null
   },
@@ -30815,11 +30815,11 @@
     ],
     "stem": "5. **[疑似有误]** 已知列向量组 $\\begin{pmatrix}-3 & 1\\end{pmatrix}^{\\mathrm{T}}$ 是方阵\n\n```math\n\\begin{pmatrix}\n-b & -2 & 1 \\\\\n2 & 3 & 1 \\\\\n3 & -1 & 4\n\\end{pmatrix}\n```\n\n的特征向量，则 $4a-3b=$\n\n> **[AI 校对说明]** 原题三阶方阵对应的特征向量仅给出两个分量，且题干要求 $4a-3b$ 但矩阵中未出现 $a$，疑似漏抄向量第三分量或矩阵元素，请核对原题。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-HA-AHU-06",
@@ -30839,11 +30839,11 @@
     ],
     "stem": "6. **[疑似有误]** 设矩阵 $A$ 的初等因子为 $\\lambda,\\lambda,\\lambda^3,(\\lambda-1)^2,\\lambda-2,(\\lambda-2)^2$，且 $A$ 的秩为 $4$，则 $A$ 的所有不变因子为\n\n> **[AI 校对说明]** 由所列初等因子知零特征值的 Jordan 块数为 3、矩阵阶数为 10，秩应为 7 而非 4；条件“秩为 4”疑似抄错，请核对原题。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-07",
@@ -30863,11 +30863,11 @@
     ],
     "stem": "7. 设 $V$ 是数域 $F$ 上的线性空间，则 $V$ 能表示成它的 2 个真子空间的并。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-HA-AHU-08",
@@ -30887,11 +30887,11 @@
     ],
     "stem": "8. 设 $A$ 为非零实方阵，$A^*$ 为 $A$ 的伴随矩阵，若 $A^{\\mathrm{T}}=A^*$，则 $A$ 可逆。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-09",
@@ -30911,11 +30911,11 @@
     ],
     "stem": "9. 设 $A,B$ 均为 $n$ 阶矩阵，且 $A-2B=3AB$，则 $AB=BA$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-10",
@@ -30935,11 +30935,11 @@
     ],
     "stem": "10. 设 $A=(a_{ij})$ 是 $n$ 阶实矩阵，且满足\n\n(1) $0\\le a_{ij}\\le 1,\\ i,j=1,2,\\cdots,n$\n\n(2) $a_{i1}+a_{i2}+\\cdots+a_{in}=1,\\ i=1,2,\\cdots,n$\n\n则对于每一个特征值 $\\lambda$，都有 $|\\lambda|\\le 1$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-HA-AHU-11",
@@ -30959,11 +30959,11 @@
     ],
     "stem": "11. 计算下列 $n$ 阶行列式\n\n```math\nD_n = \\begin{vmatrix}\nx & 2025 & 2025 & \\dots & 2025 \\\\\n\\frac{1}{225} & x & 3 & \\dots & 3 \\\\\n\\frac{1}{225} & 3 & x & \\dots & 3 \\\\\n\\vdots & \\vdots & \\vdots & & \\vdots \\\\\n\\frac{1}{225} & 3 & 3 & \\dots & x\n\\end{vmatrix}.\n```",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-12",
@@ -30983,11 +30983,11 @@
     ],
     "stem": "12. 设 $f(x)=x^2+2x+3$，$g(x)=x^3-2$\n\n(1) 求多项式 $u(x),v(x)$，使得 $(f(x),g(x))=u(x)f(x)+v(x)g(x)$\n\n(2) 将分数 $\\frac{1}{3+2\\sqrt[3]{2}+\\sqrt[3]{4}}$ 的分子分母乘以适当根式将分母有理化。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-13",
@@ -31007,11 +31007,11 @@
     ],
     "stem": "13. 设二次型\n\n$$\nf(x_1,x_2,x_3)=2x_1^2+4x_1x_2-4x_1x_3+5x_2^2-8x_2x_3+5x_3^2.\n$$\n\n利用正交变换将二次型化为标准形。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-14",
@@ -31031,11 +31031,11 @@
     ],
     "stem": "14. 设 $A$ 是秩为 $3$ 的 $4$ 阶矩阵，且存在正整数 $k$ 使得 $A^k=O$，分别求 $A$ 与 $A^2$ 的 Jordan 标准型。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 4
   },
   {
     "id": "2026-HA-AHU-15",
@@ -31055,11 +31055,11 @@
     ],
     "stem": "15. 设 $V$ 为数域 $F$ 上次数小于 $n$ 的全体多项式与零多项式构成的线性空间，定义 $V$ 上的线性变换\n\n$$\n\\mathcal{A}(f(x))=xf'(x)-f(x),\\quad f(x)\\in V.\n$$\n\n求 $\\ker\\mathcal{A}$ 与 $\\mathrm{Im}\\mathcal{A}$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-16",
@@ -31080,11 +31080,11 @@
     ],
     "stem": "16. 设 $A,B$ 均为正交矩阵，且 $|A|+|B|=0$，证明：$|A+B|=0$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-17",
@@ -31105,11 +31105,11 @@
     ],
     "stem": "17. 已知 $A,B$ 是 $n$ 阶实矩阵，且 $B$ 是半正定矩阵，证明：若 $AB^3=B^3A$，则 $AB=BA$。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-18",
@@ -31130,11 +31130,11 @@
     ],
     "stem": "18. 设 $\\mathcal{A}$ 是复数域 $\\mathbb{C}$ 上 $n$ 维线性空间 $V$ 上的幂零线性变换，即存在正整数 $k$，使得 $\\mathcal{A}^k=\\mathcal{O}$，证明：存在 $V$ 上的线性变换 $B$，使得 $B^2=I+\\mathcal{A}$，其中 $I$ 为恒等变换。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-19",
@@ -31154,11 +31154,11 @@
     ],
     "stem": "19. 设 $\\alpha$ 是 $n$ 维欧氏空间 $\\mathbb{R}^n$ 的一个非零向量，向量 $\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 满足\n\n(1) $(\\alpha_i,\\alpha)>0,\\ 1\\le i\\le n$\n\n(2) $(\\alpha_i,\\alpha_j)\\le 0,\\ i,j=1,2,\\cdots,n;\\ i\\ne j$\n\n证明：$\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 线性无关。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 3
   },
   {
     "id": "2026-HA-AHU-20",
@@ -31179,11 +31179,11 @@
     ],
     "stem": "20. 已知 $A$ 为实对称正定矩阵，$\\lambda$ 为实数，$b$ 为非零实向量，设线性方程组 $(A+\\lambda I)X=b$ 的解为 $X=X(\\lambda)$，证明 $f(\\lambda)=\\|X(\\lambda)\\|$ 是 $[0,+\\infty)$ 上的严格递减函数，这里 $\\|X\\|$ 表示向量 $X$ 的长度。",
     "incomplete": false,
-    "has_solution": false,
+    "has_solution": true,
     "has_human_solution": false,
-    "has_ai_solution": false,
+    "has_ai_solution": true,
     "verified": false,
-    "difficulty": null
+    "difficulty": 2
   },
   {
     "id": "2026-LO-SDU-01",
