@@ -15,6 +15,11 @@ interface Question {
   stem?: string
   incomplete?: boolean
   ai_solution?: string | null
+  solution_model?: string
+  solution_author?: string
+  solution_source?: string
+  solution_solved_at?: string
+  difficulty?: number | null
   verified?: boolean
 }
 
@@ -42,8 +47,10 @@ const schoolQuery = ref<string>('')
 const selectedSchool = ref<string>('')
 const schoolDropdownOpen = ref(false)
 const selectedTopic = ref<string>('all')
+const solutionFilter = ref<'all' | 'solved' | 'unsolved'>('all')
 const hideIncomplete = ref<boolean>(true)
 const keyword = ref<string>('')
+const targetQuestionId = ref<string>('')
 
 // Pagination
 const pageSize = 20
@@ -103,10 +110,45 @@ async function loadData() {
   }
 }
 
+function applyUrlQuery() {
+  if (typeof window === 'undefined') return
+  const params = new URLSearchParams(window.location.search)
+  const yr = params.get('year')
+  const subj = params.get('subject')
+  const sch = params.get('school')
+  const topic = params.get('topic')
+  const solved = params.get('solved')
+  const qid = params.get('id')
+
+  if (yr) selectedYear.value = yr
+  if (subj) selectedSubject.value = subj
+  if (sch) {
+    selectedSchool.value = sch
+    schoolQuery.value = sch
+  }
+  if (topic) selectedTopic.value = topic
+  if (solved === 'solved' || solved === 'unsolved') {
+    solutionFilter.value = solved
+  }
+  if (qid) {
+    targetQuestionId.value = qid
+    hideIncomplete.value = false
+    openSolutions.value[qid] = true
+  }
+}
+
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
+  applyUrlQuery()
   loadKatex()
-  loadData()
+  loadData().then(() => {
+    if (targetQuestionId.value && typeof window !== 'undefined') {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`q-${targetQuestionId.value}`)
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+    }
+  })
 })
 
 onBeforeUnmount(() => {
@@ -177,11 +219,17 @@ const totalIncompleteCount = computed(
 )
 
 const filteredQuestions = computed(() => {
+  const targetId = targetQuestionId.value
+  if (targetId) {
+    return questions.value.filter((q) => q.id === targetId)
+  }
+
   const yr = selectedYear.value
   const subj = selectedSubject.value
   const schoolExact = selectedSchool.value
   const schoolFuzzy = schoolQuery.value.trim().toLowerCase()
   const topic = selectedTopic.value
+  const solFilter = solutionFilter.value
   const hideInc = hideIncomplete.value
   const kw = keyword.value.trim().toLowerCase()
 
@@ -196,6 +244,8 @@ const filteredQuestions = computed(() => {
     if (topic !== 'all') {
       if (!q.topics || !q.topics.includes(topic)) return false
     }
+    if (solFilter === 'solved' && !hasSolution(q)) return false
+    if (solFilter === 'unsolved' && hasSolution(q)) return false
     if (hideInc && q.incomplete) return false
     if (kw) {
       const hay = [
@@ -227,7 +277,16 @@ const paginatedQuestions = computed(() => {
 })
 
 watch(
-  [selectedYear, selectedSubject, selectedSchool, schoolQuery, selectedTopic, hideIncomplete, keyword],
+  [
+    selectedYear,
+    selectedSubject,
+    selectedSchool,
+    schoolQuery,
+    selectedTopic,
+    solutionFilter,
+    hideIncomplete,
+    keyword,
+  ],
   () => {
     currentPage.value = 1
     randomEmptyMsg.value = ''
@@ -257,16 +316,32 @@ function clearSchool() {
   schoolDropdownOpen.value = false
 }
 
+function clearTargetId() {
+  targetQuestionId.value = ''
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href)
+    url.searchParams.delete('id')
+    window.history.replaceState({}, '', url.toString())
+  }
+}
+
 function resetFilters() {
+  targetQuestionId.value = ''
   selectedYear.value = 'all'
   selectedSubject.value = 'all'
   selectedSchool.value = ''
   schoolQuery.value = ''
   selectedTopic.value = 'all'
+  solutionFilter.value = 'all'
   hideIncomplete.value = true
   keyword.value = ''
   randomEmptyMsg.value = ''
   currentPage.value = 1
+  if (typeof window !== 'undefined') {
+    const url = new URL(window.location.href)
+    url.search = ''
+    window.history.replaceState({}, '', url.toString())
+  }
 }
 
 function drawRandomQuestion() {
@@ -405,6 +480,15 @@ function renderRichMath(raw?: string | null): string {
 function hasSolution(q: Question): boolean {
   return Boolean(q.ai_solution && String(q.ai_solution).trim().length > 0)
 }
+
+function formatSolutionTitle(q: Question): string {
+  const author = (q.solution_author || '').trim()
+  const dateStr = (q.solution_solved_at || '').trim().slice(0, 10)
+  if (q.verified) {
+    return ['已人工核验', author, dateStr].filter(Boolean).join(' · ')
+  }
+  return ['AI 参考解答', author, dateStr, '待人工核验'].filter(Boolean).join(' · ')
+}
 </script>
 
 <template>
@@ -480,6 +564,12 @@ function hasSolution(q: Question): boolean {
           <span v-if="randomQuestion.score != null" class="zii-meta-pill">
             {{ randomQuestion.score }} 分
           </span>
+          <span
+            v-if="hasSolution(randomQuestion)"
+            class="zii-meta-pill zii-meta-solved"
+          >
+            {{ randomQuestion.verified ? '已核验' : '已解答' }}
+          </span>
         </div>
 
         <div class="zii-q-stem" v-html="renderRichMath(randomQuestion.stem)"></div>
@@ -516,7 +606,7 @@ function hasSolution(q: Question): boolean {
           v-if="hasSolution(randomQuestion) && openSolutions[randomQuestion.id]"
           class="zii-solution-box"
         >
-          <div class="zii-solution-title">AI 参考解答（仅供参考，请结合教材核对）</div>
+          <div class="zii-solution-title">{{ formatSolutionTitle(randomQuestion) }}</div>
           <div
             class="zii-solution-body"
             v-html="renderRichMath(randomQuestion.ai_solution)"
@@ -623,6 +713,27 @@ function hasSolution(q: Question): boolean {
               </optgroup>
             </select>
           </div>
+
+          <!-- Solution status -->
+          <div class="zii-field">
+            <label for="zii-solved">解答状态</label>
+            <select id="zii-solved" v-model="solutionFilter">
+              <option value="all">全部</option>
+              <option value="solved">仅看已解答</option>
+              <option value="unsolved">仅看未解答</option>
+            </select>
+          </div>
+        </div>
+
+        <div v-if="targetQuestionId" class="zii-pin-banner">
+          <span>当前正在精确定位单题：<code>{{ targetQuestionId }}</code></span>
+          <button
+            type="button"
+            class="zii-btn zii-btn-sm zii-btn-secondary"
+            @click="clearTargetId"
+          >
+            显示全部筛选结果
+          </button>
         </div>
 
         <div class="zii-filter-toolbar">
@@ -664,6 +775,7 @@ function hasSolution(q: Question): boolean {
       <section v-else class="zii-q-list" aria-label="筛选结果">
         <article
           v-for="q in paginatedQuestions"
+          :id="`q-${q.id}`"
           :key="q.id"
           class="zii-q-card"
           :class="{ 'is-incomplete': q.incomplete }"
@@ -674,6 +786,9 @@ function hasSolution(q: Question): boolean {
             <span class="zii-meta-pill">{{ q.subject }}</span>
             <span v-if="q.qnum" class="zii-meta-pill">第 {{ q.qnum }} 题</span>
             <span v-if="q.score != null" class="zii-meta-pill">{{ q.score }} 分</span>
+            <span v-if="hasSolution(q)" class="zii-meta-pill zii-meta-solved">
+              {{ q.verified ? '已核验' : '已解答' }}
+            </span>
             <span v-if="q.incomplete" class="zii-meta-pill zii-meta-warn">
               回忆不全
             </span>
@@ -716,7 +831,7 @@ function hasSolution(q: Question): boolean {
             v-if="hasSolution(q) && openSolutions[q.id]"
             class="zii-solution-box"
           >
-            <div class="zii-solution-title">AI 参考解答（仅供参考，请结合教材核对）</div>
+            <div class="zii-solution-title">{{ formatSolutionTitle(q) }}</div>
             <div
               class="zii-solution-body"
               v-html="renderRichMath(q.ai_solution)"
@@ -1134,6 +1249,38 @@ function hasSolution(q: Question): boolean {
   color: var(--vp-c-warning-1);
   border-color: var(--vp-c-warning-2);
   background: var(--vp-c-warning-soft);
+}
+
+.zii-meta-solved {
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.1);
+  font-weight: 600;
+}
+
+.dark .zii-meta-solved {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.zii-pin-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-text-1);
+  font-size: 0.88rem;
+}
+
+.zii-pin-banner code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.84rem;
 }
 
 .zii-q-stem {

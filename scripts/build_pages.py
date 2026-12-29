@@ -73,6 +73,59 @@ def encode_md_url(url: str) -> str:
     return url.replace(" ", "%20")
 
 
+def ensure_display_math_blank_lines(md_text: str) -> str:
+    """Ensure every $$ display math block outside code fences has blank lines before and after."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    in_fence = False
+    in_display_math = False
+
+    for line in lines:
+        stripped = line.strip()
+
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+
+        if in_fence:
+            out.append(line)
+            continue
+
+        if stripped == "$$":
+            if not in_display_math:
+                # Opening $$: ensure blank line before
+                if out and out[-1].strip() != "":
+                    out.append("")
+                out.append(line)
+                in_display_math = True
+            else:
+                # Closing $$: ensure blank line after (next non-blank line triggers or append now)
+                out.append(line)
+                out.append("")
+                in_display_math = False
+            continue
+
+        # Single-line block math: $$...$$
+        if not in_display_math and stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
+            if out and out[-1].strip() != "":
+                out.append("")
+            out.append(line)
+            out.append("")
+            continue
+
+        # Avoid duplicate blank lines right after a closing $$
+        if stripped == "" and out and out[-1] == "":
+            continue
+
+        out.append(line)
+
+    # Trim trailing blank lines
+    while out and out[-1] == "":
+        out.pop()
+    return "\n".join(out)
+
+
 def paper_link(q: dict) -> str:
     sp = q.get("source_path", "")
     if sp.endswith(".md"):
@@ -96,6 +149,28 @@ def read_frontmatter_fields(md_path: Path) -> dict[str, str]:
                 k, v = ln.split(":", 1)
                 fields[k.strip()] = v.strip().strip('"').strip("'")
     return fields
+
+
+def format_solution_meta(q: dict) -> tuple[str, str]:
+    """Return (summary_label, callout_line) showing author and date only."""
+    author = str(q.get("solution_author") or "").strip()
+    date_str = str(q.get("solution_solved_at") or "").strip()[:10]
+    if q.get("verified"):
+        parts = ["已人工核验"]
+        if author:
+            parts.append(author)
+        if date_str:
+            parts.append(date_str)
+        label = " · ".join(parts)
+        return label, f"> ✅ **{label}**"
+    parts = ["AI 参考解答"]
+    if author:
+        parts.append(author)
+    if date_str:
+        parts.append(date_str)
+    parts.append("待人工核验")
+    label = " · ".join(parts)
+    return label, f"> ⚠️ **{label}**"
 
 
 def format_question_block(
@@ -137,12 +212,13 @@ def format_question_block(
 
     ai_sol = q.get("ai_solution")
     if ai_sol:
+        meta_label, callout_line = format_solution_meta(q)
         lines.extend(
             [
                 "<details>",
-                "<summary>查看参考解答（AI 参考解答，待人工核验）</summary>",
+                f"<summary>查看参考解答（{meta_label}）</summary>",
                 "",
-                "> ⚠️ **AI 参考解答，待人工核验**",
+                callout_line,
                 "",
             ]
         )
@@ -151,7 +227,7 @@ def format_question_block(
             lines.append("")
         lines.extend(
             [
-                str(ai_sol).strip(),
+                ensure_display_math_blank_lines(str(ai_sol).strip()),
                 "",
                 "</details>",
             ]
@@ -262,29 +338,42 @@ def build_topics(
             [
                 f"## {cat}",
                 "",
-                "| 考点 | 题数 | 回忆不全 |",
-                "| :--- | ---: | ---: |",
+                "| 考点 | 题数 | 解答进度 | 回忆不全 |",
+                "| :--- | ---: | :---: | ---: |",
             ]
         )
         for topic in topics_order:
             items = buckets.get(cat, {}).get(topic, [])
             cnt = len(items)
             inc = sum(1 for x in items if x.get("incomplete"))
+            comp = cnt - inc
+            solved = sum(1 for x in items if not x.get("incomplete") and x.get("ai_solution"))
+            progress = f"{solved} / {comp}" if comp > 0 else "—"
             if cnt > 0:
                 topic_url = encode_md_url(f"/topics/{cat}/{topic}")
-                readme.append(f"| [{topic}]({topic_url}) | {cnt} | {inc} |")
+                readme.append(f"| [{topic}]({topic_url}) | {cnt} | {progress} | {inc} |")
             else:
-                readme.append(f"| {topic} | 0 | 0 |")
+                readme.append(f"| {topic} | 0 | — | 0 |")
         readme.append("")
 
     (TOPICS_DIR / "README.md").write_text("\n".join(readme), encoding="utf-8")
     return generated_pages
 
 
-def build_year_readmes() -> int:
-    """Refresh papers/<year>/README.md from real YAML frontmatter."""
+def build_year_readmes(questions: list[dict]) -> int:
+    """Refresh papers/<year>/README.md from real YAML frontmatter and solution progress."""
     if not PAPERS_ROOT.exists():
         return 0
+
+    paper_progress: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # [solved, complete]
+    for q in questions:
+        sp = str(q.get("source_path") or "").replace("\\", "/")
+        if not sp or q.get("incomplete"):
+            continue
+        paper_progress[sp][1] += 1
+        if q.get("ai_solution"):
+            paper_progress[sp][0] += 1
+
     years_updated = 0
     for year_dir in sorted(PAPERS_ROOT.iterdir()):
         if not year_dir.is_dir() or not re.match(r"^\d{4}$", year_dir.name):
@@ -308,8 +397,8 @@ def build_year_readmes() -> int:
             total += len(mds)
             counts_parts.append(f"{subj} {len(mds)} 份")
             tables.append(f"## {subj}（共 {len(mds)} 份）\n")
-            tables.append("| 序号 | 学校 | 科目 | 校对状态 | 校对模型 | 链接 |")
-            tables.append("| :---: | :--- | :--- | :---: | :--- | :--- |")
+            tables.append("| 序号 | 学校 | 科目 | 校对状态 | 校对模型 | 解答进度 | 链接 |")
+            tables.append("| :---: | :--- | :--- | :---: | :--- | :---: | :--- |")
             for idx, md in enumerate(mds, 1):
                 meta = read_frontmatter_fields(md)
                 school = meta.get("school", md.stem)
@@ -317,9 +406,12 @@ def build_year_readmes() -> int:
                 status = meta.get("status", "未校对")
                 model = meta.get("proofread_model", "")
                 model_cell = f"`{model}`" if model else "-"
+                rel_sp = f"papers/{year}/{subj}/{md.name}"
+                prog = paper_progress.get(rel_sp)
+                prog_cell = f"{prog[0]} / {prog[1]}" if prog and prog[1] > 0 else "—"
                 encoded = quote(f"./{subj}/{md.name}", safe="/:._-()")
                 tables.append(
-                    f"| {idx} | {school} | {p_subj} | {status} | {model_cell} | [{md.name}]({encoded}) |"
+                    f"| {idx} | {school} | {p_subj} | {status} | {model_cell} | {prog_cell} | [{md.name}]({encoded}) |"
                 )
             tables.append("")
 
@@ -540,7 +632,7 @@ def main() -> None:
     alias_to_canon, canon_to_subj = build_knowledge_index(knowledge)
 
     topic_pages = build_topics(taxonomy, questions, alias_to_canon, canon_to_subj)
-    years_updated = build_year_readmes()
+    years_updated = build_year_readmes(questions)
     wiki_pages = build_wiki(knowledge, questions, alias_to_canon, canon_to_subj)
 
     print(f"已生成 topics/ 考点页：{topic_pages} 页 + topics/README.md")
