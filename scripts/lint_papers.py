@@ -1,15 +1,20 @@
+"""Unified ZiiMath health check for papers/ and data/questions.json."""
+
 from __future__ import annotations
 
+import argparse
+import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS_DIR = ROOT / "papers"
+QUESTIONS_PATH = ROOT / "data" / "questions.json"
 REPORT_PATH = ROOT / "_parsed" / "lint_report.md"
 
 BAD_MACROS_RE = re.compile(
-    r"\\(operatorname|rank|tr|diag|span|sgn|adj|Res|grad|rot|Vol|cov|Var|newcommand|def)(?![a-zA-Z])"
+    r"\\(operatorname|rank|displaylimits|oiint|tr|diag|span|sgn|adj|Res|grad|rot|Vol|cov|Var|newcommand|def)(?![a-zA-Z])"
 )
 CTRL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
 HTML_TAG_RE = re.compile(r"</?(?:sub|sup|b|i|u|br|font|span|div|p)\b[^>]*>", re.I)
@@ -25,14 +30,24 @@ RIGHT_RE = re.compile(r"\\right(?![a-zA-Z])")
 RAW_DOLLAR_RE = re.compile(r"(?<!\\)\$")
 H2_NUM_RE = re.compile(r"^##\s*\d+[\.、]")
 INLINE_BIG_Q_RE = re.compile(r"。\s*[一二三四五六七八九十]+[\.、]")
+OLD_LATEX_DELIM_RE = re.compile(r"\\\(|\\\)|\\\[|\\\]")
+MIXED_SUBQ_DD_RE = re.compile(r"[（(]\d+[）)]\s*\$\$")
+MISSING_TO_RE = re.compile(r"[xn]\s{2,}\\infty")
+OTHER_PAPER_HEADER_RE = re.compile(r"20\d{2}\s*年.{0,12}(?:数学分析|高等代数)")
 SUSPICIOUS_OCR_RE = re.compile(
-    r":=\s*:|\\(?:bar|overline)\s*\{\s*\{?\s*\\Gamma\s*\}?\s*\}|忘\s*\$|等于\s*。|=\s*。|共有\s*类|维数为\s*。|\$\s+o\s*$|(?<=[\u4e00-\u9fff])\s+o\s*$"
+    r":=\s*:|\\(?:bar|overline)\s*\{\s*\{?\s*\\Gamma\s*\}?\s*\}|\\notin\s*\\setminus|忘\s*\$|等于\s*。|=\s*。|共有\s*类|维数为\s*。|\$\s+o\s*$|(?<=[\u4e00-\u9fff])\s+o\s*$"
 )
 RECALL_NOTE_RE = re.compile(
     r"忘|记不清|记不太清|不太记得|不记得|没记住|记不得|具体数据|数据不全|具体.{0,4}(?:忘了|不知|不详|记不清)"
     r"|巨麻烦|巨复杂|挺难|回忆不全|题目缺失|暂缺|待补|缺失|残缺|未回忆|不详|暂无"
     r"|大概是|好像是|似乎是|不确定|不太确定|只记得|类似.{0,8}题|考了一?道|一个.{0,10}(?:证明|计算|不等式|极限|积分)"
     r"|（?\s*略\s*）?$|^\s*\d+[\.、]\s*(?:（\d+分）|\(\d+分\))?\s*$"
+)
+PURE_SECTION_HEADER_RE = re.compile(
+    r"^(?:#{1,6}\s*)?[一二三四五六七八九十]+[、.．]\s*(?:填空题?|选择题?|判断题?|计算题?|证明题?|解答题?|综合题?|论述题?|简答题?|概念题?|应用题?|问答题?)(?:[（(][^）)]*[）)])?\s*$"
+)
+STUB_MISSING_RE = re.compile(
+    r"^(?:\d+[\.、]\s*)?(?:[（(]\s*\d+\s*分\s*[）)]\s*)?(?:\*\*)?\[题目缺失\](?:\*\*)?(?:\s*[（(]暂无回忆.*?[）)])?\s*$"
 )
 
 
@@ -45,24 +60,27 @@ def snippet(line: str, limit: int = 80) -> str:
     return s if len(s) <= limit else s[:limit] + "…"
 
 
-def check_math_block(
-    rel: str,
-    block: str,
-    start_line: int,
-    add_issue,
-) -> None:
+def check_math_block(rel: str, block: str, start_line: int, add_issue) -> None:
     if len(LEFT_RE.findall(block)) != len(RIGHT_RE.findall(block)):
         add_issue("error", "left_right_unbalanced", rel, start_line, "块公式 \\left / \\right 不配对")
 
     for m in BAD_MACROS_RE.finditer(block):
-        add_issue("warn", "bad_macro", rel, start_line + block.count("\n", 0, m.start()), f"禁用/未定义宏: \\{m.group(1)}")
+        add_issue(
+            "warn",
+            "bad_macro",
+            rel,
+            start_line + block.count("\n", 0, m.start()),
+            f"禁用/未定义宏: \\{m.group(1)}",
+        )
+
+    if MISSING_TO_RE.search(block):
+        add_issue("warn", "missing_to", rel, start_line, "疑似丢 \\to（如 n   \\infty）")
 
     for m in MATRIX_RE.finditer(block):
         body = m.group(2)
         if "\\begin{" in body:
-            continue  # 跳过嵌套矩阵避免误报
-        rows = [r.strip() for r in re.split(r"\\\\", body)]
-        rows = [r for r in rows if r]
+            continue
+        rows = [r.strip() for r in re.split(r"\\\\", body) if r.strip()]
         if len(rows) >= 2:
             counts = [len(re.findall(r"(?<!\\)&", r)) + 1 for r in rows]
             if len(set(counts)) > 1:
@@ -84,7 +102,8 @@ def scan_file(path: Path, add_issue) -> None:
     if not raw.startswith("---\n"):
         add_issue("warn", "missing_frontmatter", rel, 1, "缺少 YAML Frontmatter")
 
-    if not any(re.match(r"^#\s+\S+", ln) for ln in lines):
+    h1_line_idx = next((idx for idx, ln in enumerate(lines, 1) if re.match(r"^#\s+\S+", ln)), None)
+    if h1_line_idx is None:
         add_issue("error", "missing_h1", rel, 1, "缺少 # 一级标题")
 
     if CTRL_CHAR_RE.search(raw):
@@ -100,24 +119,25 @@ def scan_file(path: Path, add_issue) -> None:
     if raw.count("```math") > raw.count("```") // 2:
         add_issue("error", "unclosed_math_fence", rel, 1, "疑似存在未闭合的 ```math 代码块")
 
-    # 1. 检查 ```math 块
+    # 1. Check ```math fences
     def _mask_fence(m: re.Match) -> str:
         check_math_block(rel, m.group(1), line_of(raw, m.start()), add_issue)
         return "\n" * m.group(0).count("\n")
 
     no_fence = MATH_FENCE_RE.sub(_mask_fence, raw)
 
-    # 2. 检查 $$ 块
+    # 2. Check $$ blocks
     def _mask_display(m: re.Match) -> str:
         ln = line_of(no_fence, m.start())
-        # 判断是否和正文混在同一行
         ls = no_fence.rfind("\n", 0, m.start()) + 1
         le = no_fence.find("\n", m.end())
         if le == -1:
             le = len(no_fence)
         before = no_fence[ls:m.start()].strip()
         after = no_fence[m.end():le].strip()
-        if (before and re.search(r"[\u4e00-\u9fff]", before)) or (
+        if MIXED_SUBQ_DD_RE.search(no_fence[ls:m.start() + 2]):
+            add_issue("warn", "mixed_subq_display_dollar", rel, ln, "存在 (1) $$...$$ 混排")
+        elif (before and re.search(r"[\u4e00-\u9fff]", before)) or (
             after and re.search(r"[\u4e00-\u9fff]", after)
         ):
             add_issue("warn", "inline_display_dollar", rel, ln, "存在 $$ 与中文正文混在同一行")
@@ -126,7 +146,7 @@ def scan_file(path: Path, add_issue) -> None:
 
     no_display = DISPLAY_DOLLAR_RE.sub(_mask_display, no_fence)
 
-    # 逐行检查（跳过 Frontmatter）
+    # Line-by-line scan (skip frontmatter)
     in_fm = False
     for i, ln in enumerate(no_display.splitlines(), 1):
         if i == 1 and ln.strip() == "---":
@@ -141,6 +161,9 @@ def scan_file(path: Path, add_issue) -> None:
             add_issue("error", "unclosed_display_dollar", rel, i, f"存在孤立 $$: {snippet(ln)}")
             continue
 
+        if OLD_LATEX_DELIM_RE.search(ln):
+            add_issue("warn", "old_latex_delimiter", rel, i, f"残留 \\(...\\) 或 \\[...\\]: {snippet(ln)}")
+
         if HTML_TAG_RE.search(ln):
             add_issue("warn", "html_tag", rel, i, f"残留 HTML 标签: {snippet(ln)}")
 
@@ -150,31 +173,19 @@ def scan_file(path: Path, add_issue) -> None:
         if INLINE_BIG_Q_RE.search(ln):
             add_issue("warn", "sticky_chinese_heading", rel, i, f"中文大题号疑似未换行: {snippet(ln)}")
 
+        if MISSING_TO_RE.search(ln):
+            add_issue("warn", "missing_to", rel, i, f"疑似丢 \\to: {snippet(ln)}")
+
+        if h1_line_idx is not None and i > h1_line_idx and OTHER_PAPER_HEADER_RE.search(ln):
+            # Ignore generic note lines
+            if not ln.lstrip().startswith(">"):
+                add_issue("warn", "cross_paper_leak", rel, i, f"正文疑似串台（含其他试卷年份科目）: {snippet(ln)}")
+
         if SUSPICIOUS_OCR_RE.search(ln):
-            add_issue("warn", "suspicious_ocr", rel, i, f"疑似 OCR 错字/丢下划线: {snippet(ln)}")
+            add_issue("warn", "suspicious_ocr", rel, i, f"疑似 OCR 错字/乱码公式: {snippet(ln)}")
 
         if RECALL_NOTE_RE.search(ln):
             add_issue("info", "incomplete_recall", rel, i, f"回忆不全提示（后续 AI 解答需跳过）: {snippet(ln)}")
-
-        # 抓只有题号+分值/几个字且没有任何数学符号的空壳题目
-        if re.match(r"^(?:\d+[\.、]|[一二三四五六七八九十]+[\.、])\s*(?:[（(]\s*\d+\s*分\s*[）)])?\s*[\u4e00-\u9fff，。,\.\s]{0,14}$", ln) and "$" not in ln:
-            if not re.search(r"计算题|证明题|填空题|选择题|判断题|解答题|论述题|综合题", ln):
-                next_nonempty = ""
-                for j in range(i, len(lines)):
-                    cand = lines[j].strip()
-                    if cand:
-                        next_nonempty = cand
-                        break
-                is_leadin = bool(
-                    next_nonempty
-                    and (
-                        "$" in next_nonempty
-                        or next_nonempty.startswith("```math")
-                        or re.match(r"^(?:[（(]\s*\d+\s*[）)]|[①②③④⑤⑥⑦⑧⑨⑩])", next_nonempty)
-                    )
-                )
-                if not is_leadin:
-                    add_issue("info", "possible_empty_question", rel, i, f"疑似题干过短/缺失: {snippet(ln)}")
 
         dollars = RAW_DOLLAR_RE.findall(ln)
         if len(dollars) % 2 == 1:
@@ -193,30 +204,65 @@ def scan_file(path: Path, add_issue) -> None:
                 add_issue("warn", "bad_macro", rel, i, f"行内禁用/未定义宏 \\{bm.group(1)}: {snippet(ln)}")
 
 
+def scan_questions_json(add_issue) -> int:
+    if not QUESTIONS_PATH.exists():
+        add_issue("warn", "missing_questions_json", "data/questions.json", 0, "未找到 data/questions.json")
+        return 0
+    qs = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    for idx, q in enumerate(qs, 1):
+        qid = q.get("id", f"#{idx}")
+        stem = str(q.get("stem", "")).strip()
+        topics = q.get("topics") or []
+
+        if stem.startswith("> 注：") or re.search(r"(?m)^>\s*注[：:]", stem):
+            add_issue("error", "q_contains_note", "data/questions.json", idx, f"{qid} 混入 `> 注：` 行")
+
+        if PURE_SECTION_HEADER_RE.match(stem):
+            add_issue("error", "q_pure_section_header", "data/questions.json", idx, f"{qid} 是纯章节标题: {snippet(stem)}")
+
+        if STUB_MISSING_RE.match(stem):
+            add_issue("warn", "q_missing_stub", "data/questions.json", idx, f"{qid} 是纯 [题目缺失] 占坑题")
+
+        if "待分类" in topics:
+            add_issue("warn", "q_unclassified", "data/questions.json", idx, f"{qid} 残留 `待分类` 标签")
+
+        if "其他" in topics:
+            add_issue("warn", "q_other_topic", "data/questions.json", idx, f"{qid} 残留 `其他` 标签")
+
+    return len(qs)
+
+
 def main() -> None:
-    issues: list[tuple[str, str, str, int, str]] = []
+    parser = argparse.ArgumentParser(description="ZiiMath 统一体检入口（检查 papers/ 与可选 data/questions.json）")
+    parser.add_argument("--check-questions", action="store_true", help="同时检查 data/questions.json")
+    args = parser.parse_args()
+
     counts: Counter[str] = Counter()
     by_level: Counter[str] = Counter()
     by_file: dict[str, list[tuple[str, str, int, str]]] = defaultdict(list)
 
     def add_issue(level: str, code: str, rel: str, line: int, msg: str) -> None:
-        issues.append((level, code, rel, line, msg))
         counts[code] += 1
         by_level[level] += 1
         by_file[rel].append((level, code, line, msg))
 
-    files = sorted(
-        p for p in PAPERS_DIR.rglob("*.md") if p.name.lower() != "readme.md"
-    )
+    files = sorted(p for p in PAPERS_DIR.rglob("*.md") if p.name.lower() != "readme.md")
     for f in files:
         scan_file(f, add_issue)
 
-    # 输出 Markdown 报告到 _parsed/lint_report.md
+    q_count = 0
+    if args.check_questions:
+        q_count = scan_questions_json(add_issue)
+
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     out: list[str] = [
         "# ZiiMath 题库自动体检报告",
         "",
-        f"- 扫描文件数：**{len(files)}**",
+        f"- 扫描试卷数：**{len(files)}**",
+    ]
+    if args.check_questions:
+        out.append(f"- 扫描单题数：**{q_count}**")
+    out.extend([
         f"- 严重问题（error）：**{by_level['error']}**",
         f"- 警告/疑似 OCR（warn）：**{by_level['warn']}**",
         f"- 回忆不全提示（info）：**{by_level['info']}**",
@@ -225,7 +271,7 @@ def main() -> None:
         "",
         "| 类型 | 数量 |",
         "| :--- | ---: |",
-    ]
+    ])
     for code, cnt in counts.most_common():
         out.append(f"| `{code}` | {cnt} |")
 
@@ -246,7 +292,7 @@ def main() -> None:
 
     REPORT_PATH.write_text("\n".join(out), encoding="utf-8")
 
-    print(f"扫描完成：{len(files)} 份文件")
+    print(f"扫描完成：{len(files)} 份试卷" + (f" + {q_count} 道单题" if args.check_questions else ""))
     print(f"汇总：error={by_level['error']}, warn={by_level['warn']}, info={by_level['info']}")
     for code, cnt in counts.most_common():
         print(f"  - {code}: {cnt}")

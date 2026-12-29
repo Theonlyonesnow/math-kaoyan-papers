@@ -6,6 +6,60 @@ import { defineConfig, type DefaultTheme } from 'vitepress'
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PAPERS_DIR = path.join(ROOT_DIR, 'papers')
 const TOPICS_DIR = path.join(ROOT_DIR, 'topics')
+const WIKI_DIR = path.join(ROOT_DIR, 'wiki')
+
+function buildWikiSidebar(): DefaultTheme.SidebarItem[] {
+  if (!fs.existsSync(WIKI_DIR)) return []
+
+  const sidebar: DefaultTheme.SidebarItem[] = []
+  if (fs.existsSync(path.join(WIKI_DIR, 'README.md'))) {
+    sidebar.push({
+      text: '知识点讲解总览',
+      link: '/wiki/',
+    })
+  }
+
+  const preferredOrder = ['数学分析', '高等代数', '其他科目']
+  const categories = fs
+    .readdirSync(WIKI_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
+    .map((d) => d.name)
+    .sort((a, b) => {
+      const ia = preferredOrder.indexOf(a)
+      const ib = preferredOrder.indexOf(b)
+      if (ia !== -1 && ib !== -1) return ia - ib
+      if (ia !== -1) return -1
+      if (ib !== -1) return 1
+      return a.localeCompare(b, 'zh-CN')
+    })
+
+  for (const cat of categories) {
+    const catPath = path.join(WIKI_DIR, cat)
+    const files = fs
+      .readdirSync(catPath, { withFileTypes: true })
+      .filter(
+        (f) =>
+          f.isFile() &&
+          f.name.endsWith('.md') &&
+          f.name.toLowerCase() !== 'readme.md'
+      )
+      .map((f) => f.name.replace(/\.md$/, ''))
+      .sort((a, b) => a.localeCompare(b, 'zh-CN'))
+
+    if (files.length === 0) continue
+
+    sidebar.push({
+      text: `${cat}（${files.length}）`,
+      collapsed: false,
+      items: files.map((name) => ({
+        text: name,
+        link: `/wiki/${cat}/${name}`,
+      })),
+    })
+  }
+
+  return sidebar
+}
 
 function buildTopicsSidebar(): DefaultTheme.SidebarItem[] {
   if (!fs.existsSync(TOPICS_DIR)) return []
@@ -160,6 +214,7 @@ export default defineConfig({
   srcExclude: [
     '_raw_pdfs/**',
     '_parsed/**',
+    '_ai_proofread/**',
     '.venv/**',
     'scripts/**',
     'node_modules/**',
@@ -172,6 +227,7 @@ export default defineConfig({
 
   rewrites: {
     'topics/README.md': 'topics/index.md',
+    'wiki/README.md': 'wiki/index.md',
   },
 
   markdown: {
@@ -198,6 +254,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '按考点刷题', link: '/topics/' },
+      { text: '知识点', link: '/wiki/' },
       { text: '2026 数学分析', link: getFirstPaperLink('2026', '数学分析') },
       { text: '2026 高等代数', link: getFirstPaperLink('2026', '高等代数') },
       {
@@ -208,6 +265,7 @@ export default defineConfig({
 
     sidebar: {
       '/topics/': buildTopicsSidebar(),
+      '/wiki/': buildWikiSidebar(),
       '/': buildSidebar(),
     },
 

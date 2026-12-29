@@ -106,6 +106,9 @@ NUMBERED_HEADING_RE = re.compile(r"^#{2,3}\s*(\d+[\.、]\s*.+)$")
 NONSTD_OPERATOR_RE = re.compile(
     r"\\(rank|tr|diag|span|sgn|adj|Res|grad|rot|Vol|cov|Var)(?![a-zA-Z])"
 )
+OLD_INLINE_DELIM_RE = re.compile(r"\\\((.+?)\\\)", re.S)
+OLD_DISPLAY_DELIM_RE = re.compile(r"\\\[(.+?)\\\]", re.S)
+SUBQ_DD_RE = re.compile(r"^([（(]\d+[）)])\s*(\$\$.+?\$\$)\s*$")
 MULTILINE_ENV_RE = re.compile(
     r"\\\\|\\begin\{(?:array|pmatrix|bmatrix|vmatrix|Vmatrix|cases|matrix)\}"
 )
@@ -365,6 +368,7 @@ def normalize_mathjax_macros(text: str) -> Tuple[str, Dict[str, int]]:
     }
     text, counts["operatorname"] = _replace_operatorname(text)
     text, counts["nonstd_ops"] = NONSTD_OPERATOR_RE.subn(r"\\mathrm{\1}", text)
+    text = text.replace(r"\displaylimits", r"\limits").replace(r"\oiint", r"\iint")
     text, counts["cases_converted"] = _convert_cases_arrays(text)
     text, counts["single_array_stripped"] = _strip_single_cell_arrays(text)
     return text, counts
@@ -434,9 +438,18 @@ def normalize_latex_and_spacing(text: str) -> Tuple[str, Dict[str, int]]:
         "cjk_dollar_spaces": 0,
     }
 
-    # Step 1: Handle lines where $$...$$ is mixed with prose on the same line
+    # Step 0: Convert legacy \(...\) -> $...$ and \[...\] -> standalone $$...$$
+    text = OLD_INLINE_DELIM_RE.sub(lambda m: f"${m.group(1).strip()}$", text)
+    text = OLD_DISPLAY_DELIM_RE.sub(lambda m: f"\n\n$$\n{m.group(1).strip()}\n$$\n\n", text)
+
+    # Step 1: Handle lines where $$...$$ is mixed with prose or sub-question numbers on the same line
     new_lines: List[str] = []
     for line in text.splitlines():
+        m_subq = SUBQ_DD_RE.match(line)
+        if m_subq:
+            inner = _tighten_latex_braces(m_subq.group(2)[2:-2].strip())
+            new_lines.extend([m_subq.group(1), "", "$$", inner, "$$", ""])
+            continue
         if "$$" in line and line.strip() != "$$":
             if re.match(r"^\s*\$\$(.+?)\$\$\s*$", line):
                 inner = re.match(r"^\s*\$\$(.+?)\$\$\s*$", line).group(1).strip()
@@ -721,58 +734,55 @@ def split_single_source(
     return papers, toc, recovered, total_counts
 
 
+def _read_frontmatter_field(md_path: Path, field: str, default: str = "") -> str:
+    """Read a single field from YAML frontmatter without loading the whole file body."""
+    if not md_path.exists():
+        return default
+    with md_path.open("r", encoding="utf-8", errors="replace") as f:
+        first = f.readline()
+        if first.strip() != "---":
+            return default
+        for _ in range(25):
+            ln = f.readline()
+            if not ln or ln.strip() == "---":
+                break
+            if ln.startswith(f"{field}:"):
+                return ln.split(":", 1)[1].strip().strip('"').strip("'")
+    return default
+
+
 def build_index_tables(all_papers: Dict[str, List[Paper]], link_prefix: str) -> str:
-    """Build Markdown tables grouped by subject with URL-encoded relative links."""
+    """Build Markdown tables grouped by subject with real YAML frontmatter status & model."""
     parts: List[str] = []
     for subject, papers in all_papers.items():
         parts.append(f"## {subject}（共 {len(papers)} 份）\n")
-        parts.append("| 序号 | 学校 | 科目 | 状态 | 链接 |")
-        parts.append("| :---: | :--- | :--- | :---: | :--- |")
+        parts.append("| 序号 | 学校 | 科目 | 状态 | 校对模型 | 链接 |")
+        parts.append("| :---: | :--- | :--- | :---: | :--- | :--- |")
         for p in papers:
             target = f"{link_prefix}{subject}/{p.filename}"
             encoded = quote(target, safe="/:._-()")
+            md_path = PAPERS_ROOT / subject / p.filename
+            status = _read_frontmatter_field(md_path, "status", "未校对")
+            model = _read_frontmatter_field(md_path, "proofread_model", "-")
+            model_cell = f"`{model}`" if model and model != "-" else "-"
             parts.append(
-                f"| {p.num} | {p.school} | {p.paper_subject} | 未校对 | [{p.filename}]({encoded}) |"
+                f"| {p.num} | {p.school} | {p.paper_subject} | {status} | {model_cell} | [{p.filename}]({encoded}) |"
             )
         parts.append("")
     return "\n".join(parts)
 
 
 def write_readmes(all_papers: Dict[str, List[Paper]]) -> None:
-    """Write papers/2026/README.md and root README.md."""
+    """Write papers/<year>/README.md from real frontmatter (does not overwrite root README.md)."""
     total = sum(len(v) for v in all_papers.values())
     counts_str = "、".join(f"{subj} {len(ps)} 份" for subj, ps in all_papers.items())
 
     year_readme = (
-        "# 2026 年各高校数学考研真题索引\n\n"
-        f"> 本目录共收录 **{total}** 份试卷（{counts_str}），均由考生回忆版整理并通过 MinerU VLM 解析拆分，尚未逐题人工校对，欢迎 PR 勘误。\n\n"
+        f"# {PAPERS_ROOT.name} 年各高校数学考研真题索引\n\n"
+        f"> 本目录共收录 **{total}** 份试卷（{counts_str}），状态与校对模型自动同步自每份试卷的 YAML Frontmatter。\n\n"
         + build_index_tables(all_papers, "./")
     )
     (PAPERS_ROOT / "README.md").write_text(year_readme, encoding="utf-8")
-
-    root_readme = (
-        "# ZiiMath — 公益开源数学考研真题库\n\n"
-        "[![在线阅读](https://img.shields.io/badge/在线阅读-VitePress_Site-3eaf7c?style=for-the-badge)](https://theonlyonesnow.github.io/math-kaoyan-papers/)\n\n"
-        "**推荐在线网站入口：[https://theonlyonesnow.github.io/math-kaoyan-papers/](https://theonlyonesnow.github.io/math-kaoyan-papers/)**\n\n"
-        "- 支持按 **年份 / 科目 / 学校** 折叠浏览、**`Ctrl + K` 全局搜题**、**深浅色模式**切换，以及更流畅的 **MathJax 数学公式渲染**。\n"
-        "- **在线阅读 vs GitHub 源码**：日常刷题推荐通过上方在线网站浏览，公式排版更干净；如发现识别错误，可直接点击网页底部的「在 GitHub 上编辑勘误」提 PR，或在本仓库提交 Issue。\n\n"
-        "这是一个**公益免费、开源协作**的数学系考研真题库，目前收录 **数学分析** 与 **高等代数** 真题，以 Markdown + LaTeX 形式整理，方便检索、排版与社区校对。\n\n"
-        "> [!IMPORTANT]\n"
-        "> **免责与版权声明**\n"
-        "> - 本仓库所有题目均整理自公开的「考生回忆版」，仅供个人学习与交流使用，严禁用于任何商业用途。\n"
-        "> - 题目经自动化解析（MinerU VLM）拆分，目前处于初稿状态（`status: 未校对`），可能存在公式或文字识别误差。\n"
-        "> - 如有任何版权或权益问题，请通过 GitHub Issue 联系，我们将在核实后第一时间删除。\n\n"
-        "## 目录导航\n\n"
-        f"- [2026 年真题总览](./papers/2026/README.md)（共 **{total}** 份：{counts_str}）\n"
-        "- 2010–2025 年真题：待补充（欢迎投稿 / PR！）\n\n"
-        "## 2026 年各高校真题索引\n\n"
-        + build_index_tables(all_papers, "./papers/2026/")
-        + "## 参与贡献\n\n"
-        "欢迎大家一起完善这个公益真题库：\n"
-        "- **公式 / 文字勘误**：发现识别错误、题号缺失或学校边界问题，请提交 [勘误 Issue](./.github/ISSUE_TEMPLATE/errata.md) 或直接发起 Pull Request。\n"
-        "- **补充历年真题**：非常欢迎通过 Pull Request 补充 **2010–2025 年** 缺失年份的数学分析 / 高等代数真题（请保持相同的目录结构与 YAML Frontmatter）。\n"
-    )
-    (PROJECT_ROOT / "README.md").write_text(root_readme, encoding="utf-8")
 
 
 def run_formula_health_check(all_papers: Dict[str, List[Paper]]) -> List[str]:

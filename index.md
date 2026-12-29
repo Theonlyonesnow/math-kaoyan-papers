@@ -10,6 +10,9 @@ hero:
       text: 按考点刷题
       link: /topics/
     - theme: alt
+      text: 知识点讲解
+      link: /wiki/
+    - theme: alt
       text: 2026 数学分析
       link: /papers/2026/数学分析/上海交通大学
     - theme: alt
@@ -26,12 +29,22 @@ features:
   - title: 2026 整卷真题（137 份）
     details: 收录 71 份数学分析与 66 份高等代数高校真题，全部完成 AI 初校与统一 v2 排版，公式与矩阵清晰渲染、适配手机阅读。
     link: /papers/2026/数学分析/上海交通大学
+  - title: 知识点讲解 Wiki（随解答联动）
+    details: 预置数分与高代核心定理/技巧骨架（建设中），随单题 AI 解答生成自动汇总关联真题索引。
+    link: /wiki/
   - title: 透明标注 · 社区共建
     details: 对回忆不全或疑似有误的题目统一打标并保留原文，点击任意页面底部「在 GitHub 上编辑勘误」或查看问题总表即可参与补全。
     link: https://github.com/Theonlyonesnow/math-kaoyan-papers/blob/main/ISSUES_INDEX.md
 ---
 
 <div class="zii-home-topics">
+
+<div class="zii-stats-bar">
+  <div class="zii-stat-item"><strong>137</strong><span>份高校整卷</span></div>
+  <div class="zii-stat-item"><strong>1,547</strong><span>道单题</span></div>
+  <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
+  <div class="zii-stat-item"><strong>100%</strong><span>AI 初校</span></div>
+</div>
 
 ## 快速直达 · 考点索引
 
@@ -90,8 +103,40 @@ features:
 <style>
 .zii-home-topics {
   max-width: 1152px;
-  margin: 48px auto 24px;
+  margin: 40px auto 24px;
   padding: 0 24px;
+}
+.zii-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.zii-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+}
+.zii-stat-item strong {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  line-height: 1.2;
+}
+.zii-stat-item span {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+}
+@media (max-width: 640px) {
+  .zii-stats-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .zii-home-topics h2 {
   text-align: center;
