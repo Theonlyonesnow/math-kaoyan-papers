@@ -1,22 +1,37 @@
 # Gauss 与 Stokes 公式
 
-> 所属科目：数学分析 · 状态：`待补充`
+> 所属科目：数学分析 · 状态：`AI 初稿`
 
 > 常见别名：高斯公式 / 斯托克斯公式 / 散度定理 / 旋度定理
 
 [← 返回知识点讲解总览](/wiki/)
 
-## 核心概念 / 定理
+## 核心定义与基本定理
 
-_待补充：核心定义、定理条件与结论。_
+1. **Gauss 公式（散度定理）**：设 $\Omega \subset \mathbb{R}^3$ 是由分片光滑闭曲面 $\Sigma$ 围成的有界闭区域，$\Sigma$ 取**外侧**，向量场 $\mathbf{F} = (P, Q, R)$ 在 $\Omega$ 上具有一阶连续偏导数，则
+   $$\iint_{\Sigma} P\,dy\,dz + Q\,dz\,dx + R\,dx\,dy = \iiint_{\Omega} \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right) dx\,dy\,dz.$$
+   向量形式为 $\iint_{\Sigma} \mathbf{F} \cdot d\mathbf{S} = \iiint_{\Omega} \mathrm{div}\,\mathbf{F}\,dV$。
+2. **Stokes 公式（旋度定理）**：设 $\Sigma$ 为分片光滑的有向曲面，边界 $\Gamma = \partial \Sigma$ 为分片光滑闭曲线，且 $\Sigma$ 的法向量方向与 $\Gamma$ 的切向满足**右手定则**。若 $\mathbf{F} = (P, Q, R)$ 在包含 $\Sigma$ 的开区域上具一阶连续偏导数，则
+   $$\oint_{\Gamma} P\,dx + Q\,dy + R\,dz = \iint_{\Sigma} \begin{vmatrix} dy\,dz & dz\,dx & dx\,dy \\ \partial/\partial x & \partial/\partial y & \partial/\partial z \\ P & Q & R \end{vmatrix} = \iint_{\Sigma} \mathrm{curl}\,\mathbf{F} \cdot d\mathbf{S}.$$
 
-## 常见题型与解题套路
+## 高频题型与解题套路
 
-_待补充：典型考研考法与破题思路。_
+1. **补面法用 Gauss 公式**：曲面不封闭时补一个简单平面（如 $z = h$），注意补面的法向朝外/朝内与原曲面保持一致，最后减去补面上的积分。
+2. **挖洞法处理奇点（点源场）**：对含 $r^{-3}(x, y, z)$（其中 $r = \sqrt{x^2+y^2+z^2}$）的积分，因原点处 $\mathrm{div}\,\mathbf{F} = 0$，可用足够小的球面 $S_\varepsilon$ 挖去原点，在夹层区域用 Gauss 公式把原积分化为球面积分（常得 $4\pi$ 倍系数）。
+3. **空间闭曲线积分用 Stokes 公式**：首选将 $\Gamma$ 视为平面截曲面所得边界，取最简单的**平面片** $\Sigma$ 应用 Stokes 公式，将旋度与平面单位法向量点乘后转化为二重积分。
+4. **物理场与调和函数恒等式**：结合 Green 第一、第二恒等式：
+   $$\iiint_{\Omega} (u \Delta v + \nabla u \cdot \nabla v)\,dV = \iint_{\partial\Omega} u \frac{\partial v}{\partial n}\,dS,$$
+   常用于证明 Laplace 方程边值问题解的唯一性及平均值性质。
 
-## 易错点与反例
+## 易错点与经典反例
 
-_待补充：常见误用条件与反例提醒。_
+1. **曲面积分方向符号搞错**：Gauss 公式要求 $\Sigma$ 必须取**外侧**；Stokes 公式要求曲面法向与边界定向满足**右手定则**。若题目给的是内侧，结果必须整体加负号。
+2. **忽略区域内部奇点**：对 $\mathbf{F} = \frac{(x, y, z)}{(x^2+y^2+z^2)^{3/2}}$，虽然在 $\mathbb{R}^3 \setminus \{0\}$ 上 $\mathrm{div}\,\mathbf{F} = 0$，但若直接对包含原点的单位球面套用 Gauss 公式会误得 $0$，实际结果为 $4\pi$。
+3. **Stokes 公式中曲面选错或存在自交**：$\Gamma$ 必须是所选曲面 $\Sigma$ 的**完整边界**，且 $\mathbf{F}$ 在 $\Sigma$ 上不能有奇点。若存在奇点（如含 $1/(x^2+y^2)$ 的磁场），不能直接换用穿过 $z$ 轴的平面片。
+
+## 状态说明
+
+> 本文由 AI（Gemini Helium）撰写初稿，未经完全人工核验，欢迎点击底部「在 GitHub 上编辑勘误」共同完善。
 
 <!-- AUTO-QUESTIONS-START -->
 
