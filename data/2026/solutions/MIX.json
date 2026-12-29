@@ -1,4 +1,476 @@
 {
+  "2026-AD-FDU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:33:54+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n\n$$\nu_n(x)=\\frac{\\cos(n\\pi x)}{n^{ax}},\\qquad x\\in(2,\\infty).\n$$\n\n先证充分性。若 $a>\\dfrac12$，则 $a>0$。对任意 $x>2$，有 $ax>2a$，从而\n\n$$\n|u_n(x)|\n\\le \\frac1{n^{ax}}\n<\\frac1{n^{2a}}.\n$$\n\n而 $2a>1$，所以正项级数\n\n$$\n\\sum_{n=2}^{\\infty}\\frac1{n^{2a}}\n$$\n\n收敛。由 Weierstrass M 判别法，原函数项级数在 $(2,\\infty)$ 上一致收敛。\n\n下面证明必要性。\n\n若 $a\\le0$，取 $x=4\\in(2,\\infty)$，则\n\n$$\nu_n(4)=\\frac{\\cos(4n\\pi)}{n^{4a}}=\\frac1{n^{4a}}.\n$$\n\n当 $a=0$ 时通项恒为 $1$；当 $a<0$ 时通项趋于 $+\\infty$。均不趋于零，故级数在 $x=4$ 处发散，不可能一致收敛。\n\n再设 $0<a\\le\\dfrac12$。取\n\n$$\nx_n=2+\\frac1{8n}.\n$$\n\n对 $j=n,n+1,\\cdots,2n$，有\n\n$$\n0<j\\pi(x_n-2)\\le 2n\\cdot \\frac{\\pi}{8n}=\\frac{\\pi}{4},\n$$\n\n于是\n\n$$\n\\cos(j\\pi x_n)\n=\\cos\\left(2j\\pi+\\frac{j\\pi}{8n}\\right)\n=\\cos\\frac{j\\pi}{8n}\n\\ge \\cos\\frac{\\pi}{4}\n=\\frac{\\sqrt2}{2}.\n$$\n\n同时对充分大的 $n$ 以及 $n\\le j\\le 2n$，有\n\n$$\nj^{\\frac{a}{8n}}\n\\le (2n)^{\\frac{a}{8n}}\\to1,\n$$\n\n故可设 $j^{\\frac{a}{8n}}\\le2$。于是\n\n$$\n\\frac{\\cos(j\\pi x_n)}{j^{a x_n}}\n=\\frac{\\cos\\frac{j\\pi}{8n}}{j^{2a}j^{\\frac{a}{8n}}}\n\\ge \\frac{\\sqrt2}{4}\\cdot \\frac1{j^{2a}}.\n$$\n\n因此\n\n$$\n\\sum_{j=n}^{2n}u_j(x_n)\n\\ge \\frac{\\sqrt2}{4}\\sum_{j=n}^{2n}\\frac1{j^{2a}}.\n$$\n\n当 $2a<1$ 时，\n\n$$\n\\sum_{j=n}^{2n}\\frac1{j^{2a}}\n\\ge (n+1)\\frac1{(2n)^{2a}}\n\\to+\\infty;\n$$\n\n当 $2a=1$ 时，\n\n$$\n\\sum_{j=n}^{2n}\\frac1{j}\n\\ge (n+1)\\frac1{2n}\\ge \\frac12.\n$$\n\n故存在固定正数 $\\varepsilon_0>0$，使得对任意充分大的 $n$ 都有\n\n$$\n\\left|\\sum_{j=n}^{2n}u_j(x_n)\\right|\\ge \\varepsilon_0.\n$$\n\n这违反了一致收敛的 Cauchy 准则。因此 $0<a\\le\\dfrac12$ 时级数不一致收敛。\n\n综上，所求实数 $a$ 的取值范围为\n\n$$\n\\boxed{a>\\frac12}.\n$$\n\n#### 拓展与思考\n\n本题的关键是端点 $x=2$ 虽不在区间内，但 $x$ 可以任意接近 $2$，导致 $n^{-ax}$ 的衰减指数接近 $n^{-2a}$。Weierstrass M 判别法给出充分条件 $2a>1$，而通过令 $x\\to2$ 构造慢振荡项可证明该条件也是必要的。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Weierstrass M 判别法",
+        "brief": "a>1/2 时用收敛的 p 级数给函数项级数作一致控制"
+      },
+      {
+        "name": "一致收敛的 Cauchy 准则",
+        "brief": "构造 x_n 趋于 2，证明 a≤1/2 时尾段无法一致小"
+      },
+      {
+        "name": "函数项级数收敛的必要条件",
+        "brief": "a≤0 时取 x=4 可判断通项不趋于零"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:33:54+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n原积分为\n\n$$\nI=\\int_0^{\\infty}\\left(\\frac{x^2}{1+x^4}\\right)^2\\mathrm dx\n=\\int_0^{\\infty}\\frac{x^4}{(1+x^4)^2}\\mathrm dx.\n$$\n\n利用 Beta 积分公式\n\n$$\n\\int_0^{\\infty}\\frac{x^{p-1}}{(1+x^q)^r}\\mathrm dx\n=\\frac1q B\\left(\\frac pq,r-\\frac pq\\right),\n\\qquad 0<\\frac pq<r,\n$$\n\n取 $p=5,\\ q=4,\\ r=2$，得\n\n$$\nI=\\frac14 B\\left(\\frac54,\\frac34\\right).\n$$\n\n由 $B(s,t)=\\dfrac{\\Gamma(s)\\Gamma(t)}{\\Gamma(s+t)}$，且 $\\Gamma(2)=1$，有\n\n$$\nI=\\frac14\\Gamma\\left(\\frac54\\right)\\Gamma\\left(\\frac34\\right)\n=\\frac1{16}\\Gamma\\left(\\frac14\\right)\\Gamma\\left(\\frac34\\right).\n$$\n\n由余元公式\n\n$$\n\\Gamma\\left(\\frac14\\right)\\Gamma\\left(\\frac34\\right)\n=\\frac{\\pi}{\\sin(\\pi/4)}\n=\\sqrt2\\,\\pi,\n$$\n\n故\n\n$$\nI=\\frac{\\sqrt2\\,\\pi}{16}\n=\\boxed{\\frac{\\pi\\sqrt2}{16}}.\n$$\n\n#### 解法二\n\n令\n\n$$\nJ=\\int_0^{\\infty}\\frac{\\mathrm dx}{1+x^4}.\n$$\n\n对 $I$ 分部积分：\n\n$$\nI=\\int_0^{\\infty}x\\cdot \\frac{x^3}{(1+x^4)^2}\\mathrm dx\n=-\\frac14\\int_0^{\\infty}x\\,\\mathrm d\\left(\\frac1{1+x^4}\\right).\n$$\n\n由于\n\n$$\n\\left[\\frac{x}{1+x^4}\\right]_0^{\\infty}=0,\n$$\n\n故\n\n$$\nI=\\frac14\\int_0^{\\infty}\\frac{\\mathrm dx}{1+x^4}\n=\\frac14 J.\n$$\n\n计算 $J$。作代换 $x=1/t$，得\n\n$$\nJ=\\int_0^{\\infty}\\frac{x^2}{1+x^4}\\mathrm dx,\n$$\n\n所以\n\n$$\n2J=\\int_0^{\\infty}\\frac{1+x^2}{1+x^4}\\mathrm dx.\n$$\n\n令\n\n$$\nu=x-\\frac1x,\n\\qquad\n\\mathrm du=\\left(1+\\frac1{x^2}\\right)\\mathrm dx,\n$$\n\n且\n\n$$\n\\frac{1+x^4}{x^2}=x^2+\\frac1{x^2}=u^2+2.\n$$\n\n于是\n\n$$\n\\frac{1+x^2}{1+x^4}\\mathrm dx\n=\\frac{\\mathrm du}{u^2+2}.\n$$\n\n当 $x$ 从 $0$ 到 $+\\infty$ 时，$u$ 从 $-\\infty$ 到 $+\\infty$，故\n\n$$\n2J=\\int_{-\\infty}^{+\\infty}\\frac{\\mathrm du}{u^2+2}\n=\\frac{\\pi}{\\sqrt2}.\n$$\n\n于是\n\n$$\nJ=\\frac{\\pi}{2\\sqrt2},\n\\qquad\nI=\\frac{J}{4}\n=\\frac{\\pi}{8\\sqrt2}\n=\\boxed{\\frac{\\pi\\sqrt2}{16}}.\n$$\n\n#### 拓展与思考\n\n形如 $\\int_0^\\infty x^{\\alpha-1}(1+x^\\beta)^{-\\gamma}\\mathrm dx$ 的积分，最系统的处理方式是化为 Beta 函数。若希望避免特殊函数，也可利用倒数代换与对称性，将分母降次或化为标准反正切积分。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Beta 函数与 Gamma 函数",
+        "brief": "将积分化为 Beta 积分并利用 Gamma 函数求值"
+      },
+      {
+        "name": "余元公式",
+        "brief": "用 Gamma(1/4)Gamma(3/4)=sqrt(2)pi 计算最终值"
+      },
+      {
+        "name": "分部积分",
+        "brief": "把目标积分化归为 1/(1+x^4) 的积分"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:33:54+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n曲面方程为\n\n$$\nz=xy.\n$$\n\n其投影区域为\n\n$$\nD=\\{(x,y):x^2+y^2\\le1\\}.\n$$\n\n由曲面面积公式，显式曲面 $z=z(x,y)$ 的面积为\n\n$$\nA=\\iint_D\\sqrt{1+z_x^2+z_y^2}\\,\\mathrm dx\\mathrm dy.\n$$\n\n因为\n\n$$\nz_x=y,\\qquad z_y=x,\n$$\n\n所以\n\n$$\n\\sqrt{1+z_x^2+z_y^2}=\\sqrt{1+x^2+y^2}.\n$$\n\n于是\n\n$$\nA=\\iint_{x^2+y^2\\le1}\\sqrt{1+x^2+y^2}\\,\\mathrm dx\\mathrm dy.\n$$\n\n采用极坐标\n\n$$\nx=r\\cos\\theta,\\qquad y=r\\sin\\theta,\\qquad\n\\mathrm dx\\mathrm dy=r\\,\\mathrm dr\\mathrm d\\theta,\n$$\n\n其中\n\n$$\n0\\le\\theta\\le2\\pi,\\qquad 0\\le r\\le1.\n$$\n\n因此\n\n$$\nA=\\int_0^{2\\pi}\\mathrm d\\theta\n\\int_0^1\\sqrt{1+r^2}\\,r\\,\\mathrm dr.\n$$\n\n而\n\n$$\n\\int_0^1 r\\sqrt{1+r^2}\\,\\mathrm dr\n=\\frac13\\left[(1+r^2)^{3/2}\\right]_0^1\n=\\frac13(2\\sqrt2-1).\n$$\n\n故\n\n$$\nA=2\\pi\\cdot\\frac13(2\\sqrt2-1)\n=\\boxed{\\frac{2\\pi}{3}(2\\sqrt2-1)}.\n$$\n\n#### 拓展与思考\n\n对显式曲面 $z=z(x,y)$，面积元为 $\\sqrt{1+z_x^2+z_y^2}\\,\\mathrm dx\\mathrm dy$。若投影区域为圆盘，优先考虑极坐标；若 $z_x,z_y$ 与 $x^2+y^2$ 有关，常能化为关于 $r$ 的一元积分。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "曲面积分的面积公式",
+        "brief": "显式曲面 z=xy 的面积化为投影区域上的二重积分"
+      },
+      {
+        "name": "极坐标二重积分",
+        "brief": "在单位圆盘上计算 sqrt(1+r^2)·r 的积分"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:34:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n$$\nP(x,y)=\\frac{xy^2}{x^2+2y^2+1}-y,\\qquad\nQ(x,y)=x+\\frac{x^2y}{x^2+2y^2+1},\n$$\n并令\n$$\nD=x^2+2y^2+1.\n$$\n由于在椭圆围成的闭区域内 $D>0$，所以 $P,Q$ 在该闭区域上具有连续的偏导数，可以应用 Green 公式。\n\n计算\n$$\n\\frac{\\partial Q}{\\partial x}\n=1+\\frac{2xyD-2x^3y}{D^2}\n=1+\\frac{2xy(2y^2+1)}{D^2},\n$$\n以及\n$$\n\\frac{\\partial P}{\\partial y}\n=-1+\\frac{2xyD-4xy^3}{D^2}\n=-1+\\frac{2xy(x^2+1)}{D^2}.\n$$\n因此\n$$\n\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\n=2+\\frac{2xy(2y^2-x^2)}{D^2}.\n$$\n设椭圆 $C$ 围成的区域为 $\\Omega$，其边界方向为逆时针，于是由 Green 公式\n$$\n\\int_C P\\,\\mathrm dx+Q\\,\\mathrm dy\n=\\iint_{\\Omega}\\left(2+\\frac{2xy(2y^2-x^2)}{x^2+2y^2+1)^2}\\right)\\mathrm dx\\mathrm dy.\n$$\n注意椭圆区域 $\\Omega$ 关于 $x$ 轴、$y$ 轴均对称，而被积函数\n$$\n\\frac{2xy(2y^2-x^2)}{(x^2+2y^2+1)^2}\n$$\n关于 $x$ 为奇函数，故其积分为零。因此\n$$\n\\int_C P\\,\\mathrm dx+Q\\,\\mathrm dy\n=2\\iint_{\\Omega}\\mathrm dx\\mathrm dy\n=2S_{\\Omega}.\n$$\n椭圆\n$$\n\\frac{x^2}{16}+\\frac{y^2}{4}=1\n$$\n的半轴分别为 $4,2$，故面积\n$$\nS_{\\Omega}=8\\pi.\n$$\n所以\n$$\n\\int_C\\left(\\frac{xy^2}{x^2+2y^2+1}-y\\right)\\mathrm dx\n+\\left(x+\\frac{x^2y}{x^2+2y^2+1}\\right)\\mathrm dy\n=16\\pi.\n$$\n\n#### 拓展与思考\n\n遇到分母恒正的第二型曲线积分，优先考虑 Green 公式；若旋度中出现关于坐标轴为奇函数的项，应结合区域对称性直接判定其积分为零。本题中分母特意设计为恒正，正是为了排除奇点、保证 Green 公式可用。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Green 公式",
+        "brief": "将逆时针椭圆上的第二型曲线积分化为椭圆内部区域的二重积分，并利用对称性化简"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:34:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令 $t=x-1$，则 $x=1+t$。由对数函数的 Taylor 展开\n$$\n\\ln(1+t)=t-\\frac{t^2}{2}+\\frac{t^3}{3}-\\frac{t^4}{4}+o(t^4).\n$$\n又因为\n$$\n\\sin u=u-\\frac{u^3}{6}+o(u^4),\n$$\n将 $u=\\ln(1+t)$ 代入。注意只需保留到 $t^4$ 项，而 $u=O(t)$，故\n$$\nu^3\n=\\left(t-\\frac{t^2}{2}+\\frac{t^3}{3}+o(t^3)\\right)^3\n=t^3-\\frac32t^4+o(t^4).\n$$\n于是\n$$\n\\sin\\bigl(\\ln(1+t)\\bigr)\n=\\left(t-\\frac{t^2}{2}+\\frac{t^3}{3}-\\frac{t^4}{4}\\right)\n-\\frac16\\left(t^3-\\frac32t^4\\right)+o(t^4).\n$$\n整理得\n$$\n\\sin\\bigl(\\ln(1+t)\\bigr)\n=t-\\frac{t^2}{2}+\\frac{t^3}{6}+o(t^4).\n$$\n因此所求带 Peano 余项的四阶 Taylor 展开式为\n$$\n\\sin(\\ln x)\n=(x-1)-\\frac{(x-1)^2}{2}+\\frac{(x-1)^3}{6}\n+o\\bigl((x-1)^4\\bigr),\\qquad x\\to1.\n$$\n\n#### 拓展与思考\n\n复合函数求 Taylor 展开时，应先判断内层函数的首项阶数，再决定内层展开需要保留的项数。本题中 $\\ln x$ 的首项为一次，因此求到四阶时只需将 $\\ln(1+t)$ 展开到四阶，并把 $\\sin u$ 展开到 $u^3$ 即可。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor 公式",
+        "brief": "利用复合函数的幂级数展开及 Peano 余项，求 sin(ln x) 在 x=1 处的四阶 Taylor 展开"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:34:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n要证明 $f''(\\xi)=-2$，等价于证明辅助函数\n$$\ng(x)=f(x)+x^2\n$$\n满足 $g''(\\xi)=0$。\n\n考虑\n$$\nh(x)=f(x)+x^2-x.\n$$\n由已知条件\n$$\nf(0)=0,\\qquad f\\left(\\frac12\\right)=\\frac14,\\qquad f(1)=0,\n$$\n可得\n$$\nh(0)=0,\n$$\n$$\nh\\left(\\frac12\\right)\n=f\\left(\\frac12\\right)+\\frac14-\\frac12\n=\\frac14+\\frac14-\\frac12=0,\n$$\n以及\n$$\nh(1)=f(1)+1-1=0.\n$$\n因此 $h$ 在 $0,\\frac12,1$ 三点处均为零。\n\n由 Rolle 定理，在区间 $\\left[0,\\frac12\\right]$ 上存在 $a\\in\\left(0,\\frac12\\right)$，使得\n$$\nh'(a)=0;\n$$\n在区间 $\\left[\\frac12,1\\right]$ 上存在 $b\\in\\left(\\frac12,1\\right)$，使得\n$$\nh'(b)=0.\n$$\n由于 $f$ 在 $(0,1)$ 上二阶可导，故 $h'$ 在 $[a,b]$ 上连续、在 $(a,b)$ 上可导。再次对 $h'$ 应用 Rolle 定理，存在 $\\xi\\in(a,b)\\subset(0,1)$，使得\n$$\nh''(\\xi)=0.\n$$\n而\n$$\nh''(x)=f''(x)+2,\n$$\n故\n$$\nf''(\\xi)+2=0,\n$$\n即\n$$\nf''(\\xi)=-2.\n$$\n证毕。\n\n#### 拓展与思考\n\n本题的关键是把目标式 $f''(\\xi)=-2$ 改写为 $(f(x)+x^2)''(\\xi)=0$，再通过减去一次函数 $x$ 构造三点等值的辅助函数。此类题常见套路是：先积分两次确定辅助函数中的多项式部分，再用 Rolle 定理寻找二阶导数零点。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Rolle 定理",
+        "brief": "构造辅助函数并在三个零点之间连续两次应用 Rolle 定理，得到二阶导数零点"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:34:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n先证明 $\\zeta(x)$ 在 $(1,\\infty)$ 上任意阶可导。\n\n对任意非负整数 $k$，形式求导得\n$$\n\\zeta^{(k)}(x)\n=(-1)^k\\sum_{n=2}^{\\infty}\\frac{(\\ln n)^k}{n^x},\\qquad x>1.\n$$\n下面证明该级数在 $(1,\\infty)$ 的任意内闭区间上一致收敛。任取闭区间 $[\\alpha,\\beta]\\subset(1,\\infty)$，其中 $\\alpha>1$。当 $x\\in[\\alpha,\\beta]$ 时，\n$$\n\\left|\\frac{(\\ln n)^k}{n^x}\\right|\n\\le \\frac{(\\ln n)^k}{n^\\alpha}.\n$$\n因为 $\\alpha>1$，而幂函数增长远快于对数幂，即\n$$\n(\\ln n)^k=o\\left(n^{(\\alpha-1)/2}\\right),\n$$\n所以存在常数 $C_k>0$，使得\n$$\n(\\ln n)^k\\le C_k n^{(\\alpha-1)/2}.\n$$\n于是\n$$\n\\left|\\frac{(\\ln n)^k}{n^x}\\right|\n\\le \\frac{C_k}{n^{(\\alpha+1)/2}}.\n$$\n由于 $(\\alpha+1)/2>1$，级数\n$$\n\\sum_{n=2}^{\\infty}\\frac{C_k}{n^{(\\alpha+1)/2}}\n$$\n收敛。由 Weierstrass M 判别法，级数\n$$\n\\sum_{n=2}^{\\infty}\\frac{(\\ln n)^k}{n^x}\n$$\n在 $[\\alpha,\\beta]$ 上一致收敛。\n\n由于 $[\\alpha,\\beta]$ 是 $(1,\\infty)$ 中任意内闭区间，故上述级数在 $(1,\\infty)$ 上内闭一致收敛。于是可以逐项求导，且\n$$\n\\zeta^{(k)}(x)\n=(-1)^k\\sum_{n=2}^{\\infty}\\frac{(\\ln n)^k}{n^x},\\qquad x>1.\n$$\n由 $k$ 的任意性，$\\zeta(x)$ 在 $(1,\\infty)$ 上任意阶导数存在。\n\n再判断积分\n$$\n\\int_1^{\\infty}\\bigl(\\zeta(x)-1\\bigr)\\,\\mathrm dx\n$$\n的敛散性。当 $x>1$ 时，\n$$\n\\zeta(x)-1=\\sum_{n=2}^{\\infty}\\frac1{n^x}>0.\n$$\n由于 $t^{-x}$ 在 $[2,\\infty)$ 上单调递减，有\n$$\n\\sum_{n=2}^{\\infty}\\frac1{n^x}\n\\ge \\int_2^{\\infty}t^{-x}\\,\\mathrm dt\n=\\frac{2^{1-x}}{x-1}.\n$$\n特别地，当 $1<x<2$ 时，$2^{1-x}>\\frac12$，从而\n$$\n\\zeta(x)-1\\ge \\frac{1}{2(x-1)}.\n$$\n因此\n$$\n\\int_1^{2}\\bigl(\\zeta(x)-1\\bigr)\\,\\mathrm dx\n\\ge \\int_1^{2}\\frac{1}{2(x-1)}\\,\\mathrm dx\n=+\\infty.\n$$\n故积分\n$$\n\\int_1^{\\infty}\\bigl(\\zeta(x)-1\\bigr)\\,\\mathrm dx\n$$\n发散（且为正无穷）。\n\n#### 拓展与思考\n\n判断含级数定义的函数能否逐项求导，核心是验证求导后的级数在局部一致收敛。判断积分敛散性时，应分别考察瑕点 $x=1$ 与无穷远端；本题发散完全由 $x\\to1^+$ 时 $\\zeta(x)$ 的极点性态导致。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Weierstrass M 判别法",
+        "brief": "在任意内闭区间上用 M 判别法证明求导后的级数一致收敛"
+      },
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "由内闭一致收敛性得到 ζ(x) 在 (1,∞) 上任意阶可导并可逐项求导"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:36:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n\n$$\nq(\\theta)=\\cos ^2\\theta+\\sin\\theta\\cos\\theta+\\sin ^2\\theta\n=1+\\frac12\\sin 2\\theta .\n$$\n\n则\n\n$$\n\\frac12\\le q(\\theta)\\le \\frac32 .\n$$\n\n采用同心圆截断定义该反常积分，即考虑\n\n$$\nI_{\\varepsilon,R}=\\iint_{\\substack{x^2+xy+y^2\\ge \\varepsilon^2\\\\x^2+y^2\\le R^2}}\n\\frac{1}{x^2+y^2}\\sin\\frac{1}{x^2+y^2}\\,dx\\,dy ,\n$$\n\n其中 $R\\to\\infty$，$\\varepsilon\\to0^+$。下面证明该极限存在并计算。\n\n令\n\n$$\nx=r\\cos\\theta,\\qquad y=r\\sin\\theta .\n$$\n\n由\n\n$$\nx^2+xy+y^2=r^2q(\\theta)\n$$\n\n可知积分区域为\n\n$$\n\\frac{\\varepsilon}{\\sqrt{q(\\theta)}}\\le r\\le R .\n$$\n\n被积函数与面积元分别为\n\n$$\n\\frac{1}{r^2}\\sin\\frac{1}{r^2},\\qquad dx\\,dy=r\\,dr\\,d\\theta ,\n$$\n\n于是\n\n$$\nI_{\\varepsilon,R}\n=\\int_0^{2\\pi}\\int_{\\varepsilon/\\sqrt{q(\\theta)}}^R\n\\frac{1}{r}\\sin\\frac{1}{r^2}\\,dr\\,d\\theta .\n$$\n\n作换元\n\n$$\nt=\\frac1{r^2},\\qquad \\frac{dr}{r}=-\\frac12\\frac{dt}{t}.\n$$\n\n当 $r=\\dfrac{\\varepsilon}{\\sqrt{q(\\theta)}}$ 时\n\n$$\nt=\\frac{q(\\theta)}{\\varepsilon^2},\n$$\n\n当 $r=R$ 时 $t=\\dfrac1{R^2}$。因此\n\n$$\nI_{\\varepsilon,R}\n=\\frac12\\int_0^{2\\pi}\n\\int_{1/R^2}^{q(\\theta)/\\varepsilon^2}\\frac{\\sin t}{t}\\,dt\\,d\\theta .\n$$\n\n先令 $R\\to\\infty$。由于被积函数 $\\dfrac{\\sin t}{t}$ 在 $t=0$ 处连续延拓为 $1$，有\n\n$$\nI_\\varepsilon\n:=\\lim_{R\\to\\infty}I_{\\varepsilon,R}\n=\\frac12\\int_0^{2\\pi}\n\\int_0^{q(\\theta)/\\varepsilon^2}\\frac{\\sin t}{t}\\,dt\\,d\\theta .\n$$\n\n再利用经典 Dirichlet 积分\n\n$$\n\\int_0^\\infty \\frac{\\sin t}{t}\\,dt=\\frac{\\pi}{2}.\n$$\n\n由分部积分可得尾项估计：当 $A>0$ 时，\n\n$$\n\\left|\\int_A^\\infty \\frac{\\sin t}{t}\\,dt\\right|\n\\le \\frac{2}{A}.\n$$\n\n而\n\n$$\n\\frac{q(\\theta)}{\\varepsilon^2}\\ge \\frac{1}{2\\varepsilon^2}\\to+\\infty\n$$\n\n关于 $\\theta$ 一致，所以该尾项关于 $\\theta$ 一致趋于 $0$，可以交换极限与对 $\\theta$ 的积分。因此\n\n$$\n\\lim_{\\varepsilon\\to0^+}I_\\varepsilon\n=\\frac12\\int_0^{2\\pi}\\frac{\\pi}{2}\\,d\\theta\n=\\frac{\\pi^2}{2}.\n$$\n\n故原极限为\n\n$$\n\\boxed{\\frac{\\pi^2}{2}}.\n$$\n\n合理性说明：被积函数在无穷远处并不绝对可积，但在极坐标下化为条件收敛的 Dirichlet 积分；其尾项估计关于角度一致成立，且在原点附近由于上下限同阶趋于无穷，故所采用的截断方式不改变极限值。\n\n#### 拓展与思考\n\n本题的关键是“先极坐标化为一维振荡积分，再对角度积分”。二维条件收敛积分一般可能依赖截断区域形状，本题因被积函数为径向函数且 Dirichlet 尾部估计一致，故结果稳定。若被积函数的角向结构复杂，则需额外验证一致收敛，不能随意交换极限与积分次序。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "含参变量积分",
+        "brief": "用极坐标与换元把二重反常积分化为含参数的上限积分，并研究其极限。"
+      },
+      {
+        "name": "Dirichlet 与 Abel 判别法",
+        "brief": "利用 Dirichlet 型尾部估计控制振荡积分尾项的一致收敛性。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:36:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令\n\n$$\ny(x)=\\sum_{n=0}^{\\infty}\\frac{x^{3n}}{(3n)!}.\n$$\n\n该幂级数在整个实轴上绝对收敛，且收敛半径为 $+\\infty$，故可在任意紧区间上逐项求导任意次。于是\n\n$$\ny'(x)=\\sum_{n=1}^{\\infty}\\frac{x^{3n-1}}{(3n-1)!},\n$$\n\n$$\ny''(x)=\\sum_{n=1}^{\\infty}\\frac{x^{3n-2}}{(3n-2)!}.\n$$\n\n按指数模 $3$ 的余数分类合并：\n\n- $y(x)$ 含有指数为 $3n$ 的项；\n- $y''(x)$ 含有指数为 $3n-2=3(n-1)+1$ 的项；\n- $y'(x)$ 含有指数为 $3n-1=3(n-1)+2$ 的项。\n\n因此\n\n$$\ny''(x)+y'(x)+y(x)\n=\\sum_{k=0}^{\\infty}\\frac{x^k}{k!}\n=e^x.\n$$\n\n故该和函数确实是微分方程\n\n$$\ny''+y'+y=e^x\n$$\n\n的解。\n\n下面求和函数。令\n\n$$\n\\omega=e^{\\frac{2\\pi i}{3}},\n$$\n\n则 $\\omega^3=1$ 且 $1+\\omega+\\omega^2=0$。利用\n\n$$\n\\frac13\\sum_{j=0}^{2}\\omega^{jk}\n=\n\\begin{cases}\n1,&3\\mid k,\\\\\n0,&3\\nmid k,\n\\end{cases}\n$$\n\n得\n\n$$\n\\begin{aligned}\ny(x)\n&=\\sum_{n=0}^{\\infty}\\frac{x^{3n}}{(3n)!}\\\\\n&=\\frac13\\sum_{j=0}^{2}\\sum_{k=0}^{\\infty}\n\\frac{(\\omega^j x)^k}{k!}\\\\\n&=\\frac13\\left(e^x+e^{\\omega x}+e^{\\omega^2x}\\right).\n\\end{aligned}\n$$\n\n由于 $\\omega=-\\dfrac12+i\\dfrac{\\sqrt3}{2}$，故\n\n$$\ne^{\\omega x}+e^{\\omega^2x}\n=2e^{-x/2}\\cos\\frac{\\sqrt3}{2}x .\n$$\n\n因此\n\n$$\n\\boxed{\\;\ny(x)=\\frac13\\left(e^x+2e^{-x/2}\\cos\\frac{\\sqrt3}{2}x\\right).\n\\;}\n$$\n\n#### 解法二（由初值问题求表达式）\n\n由原级数直接得到\n\n$$\ny(0)=1,\\qquad y'(0)=0.\n$$\n\n又已逐项求导验证 $y$ 满足\n\n$$\ny''+y'+y=e^x.\n$$\n\n该方程的特解可取 $y_p=\\dfrac13e^x$。齐次方程的特征方程为\n\n$$\nr^2+r+1=0,\n$$\n\n特征根为\n\n$$\nr=-\\frac12\\pm i\\frac{\\sqrt3}{2}.\n$$\n\n故通解为\n\n$$\ny=\\frac13e^x+e^{-x/2}\\left(C\\cos\\frac{\\sqrt3}{2}x+D\\sin\\frac{\\sqrt3}{2}x\\right).\n$$\n\n代入 $y(0)=1,\\ y'(0)=0$，得\n\n$$\nC=\\frac23,\\qquad D=0.\n$$\n\n于是同样得到\n\n$$\ny(x)=\\frac13\\left(e^x+2e^{-x/2}\\cos\\frac{\\sqrt3}{2}x\\right).\n$$\n\n#### 拓展与思考\n\n“只保留下标为 $3$ 的倍数项”是单位根筛选的典型应用；一般地，保留模 $m$ 的某类余数可用 $m$ 次单位根。验证级数解时，逐项求导的合法性由幂级数在紧区间上一致收敛保证。本题还体现了“先验证微分方程，再由初值解方程”与“单位根直接求和”的等价性。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "幂级数收敛半径为无穷大，可在任意紧区间上逐项求导。"
+      },
+      {
+        "name": "Taylor 公式",
+        "brief": "利用指数函数的幂级数展开及三次单位根筛选出下标为 3 的倍数项。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:36:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n先证 $(0,0)$ 是奇点。由条件 $x f(x)>0$ 可知：当 $x>0$ 时 $f(x)>0$，当 $x<0$ 时 $f(x)<0$。由于 $f$ 连续，令 $x\\to0$ 得\n\n$$\nf(0)=0.\n$$\n\n同理，由 $xg(x)>0$ 得\n\n$$\ng(0)=0.\n$$\n\n于是原点处右端为\n\n$$\ny-f(x)\\big|_{(0,0)}=0,\\qquad\n-g(x)\\big|_{(0,0)}=0,\n$$\n\n故 $(0,0)$ 是系统的奇点。\n\n定义\n\n$$\nG(x)=\\int_0^x g(s)\\,ds,\n$$\n\n并取 Lyapunov 函数\n\n$$\nV(x,y)=\\frac12y^2+G(x).\n$$\n\n因为当 $x\\neq0$ 时 $g(x)$ 与 $x$ 同号，所以对 $x>0$，\n\n$$\nG(x)=\\int_0^x g(s)\\,ds>0;\n$$\n\n对 $x<0$，\n\n$$\nG(x)=-\\int_x^0 g(s)\\,ds>0.\n$$\n\n又 $G(0)=0$，故 $V$ 在原点附近正定，且 $V(0,0)=0$。\n\n沿系统的轨线求导：\n\n$$\n\\begin{aligned}\n\\frac{dV}{dt}\n&=G'(x)x'+y\\,y'\\\\\n&=g(x)\\bigl(y-f(x)\\bigr)+y(-g(x))\\\\\n&=-g(x)f(x).\n\\end{aligned}\n$$\n\n由题设，当 $x\\neq0$ 时 $g(x)$ 与 $x$ 同号，$f(x)$ 与 $x$ 同号，故\n\n$$\ng(x)f(x)>0.\n$$\n\n从而\n\n$$\n\\frac{dV}{dt}=-g(x)f(x)\\le0,\n$$\n\n且当 $x\\neq0$ 时严格小于 $0$。\n\n由此可知轨道能量 $V$ 单调不增。对任意 $\\eta>0$，取小球 $B_\\eta$。由于 $V$ 正定连续，$V$ 在圆周 $\\|(x,y)\\|=\\eta$ 上有正的最小值 $m_\\eta>0$。若初值取得足够靠近原点，使\n\n$$\nV(x(0),y(0))<m_\\eta,\n$$\n\n则由 $V$ 非增知轨道不可能到达该圆周，因而始终留在 $B_\\eta$ 内。故零解是 Lyapunov 意义下稳定的。\n\n进一步证明渐近稳定性。取足够小的初值，使轨道始终位于某个紧球内。于是极限集 $\\Lambda=\\omega(0)$ 非空、紧且不变。由于 $V(t)$ 单调不增有下界，极限\n\n$$\n\\ell=\\lim_{t\\to+\\infty}V(x(t),y(t))\n$$\n\n存在。在极限集 $\\Lambda$ 上 $V\\equiv\\ell$，从而沿 $\\Lambda$ 中的轨道\n\n$$\n\\frac{dV}{dt}\\equiv0.\n$$\n\n由 $\\dfrac{dV}{dt}=-g(x)f(x)$ 及题设可知只能有 $x=0$。若不变集中某点满足 $x=0$，则该点在不变集上的整条轨道都必须满足 $x(t)\\equiv0$。代入第一式得\n\n$$\n0=x'=y-f(0)=y,\n$$\n\n故 $y=0$。因此不变集中只能含原点，即\n\n$$\n\\Lambda=\\{(0,0)\\}.\n$$\n\n于是 $\\ell=V(0,0)=0$。由 $V$ 的正定性得\n\n$$\n(x(t),y(t))\\longrightarrow(0,0)\\qquad(t\\to+\\infty).\n$$\n\n所以原点还是局部渐近稳定的。\n\n结论：\n\n$$\n\\boxed{\\text{ $(0,0)$ 是系统的奇点，并且是 Lyapunov 意义下局部渐近稳定的。}}\n$$\n\n#### 拓展与思考\n\n这是一类典型的 Liénard 型系统。关键是寻找使含 $y$ 的交叉项相消的能量函数；题设中的 $x f(x)>0$ 与 $x g(x)>0$ 分别保证能量耗散与能量正定。若仅有 $\\operatorname{Re}\\lambda<0$ 的线性化条件不足，因为本题允许 $f'(0)$ 或 $g'(0)$ 等于零，必须使用非线性 Lyapunov 函数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Lyapunov 函数与稳定性",
+        "brief": "构造正定能量函数，通过沿轨道的导数判定奇点的 Lyapunov 稳定性。"
+      },
+      {
+        "name": "LaSalle 不变集原理",
+        "brief": "利用极限集的不变性证明除原点外无最大不变集，从而得到渐近稳定性。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-11": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:36:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设\n\n$$\nF(w)=\\sin w-w.\n$$\n\n则题设等价于\n\n$$\nF(f(z))=0\\qquad (z\\in\\Omega).\n$$\n\n先说明 $F$ 不恒等于零。事实上，\n\n$$\n\\sin w-w=-\\frac{w^3}{3!}+O(w^5)\\qquad (w\\to0),\n$$\n\n故 $F$ 是菲恒为零的整函数。由整函数零点的孤立性，$F$ 的每个零点都是孤立零点；否则若零点在有限平面内有聚点，则由解析函数的唯一性定理可知 $F\\equiv0$，矛盾。\n\n任取 $z_0\\in\\Omega$，记\n\n$$\nw_0=f(z_0).\n$$\n\n则 $F(w_0)=0$。由于零点 $w_0$ 是孤立的，存在 $\\rho>0$，使得圆盘\n\n$$\n|w-w_0|<\\rho\n$$\n\n内除 $w_0$ 外没有 $F$ 的其他零点。\n\n又因为 $f$ 在 $z_0$ 连续，所以存在 $z_0$ 的一个邻域 $U\\subset\\Omega$，使得当 $z\\in U$ 时\n\n$$\n|f(z)-w_0|<\\rho.\n$$\n\n而由题设 $F(f(z))=0$，即 $f(z)$ 必为 $F$ 的零点；结合圆盘内只有一个零点 $w_0$，可知\n\n$$\nf(z)=w_0\\qquad (z\\in U).\n$$\n\n这说明 $f$ 在每一点附近都是局部常值的。\n\n由于 $\\Omega$ 是区域（连通开集），局部常值的全纯函数必在整个区域上为常数。具体地，对任意 $z_1,z_2\\in\\Omega$，可在 $\\Omega$ 内用一条曲线连接它们；沿曲线连续取值，而 $f$ 的取值只能局部不变，故全曲线上的值相同，从而\n\n$$\nf(z_1)=f(z_2).\n$$\n\n因此 $f$ 在 $\\Omega$ 上为常值函数。证毕。\n\n#### 拓展与思考\n\n本题表面是函数方程，实质是“连续/全纯映射把连通集映入一个离散集，则只能取常值”。关键是先确认方程 $\\sin w=w$ 的零点都是孤立的。若把方程改成某个有连续解集的恒等方程，则结论不再成立；若区域不连通，则结论应改为在每个连通分支上分别为常数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "全纯函数的零点孤立性",
+        "brief": "整函数 sin w-w 的零点除有限聚点情形外均为孤立零点。"
+      },
+      {
+        "name": "解析函数的唯一性定理与连通性",
+        "brief": "由局部取常值结合区域连通性推出 f 在整个区域上为常数。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-16": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:40:48+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n不存在这样的非零线性变换。\n\n约定内积对第一个变量线性、对第二个变量共轭线性（另一种约定完全类似）。假设线性变换 $\\phi$ 满足\n$$\n\\langle \\phi(x),x\\rangle=0\\qquad(\\forall x\\in V).\n$$\n对任意 $x,y\\in V$，分别取 $x+y$ 与 $x+iy$。由条件得\n$$\n0=\\langle \\phi(x+y),x+y\\rangle\n=\\langle \\phi(x),y\\rangle+\\langle \\phi(y),x\\rangle.\n\\tag{1}\n$$\n又\n$$\n\\begin{aligned}\n0&=\\langle \\phi(x+iy),x+iy\\rangle\\\\\n&=\\langle \\phi(x),x\\rangle+\\langle \\phi(x),iy\\rangle\n+\\langle i\\phi(y),x\\rangle+\\langle i\\phi(y),iy\\rangle\\\\\n&=-i\\langle \\phi(x),y\\rangle+i\\langle \\phi(y),x\\rangle.\n\\end{aligned}\n$$\n故\n$$\n\\langle \\phi(y),x\\rangle=\\langle \\phi(x),y\\rangle.\n\\tag{2}\n$$\n由 $(1)(2)$ 得\n$$\n\\langle \\phi(x),y\\rangle=0\\qquad(\\forall x,y\\in V).\n$$\n固定 $x$，令 $y$ 任意，由内积的非退化性可知 $\\phi(x)=0$。于是 $\\phi=0$，与“非零线性变换”矛盾。\n\n因此不存在满足题设条件的非零线性变换。\n\n#### 拓展与思考\n\n本题的关键是复数域上“二次型恒为零”会迫使对应的极化双线性型恒为零；在实内积空间中则不然，例如平面旋转 $90^\\circ$ 的变换 $J$ 满足 $\\langle Jx,x\\rangle=0$ 但 $J\\neq0$。这正是复结构与实结构的重要差别。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "复内积空间与极化恒等式",
+        "brief": "利用二次型恒为零时的复极化方法推出线性变换恒为零"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-17": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:40:48+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记 $A$ 的负实特征值为 $\\lambda<0$，并记属于 $\\lambda$ 的 $k$ 阶 Jordan 块 $J_k(\\lambda)$ 的个数为 $N_k(\\lambda)$。\n\n则满足 $A=B^m$ 的正整数 $m$ 恰为以下两类：\n\n1. $m$ 为任意奇数；\n2. $m$ 为偶数，且对每个负实特征值 $\\lambda<0$ 以及每个 $k\\ge 1$，都有\n$$\nN_k(\\lambda)\\equiv 0\\pmod 2.\n$$\n\n特别地：\n\n- 若 $A$ 没有负实特征值，则任意正整数 $m$ 都可以；\n- 若要求对任意可逆实矩阵 $A$ 均存在 $B$，则所有奇数 $m$ 都满足要求。\n\n下面证明。\n\n**必要性。** 设 $A=B^m$。由于 $A$ 可逆，故 $B$ 也可逆。\n\n当 $m$ 为偶数时，$B$ 的任一实特征值 $\\mu$ 都满足 $\\mu^m\\ge 0$，不可能产生 $A$ 的负实特征值。因此 $A$ 的负实特征值只能来自 $B$ 的一对非实共轭特征值 $\\mu,\\overline{\\mu}$，满足\n$$\n\\mu^m=\\overline{\\mu}^{\\,m}=\\lambda<0.\n$$\n若 $\\mu$ 有一个 $k$ 阶 Jordan 块，则 $\\overline{\\mu}$ 也有一个 $k$ 阶 Jordan 块；又因 $\\mu\\neq 0$ 且函数 $z\\mapsto z^m$ 在 $\\mu$ 的邻域内局部双全纯，幂映射保持 Jordan 块的大小。因此二者分别产生 $A$ 中一个同阶的 $J_k(\\lambda)$，从而 $N_k(\\lambda)$ 必为偶数。\n\n**充分性。** 按 $A$ 的实 Jordan 标准型分块构造 $B$。\n\n- 对正实特征值对应的实 Jordan 块，取正实 $m$ 次根；\n- 当 $m$ 为奇数时，对负实特征值 $J_k(\\lambda)$ 取负实 $m$ 次根；\n- 对非实共轭特征值，取一个复 $m$ 次根 $\\mu$，与其共轭 $\\overline{\\mu}$ 一并构成实块；\n- 当 $m$ 为偶数时，对每个负实特征值 $\\lambda$，由条件可将同阶的 $J_k(\\lambda)$ 两两配对。取 $\\mu$ 使 $\\mu^m=\\lambda$（此时 $\\mu$ 非实），将复块\n$$\nJ_k(\\mu)\\oplus J_k(\\overline{\\mu})\n$$\n实化，得到一个 $2k$ 阶实块；其 $m$ 次幂正好给出两个 $J_k(\\lambda)$。\n\n将所有实块拼合即得实矩阵 $B$，且 $B^m=A$。\n\n故所求解集就是上述两类 $m$。\n\n#### 拓展与思考\n\n本题是经典“实矩阵平方根定理”的自然推广：偶数次幂时，负实特征值必须由非实共轭特征值对产生，故每个阶数的 Jordan 块必须成对出现。注意条件不是简单地说负特征值的代数重数为偶数，而是“每一个 Jordan 块大小出现的次数均为偶数”，两者有本质区别。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Jordan 标准型",
+        "brief": "用负实特征值对应 Jordan 块的大小与个数刻画实矩阵方根的存在性"
+      },
+      {
+        "name": "实矩阵的方根",
+        "brief": "非实共轭特征值成对取复方根并实化，负实特征值需要 Jordan 块成对"
+      }
+    ],
+    "difficulty": 5
+  },
+  "2026-AD-FDU-18": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:40:48+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n存在。\n\n记第一行多项式向量为\n$$\na=(a_{11}(x),a_{12}(x),\\dots,a_{1n}(x)).\n$$\n题设说明这些多项式在 $\\mathbb{R}[x]$ 中的最大公因式为 $1$。由于 $\\mathbb{R}[x]$ 是主理想整环，存在\n$$\nu_1,\\dots,u_n\\in\\mathbb{R}[x]\n$$\n使得\n$$\n\\sum_{j=1}^n a_{1j}(x)u_j(x)=1.\n$$\n利用多项式的欧几里得算法，可对行向量 $a$ 连续施行行列式为 $1$ 的初等列变换，把 $a$ 化为\n$$\n(1,0,\\dots,0).\n$$\n具体地，若 $g=(a,b)$，取 $s,t\\in\\mathbb{R}[x]$ 满足 $sa+tb=g$，则行列式为 $1$ 的矩阵\n$$\n\\begin{pmatrix}\ns&-\\dfrac{b}{g}\\\\[2mm]\nt&\\dfrac{a}{g}\n\\end{pmatrix}\n$$\n满足\n$$\n(a,b)\n\\begin{pmatrix}\ns&-\\dfrac{b}{g}\\\\[2mm]\nt&\\dfrac{a}{g}\n\\end{pmatrix}\n=(g,0),\n$$\n且其行列式为 $1$。反复操作即可将 $a$ 化为 $(1,0,\\dots,0)$。\n\n于是存在 $P\\in M_n(\\mathbb{R}[x])$，满足\n$$\n\\det P=1,\\qquad aP=(1,0,\\dots,0).\n$$\n令\n$$\nM=P^{-1}.\n$$\n则 $\\det M=1$，并且 $M$ 的第一行恰为 $a$。将 $M$ 的第二行至第 $n$ 行作为所求的\n$$\na_{ij}(x)\\qquad(2\\le i\\le n,\\ 1\\le j\\le n),\n$$\n便有\n$$\nA=M,\\qquad \\det A=1.\n$$\n\n因此这样的多项式 $a_{ij}(x)$ 确实存在。\n\n#### 拓展与思考\n\n一般地，在主理想整环上，一个行向量能够扩充为单位模矩阵的一行，当且仅当其各分量互素。本题是这一结论在 $\\mathbb{R}[x]$ 上的直接应用；核心工具是 Bezout 恒等式与幺模初等变换。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "由最大公因式为 1 得到 Bezout 表示并用欧几里得算法做幺模列变换"
+      },
+      {
+        "name": "初等变换与行列式",
+        "brief": "构造行列式为 1 的多项式矩阵，使指定向量成为其第一行"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-19": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:40:48+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n当 $n=1$ 时，按 $x_{n+1}=x_1$ 有\n$$\nf(x_1)=\\frac32x_1^2-2x_1^2+\\frac12x_1^2=0,\n$$\n显然半正定。\n\n以下设 $n\\ge 2$。记 $R$ 为循环移位矩阵，使得\n$$\nx^{T}Rx=\\sum_{i=1}^{n}x_ix_{i+1},\n$$\n并记 $J$ 为全 $1$ 矩阵。则二次型对应的矩阵为\n$$\nA=\\frac32I-(R+R^{T})+\\frac{1}{2n}J.\n$$\n取循环矩阵的标准正交特征向量\n$$\nv_k=(1,\\omega^k,\\omega^{2k},\\dots,\\omega^{(n-1)k})^{T},\n\\qquad \\omega=e^{2\\pi i/n},\\quad k=0,1,\\dots,n-1.\n$$\n循环矩阵 $R$ 的特征值为 $\\omega^k$，故 $R+R^{T}$ 的特征值为\n$$\n2\\cos\\frac{2\\pi k}{n}.\n$$\n而 $J$ 在 $k=0$ 时特征值为 $n$，在 $k\\neq 0$ 时特征值为 $0$。因此 $A$ 的特征值为\n$$\n\\lambda_0=\\frac32-2+\\frac12=0,\n$$\n以及对 $k=1,2,\\dots,n-1$，\n$$\n\\lambda_k=\\frac32-2\\cos\\frac{2\\pi k}{n}.\n$$\n二次型半正定当且仅当\n$$\n\\lambda_k\\ge 0\\qquad(k=1,2,\\dots,n-1),\n$$\n即\n$$\n\\cos\\frac{2\\pi k}{n}\\le \\frac34\\qquad(k=1,2,\\dots,n-1).\n\\tag{1}\n$$\n\n在 $k=1,2,\\dots,n-1$ 中，余弦值的最大者为\n$$\n\\cos\\frac{2\\pi}{n}.\n$$\n因此条件 $(1)$ 等价于\n$$\n\\cos\\frac{2\\pi}{n}\\le \\frac34.\n\\tag{2}\n$$\n逐一检验：\n\n- 当 $2\\le n\\le 8$ 时，\n$$\n\\frac{2\\pi}{n}\\ge \\frac{\\pi}{4},\n$$\n且对于 $n\\le 8$ 有 $\\cos\\dfrac{2\\pi}{n}\\le \\cos\\dfrac{\\pi}{4}=\\dfrac{\\sqrt2}{2}<\\dfrac34$，故均满足；\n- 当 $n\\ge 9$ 时，$\\dfrac{2\\pi}{n}\\le \\dfrac{2\\pi}{9}=40^\\circ$，而\n$$\n\\cos 40^\\circ\\approx 0.7660>\\frac34,\n$$\n故此时 $\\lambda_1<0$，二次型不是半正定的。\n\n综上，若 $n$ 取正整数，则所有满足条件的 $n$ 为\n$$\nn=1,2,3,4,5,6,7,8.\n$$\n若题目默认 $n\\ge 2$，则为 $2\\le n\\le 8$。\n\n#### 拓展与思考\n\n本题本质上是判定一个循环矩阵的半正定性。循环二次型通过离散傅里叶基化为各频率模态的独立二次项，常向量方向对应零特征值；只需考察非零频率的最小正角度模态即可得到关于 $n$ 的阈值。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "将二次型写成循环矩阵形式并考察其全部特征值"
+      },
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "半正定等价于二次型矩阵的全部特征值非负"
+      },
+      {
+        "name": "循环矩阵特征值",
+        "brief": "用离散傅里叶基对角化循环矩阵，得到特征值表达式"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-20": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:42:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n不存在。\n\n反设 $G$ 是 $80$ 阶单群。因为\n$$|G|=80=2^4\\cdot 5,$$\n设 $n_2$ 为 $G$ 的 Sylow $2$-子群个数。由 Sylow 定理，\n$$n_2\\equiv 1\\pmod 2,\\qquad n_2\\mid 5,$$\n故 $n_2=1$ 或 $n_2=5$。若 $n_2=1$，则唯一的 Sylow $2$-子群是 $G$ 的非平凡真正规子群，与单群矛盾。因此只能有\n$$n_2=5.$$\n\n令 $X$ 为所有 Sylow $2$-子群的集合，则 $|X|=5$。$G$ 通过共轭作用在 $X$ 上，得到群同态\n$$\\rho:G\\longrightarrow S_5.$$\n由于 $G$ 是单群，$\\ker\\rho$ 是正规子群，故 $\\ker\\rho=G$ 或 $\\ker\\rho=\\{1\\}$。\n\n若 $\\ker\\rho=G$，则共轭作用平凡。任取 Sylow $2$-子群 $P$，对任意 $g\\in G$ 都有 $gPg^{-1}=P$，从而 $P$ 为正规子群，矛盾。\n\n所以必有 $\\ker\\rho=\\{1\\}$，即 $\\rho$ 是单射，于是 $G$ 可嵌入 $S_5$。由 Lagrange 定理，$|G|=80$ 应整除 $|S_5|=120$，但 $80\\nmid 120$，矛盾。\n\n因此不存在 $80$ 阶单群。\n\n#### 解法二（Burnside 定理）\n\n由 Burnside 的 $p^a q^b$ 定理，阶为 $p^a q^b$ 的有限群必可解。这里\n$$80=2^4\\cdot 5,$$\n故任意 $80$ 阶群都可解。可解的单群必为素数阶循环群，而 $80$ 不是素数，所以不存在 $80$ 阶单群。\n\n#### 拓展与思考\n\n一般的核心套路是：若 Sylow 子群个数很小，就让群作用在这些 Sylow 子群上，借同态核及 $|G|$ 对对称群阶的整除性制造矛盾。最小的非交换单群是 $60$ 阶交错群 $A_5$，可作为检验此类结论的参照。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Sylow 定理",
+        "brief": "用 Sylow 子群个数及共轭作用排除单群的可能"
+      },
+      {
+        "name": "群在集合上的作用",
+        "brief": "群作用在 Sylow 2-子群集合上得到到五次对称群的同态"
+      },
+      {
+        "name": "单群与正规子群",
+        "brief": "利用单群的正规子群只有平凡子群和自身导出矛盾"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-21": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:42:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n$$A=\\left\\{\\frac{s}{r}\\in\\mathbb Q\\mid r,s\\in\\mathbb Z,\\ \\gcd(2025,r)=1\\right\\}.$$\n显然 $0=\\frac01\\in A$，$1=\\frac11\\in A$。\n\n若 $\\frac{s_1}{r_1},\\frac{s_2}{r_2}\\in A$，则 $r_1,r_2$ 均与 $2025$ 互素，从而 $r_1r_2$ 也与 $2025$ 互素。并且\n$$\\frac{s_1}{r_1}+\\frac{s_2}{r_2}\n=\\frac{s_1r_2+s_2r_1}{r_1r_2}\\in A,$$\n$$\\frac{s_1}{r_1}\\cdot\\frac{s_2}{r_2}\n=\\frac{s_1s_2}{r_1r_2}\\in A,\n\\qquad\n-\\frac{s_1}{r_1}=\\frac{-s_1}{r_1}\\in A.$$\n因此 $A$ 是 $\\mathbb Q$ 的子环。它实际上是 $\\mathbb Z$ 对乘集\n$$S=\\{n\\in\\mathbb Z:\\gcd(2025,n)=1\\}$$\n的局部化，且 $A$ 是整环。\n\n下面确定 $A$ 的素理想。显然零理想 $(0)$ 是素理想，因为 $A$ 是整环。\n\n设 $P$ 是 $A$ 的非零素理想。取非零元素 $\\frac{s}{r}\\in P$，其中 $\\gcd(2025,r)=1$。由于 $r$ 与 $2025$ 互素，故 $\\frac1r\\in A$，于是\n$$s=r\\cdot\\frac{s}{r}\\in P.$$\n因此 $P\\cap\\mathbb Z\\neq (0)$。又 $P\\cap\\mathbb Z$ 是 $\\mathbb Z$ 的素理想，故存在素数 $p$，使得\n$$P\\cap\\mathbb Z=(p).$$\n\n若 $p\\neq 3,5$，则 $\\gcd(p,2025)=1$，从而 $\\frac1p\\in A$。由 $p\\in P$ 得\n$$1=p\\cdot\\frac1p\\in P,$$\n矛盾。因此 $p=3$ 或 $p=5$。\n\n接着求商环。因为 $2025=3^4\\cdot 5^2$，$A$ 中元素的分母模 $3$、模 $5$ 都可逆。定义映射\n$$\\varphi_3:A\\longrightarrow\\mathbb F_3,\n\\qquad\n\\frac{s}{r}\\longmapsto \\overline{s}\\,\\overline{r}^{-1}.$$\n该映射良定义、满射，且核为所有满足 $3\\mid s$ 的分式，即\n$$\\ker\\varphi_3=(3).$$\n所以\n$$A/(3)\\cong\\mathbb F_3.$$\n同理可得\n$$A/(5)\\cong\\mathbb F_5.$$\n于是 $(3)$、$(5)$ 都是极大理想。若 $P$ 包含 $(3)$，由于 $A/(3)$ 是域，真素理想 $P$ 只能等于 $(3)$；包含 $(5)$ 时同理。\n\n综上，$A$ 的全部素理想为\n$$(0),\\qquad (3),\\qquad (5).$$\n相应的商环分别为\n$$A/(0)\\cong A,\\qquad A/(3)\\cong\\mathbb F_3,\\qquad A/(5)\\cong\\mathbb F_5.$$\n\n#### 拓展与思考\n\n$A$ 是整数环对乘集 $\\{n:\\gcd(n,2025)=1\\}$ 的局部化，因此只需保留那些与乘集不相交的素理想。一般地，$A$ 的非零素理想恰好对应于整除 $2025$ 的素数，即 $3$ 与 $5$。这也说明局部化会把“被反转的素数”对应的素理想消去，而保留“不可反转的素数”。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子环与局部化",
+        "brief": "验证由分母与 2025 互素的有理数构成的集合为整数环的局部化子环"
+      },
+      {
+        "name": "素理想与极大理想",
+        "brief": "利用与整数环的交及商环为域来确定全部素理想"
+      },
+      {
+        "name": "商环同构",
+        "brief": "计算局部化环模 3、模 5 的商环"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AD-FDU-22": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:42:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n在 $\\mathbb F_5[x]$ 中，\n$$x^4+\\bar 1=x^4+1=(x^2+2)(x^2+3).$$\n事实上\n$$(x^2+2)(x^2+3)=x^4+5x^2+6\\equiv x^4+1\\pmod 5.$$\n所以 $x^4+\\bar 1$ 不是 $\\mathbb F_5[x]$ 上的不可约多项式。\n\n进一步考察两个二次因子是否不可约。$\\mathbb F_5$ 中的平方元为\n$$\\{0^2,1^2,2^2,3^2,4^2\\}=\\{0,1,4\\}.$$\n多项式 $x^2+2$ 的根应满足 $x^2=3$，而 $3$ 不是 $\\mathbb F_5$ 中的平方元，故 $x^2+2$ 无根，从而在 $\\mathbb F_5$ 上不可约。同理，$x^2+3$ 的根满足 $x^2=2$，而 $2$ 也不是平方元，故 $x^2+3$ 在 $\\mathbb F_5$ 上不可约。\n\n设 $\\alpha$ 是 $x^2+2$ 的一个根，即\n$$\\alpha^2=3.$$\n因为 $x^2+2$ 不可约，所以\n$$[\\mathbb F_5(\\alpha):\\mathbb F_5]=2,\\qquad |\\mathbb F_5(\\alpha)|=5^2=25.$$\n再令 $\\beta=\\alpha^3$，则\n$$\\beta^2=\\alpha^6=(\\alpha^2)^3=3^3=27\\equiv 2\\pmod 5.$$\n因此 $\\beta$ 是 $x^2+3$ 的根。于是 $x^2+3$ 在 $\\mathbb F_5(\\alpha)$ 中也已分裂。故 $x^4+1$ 的分裂域就是\n$$\\mathbb F_5(\\alpha)\\cong\\mathbb F_{25}.$$\n所以分裂域的元素个数为\n$$25.$$\n\n#### 拓展与思考\n\n有限域上不可约二次多项式的根一定落在唯一的二次扩域 $\\mathbb F_{q^2}$ 中。本题还可以从单位根角度理解：$x^4+1$ 的根满足 $x^8=1$ 且 $x^4\\neq1$，是 $8$ 次本原单位根；由于 $8\\mid 5^2-1=24$，这些根都在 $\\mathbb F_{25}$ 中，而不全在 $\\mathbb F_5$ 中。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "有限域上的不可约多项式",
+        "brief": "通过因式分解及二次多项式无根判定可约性"
+      },
+      {
+        "name": "有限域扩张与分裂域",
+        "brief": "确定不可约二次因子的根所生成的扩域并计算分裂域元素个数"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AD-FDU-23": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:42:47+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n$$W=\\sqrt{1+f_x^2+f_y^2}.$$\n曲面 $\\phi(x,y)=(x,y,f(x,y))$ 的单位法向量可取为\n$$N=\\frac{(-f_x,-f_y,1)}{W}.$$\n函数图像的有符号平均曲率公式为\n$$2H=\\frac{(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}}{W^3}.$$\n另一方面，\n$$\\mathrm{div}\\left(\\frac{\\nabla f}{W}\\right)\n=\\partial_x\\left(\\frac{f_x}{W}\\right)\n+\\partial_y\\left(\\frac{f_y}{W}\\right)\n=\\frac{(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}}{W^3}.$$\n因此平均曲率满足\n$$\\mathrm{div}\\left(\\frac{\\nabla f}{\\sqrt{1+|\\nabla f|^2}}\\right)=2H.$$\n\n题设 $H$ 是常数，记 $H\\equiv H_0$。令\n$$U=\\frac{\\nabla f}{\\sqrt{1+|\\nabla f|^2}}.$$\n显然\n$$|U|=\\frac{|\\nabla f|}{\\sqrt{1+|\\nabla f|^2}}<1.$$\n于是\n$$\\mathrm{div}U=2H_0.$$\n\n取以原点为圆心、半径为 $R$ 的圆盘 $B_R$。由 Green 公式的散度形式，\n$$2H_0\\pi R^2\n=\\iint_{B_R}\\mathrm{div}U\\,dx\\,dy\n=\\int_{\\partial B_R}U\\cdot n\\,ds.$$\n右端满足估计\n$$\\left|\\int_{\\partial B_R}U\\cdot n\\,ds\\right|\n\\le \\int_{\\partial B_R}|U|\\,ds\n<2\\pi R.$$\n因此对所有 $R>0$ 都有\n$$2|H_0|\\pi R^2<2\\pi R,\n\\qquad\\text{即}\\qquad\n|H_0|<\\frac1R.$$\n令 $R\\to+\\infty$，得\n$$H_0=0.$$\n所以该曲面的常平均曲率只能恒为零，即 $f$ 满足极小图方程\n$$(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}=0.$$\n\n由二维 Bernstein 定理：定义在整个 $\\mathbb R^2$ 上的光滑极小图函数必为仿射函数，即存在常数 $a,b,c$，使得\n$$f(x,y)=ax+by+c.$$\n因此\n$$\\phi(\\mathbb R^2)\n=\\{(x,y,ax+by+c)\\mid x,y\\in\\mathbb R\\},$$\n这正是 $\\mathbb R^3$ 中的一张平面。\n\n#### 拓展与思考\n\n关键一步是把平均曲率方程写成散度方程，再利用 $U$ 的一致有界性：在整个平面上，有界向量场不可能具有非零常数散度，否则圆盘积分会出现 $R^2$ 与 $R$ 的量级矛盾。得到极小图后使用二维 Bernstein 定理；高维情形存在维数限制，$n\\le 7$ 时极小图刚性成立，而 $n\\ge 8$ 时已有非平面极小图反例。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "曲面的平均曲率",
+        "brief": "写出函数图像的平均曲率公式并转化为散度方程"
+      },
+      {
+        "name": "Green 公式（散度形式）",
+        "brief": "在大圆盘上积分散度，利用有界向量场排除非零常平均曲率"
+      },
+      {
+        "name": "二维 Bernstein 定理",
+        "brief": "全平面上的光滑极小图必为仿射平面"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-24": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:44:24+08:00",
+        "verified": false,
+        "content": "题干中“证明 $K$ 一定非紧”显然应为“证明 $\\Sigma$ 一定非紧”。以下按通常“曲面”指无边曲面的理解作答；若允许带边，则命题不真，例如平面闭圆盘即为紧致、$K\\equiv0$ 的带边曲面。\n\n#### 解法一（常规方法）\n\n**第一步：证明 $\\Sigma$ 非紧。**\n\n反证，设 $\\Sigma$ 是 $\\mathbb R^3$ 中的紧致无边曲面。取包含 $\\Sigma$ 的最小闭球 $\\overline{B(O,R)}$，取接触点 $p\\in \\Sigma\\cap\\partial B(O,R)$。由于 $p$ 是函数 $r(X)=|X-O|^2$ 在 $\\Sigma$ 上的最大值点，故 $p-O$ 垂直于曲面在 $p$ 的切平面。\n\n任取 $p$ 处单位切向量 $v$，令 $\\gamma(s)$ 为从 $p$ 出发、初始切向量为 $v$ 的测地线，弧长参数满足 $\\gamma(0)=p,\\ \\gamma'(0)=v$。由于 $\\Sigma$ 无边，短程测地线局部位于 $\\Sigma$ 内，且 $|\\gamma(s)-O|^2\\le R^2$，在 $s=0$ 处取最大值，故\n\n$$\n\\left.\\frac{1}{2}\\frac{d^2}{ds^2}|\\gamma(s)-O|^2\\right|_{s=0}\\le 0.\n$$\n\n设 $n=\\dfrac{p-O}{R}$，并记沿 $v$ 方向的法曲率为 $\\kappa_n(v)$。因为 $\\gamma$ 是测地线，其空间加速度沿曲面法向，于是\n\n$$\n|\\gamma'(0)|^2+\\langle \\gamma(0)-O,\\gamma''(0)\\rangle\n=1+R\\kappa_n(v)\\le 0.\n$$\n\n因此对所有单位切向量 $v$ 都有\n\n$$\n\\kappa_n(v)\\le -\\frac1R<0.\n$$\n\n特别地，曲面在 $p$ 的两个主曲率 $\\kappa_1,\\kappa_2$ 都小于 $0$，从而\n\n$$\nK(p)=\\kappa_1\\kappa_2\\ge \\frac1{R^2}>0,\n$$\n\n与 $K\\equiv0$ 矛盾。故 $\\Sigma$ 必非紧。\n\n**第二步：构造使转移函数为仿射变换的局部坐标覆盖。**\n\n由 $K\\equiv0$，曲面上每一点附近都是内蕴平坦的。具体地，对任意 $p\\in \\Sigma$，在 $p$ 的切平面取正交标架，通过测地指数映射可得到一个局部坐标图\n\n$$\n\\phi_{\\lambda}:D_{\\lambda}\\longrightarrow \\Sigma_{\\lambda},\n$$\n\n使得在该坐标下第一基本形式为欧氏形式\n\n$$\nI=du^2+dv^2.\n$$\n\n所有这样的坐标邻域构成 $\\Sigma$ 的开覆盖 $\\{\\Sigma_{\\lambda}\\}_{\\lambda\\in\\Lambda}$。\n\n若 $\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu}\\neq\\varnothing$，令\n\n$$\nT=\\phi_{\\mu}^{-1}\\circ\\phi_{\\lambda}\n:\\phi_{\\lambda}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu})\n\\longrightarrow\n\\phi_{\\mu}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu}).\n$$\n\n因为 $\\phi_{\\lambda}$ 与 $\\phi_{\\mu}$ 均为局部等距坐标，所以 $T$ 保持欧氏第一基本形式：\n\n$$\n(dT)^{\\mathsf T}(dT)=I.\n$$\n\n于是 $dT$ 在每点都是正交矩阵。又由于 $T$ 为光滑且局部保长，$dT$ 在定义域的每个连通分支上为常矩阵，故在每个连通分支上\n\n$$\nT\\begin{pmatrix}u\\\\ v\\end{pmatrix}\n=\nA\\begin{pmatrix}u\\\\ v\\end{pmatrix}\n+b,\n\\qquad A\\in O(2),\\quad b\\in\\mathbb R^2.\n$$\n\n这正是线性变换与平移的复合，即为仿射变换；若重叠区域不连通，则在每个连通分支上分别成立。因此题目所求的开覆盖与局部坐标确实存在。\n\n#### 拓展与思考\n\n平坦曲面的本质是局部与平面等距，因此坐标转移必为欧氏等距，而欧氏等距恰是正交变换加平移。紧致无边平坦曲面在拓扑上只能对应环面型平坦流形，不能嵌入 $\\mathbb R^3$；但若允许带边，则圆柱侧面截段、平面闭圆盘都是紧致平坦曲面的反例。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Gauss 曲率与局部等距",
+        "brief": "由高斯曲率恒为零构造局部平坦坐标，使第一基本形式化为欧氏形式。"
+      },
+      {
+        "name": "紧致曲面的曲率估计",
+        "brief": "紧致无边曲面在最小包围球接触点处必有正高斯曲率，从而排除紧致性。"
+      },
+      {
+        "name": "局部等距与仿射变换",
+        "brief": "两个平坦坐标图之间的转移保持欧氏度规，故是正交变换与平移的复合。"
+      }
+    ],
+    "difficulty": 4
+  },
   "2026-AG-BNU-01": {
     "human_solutions": [],
     "ai_solutions": [
@@ -601,6 +1073,29 @@
       }
     ],
     "difficulty": 2
+  },
+  "2026-GA-CUG-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:14:18+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令\n\n$$\nQ(x)=\\prod_{i=1}^n(x-a_i),\n$$\n\n则题中多项式为\n\n$$\nf(x)=Q(x)^2+1.\n$$\n\n反设 $f(x)$ 在 $\\mathbb Q[x]$ 上可约。由于 $f(x)$ 是首一整系数本原多项式，由高斯引理，可分解为\n\n$$\nf(x)=g(x)h(x),\n$$\n\n其中 $g,h\\in\\mathbb Z[x]$ 均为首一且次数大于 $0$ 的多项式。\n\n注意对任意实数 $x$，恒有\n\n$$\nf(x)=Q(x)^2+1>0.\n$$\n\n因此 $f$ 无实根，从而 $g,h$ 均无实根。又 $g,h$ 首一，故当 $x\\to+\\infty$ 时 $g(x)\\to+\\infty$、$h(x)\\to+\\infty$。由于它们无实根、在实数轴上不变号，故对任意 $x\\in\\mathbb R$，\n\n$$\ng(x)>0,\\qquad h(x)>0.\n$$\n\n在 $x=a_i$ 处，\n\n$$\ng(a_i)h(a_i)=f(a_i)=1.\n$$\n\n又 $g(a_i),h(a_i)$ 均为整数，且由上面的正性知 $g(a_i)>0,h(a_i)>0$，所以\n\n$$\ng(a_i)=h(a_i)=1,\\qquad i=1,2,\\dots,n.\n$$\n\n于是多项式 $g(x)-1$ 与 $h(x)-1$ 在 $n$ 个互不相同的点 $a_1,\\dots,a_n$ 处均为零，从而 $Q(x)$ 整除它们。即存在 $u,v\\in\\mathbb Z[x]$，使得\n\n$$\ng(x)=1+Q(x)u(x),\\qquad h(x)=1+Q(x)v(x).\n$$\n\n因为 $g,h$ 不是常数，故 $u,v$ 均不为零。\n\n代入 $g h=Q^2+1$，得\n\n$$\n\\bigl(1+Qu\\bigr)\\bigl(1+Qv\\bigr)=Q^2+1,\n$$\n\n即\n\n$$\nQ(u+v)+Q^2uv=Q^2.\n$$\n\n也就是\n\n$$\nu+v+Q u v=Q.\n$$\n\n比较次数：由于 $g=1+Qu$ 且 $u\\ne 0$，\n\n$$\n\\deg g=n+\\deg u;\n$$\n\n同理\n\n$$\n\\deg h=n+\\deg v.\n$$\n\n而\n\n$$\n\\deg g+\\deg h=\\deg(Q^2+1)=2n,\n$$\n\n故\n\n$$\n\\deg u+\\deg v=0.\n$$\n\n于是 $\\deg u=\\deg v=0$，即 $u,v$ 均为非零常数。\n\n又因 $g,h$ 首一，而 $Q$ 首一，所以比较首项系数得\n\n$$\nu=1,\\qquad v=1.\n$$\n\n于是\n\n$$\ng(x)=h(x)=Q(x)+1,\n$$\n\n从而\n\n$$\ng(x)h(x)=(Q(x)+1)^2=Q(x)^2+2Q(x)+1,\n$$\n\n与 $Q(x)^2+1$ 矛盾。\n\n故反设不成立，$f(x)$ 在 $\\mathbb Q$ 上不可约。\n\n#### 拓展与思考\n\n本题的关键是：$f=Q^2+1$ 恒正且无实根，因此任一实系数因子的首一分解因子都恒正；于是它在所有 $a_i$ 处只能取 $+1$ 而不能取 $-1$。再借助 $Q$ 整除各因子减 $1$，由次数比较得到矛盾。同类题常利用“整数值取 $\\pm1$”与“互异整数点”构造整除关系。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "整系数多项式的不可约性",
+        "brief": "利用高斯引理将有理系数分解化为首一整系数分解"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "由在互异整数点取值为 1 推出有关多项式被 Q(x) 整除"
+      }
+    ],
+    "difficulty": 4
   },
   "2026-GA-CUG-04": {
     "human_solutions": [],
