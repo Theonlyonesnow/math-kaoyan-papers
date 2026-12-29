@@ -1,1 +1,82 @@
-{}
+{
+  "2026-HA-AHU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T19:34:32+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设 $f(x)$ 与 $g(x)$ 的首一最大公因式为 $d(x)$。因为 $d(x)\\mid f(x)$ 且 $d(x)\\mid g(x)$，所以 $d(x)\\mid f(x)-g(x)$。计算得\n\n$$f(x)-g(x)=x^2+2x-2.$$\n\n已知最大公因式是二次多项式，而 $f(x)-g(x)$ 也是二次首一多项式，故必有\n\n$$d(x)=x^2+2x-2.$$\n\n于是 $d(x)\\mid f(x)$。对 $f(x)$ 关于 $x^2+2x-2$ 作带余除法：\n\n```math\n\\begin{aligned}\nf(x)\n&=x^3+(t+1)x^2+2x-4\\\\\n&=(x+t-1)(x^2+2x-2)+(6-2t)(x-1).\n\\end{aligned}\n```\n\n余式为零当且仅当 $6-2t=0$，即 $t=3$。\n\n当 $t=3$ 时，$x^2+2x-2$ 同时整除 $f(x)$ 与 $g(x)$；又 $f(x)\\ne g(x)$，二者不可能有三次公因式，故最大公因式确为二次多项式。\n\n因此\n\n$$t=3.$$\n\n#### 拓展与思考\n\n若两个多项式有指定次数的最大公因式，先作差往往能把问题降次；本题中两者三次项系数相同，直接作差即得到候选公因式。一般还可用辗转相除法求结式或消元确定参数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "利用最大公因式整除两多项式之差，再用带余除法确定参数"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-AHU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T19:34:32+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n因为 $A,B$ 均可逆，考虑分块矩阵\n\n```math\nX=\n\\begin{pmatrix}\nA^{-1} & -A^{-1}CB^{-1}\\\\\nO & B^{-1}\n\\end{pmatrix}.\n```\n\n直接计算得\n\n```math\n\\begin{pmatrix} A & C \\\\ O & B \\end{pmatrix}\n\\begin{pmatrix} A^{-1} & -A^{-1}CB^{-1} \\\\ O & B^{-1} \\end{pmatrix}\n=\n\\begin{pmatrix}\nI & -CB^{-1}+CB^{-1}\\\\\nO & I\n\\end{pmatrix}\n=\n\\begin{pmatrix} I & O \\\\ O & I \\end{pmatrix}.\n```\n\n同理，右乘 $X$ 也得到单位矩阵。因此\n\n```math\n\\begin{pmatrix} A & C \\\\ O & B \\end{pmatrix}^{-1}\n=\n\\begin{pmatrix}\nA^{-1} & -A^{-1}CB^{-1}\\\\\nO & B^{-1}\n\\end{pmatrix}.\n```\n\n#### 拓展与思考\n\n一般地，若分块矩阵 $\\begin{pmatrix}A&B\\\\O&D\\end{pmatrix}$ 中的 $A,D$ 可逆，则其逆的对角块分别为 $A^{-1},D^{-1}$，右上角需按顺序写成 $-A^{-1}BD^{-1}$，不能随意交换矩阵乘法次序。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "分块矩阵与降阶公式",
+        "brief": "利用可逆分块矩阵的乘法直接验证上三角分块矩阵的逆"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-AHU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T19:34:32+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n由 $|A+I|=0$ 知 $-1$ 是 $A$ 的特征值；由 $|A+2I|=0$ 知 $-2$ 是 $A$ 的特征值；由 $|A+3I|=0$ 知 $-3$ 是 $A$ 的特征值。\n\n$A$ 为三阶矩阵，共有三个特征值（计重数），现在已有三个互异特征值，因此\n\n$$\\lambda_1=-1,\\qquad \\lambda_2=-2,\\qquad \\lambda_3=-3.$$\n\n于是 $A+4I$ 的三个特征值为\n\n$$3,\\quad 2,\\quad 1.$$\n\n而矩阵的行列式等于其特征值之积，故\n\n$$|A+4I|=3\\cdot 2\\cdot 1=6.$$\n\n因此答案为\n\n$$6.$$\n\n#### 拓展与思考\n\n特征值互异的 $n$ 阶矩阵必可相似对角化。本题也可设 $A$ 相似于 $\\mathrm{diag}(-1,-2,-3)$，从而 $A+4I$ 相似于 $\\mathrm{diag}(3,2,1)$，立即得到行列式。若特征值有重复，则需特别考虑重数及不可对角化情形。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由行列式为零确定三个互异特征值，再由特征值乘积求行列式"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-AHU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T19:34:32+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n由题设\n\n```math\nA^2=2025A+2026I\n```\n\n移项得\n\n$$A^2-2025A-2026I=0,$$\n\n即\n\n$$(A-2026I)(A+I)=0.$$\n\n令\n\n$$P=A-2026I,\\qquad Q=A+I.$$\n\n则\n\n$$PQ=QP=O.$$\n\n再注意到\n\n$$Q-P=(A+I)-(A-2026I)=2027I,$$\n\n故 $Q-P$ 可逆。\n\n先说明 $\\ker P+\\ker Q$ 是直和。若 $x\\in\\ker P\\cap\\ker Q$，则 $Px=Qx=0$，从而\n\n$$2027x=(Q-P)x=Qx-Px=0,$$\n\n所以 $x=0$，即 $\\ker P\\cap\\ker Q=\\{0\\}$。\n\n再说明任意 $x$ 都可以分解。因为\n\n$$2027x=(Q-P)x=Qx-Px,$$\n\n且由 $PQ=QP=O$ 得\n\n$$P(Qx)=O,\\qquad Q(Px)=O,$$\n\n即 $Qx\\in\\ker P$，$Px\\in\\ker Q$。因此\n\n```math\nx=\\frac{1}{2027}Qx-\\frac{1}{2027}Px\\in\\ker P+\\ker Q.\n```\n\n故整个线性空间有直和分解\n\n```math\nV=\\ker P\\oplus\\ker Q,\n```\n\n从而\n\n$$\\dim\\ker P+\\dim\\ker Q=n.$$\n\n由秩—零化度定理，\n\n```math\n\\mathrm{rank}P=n-\\dim\\ker P=\\dim\\ker Q,\n```\n\n```math\n\\mathrm{rank}Q=n-\\dim\\ker Q=\\dim\\ker P.\n```\n\n因此\n\n```math\n\\mathrm{rank}(A-2026I)+\\mathrm{rank}(A+I)\n=\\mathrm{rank}P+\\mathrm{rank}Q\n=\\dim\\ker Q+\\dim\\ker P\n=n.\n```\n\n故答案为\n\n$$n.$$\n\n#### 解法二（利用 Sylvester 不等式）\n\n仍令 $P=A-2026I,\\ Q=A+I$，则 $PQ=O$。由 Sylvester 不等式\n\n```math\n\\mathrm{rank}P+\\mathrm{rank}Q\n\\le n+\\mathrm{rank}(PQ)=n.\n```\n\n另一方面，因为 $Q-P=2027I$ 可逆，所以\n\n```math\nn=\\mathrm{rank}(Q-P)\n\\le \\mathrm{rank}Q+\\mathrm{rank}P.\n```\n\n两支不等式合并得\n\n```math\n\\mathrm{rank}(A-2026I)+\\mathrm{rank}(A+I)=n.\n```\n\n#### 拓展与思考\n\n本题本质上是互素多项式因式对应的核空间直和分解。一般地，若 $f(A)g(A)=O$ 且 $f,g$ 互素，则空间可分解为 $\\ker f(A)\\oplus\\ker g(A)$。利用 Sylvester 不等式配合差矩阵可逆，可以迅速得到秩和。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "矩阵的秩与 Sylvester 不等式",
+        "brief": "由矩阵乘积为零及差为可逆矩阵，结合秩不等式推出秩和等于阶数"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "利用互素因式对应的核空间直和分解说明秩之和"
+      }
+    ],
+    "difficulty": 4
+  }
+}

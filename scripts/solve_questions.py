@@ -504,6 +504,7 @@ def main() -> None:
             q["has_ai_solution"] = bool(ai_sols)
             q["has_solution"] = bool(human_sols or ai_sols)
             q["verified"] = ds.entry_is_verified(existing)
+            q["difficulty"] = existing.get("difficulty")
 
             touched_years.add(y)
             saved_ids.append(qid)

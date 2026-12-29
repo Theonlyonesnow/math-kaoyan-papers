@@ -161,6 +161,7 @@ def sync_question_flags(questions: list[dict], sol_map: dict[str, dict]) -> None
         q["has_ai_solution"] = has_a
         q["has_solution"] = has_h or has_a
         q["verified"] = entry_is_verified(entry)
+        q["difficulty"] = entry.get("difficulty") if entry else None
 
 
 def rebuild_manifest() -> dict:

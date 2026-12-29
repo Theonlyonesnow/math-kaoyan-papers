@@ -167,6 +167,20 @@ def format_question_block(
         badges.append("`人工已核验`")
     elif ds.entry_has_any_solution(sol_entry):
         badges.append("`已解答`")
+    diff = q.get("difficulty")
+    if diff is None and sol_entry:
+        diff = sol_entry.get("difficulty")
+    if isinstance(diff, (int, float)) and 1 <= int(diff) <= 5:
+        d_int = int(diff)
+        if d_int <= 2:
+            d_label, d_cls = "基础", "easy"
+        elif d_int == 3:
+            d_label, d_cls = "中等", "medium"
+        else:
+            d_label, d_cls = "拔高", "hard"
+        badges.append(
+            f'<span class="zii-diff-badge zii-diff-{d_cls}" title="AI 评估难度：{d_int}/5">{d_label}</span>'
+        )
     badge_str = (" " + " ".join(badges)) if badges else ""
 
     # Build wiki links for knowledge points if present

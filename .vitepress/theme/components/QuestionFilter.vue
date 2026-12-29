@@ -52,6 +52,7 @@ interface Question {
   has_human_solution?: boolean
   has_ai_solution?: boolean
   verified?: boolean
+  difficulty?: number | null
 }
 
 interface HumanSolution {
@@ -126,9 +127,11 @@ const selectedSchool = ref<string>('')
 const schoolDropdownOpen = ref(false)
 const selectedTopic = ref<string>('all')
 const solutionFilter = ref<'all' | 'solved' | 'unsolved'>('all')
+const difficultyFilter = ref<'all' | 'easy' | 'medium' | 'hard' | 'unrated'>('all')
 const hideIncomplete = ref<boolean>(true)
 const keyword = ref<string>('')
 const targetQuestionId = ref<string>('')
+const idMap = ref<Record<string, string>>({})
 
 // Pagination
 const pageSize = 20
@@ -254,20 +257,44 @@ function parseYearFromId(qid: string): number | null {
   return m ? Number(m[1]) : null
 }
 
+function resolveMappedId(qid: string): string {
+  if (!qid) return ''
+  return idMap.value[qid] || qid
+}
+
 function findQuestionByIdOrLegacy(qid: string): Question | undefined {
   if (!qid) return undefined
-  return questions.value.find((q) => q.id === qid || q.legacy_id === qid)
+  const mapped = resolveMappedId(qid)
+  return (
+    questions.value.find((q) => q.id === qid) ||
+    questions.value.find((q) => q.id === mapped) ||
+    questions.value.find((q) => q.legacy_id === qid)
+  )
+}
+
+function getDifficultyMeta(
+  diff?: number | null
+): { label: string; cls: string; title: string } | null {
+  if (diff == null || Number.isNaN(Number(diff))) return null
+  const d = Math.round(Number(diff))
+  if (d < 1 || d > 5) return null
+  if (d <= 2) return { label: '基础', cls: 'zii-meta-diff-easy', title: `AI 评估难度：${d}/5` }
+  if (d === 3) return { label: '中等', cls: 'zii-meta-diff-medium', title: `AI 评估难度：${d}/5` }
+  return { label: '拔高', cls: 'zii-meta-diff-hard', title: `AI 评估难度：${d}/5` }
 }
 
 async function loadInitialData() {
   loading.value = true
   error.value = ''
   try {
-    const [mRes, sRes, tRes, kRes] = await Promise.all([
+    const [mRes, sRes, tRes, kRes, idMapRes] = await Promise.all([
       fetch(withBase('/data/manifest.json')),
       fetch(withBase('/data/schools.json')),
       fetch(withBase('/data/taxonomy.json')),
       fetch(withBase('/data/knowledge.json')).catch(() => null),
+      targetQuestionId.value
+        ? fetch(withBase('/data/id_map.json')).catch(() => null)
+        : Promise.resolve(null),
     ])
     if (!mRes.ok) {
       throw new Error(`加载 manifest.json 失败（HTTP ${mRes.status}）`)
@@ -285,6 +312,12 @@ async function loadInitialData() {
     if (kRes && kRes.ok) {
       const kData = (await kRes.json()) as KnowledgeJson
       if (kData && typeof kData === 'object') buildWikiLookup(kData)
+    }
+    if (idMapRes && idMapRes.ok) {
+      const imData = await idMapRes.json()
+      if (imData && typeof imData === 'object') {
+        idMap.value = imData as Record<string, string>
+      }
     }
 
     const years = (manifest.value?.years || [])
@@ -317,7 +350,7 @@ async function loadInitialData() {
       }
     }
 
-    // If ?id= is set, resolve legacy_id -> canonical id and lazy-load its solution pack
+    // If ?id= is set, resolve old parent/legacy id -> canonical id and lazy-load its solution pack
     if (targetQuestionId.value) {
       const found = findQuestionByIdOrLegacy(targetQuestionId.value)
       if (found) {
@@ -472,8 +505,9 @@ function hasSolution(q: Question): boolean {
 const filteredQuestions = computed(() => {
   const targetId = targetQuestionId.value
   if (targetId) {
+    const mapped = resolveMappedId(targetId)
     return questions.value.filter(
-      (q) => q.id === targetId || q.legacy_id === targetId
+      (q) => q.id === targetId || q.id === mapped || q.legacy_id === targetId
     )
   }
 
@@ -483,6 +517,7 @@ const filteredQuestions = computed(() => {
   const schoolFuzzy = schoolQuery.value.trim()
   const topic = selectedTopic.value
   const solFilter = solutionFilter.value
+  const diffFilter = difficultyFilter.value
   const hideInc = hideIncomplete.value
   const kw = keyword.value.trim().toLowerCase()
 
@@ -499,6 +534,18 @@ const filteredQuestions = computed(() => {
     }
     if (solFilter === 'solved' && !hasSolution(q)) return false
     if (solFilter === 'unsolved' && hasSolution(q)) return false
+    if (diffFilter !== 'all') {
+      const d = q.difficulty
+      if (diffFilter === 'unrated') {
+        if (d != null) return false
+      } else if (diffFilter === 'easy') {
+        if (d == null || d < 1 || d > 2) return false
+      } else if (diffFilter === 'medium') {
+        if (d !== 3) return false
+      } else if (diffFilter === 'hard') {
+        if (d == null || d < 4 || d > 5) return false
+      }
+    }
     if (hideInc && q.incomplete) return false
     if (kw) {
       const schEntry = q.school ? schoolByName.value.get(q.school) : undefined
@@ -568,6 +615,7 @@ watch(
     schoolQuery,
     selectedTopic,
     solutionFilter,
+    difficultyFilter,
     hideIncomplete,
     keyword,
   ],
@@ -617,6 +665,7 @@ function resetFilters() {
   schoolQuery.value = ''
   selectedTopic.value = 'all'
   solutionFilter.value = 'all'
+  difficultyFilter.value = 'all'
   hideIncomplete.value = true
   keyword.value = ''
   randomEmptyMsg.value = ''
@@ -898,6 +947,14 @@ function formatAiTitle(sol: AiSolution): string {
           >
             {{ randomQuestion.verified ? '已核验' : '已解答' }}
           </span>
+          <span
+            v-if="getDifficultyMeta(randomQuestion.difficulty)"
+            class="zii-meta-pill"
+            :class="getDifficultyMeta(randomQuestion.difficulty)!.cls"
+            :title="getDifficultyMeta(randomQuestion.difficulty)!.title"
+          >
+            {{ getDifficultyMeta(randomQuestion.difficulty)!.label }}
+          </span>
         </div>
 
         <div class="zii-q-stem" v-html="renderRichMath(randomQuestion.stem)"></div>
@@ -1108,6 +1165,18 @@ function formatAiTitle(sol: AiSolution): string {
               <option value="unsolved">仅看未解答</option>
             </select>
           </div>
+
+          <!-- Difficulty -->
+          <div class="zii-field">
+            <label for="zii-difficulty">难度</label>
+            <select id="zii-difficulty" v-model="difficultyFilter">
+              <option value="all">全部难度</option>
+              <option value="easy">基础 (1-2)</option>
+              <option value="medium">中等 (3)</option>
+              <option value="hard">拔高 (4-5)</option>
+              <option value="unrated">未评估</option>
+            </select>
+          </div>
         </div>
 
         <div v-if="targetQuestionId" class="zii-pin-banner">
@@ -1179,6 +1248,14 @@ function formatAiTitle(sol: AiSolution): string {
             </span>
             <span v-else-if="hasSolution(q)" class="zii-meta-pill zii-meta-solved">
               {{ q.verified ? '已核验' : '已解答' }}
+            </span>
+            <span
+              v-if="getDifficultyMeta(q.difficulty)"
+              class="zii-meta-pill"
+              :class="getDifficultyMeta(q.difficulty)!.cls"
+              :title="getDifficultyMeta(q.difficulty)!.title"
+            >
+              {{ getDifficultyMeta(q.difficulty)!.label }}
             </span>
             <span v-if="q.incomplete" class="zii-meta-pill zii-meta-warn">
               回忆不全
@@ -1732,6 +1809,48 @@ function formatAiTitle(sol: AiSolution): string {
   color: #4ade80;
   border-color: rgba(74, 222, 128, 0.35);
   background: rgba(74, 222, 128, 0.12);
+}
+
+.zii-meta-diff-easy {
+  color: #0369a1;
+  border-color: rgba(14, 165, 233, 0.35);
+  background: rgba(14, 165, 233, 0.1);
+  font-weight: 600;
+  cursor: help;
+}
+
+.zii-meta-diff-medium {
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  font-weight: 600;
+  cursor: help;
+}
+
+.zii-meta-diff-hard {
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.1);
+  font-weight: 600;
+  cursor: help;
+}
+
+.dark .zii-meta-diff-easy {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.dark .zii-meta-diff-medium {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.dark .zii-meta-diff-hard {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.12);
 }
 
 .zii-pin-banner {
