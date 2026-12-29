@@ -364,11 +364,22 @@ def _render_wiki_auto_block(q_rows: list[tuple[dict, str]]) -> str:
     return "\n".join(lines)
 
 
+def _extract_wiki_status(text: str) -> str:
+    """Read status label from a wiki page header line, defaulting to '待撰写'."""
+    match = re.search(r"状态：`([^`]+)`", text)
+    if not match:
+        return "待撰写"
+    raw = match.group(1).strip()
+    if not raw or raw == "待补充":
+        return "待撰写"
+    return raw
+
+
 def _default_wiki_skeleton(subj: str, name: str, aliases: list[str]) -> str:
     alias_line = f"> 常见别名：{' / '.join(aliases)}\n\n" if aliases else ""
     return (
         f"# {name}\n\n"
-        f"> 所属科目：{subj} · 状态：`待补充`\n\n"
+        f"> 所属科目：{subj} · 状态：`待撰写`\n\n"
         + alias_line
         + "[← 返回知识点讲解总览](/wiki/)\n\n"
         "## 核心概念 / 定理\n\n"
@@ -403,6 +414,7 @@ def build_wiki(
     summary_sections: list[str] = []
     total_kps = 0
     total_linked_kps = 0
+    status_counts: dict[str, int] = defaultdict(int)
 
     for subj, entries in knowledge.items():
         if subj == "pending_knowledge" or not isinstance(entries, list):
@@ -413,8 +425,8 @@ def build_wiki(
         table_lines = [
             f"## {subj}（{len(entries)} 个核心知识点）",
             "",
-            "| 知识点 | 常见别名 | 关联真题数 |",
-            "| :--- | :--- | ---: |",
+            "| 知识点 | 常见别名 | 状态 | 关联真题数 |",
+            "| :--- | :--- | :---: | ---: |",
         ]
 
         for entry in entries:
@@ -439,24 +451,61 @@ def build_wiki(
             else:
                 new_text = _default_wiki_skeleton(subj, name, aliases) + auto_block + "\n"
 
+            page_status = _extract_wiki_status(new_text)
+            status_counts[page_status] += 1
+
             page_path.write_text(new_text, encoding="utf-8")
             updated_pages += 1
 
             alias_str = " / ".join(aliases) if aliases else "—"
-            table_lines.append(f"| [{name}](/wiki/{subj}/{name}) | {alias_str} | {len(q_rows)} |")
+            table_lines.append(
+                f"| [{name}](/wiki/{subj}/{name}) | {alias_str} | `{page_status}` | {len(q_rows)} |"
+            )
 
         summary_sections.append("\n".join(table_lines))
 
-    # Generate wiki/README.md (preserve intro? deterministic overview is cleanest)
+    verified_count = status_counts.get("已核验", 0)
+    draft_count = status_counts.get("AI 初稿", 0)
+    pending_count = status_counts.get("待撰写", 0)
+    other_count = total_kps - verified_count - draft_count - pending_count
+
+    if total_kps > 0 and verified_count == total_kps:
+        status_summary = f"全部 {total_kps} 个核心知识点已核验；真题关联表将随解答生成持续自动填充。"
+    elif total_kps > 0 and draft_count == total_kps:
+        status_summary = (
+            f"全部 {total_kps} 个核心知识点已撰写 AI 初稿，未经完全人工核验；"
+            "真题关联表将随解答生成持续自动填充。"
+        )
+    elif total_kps > 0 and pending_count == 0 and other_count == 0:
+        status_summary = (
+            f"全部 {total_kps} 个核心知识点已撰写讲解"
+            f"（已核验 {verified_count} / AI 初稿 {draft_count}）；"
+            "真题关联表将随解答生成持续自动填充。"
+        )
+    else:
+        status_summary = (
+            f"已撰写 {verified_count + draft_count} / {total_kps} 个核心知识点"
+            f"（已核验 {verified_count} / AI 初稿 {draft_count} / 待撰写 {pending_count}）；"
+            "真题关联表将随解答生成持续自动填充。"
+        )
+
+    status_bullet = (
+        f"- 撰写状态：已核验 **{verified_count}** 个 · AI 初稿 **{draft_count}** 个 · 待撰写 **{pending_count}** 个"
+    )
+    if other_count > 0:
+        status_bullet += f" · 其他 **{other_count}** 个"
+
+    # Generate wiki/README.md dynamically from actual page statuses
     wiki_readme = [
         "# 知识点讲解 Wiki",
         "",
-        "> **当前状态：框架已搭好，随解答生成持续自动填充。**",
+        f"> **当前状态：{status_summary}**",
         ">",
-        "> 每个知识点页面分为两部分：上方为「核心概念 / 定理 / 套路 / 易错点」（人工或 AI 撰写，脚本重跑**不会覆盖**）；"
+        "> 每个知识点页面分为两部分：上方为「核心定义与基本定理 / 高频题型与解题套路 / 易错点与经典反例」（人工或 AI 撰写，脚本重跑**不会覆盖**）；"
         "下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 `data/questions.json` 汇总关联真题表（仅存年份/学校/题号/一句话用法/链接，节省站点构建内存）。",
         "",
         f"- 预置核心知识点：**{total_kps}** 个",
+        status_bullet,
         f"- 已有真题关联：**{total_linked_kps}** 个",
         "",
         "## 如何使用",
