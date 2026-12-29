@@ -464,13 +464,13 @@ def build_wiki(
 
         summary_sections.append("\n".join(table_lines))
 
-    verified_count = status_counts.get("已核验", 0)
+    verified_count = status_counts.get("已人工核验", 0) + status_counts.get("已核验", 0)
     draft_count = status_counts.get("AI 初稿", 0)
     pending_count = status_counts.get("待撰写", 0)
     other_count = total_kps - verified_count - draft_count - pending_count
 
     if total_kps > 0 and verified_count == total_kps:
-        status_summary = f"全部 {total_kps} 个核心知识点已核验；真题关联表将随解答生成持续自动填充。"
+        status_summary = f"全部 {total_kps} 个核心知识点已人工核验；真题关联表将随解答生成持续自动填充。"
     elif total_kps > 0 and draft_count == total_kps:
         status_summary = (
             f"全部 {total_kps} 个核心知识点已撰写 AI 初稿，未经完全人工核验；"
@@ -479,18 +479,18 @@ def build_wiki(
     elif total_kps > 0 and pending_count == 0 and other_count == 0:
         status_summary = (
             f"全部 {total_kps} 个核心知识点已撰写讲解"
-            f"（已核验 {verified_count} / AI 初稿 {draft_count}）；"
+            f"（已人工核验 {verified_count} / AI 初稿 {draft_count}）；"
             "真题关联表将随解答生成持续自动填充。"
         )
     else:
         status_summary = (
             f"已撰写 {verified_count + draft_count} / {total_kps} 个核心知识点"
-            f"（已核验 {verified_count} / AI 初稿 {draft_count} / 待撰写 {pending_count}）；"
+            f"（已人工核验 {verified_count} / AI 初稿 {draft_count} / 待撰写 {pending_count}）；"
             "真题关联表将随解答生成持续自动填充。"
         )
 
     status_bullet = (
-        f"- 撰写状态：已核验 **{verified_count}** 个 · AI 初稿 **{draft_count}** 个 · 待撰写 **{pending_count}** 个"
+        f"- 撰写状态：已人工核验 **{verified_count}** 个 · AI 初稿 **{draft_count}** 个 · 待撰写 **{pending_count}** 个"
     )
     if other_count > 0:
         status_bullet += f" · 其他 **{other_count}** 个"
