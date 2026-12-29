@@ -7,6 +7,9 @@ hero:
   tagline: 公益免费 · 开源协作 · 覆盖数学分析与高等代数，持续补全 2010–2026 各高校真题
   actions:
     - theme: brand
+      text: 筛题 / 随机抽题
+      link: /filter
+    - theme: alt
       text: 按考点刷题
       link: /topics/
     - theme: alt
@@ -23,6 +26,9 @@ hero:
       link: https://github.com/Theonlyonesnow/math-kaoyan-papers
 
 features:
+  - title: 交互式筛题与今日一练
+    details: 支持按年份、科目、高校模糊搜索、考点标签与题干关键字组合筛选，一键随机抽 1 道完整真题练手，自动隐藏回忆不全题。
+    link: /filter
   - title: 按考点精准刷题
     details: 涵盖数学分析 12 类、高等代数 9 类及解析几何/微分方程/复变/实变/微分几何/抽象代数/概率论 7 大拓展科目，支持 Ctrl+K 全局搜题。
     link: /topics/

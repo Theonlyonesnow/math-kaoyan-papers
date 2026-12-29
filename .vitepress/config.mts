@@ -7,6 +7,32 @@ const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 const PAPERS_DIR = path.join(ROOT_DIR, 'papers')
 const TOPICS_DIR = path.join(ROOT_DIR, 'topics')
 const WIKI_DIR = path.join(ROOT_DIR, 'wiki')
+const DATA_DIR = path.join(ROOT_DIR, 'data')
+const PUBLIC_DATA_DIR = path.join(ROOT_DIR, 'public', 'data')
+
+function syncPublicData(): void {
+  const files = ['questions.json', 'taxonomy.json']
+  if (!fs.existsSync(DATA_DIR)) return
+  fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true })
+  for (const name of files) {
+    const src = path.join(DATA_DIR, name)
+    const dst = path.join(PUBLIC_DATA_DIR, name)
+    if (!fs.existsSync(src)) continue
+    let needCopy = true
+    if (fs.existsSync(dst)) {
+      const srcStat = fs.statSync(src)
+      const dstStat = fs.statSync(dst)
+      if (srcStat.size === dstStat.size && srcStat.mtimeMs <= dstStat.mtimeMs) {
+        needCopy = false
+      }
+    }
+    if (needCopy) {
+      fs.copyFileSync(src, dst)
+    }
+  }
+}
+
+syncPublicData()
 
 function buildWikiSidebar(): DefaultTheme.SidebarItem[] {
   if (!fs.existsSync(WIKI_DIR)) return []
@@ -254,6 +280,7 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '按考点刷题', link: '/topics/' },
+      { text: '筛题 / 抽题', link: '/filter' },
       { text: '知识点', link: '/wiki/' },
       { text: '2026 数学分析', link: getFirstPaperLink('2026', '数学分析') },
       { text: '2026 高等代数', link: getFirstPaperLink('2026', '高等代数') },
