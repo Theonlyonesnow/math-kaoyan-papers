@@ -7,9 +7,9 @@ Layout under data/:
   knowledge.json             # Canonical wiki knowledge points + pending buffer
   id_map.json                # legacy_id -> new short ID mapping
   <year>/questions.json      # Metadata + stem only (no long solution bodies)
-  <year>/solutions/MA.json   # Math Analysis solution pack
-  <year>/solutions/HA.json   # Higher Algebra solution pack
-  <year>/solutions/MIX.json  # Combined / other subjects solution pack
+  <year>/solutions/MA-01.json  # Numbered byte-bounded solution shards
+  <year>/solutions/HA-01.json
+  <year>/solutions/MIX-01.json
 """
 
 from __future__ import annotations
@@ -40,6 +40,8 @@ SUBJECT_CODES: dict[str, str] = {
 }
 
 PACK_NAMES = ("MA", "HA", "MIX")
+DEFAULT_SHARD_TARGET_BYTES = 125 * 1024
+DEFAULT_SHARD_MAX_BYTES = 160 * 1024
 
 
 def get_subject_code(subject: str) -> str:
@@ -92,28 +94,112 @@ def save_year_questions(year: int, questions: list[dict]) -> None:
 
 
 def load_year_solutions(year: int) -> dict[str, dict[str, dict]]:
-    """Return {pack_name: {qid: solution_entry}} for a given year."""
+    """Return {shard_id: {qid: solution_entry}}, including legacy pack files."""
     packs: dict[str, dict[str, dict]] = {}
     sol_dir = DATA_DIR / str(year) / "solutions"
-    for pack in PACK_NAMES:
-        p = sol_dir / f"{pack}.json"
-        if p.exists():
-            packs[pack] = json.loads(p.read_text(encoding="utf-8"))
-        else:
-            packs[pack] = {}
+    if not sol_dir.exists():
+        return packs
+    for p in sorted(sol_dir.glob("*.json")):
+        packs[p.stem] = json.loads(p.read_text(encoding="utf-8"))
     return packs
 
 
-def save_year_solutions(year: int, packs: dict[str, dict[str, dict]]) -> None:
+def save_year_solutions(
+    year: int,
+    packs: dict[str, dict[str, dict]],
+    *,
+    changed_shards: set[str] | None = None,
+    prune_obsolete: bool = False,
+) -> None:
+    """Write selected solution shards; optionally remove files absent from packs."""
     sol_dir = DATA_DIR / str(year) / "solutions"
     sol_dir.mkdir(parents=True, exist_ok=True)
-    for pack in PACK_NAMES:
-        data = packs.get(pack, {})
-        # Keep deterministic key ordering
+    shard_ids = set(packs)
+    for shard_id in sorted(shard_ids if changed_shards is None else changed_shards):
+        if shard_id not in packs:
+            continue
+        if not re.fullmatch(r"(?:MA|HA|MIX)(?:-[A-Za-z0-9_-]+)?", shard_id):
+            raise ValueError(f"Invalid solution shard id: {shard_id}")
+        data = packs[shard_id]
         ordered = {k: data[k] for k in sorted(data.keys())}
-        (sol_dir / f"{pack}.json").write_text(
-            json.dumps(ordered, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        serialized = json.dumps(ordered, ensure_ascii=False, indent=2) + "\n"
+        target = sol_dir / f"{shard_id}.json"
+        if target.exists() and target.read_text(encoding="utf-8") == serialized:
+            continue
+        temp = target.with_suffix(target.suffix + ".tmp")
+        temp.write_text(serialized, encoding="utf-8", newline="\n")
+        temp.replace(target)
+    if prune_obsolete:
+        for old_file in sol_dir.glob("*.json"):
+            if old_file.stem not in shard_ids:
+                old_file.unlink()
+
+
+def find_solution_shard(
+    question: dict, packs: dict[str, dict[str, dict]]
+) -> tuple[str | None, dict | None]:
+    """Find a question's entry in a shard, with legacy pack fallback."""
+    qid = str(question.get("id", ""))
+    if not qid:
+        return None, None
+    shard_id = question.get("solution_shard")
+    if shard_id and qid in packs.get(shard_id, {}):
+        return shard_id, packs[shard_id][qid]
+    legacy_pack = question.get("solution_pack") or get_solution_pack(
+        question.get("subject", "")
+    )
+    if qid in packs.get(legacy_pack, {}):
+        return legacy_pack, packs[legacy_pack][qid]
+    for candidate, shard in packs.items():
+        if qid in shard:
+            question["solution_shard"] = candidate
+            return candidate, shard[qid]
+    return (shard_id, None) if shard_id else (None, None)
+
+
+def assign_solution_shard(
+    question: dict,
+    packs: dict[str, dict[str, dict]],
+    questions: list[dict],
+    new_entry: dict,
+    *,
+    max_bytes: int = DEFAULT_SHARD_MAX_BYTES,
+) -> str:
+    """Keep a paper together when possible; otherwise allocate a numbered shard."""
+    qid = str(question["id"])
+    current, _ = find_solution_shard(question, packs)
+    if current:
+        return current
+
+    logical_pack = question.get("solution_pack") or get_solution_pack(
+        question.get("subject", "")
+    )
+    paper_path = str(question.get("source_path") or "").replace("\\", "/")
+    peer_shards: list[str] = []
+    if paper_path:
+        for peer in questions:
+            if str(peer.get("source_path") or "").replace("\\", "/") != paper_path:
+                continue
+            peer_shard = peer.get("solution_shard")
+            if peer_shard and peer_shard.startswith(f"{logical_pack}-"):
+                peer_shards.append(peer_shard)
+
+    for shard_id in dict.fromkeys(peer_shards):
+        candidate = dict(packs.get(shard_id, {}))
+        candidate[qid] = new_entry
+        if len(json.dumps(candidate, ensure_ascii=False, indent=2).encode("utf-8")) <= max_bytes:
+            question["solution_shard"] = shard_id
+            return shard_id
+
+    pattern = re.compile(rf"^{re.escape(logical_pack)}-(\d+)$")
+    numbers = [
+        int(match.group(1))
+        for shard_id in packs
+        if (match := pattern.match(shard_id))
+    ]
+    shard_id = f"{logical_pack}-{max(numbers, default=0) + 1:02d}"
+    question["solution_shard"] = shard_id
+    return shard_id
 
 
 def entry_has_human(entry: dict | None) -> bool:
@@ -164,6 +250,104 @@ def sync_question_flags(questions: list[dict], sol_map: dict[str, dict]) -> None
         q["difficulty"] = entry.get("difficulty") if entry else None
 
 
+def _serialized_solution_bytes(entries: dict[str, dict]) -> int:
+    return len(json.dumps(entries, ensure_ascii=False, indent=2).encode("utf-8"))
+
+
+def _question_order(q: dict) -> tuple[str, str]:
+    return str(q.get("qnum", "")), str(q.get("id", ""))
+
+
+def repack_year_solutions(
+    year: int,
+    *,
+    target_bytes: int = DEFAULT_SHARD_TARGET_BYTES,
+    max_bytes: int = DEFAULT_SHARD_MAX_BYTES,
+) -> dict[str, int | list[dict]]:
+    """Repack solution entries by paper into numbered byte-bounded shards."""
+    if target_bytes <= 0 or max_bytes < target_bytes:
+        raise ValueError("max_bytes must be >= target_bytes > 0")
+
+    questions = load_year_questions(year)
+    question_by_id = {str(q["id"]): q for q in questions}
+    current_packs = load_year_solutions(year)
+    entry_by_id: dict[str, dict] = {}
+    for shard_id, shard in current_packs.items():
+        for qid, entry in shard.items():
+            if qid in entry_by_id:
+                raise ValueError(f"duplicate solution QID across shards: {qid}")
+            if qid not in question_by_id:
+                raise ValueError(f"orphan solution QID cannot be repacked: {qid}")
+            entry_by_id[qid] = entry
+
+    papers: dict[tuple[str, str], list[tuple[dict, dict]]] = defaultdict(list)
+    for qid, entry in entry_by_id.items():
+        question = question_by_id[qid]
+        logical_pack = question.get("solution_pack") or get_solution_pack(
+            question.get("subject", "")
+        )
+        paper = str(question.get("source_path") or "").replace("\\", "/")
+        if not paper:
+            paper = f"{question.get('subject', '')}/{question.get('school_code') or question.get('school', '')}"
+        papers[(logical_pack, paper)].append((question, entry))
+
+    bins: dict[str, list[dict[str, dict]]] = defaultdict(list)
+
+    def flush(logical_pack: str, current: dict[str, dict]) -> dict[str, dict]:
+        if current:
+            bins[logical_pack].append(current)
+        return {}
+
+    for (logical_pack, _paper), unit in sorted(papers.items()):
+        unit.sort(key=lambda pair: _question_order(pair[0]))
+        whole_exam = {str(q["id"]): entry for q, entry in unit}
+        if _serialized_solution_bytes(whole_exam) <= max_bytes:
+            current = bins[logical_pack][-1] if bins[logical_pack] else {}
+            candidate = {**current, **whole_exam}
+            if current and _serialized_solution_bytes(candidate) > target_bytes:
+                bins[logical_pack].append(whole_exam)
+            elif not current:
+                bins[logical_pack].append(whole_exam)
+            else:
+                current.update(whole_exam)
+            continue
+
+        # A paper larger than max_bytes is the only case where its entries split.
+        current = {}
+        for question, entry in unit:
+            qid = str(question["id"])
+            candidate = {**current, qid: entry}
+            if current and _serialized_solution_bytes(candidate) > target_bytes:
+                bins[logical_pack].append(current)
+                current = {qid: entry}
+            else:
+                current = candidate
+            if _serialized_solution_bytes(current) > max_bytes:
+                bins[logical_pack].append(current)
+                current = {}
+        if current:
+            bins[logical_pack].append(current)
+
+    new_packs: dict[str, dict[str, dict]] = {}
+    for logical_pack in PACK_NAMES:
+        for index, entries in enumerate(bins.get(logical_pack, []), start=1):
+            shard_id = f"{logical_pack}-{index:02d}"
+            new_packs[shard_id] = entries
+            for qid in entries:
+                question_by_id[qid]["solution_shard"] = shard_id
+                question_by_id[qid]["solution_pack"] = logical_pack
+
+    save_year_solutions(year, new_packs, prune_obsolete=True)
+    save_year_questions(year, questions)
+    manifest = rebuild_manifest()
+    year_summary = next(item for item in manifest["years"] if item["year"] == year)
+    return {
+        "shards": len(new_packs),
+        "entries": len(entry_by_id),
+        "files": year_summary["solution_shards"],
+    }
+
+
 def rebuild_manifest() -> dict:
     """Compute and write data/manifest.json from all year shards."""
     years = list_data_years()
@@ -193,10 +377,69 @@ def rebuild_manifest() -> dict:
         qs = load_year_questions(year)
         packs = load_year_solutions(year)
         sol_flat: dict[str, dict] = {}
+        shard_by_qid: dict[str, str] = {}
         for pm in packs.values():
-            sol_flat.update(pm)
+            for qid, entry in pm.items():
+                if qid in sol_flat:
+                    raise ValueError(f"duplicate solution QID across shards: {qid}")
+                sol_flat[qid] = entry
+
+        for shard_id, pm in packs.items():
+            for qid in pm:
+                shard_by_qid[qid] = shard_id
 
         sync_question_flags(qs, sol_flat)
+        shard_metadata_changed = False
+        for q in qs:
+            shard_id = shard_by_qid.get(str(q.get("id", "")))
+            if shard_id:
+                if q.get("solution_shard") != shard_id:
+                    q["solution_shard"] = shard_id
+                    shard_metadata_changed = True
+            elif "solution_shard" in q:
+                del q["solution_shard"]
+                shard_metadata_changed = True
+        if shard_metadata_changed:
+            save_year_questions(year, qs)
+
+        q_by_id = {str(q.get("id", "")): q for q in qs}
+        shard_descriptors: list[dict] = []
+        logical_packs: set[str] = set()
+        for shard_id, shard in sorted(packs.items()):
+            linked_questions = [q_by_id[qid] for qid in shard if qid in q_by_id]
+            logical_pack = next(
+                (
+                    q.get("solution_pack") or get_solution_pack(q.get("subject", ""))
+                    for q in linked_questions
+                ),
+                shard_id.split("-", 1)[0],
+            )
+            logical_packs.add(logical_pack)
+            solution_path = DATA_DIR / str(year) / "solutions" / f"{shard_id}.json"
+            shard_descriptors.append(
+                {
+                    "id": shard_id,
+                    "pack": logical_pack,
+                    "path": f"solutions/{shard_id}.json",
+                    "count": len(shard),
+                    "bytes": solution_path.stat().st_size if solution_path.exists() else 0,
+                    "schools": sorted(
+                        {
+                            str(q.get("school_code") or q.get("school"))
+                            for q in linked_questions
+                            if q.get("school_code") or q.get("school")
+                        }
+                    ),
+                    "papers": sorted(
+                        {
+                            str(q.get("source_path")).replace("\\", "/")
+                            for q in linked_questions
+                            if q.get("source_path")
+                        }
+                    ),
+                }
+            )
+
         y_stat = {
             "year": year,
             "total": 0,
@@ -205,7 +448,8 @@ def rebuild_manifest() -> dict:
             "solved": 0,
             "human_solved": 0,
             "ai_solved": 0,
-            "packs": [p for p in PACK_NAMES if (DATA_DIR / str(year) / "solutions" / f"{p}.json").exists()],
+            "packs": [pack for pack in PACK_NAMES if pack in logical_packs],
+            "solution_shards": shard_descriptors,
         }
 
         for q in qs:

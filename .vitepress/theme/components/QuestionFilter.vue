@@ -11,6 +11,14 @@ interface ManifestYear {
   human_solved: number
   ai_solved: number
   packs: string[]
+  solution_shards?: Array<{
+    id: string
+    pack: string
+    path: string
+    count: number
+    bytes: number
+    schools: string[]
+  }>
 }
 
 interface Manifest {
@@ -39,6 +47,7 @@ interface Question {
   subject: string
   subject_code?: string
   solution_pack?: string
+  solution_shard?: string
   school: string
   school_code?: string
   source_type?: string
@@ -112,6 +121,7 @@ const wikiMap = ref<Record<string, string>>({}) // canonical/alias lower -> '/wi
 const yearQuestionsCache = new Map<number, Question[]>()
 const loadedYears = ref<number[]>([])
 const solutionPackCache = new Map<string, Record<string, SolutionEntry>>()
+const solutionPackLoads = new Map<string, Promise<Record<string, SolutionEntry>>>()
 const solutionPackVersion = ref(0) // bump to trigger reactivity when a pack finishes loading
 const loadingSolutionFor = ref<Record<string, boolean>>({})
 const solutionLoadError = ref<Record<string, string>>({})
@@ -136,6 +146,7 @@ const idMap = ref<Record<string, string>>({})
 // Pagination
 const pageSize = 20
 const currentPage = ref(1)
+const loadingPageSolutions = ref(false)
 
 // Random daily draw
 const randomQuestion = ref<Question | null>(null)
@@ -174,27 +185,43 @@ function getPackName(q: Question): string {
   return 'MIX'
 }
 
+function getSolutionShardName(q: Question): string {
+  return q.solution_shard || getPackName(q)
+}
+
 function getCachedSolution(q: Question): SolutionEntry | null {
   // Read reactive counter so Vue updates when a lazy pack resolves
   void solutionPackVersion.value
-  const key = `${q.year}/${getPackName(q)}`
+  const key = `${q.year}/${getSolutionShardName(q)}`
   const pack = solutionPackCache.get(key)
   if (!pack) return null
   return pack[q.id] || null
 }
 
-async function ensureSolutionPack(year: number, packName: string): Promise<Record<string, SolutionEntry>> {
-  const key = `${year}/${packName}`
+async function ensureSolutionPack(year: number, shardName: string): Promise<Record<string, SolutionEntry>> {
+  const key = `${year}/${shardName}`
   const existing = solutionPackCache.get(key)
   if (existing) return existing
-  const res = await fetch(withBase(`/data/${year}/solutions/${packName}.json`))
-  if (!res.ok) {
-    throw new Error(`加载解答分包失败（${year}/${packName}.json，HTTP ${res.status}）`)
+  const inFlight = solutionPackLoads.get(key)
+  if (inFlight) return inFlight
+
+  const request = (async () => {
+    const res = await fetch(withBase(`/data/${year}/solutions/${shardName}.json`))
+    if (!res.ok) {
+      throw new Error(`加载解答分包失败（${year}/${shardName}.json，HTTP ${res.status}）`)
+    }
+    const data = (await res.json()) as Record<string, SolutionEntry>
+    const pack = data && typeof data === 'object' ? data : {}
+    solutionPackCache.set(key, pack)
+    solutionPackVersion.value += 1
+    return pack
+  })()
+  solutionPackLoads.set(key, request)
+  try {
+    return await request
+  } finally {
+    if (solutionPackLoads.get(key) === request) solutionPackLoads.delete(key)
   }
-  const data = (await res.json()) as Record<string, SolutionEntry>
-  solutionPackCache.set(key, data && typeof data === 'object' ? data : {})
-  solutionPackVersion.value += 1
-  return solutionPackCache.get(key)!
 }
 
 function rebuildQuestionsList() {
@@ -578,6 +605,15 @@ const paginatedQuestions = computed(() => {
   return filteredQuestions.value.slice(start, start + pageSize)
 })
 
+const visibleSolvedQuestions = computed(() =>
+  paginatedQuestions.value.filter((q) => hasSolution(q))
+)
+const allVisibleSolutionsOpen = computed(
+  () =>
+    visibleSolvedQuestions.value.length > 0 &&
+    visibleSolvedQuestions.value.every((q) => openSolutions.value[q.id])
+)
+
 const targetQuestionLabel = computed(() => {
   if (!targetQuestionId.value) return ''
   const q = findQuestionByIdOrLegacy(targetQuestionId.value)
@@ -695,18 +731,38 @@ function drawRandomQuestion() {
 }
 
 async function loadSolutionForQuestion(q: Question) {
-  const packName = getPackName(q)
-  const key = `${q.year}/${packName}`
+  const shardName = getSolutionShardName(q)
+  const key = `${q.year}/${shardName}`
   if (solutionPackCache.has(key) || loadingSolutionFor.value[q.id]) return
   loadingSolutionFor.value[q.id] = true
   solutionLoadError.value[q.id] = ''
   try {
-    await ensureSolutionPack(q.year, packName)
+    await ensureSolutionPack(q.year, shardName)
   } catch (err) {
     console.warn(`[QuestionFilter] Solution pack load failed (${key}):`, err)
     solutionLoadError.value[q.id] = '解答加载失败，请检查网络后重试。'
   } finally {
     loadingSolutionFor.value[q.id] = false
+  }
+}
+
+async function toggleVisiblePageSolutions() {
+  if (loadingPageSolutions.value || visibleSolvedQuestions.value.length === 0) return
+  if (allVisibleSolutionsOpen.value) {
+    for (const q of visibleSolvedQuestions.value) openSolutions.value[q.id] = false
+    return
+  }
+
+  loadingPageSolutions.value = true
+  try {
+    const requests: Promise<void>[] = []
+    for (const q of visibleSolvedQuestions.value) {
+      openSolutions.value[q.id] = true
+      requests.push(loadSolutionForQuestion(q))
+    }
+    await Promise.all(requests)
+  } finally {
+    loadingPageSolutions.value = false
   }
 }
 
@@ -1236,6 +1292,17 @@ function formatAiTitle(sol: AiSolution): string {
       </div>
 
       <section v-else class="zii-q-list" aria-label="筛选结果">
+        <div v-if="visibleSolvedQuestions.length" class="zii-page-solution-actions">
+          <span>本页 {{ visibleSolvedQuestions.length }} 道题有解答</span>
+          <button
+            type="button"
+            class="zii-btn zii-btn-sm zii-btn-secondary"
+            :disabled="loadingPageSolutions"
+            @click="toggleVisiblePageSolutions"
+          >
+            {{ loadingPageSolutions ? '正在加载本页解答...' : allVisibleSolutionsOpen ? '收起本页解答' : '展开本页解答' }}
+          </button>
+        </div>
         <article
           v-for="q in paginatedQuestions"
           :key="q.id"
@@ -1760,6 +1827,16 @@ function formatAiTitle(sol: AiSolution): string {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.zii-page-solution-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  color: var(--vp-c-text-2);
+  font-size: 0.84rem;
 }
 
 .zii-q-card {

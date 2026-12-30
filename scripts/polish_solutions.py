@@ -17,7 +17,6 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOLUTION_DIR = ROOT / "data" / "2026" / "solutions"
-PACK_NAMES = ("MA", "HA", "MIX")
 MAX_INLINE_MATH_CHARS = 45
 MAX_SAMPLES = 5
 
@@ -273,11 +272,9 @@ def main() -> int:
     }
     all_samples: list[tuple[bool, bool, str, int, str, str, str]] = []
 
-    for pack_name in PACK_NAMES:
-        path = args.solution_dir / f"{pack_name}.json"
-        if not path.is_file():
-            print(f"[skip] 找不到分包：{path}", file=sys.stderr)
-            continue
+    solution_paths = sorted(args.solution_dir.glob("*.json"))
+    for path in solution_paths:
+        pack_name = path.stem
         stats, samples = polish_pack(path, dry_run=dry_run, sample_budget=args.samples)
         all_samples.extend(
             (annotated, formula, pack_name, qid, index, before, after)

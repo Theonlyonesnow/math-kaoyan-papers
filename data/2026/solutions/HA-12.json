@@ -1,0 +1,1085 @@
+{
+  "2026-HA-SWJTU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:34:00+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $\\varepsilon$ 为单位列向量，即 $\\|\\varepsilon\\|=1$。则\n\n$$\n\\sigma(\\alpha)=\\alpha-k(\\alpha,\\varepsilon)\\varepsilon\n$$\n\n是线性变换。正交变换保持向量的长度，故对任意 $\\alpha$ 有 $\\|\\sigma(\\alpha)\\|=\\|\\alpha\\|$。计算得\n\n$$\n\\|\\sigma(\\alpha)\\|^2\n=\\left\\|\\alpha-k(\\alpha,\\varepsilon)\\varepsilon\\right\\|^2\n=\\|\\alpha\\|^2-2k(\\alpha,\\varepsilon)^2+k^2(\\alpha,\\varepsilon)^2\n=\\|\\alpha\\|^2+(k^2-2k)(\\alpha,\\varepsilon)^2.\n$$\n\n因此对任意 $\\alpha$ 都应有 $(k^2-2k)(\\alpha,\\varepsilon)^2=0$。取 $\\alpha=\\varepsilon$，则 $(\\alpha,\\varepsilon)=1$，得到\n\n$$\nk^2-2k=0\\quad\\Longrightarrow\\quad k=0\\ \\text{或}\\ k=2.\n$$\n\n当 $k=0$ 时，$\\sigma$ 为恒等变换，显然是正交变换；当 $k=2$ 时，$\\sigma$ 为关于超平面 $\\varepsilon^{\\perp}$ 的反射（Householder 变换），也是正交变换。\n\n故 $k=0$ 或 $k=2$；若题目约定讨论非平凡正交反射，则取 $k=2$。\n\n#### 拓展与思考\n\n变换的矩阵为 $I-k\\varepsilon\\varepsilon^{\\mathrm T}$。当 $k=2$ 时它是典型的 Householder 反射，满足 $M^{\\mathrm T}M=I$ 且 $M^2=I$。判断此类变换是否正交，关键是验证其矩阵是否满足正交条件。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正交变换与酉变换",
+        "brief": "利用正交变换保持内积与长度，列出关于常数 k 的方程。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-SWJTU-01-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:34:00+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $\\alpha,\\beta$ 为非零 $n$ 维列向量。由 $\\alpha^{\\mathrm T}\\beta=0$ 得\n\n$$\nA^2=(\\alpha\\beta^{\\mathrm T})(\\alpha\\beta^{\\mathrm T})\n=\\alpha(\\beta^{\\mathrm T}\\alpha)\\beta^{\\mathrm T}\n=\\alpha(\\alpha^{\\mathrm T}\\beta)\\beta^{\\mathrm T}=0.\n$$\n\n于是对任意特征值 $\\lambda$（及其特征向量 $x\\ne0$），有\n\n$$\nA^2x=\\lambda^2x=0\\quad\\Longrightarrow\\quad \\lambda=0.\n$$\n\n故 $A$ 的特征值全为 $0$（$n$ 重）。\n\n零特征值的特征子空间为\n\n$$\nV_0=\\ker A=\\{x:Ax=0\\}.\n$$\n\n因为 $Ax=\\alpha(\\beta^{\\mathrm T}x)$ 且 $\\alpha\\ne0$，所以\n\n$$\nAx=0\\iff \\beta^{\\mathrm T}x=0.\n$$\n\n因此 $V_0=\\beta^{\\perp}=\\{x:\\beta^{\\mathrm T}x=0\\}$，其维数为 $n-1$。\n\n取 $\\beta=(b_1,b_2,\\dots,b_n)^{\\mathrm T}\\ne0$，并选一个 $j$ 使 $b_j\\ne0$。令 $e_i$ 为标准基向量，则\n\n$$\nv_i=e_i-\\frac{b_i}{b_j}e_j,\\qquad i\\ne j\n$$\n\n满足\n\n$$\n\\beta^{\\mathrm T}v_i=b_i-\\frac{b_i}{b_j}b_j=0.\n$$\n\n这 $n-1$ 个向量线性无关，故 $\\{v_i:i\\ne j\\}$ 是特征子空间 $V_0$ 的一组基。\n\n若 $\\alpha=0$ 或 $\\beta=0$，则 $A=0$，此时特征子空间为全空间。通常本题默认 $\\alpha,\\beta\\ne0$。\n\n#### 拓展与思考\n\n一般若 $A=\\alpha\\beta^{\\mathrm T}$，则 $A$ 的非零特征值至多一个，且为 $\\beta^{\\mathrm T}\\alpha$。本题条件 $\\alpha^{\\mathrm T}\\beta=0$ 恰好使 $A^2=0$，故 $A$ 为幂零矩阵。若 $\\alpha^{\\mathrm T}\\beta\\ne0$，则特征值为 $\\beta^{\\mathrm T}\\alpha$ 与 $0$（$n-1$ 重）。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由 A 的秩与幂零性确定其特征值全为零。"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "零特征值的特征子空间就是核空间，由条件转化为与向量 β 正交的超平面。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-SWJTU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:34:00+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n数域 $\\mathbb Q(\\sqrt2,\\sqrt3)$ 作为 $\\mathbb Q$ 上的线性空间由\n\n$$\n1,\\quad \\sqrt2,\\quad \\sqrt3,\\quad \\sqrt6\n$$\n\n张成。事实上，任意元素都可表示为\n\n$$\na+b\\sqrt2+c\\sqrt3+d\\sqrt6,\\qquad a,b,c,d\\in\\mathbb Q.\n$$\n\n下面证明它们线性无关。设\n\n$$\na+b\\sqrt2+c\\sqrt3+d\\sqrt6=0.\n$$\n\n移项得\n\n$$\na+b\\sqrt2=-(c+d\\sqrt2)\\sqrt3.\n$$\n\n若 $c,d$ 不全为零，则 $c+d\\sqrt2\\ne0$，从而\n\n$$\n\\sqrt3=-\\frac{a+b\\sqrt2}{c+d\\sqrt2}\\in\\mathbb Q(\\sqrt2),\n$$\n\n这与 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$ 矛盾。简单说明：若 $\\sqrt3=p+q\\sqrt2$，平方后由 $\\sqrt2$ 的无理性可得 $p,q$ 的相应等式矛盾。因此 $c=d=0$。\n\n于是 $a+b\\sqrt2=0$。由 $\\sqrt2$ 的无理性得 $a=b=0$。所以 $1,\\sqrt2,\\sqrt3,\\sqrt6$ 在 $\\mathbb Q$ 上线性无关。\n\n因此\n\n$$\n[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=4.\n$$\n\n#### 解法二（塔式扩张）\n\n由域扩张次数公式，\n\n$$\n[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]\n=[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q(\\sqrt2)]\\cdot[\\mathbb Q(\\sqrt2):\\mathbb Q].\n$$\n\n因为 $\\sqrt2\\notin\\mathbb Q$，且 $x^2-2$ 在 $\\mathbb Q$ 上不可约，所以\n\n$$\n[\\mathbb Q(\\sqrt2):\\mathbb Q]=2.\n$$\n\n又 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$，且 $\\sqrt3$ 在 $\\mathbb Q(\\sqrt2)$ 上满足 $x^2-3$，故\n\n$$\n[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q(\\sqrt2)]=2.\n$$\n\n于是维数为 $2\\cdot2=4$。\n\n#### 拓展与思考\n\n此类题的核心是把“数域扩张”视为有理数域上的线性空间，并求其一组基。一般地，若 $\\sqrt{m},\\sqrt{n}$ 对应的二次域互不相同，则 $\\mathbb Q(\\sqrt m,\\sqrt n)$ 的维数为 $4$，基为 $1,\\sqrt m,\\sqrt n,\\sqrt{mn}$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "不可约多项式与 Eisenstein 判别法",
+        "brief": "通过证明根式不属于已有数域来确认扩张次数。"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "将扩域视为有理数域上的线性空间，并证明基向量的线性无关性。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-SWJTU-02-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:34:00+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\nu=(1,1,1)^{\\mathrm T}.\n$$\n\n由于 $A$ 是实对称矩阵，属于不同特征值的特征向量相互正交。特征值 $1$ 对应特征向量 $u$，故特征值 $2$ 的特征子空间为\n\n$$\nV_2=u^{\\perp}\n=\\{x=(x_1,x_2,x_3)^{\\mathrm T}:x_1+x_2+x_3=0\\}.\n$$\n\n记 $J$ 为三阶全 $1$ 矩阵，则 $u$ 上的正交投影矩阵为\n\n$$\nP=\\frac{uu^{\\mathrm T}}{u^{\\mathrm T}u}=\\frac13J.\n$$\n\n$A$ 在 $\\mathrm{span}\\{u\\}$ 上的特征值为 $1$，在 $V_2=u^{\\perp}$ 上的特征值为 $2$，因此\n\n$$\nA=1\\cdot P+2(I-P)=2I-P=2I-\\frac13J.\n$$\n\n于是\n\n$$\nA^3=1^3\\cdot P+2^3(I-P)=P+8(I-P)=8I-7P\n=8I-\\frac73J.\n$$\n\n即\n\n```math\nA^3=\n\\begin{pmatrix}\n\\dfrac{17}{3}&-\\dfrac{7}{3}&-\\dfrac{7}{3}\\\\[4pt]\n-\\dfrac{7}{3}&\\dfrac{17}{3}&-\\dfrac{7}{3}\\\\[4pt]\n-\\dfrac{7}{3}&-\\dfrac{7}{3}&\\dfrac{17}{3}\n\\end{pmatrix}\n=\\frac13\n\\begin{pmatrix}\n17&-7&-7\\\\\n-7&17&-7\\\\\n-7&-7&17\n\\end{pmatrix}.\n```\n\n#### 拓展与思考\n\n实对称矩阵具有谱分解 $A=\\sum_i\\lambda_iP_i$，并且对任意多项式 $f$，有 $f(A)=\\sum_i f(\\lambda_i)P_i$。本题中重特征值 $2$ 的特征子空间由与 $u$ 正交的超平面完全确定，因此 $A$ 与 $A^3$ 均被唯一确定。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "实对称矩阵可由正交矩阵对角化，并由特征子空间作谱分解。"
+      },
+      {
+        "name": "正交变换与酉变换",
+        "brief": "不同特征值的特征子空间正交，从而确定重特征值对应的子空间。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:35:05+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n因为 $A$ 为 3 阶正定矩阵，故存在正交矩阵 $Q$ 使\n$$Q^{\\mathrm{T}}AQ=\\mathrm{diag}(\\lambda_1,\\lambda_2,\\lambda_3),\\qquad \\lambda_i>0 .$$\n令 $x=Qy$，则约束 $x_1^2+x_2^2+x_3^2=1$ 等价于 $y_1^2+y_2^2+y_3^2=1$，且\n$$x^{\\mathrm{T}}Ax=\\lambda_1y_1^2+\\lambda_2y_2^2+\\lambda_3y_3^2 .$$\n记 $\\lambda_{\\max}\\ge\\lambda_{\\mathrm{mid}}\\ge\\lambda_{\\min}$ 为三个特征值。由于 $\\sum y_i^2=1$、$y_i^2\\ge0$，有\n$$\\lambda_{\\min}\\le \\lambda_1y_1^2+\\lambda_2y_2^2+\\lambda_3y_3^2\\le \\lambda_{\\max}, $$\n且取 $y$ 为相应特征向量单位化方向时等号成立。于是题目条件给出\n$$\\lambda_{\\max}=4,\\qquad \\lambda_{\\min}=1 .$$\n又由行列式等于特征值之积，\n$$|A|=\\lambda_1\\lambda_2\\lambda_3=4\\cdot\\lambda_{\\mathrm{mid}}\\cdot1=8,$$\n故 $\\lambda_{\\mathrm{mid}}=2$。\n\n再由迹等于特征值之和，\n$$\\mathrm{tr}(A)=4+2+1=7 .$$\n\n答案为 $7$。\n\n#### 拓展与思考\n本题的核心是：实对称矩阵在单位球面上的 Rayleigh 商取值范围恰为 $[\\lambda_{\\min},\\lambda_{\\max}]$，三个条件（最大值、最小值、行列式）正好确定三个特征值，进而读出迹。一般的 $n$ 阶情形同理：$n-1$ 个最值之外再加 $|A|$ 即可补齐全部特征值。注意正定性在这里仅用于保证特征值为正、最值可直接判定为相应特征值。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由实对称矩阵的正交对角化，把约束二次型的最值转化为特征值的最值"
+      },
+      {
+        "name": "二次型与惯性定理",
+        "brief": "将 $x^{\\mathrm{T}}Ax$ 在 $\\|x\\|=1$ 上的最大值、最小值刻画为 $A$ 的最大、最小特征值"
+      },
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "$A$ 正定保证全部特征值为正，从而最值即为相应特征值本身"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-03-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T15:35:05+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n内积 $(A,B)=\\sum_{i,j}a_{ij}b_{ij}=\\mathrm{tr}(AB^{\\mathrm{T}})$ 是对称正定双线性型，$\\dim M_2(\\mathbb{R})=4$。\n\n先求 $W^\\perp$。设 $X=\\begin{pmatrix}x_1&x_2\\\\x_3&x_4\\end{pmatrix}$。由 $(X,A_1)=0$ 与 $(X,A_2)=0$ 得\n$$\\begin{cases} x_1+x_4=0,\\\\ x_2+x_3+x_4=0. \\end{cases}$$\n即 $x_4=-x_1$，$x_3=x_1-x_2$。故\n$$X=s\\begin{pmatrix}1&0\\\\1&-1\\end{pmatrix}+t\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad s,t\\in\\mathbb{R}.$$\n记\n$$B_1=\\begin{pmatrix}1&0\\\\1&-1\\end{pmatrix},\\qquad B_2=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},$$\n则 $\\dim W^\\perp=2$，$\\{B_1,B_2\\}$ 为 $W^\\perp$ 的一组基。\n\n计算内积：\n$$(B_1,B_1)=1+0+1+1=3,\\quad (B_1,B_2)=0+0-1+0=-1,\\quad (B_2,B_2)=1+1=2.$$\n\n用 Gram-Schmidt 正交化：\n$$C_1=B_1=\\begin{pmatrix}1&0\\\\1&-1\\end{pmatrix},\\qquad \\|C_1\\|=\\sqrt3 .$$\n$$C_2=B_2-\\frac{(B_2,B_1)}{(B_1,B_1)}B_1=B_2+\\frac13B_1=\\begin{pmatrix}\\tfrac13&1\\\\[2pt]-\\tfrac23&-\\tfrac13\\end{pmatrix},$$\n且 $\\|C_2\\|^2=\\|B_2\\|^2-\\dfrac{(B_1,B_2)^2}{\\|B_1\\|^2}=2-\\dfrac13=\\dfrac53$，故 $\\|C_2\\|=\\sqrt{\\dfrac53}$。\n\n单位化得标准正交基\n$$E_1=\\frac{1}{\\sqrt3}\\begin{pmatrix}1&0\\\\1&-1\\end{pmatrix},\\qquad\nE_2=\\frac{1}{\\sqrt{15}}\\begin{pmatrix}1&3\\\\-2&-1\\end{pmatrix}.$$\n可直接验证：$(E_1,E_2)=0$，$\\|E_1\\|=\\|E_2\\|=1$，且 $E_1,E_2$ 均与 $A_1,A_2$ 正交。\n\n#### 拓展与思考\n矩阵空间配 Frobenius 内积即同构于 $\\mathbb{R}^4$ 的标准欧氏空间，求正交补等价于解一个齐次线性方程组（约束即“与 $W$ 的基都正交”）。一般流程为：解齐次方程得 $W^\\perp$ 的基 $\\to$ Gram-Schmidt 正交化 $\\to$ 单位化。这里 $(B_1,B_2)\\ne0$，必须先正交化再单位化，不能省略。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子空间与直和分解",
+        "brief": "$M_2(\\mathbb{R})$ 按 Frobenius 内积分解为 $W\\oplus W^{\\perp}$，由正交条件解出 $W^{\\perp}$ 的两维结构"
+      },
+      {
+        "name": "Gram-Schmidt 正交化",
+        "brief": "对 $W^{\\perp}$ 的一组基施行 Gram-Schmidt 过程并单位化，得到标准正交基"
+      },
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "验证内积 $(A,B)=\\mathrm{tr}(AB^{\\mathrm{T}})=\\sum a_{ij}b_{ij}$ 为对称正定双线性型，从而可用正定内积框架"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:04:37+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $a$ 为 $f(x)$ 的任一根，记\n$$y=g(a)=a^2+a-1.$$\n则\n$$a^2=y+1-a.$$\n由 $f(a)=a^3+2a^2-2=0$，将 $a^3=a\\cdot a^2$ 降次：\n$$a^3=a(y+1-a)=a(y+2)-y-1,$$\n$$2a^2=2y+2-2a.$$\n代入 $f(a)=0$ 得\n$$ay+y-1=0.$$\n若 $y=0$，则上式给出 $-1=0$，矛盾，故 $y\\ne0$，从而 $a=\\frac{1-y}{y}$.\n再代入 $a^2=y+1-a$，得\n$$\\left(\\frac{1-y}{y}\\right)^2\n=y+1-\\frac{1-y}{y}.$$\n整理为 $y^3+y^2+y-1=0$.\n由于 $a,b,c$ 是 $f(x)$ 的三个互异根，而 $g(a),g(b),g(c)$ 均满足同一三次首一方程，故首一多项式为\n$$h(x)=x^3+x^2+x-1.$$\n\n#### 拓展与思考\n\n一般地，若 $y=g(\\alpha)$，可在商环 $\\mathbb{Q}[\\alpha]$ 中把高次幂反复用 $f(\\alpha)=0$ 降次，再消去 $\\alpha$，所得首一多项式即候选的最小多项式。本题还可由结式 $\\mathrm{Res}_t(f(t),x-g(t))$ 直接得到结果。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "最小多项式",
+        "brief": "求 g(a) 在数域上满足的首一最低次多项式"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "利用 f(a)=0 消去高次项并建立 g(a) 的方程"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-SWJTU-04-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:04:37+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n(1) 计算特征多项式：\n```math\n\\begin{aligned}\n|\\lambda I-A|\n&=\\begin{vmatrix}\n\\lambda-1&2&-6\\\\\n1&\\lambda&-3\\\\\n1&1&\\lambda-4\n\\end{vmatrix}\\\\\n&=(\\lambda-1)\\bigl[\\lambda(\\lambda-4)+3\\bigr]\n-2(\\lambda-1)-6(1-\\lambda)\\\\\n&=(\\lambda-1)(\\lambda^2-4\\lambda+7).\n\\end{aligned}\n```\n因此 $A$ 的特征值为\n$$\\lambda_1=1,\\qquad \\lambda_{2,3}=2\\pm\\sqrt3\\,i.$$\n三个特征值互不相同，故 $A$ 在 $\\mathbb{C}$ 上可对角化，其 Jordan 标准形为\n```math\nJ=\\begin{pmatrix}\n1&0&0\\\\\n0&2+\\sqrt3\\,i&0\\\\\n0&0&2-\\sqrt3\\,i\n\\end{pmatrix}.\n```\n\n(2) 由于三个特征值互异，$A$ 的最小多项式等于其特征多项式，且无重根，所以 $A$ 本身就是半单矩阵，即可对角化矩阵。因此其 Jordan–Chevalley 分解中的幂零部分为零：\n$$B=0,\\qquad C=A.$$\n即\n```math\nB=\\begin{pmatrix}0&0&0\\\\0&0&0\\\\0&0&0\\end{pmatrix},\n\\qquad\nC=\\begin{pmatrix}\n1&-2&6\\\\\n-1&0&3\\\\\n-1&-1&4\n\\end{pmatrix}.\n```\n此时 $B$ 为幂零矩阵，$C$ 在 $\\mathbb{C}$ 上可对角化，且 $A=B+C$。\n\n#### 拓展与思考\n\nJordan–Chevalley 分解要求 $B,C$ 可交换时，半单部分与幂零部分是唯一的。若某矩阵的特征多项式有重根，需先求出各特征值的 Jordan 块，再把严格上三角部分取出作为幂零部分 $B$。本题因特征值互异，幂零部分恰为零矩阵。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Jordan 标准型",
+        "brief": "由特征值及其重数确定 Jordan 标准形"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由特征多项式判断矩阵是否可对角化"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "特征值互异时最小多项式无重根，从而矩阵可对角化"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n题面所给矩阵中未出现参数 $d,\\varepsilon$，故先按题面所给矩阵的字面形式求解，再说明常见修正情形。\n\n记所给矩阵的四个列向量为\n\n```math\nC_1=\\begin{pmatrix}1\\\\0\\\\a\\\\b\\end{pmatrix},\\quad\nC_2=\\begin{pmatrix}0\\\\1\\\\c\\\\a\\end{pmatrix},\\quad\nC_3=\\begin{pmatrix}a\\\\c\\\\0\\\\e\\end{pmatrix},\\quad\nC_4=\\begin{pmatrix}b\\\\0\\\\-e\\\\0\\end{pmatrix}.\n```\n\n若以 $x_3,x_4$ 为自由未知量，则系数矩阵的秩为 $2$，且主变量对应的前两列 $C_1,C_2$ 线性无关。因此必有\n\n$$C_3\\in \\mathrm{span}\\{C_1,C_2\\},\\qquad C_4\\in \\mathrm{span}\\{C_1,C_2\\}.$$\n\n比较前两个分量，得\n\n$$C_3=aC_1+cC_2,\\qquad C_4=bC_1+0\\cdot C_2.$$\n\n先由 $C_3=aC_1+cC_2$ 得\n\n```math\n\\begin{pmatrix}a\\\\c\\\\0\\\\e\\end{pmatrix}\n=a\\begin{pmatrix}1\\\\0\\\\a\\\\b\\end{pmatrix}\n+c\\begin{pmatrix}0\\\\1\\\\c\\\\a\\end{pmatrix}\n=\\begin{pmatrix}a\\\\c\\\\a^2+c^2\\\\ab+ac\\end{pmatrix}.\n```\n\n于是\n\n$$a^2+c^2=0,\\qquad e=ab+ac=a(b+c).$$\n\n再由 $C_4=bC_1$ 得\n\n```math\n\\begin{pmatrix}b\\\\0\\\\-e\\\\0\\end{pmatrix}\n=b\\begin{pmatrix}1\\\\0\\\\a\\\\b\\end{pmatrix}\n=\\begin{pmatrix}b\\\\0\\\\ab\\\\b^2\\end{pmatrix},\n```\n\n于是\n\n$$ab=-e,\\qquad b^2=0.$$\n\n在通常的实数域中，$b^2=0$ 推出 $b=0$，$a^2+c^2=0$ 推出 $a=c=0$，进而 $e=0$。因此按题面矩阵，在实数域中应满足\n\n$$a=b=c=e=0,$$\n\n而题面中未出现的 $d,\\varepsilon$ 不受矩阵条件约束。若在复数域中，则条件为\n\n$$b=0,\\qquad e=0,\\qquad a^2+c^2=0.$$\n\n若原题常见抄录形式实为\n\n```math\n\\begin{pmatrix}\n1&0&a&b\\\\\n0&1&c&d\\\\\na&c&0&-e\\\\\nb&d&\\varepsilon&0\n\\end{pmatrix},\n```\n\n则同理比较得\n\n$$a^2+c^2=0,\\qquad b^2+d^2=0,\\qquad \\varepsilon=ab+cd,\\qquad -e=ab+cd,$$\n\n即\n\n$$a^2+c^2=0,\\qquad b^2+d^2=0,\\qquad e+\\varepsilon=0,\\qquad \\varepsilon=ab+cd.$$\n\n在实数域中即 $a=b=c=d=e=\\varepsilon=0$。题干所问的 $d,\\varepsilon$ 关系应以核对原题后的矩阵为准。\n\n#### 拓展与思考\n“以某些未知量为自由未知量”的本质是确定系数矩阵的秩，并要求相应非主元列由主元列线性表示。处理含参数线性方程组时，先确定极大线性无关列组，再比较列向量各分量，是最直接的套路。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性方程组解的结构",
+        "brief": "以 x3,x4 为自由未知量等价于系数矩阵秩为 2 且后两列由前两列线性表示。"
+      },
+      {
+        "name": "矩阵的秩与 Sylvester 不等式",
+        "brief": "由自由未知量个数确定系数矩阵的秩，并据此处理列向量关系。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-05-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设\n\n$$f(x)=x^5+mx+1\\in\\mathbb Z[x].$$\n\n由高斯引理，$f(x)$ 在 $\\mathbb Q$ 上可约当且仅当它在 $\\mathbb Z[x]$ 中可约。\n\n若 $f(x)$ 有一次因式，则它必为 $x-1$ 或 $x+1$。因为常数项为 $1$，有理根只能是 $\\pm1$。于是\n\n$$f(1)=2+m=0\\Rightarrow m=-2,$$\n\n$$f(-1)=-1-m+1=-m=0\\Rightarrow m=0.$$\n\n故一次因式情形给出 $m=-2,0$。\n\n下面考虑 $f(x)$ 无一次因式但可约的情形。五次多项式若可约且无一次因式，则必分解为一个二次整系数多项式与一个三次整系数多项式之积。设\n\n$$x^5+mx+1=(x^2+px+q)(x^3+rx^2+sx+t),$$\n\n其中 $p,q,r,s,t\\in\\mathbb Z$。比较常数项得\n\n$$qt=1,$$\n\n故只有两种可能：\n\n$$q=t=1\\quad\\text{或}\\quad q=t=-1.$$\n\n**情形一：$q=t=1$。**\n\n展开并比较系数：\n\n```math\n(x^2+px+1)(x^3+rx^2+sx+1)\n=x^5+(p+r)x^4+(s+pr+1)x^3+(1+ps+r)x^2+(p+s)x+1.\n```\n\n与 $x^5+mx+1$ 比较，得\n\n$$p+r=0,\\quad s+pr+1=0,\\quad 1+ps+r=0.$$\n\n由 $r=-p$，有\n\n$$s-p^2+1=0,\\qquad 1+ps-p=0.$$\n\n即\n\n$$s=p^2-1,\\qquad p(s-1)=-1.$$\n\n因 $p,s\\in\\mathbb Z$，由 $p(s-1)=-1$ 得 $(p,s-1)=(1,-1)$ 或 $(-1,1)$。检验 $s=p^2-1$：\n\n- $p=1$ 时 $s=0$，符合；\n- $p=-1$ 时 $s=0$，但由 $p(s-1)=-1$ 得 $s=2$，矛盾。\n\n故只能 $p=1,s=0,r=-1$，此时\n\n$$m=p+s=1.$$\n\n确实有分解\n\n$$x^5+x+1=(x^2+x+1)(x^3-x^2+1).$$\n\n**情形二：$q=t=-1$。**\n\n同样展开比较得\n\n$$r=-p,\\qquad s+pr-1=0,\\qquad p(s+1)=1.$$\n\n由 $s=p^2+1\\ge 1$，而 $p(s+1)=1$ 只能给出 $p=1,s=0$ 或 $p=-1,s=-2$，均与 $s=p^2+1$ 矛盾。故该情形无解。\n\n综上，整数 $m$ 的取值为 $\\boxed{m\\in\\{-2,\\,0,\\,1\\}}$.\n\n对应可约分解分别为：\n\n```math\n\\begin{aligned}\nm=-2:\\quad &x^5-2x+1=(x-1)(x^4+x^3+x^2+x-1),\\\\\nm=0:\\quad &x^5+1=(x+1)(x^4-x^3+x^2-x+1),\\\\\nm=1:\\quad &x^5+x+1=(x^2+x+1)(x^3-x^2+1).\n\\end{aligned}\n```\n\n#### 拓展与思考\n判定缺项五次多项式在 $\\mathbb Q$ 上可约，先查有理根，再分析“二次乘三次”是常用套路。因常数项为 $1$，整系数因子的常数项只能是 $\\pm1$，可大幅减少待定系数情形。若把常数项改为一般整数，则需同时考察其因数分解。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "不可约多项式与 Eisenstein 判别法",
+        "brief": "通过可约时必存在低次整系数因子的分析，判定 f(x) 在 Q 上可约的整数 m。"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "利用一次因式对应有理根，以及二次因式待定系数展开比较系数。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设\n\n$$\\dim V=n,\\qquad \\dim V_1=k.$$\n\n题设给出 $k\\ge \\dfrac n2$，令\n\n$$d=n-k,$$\n\n则\n\n$$d=n-k\\le k.$$\n\n取 $V_1$ 的一个补空间 $U$，即\n\n$$V=V_1\\oplus U,\\qquad \\dim U=d.$$\n\n取 $U$ 的一组基 $u_1,\\dots,u_d$。由于 $d\\le k=\\dim V_1$，可在 $V_1$ 中选取 $d$ 个线性无关的向量 $v_1,\\dots,v_d$，并定义线性映射\n\n$$\\varphi:U\\to V_1,\\qquad \\varphi(u_i)=v_i,\\quad i=1,\\dots,d.$$\n\n因为 $\\varphi$ 把 $U$ 的一组基映为 $V_1$ 中线性无关的向量组，所以 $\\varphi$ 是单射，即\n\n$$\\ker\\varphi=\\{0\\}.$$\n\n现在令\n\n$$W_1=U,$$\n\n$$W_2=\\{u+\\varphi(u)\\mid u\\in U\\}.$$\n\n显然 $W_2$ 是 $V$ 的子空间。\n\n先证 $V=V_1\\oplus W_1$。由 $W_1=U$ 且 $V=V_1\\oplus U$，这是已知的。\n\n再证 $V=V_1\\oplus W_2$。任取 $v\\in V$，由 $V=V_1\\oplus U$ 可唯一写成\n\n$$v=x+u,\\qquad x\\in V_1,\\ u\\in U.$$\n\n于是 $v=(x-\\varphi(u))+(u+\\varphi(u))$.\n\n其中\n\n$$x-\\varphi(u)\\in V_1,\\qquad u+\\varphi(u)\\in W_2.$$\n\n故 $V=V_1+W_2$。另一方面，若\n\n$$y\\in V_1\\cap W_2,$$\n\n则存在 $u\\in U$ 使\n\n$$y=u+\\varphi(u).$$\n\n于是 $u=y-\\varphi(u)\\in V_1$,\n\n但 $u\\in U$，而 $V_1\\cap U=\\{0\\}$，故 $u=0$，从而 $y=0$。因此 $V_1\\cap W_2=\\{0\\}$.\n\n所以 $V=V_1\\oplus W_2$.\n\n最后证 $W_1\\cap W_2=\\{0\\}$。若\n\n$$w\\in W_1\\cap W_2,$$\n\n则存在 $u,u'\\in U$，使得\n\n$$w=u=u'+\\varphi(u').$$\n\n两边同取商空间 $V/V_1$ 中的投影，因 $\\varphi(u')\\in V_1$，得\n\n$$\\bar u=\\bar u',$$\n\n而 $U$ 在投影 $V\\to V/V_1$ 下与商空间自然同构，故 $u=u'$。于是 $u=u+\\varphi(u)\\Rightarrow \\varphi(u)=0$.\n\n由 $\\varphi$ 为单射可知 $u=0$，从而 $w=0$。故 $W_1\\cap W_2=\\{0\\}$.\n\n综上，满足题意的子空间 $W_1,W_2$ 存在。\n\n#### 拓展与思考\n本题的关键是：$V_1$ 的补空间维数均为 $n-k$，两个补空间交为零要求 $2(n-k)\\le n$，题设 $k\\ge n/2$ 正好保证可以构造从补空间到 $V_1$ 的单射。一般地，在 $V=V_1\\oplus U$ 中，所有补空间可写成 $W_T=\\{u+Tu:u\\in U\\}$，两个补空间交为零等价于 $T-S$ 为单射。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子空间与直和分解",
+        "brief": "构造 V1 的两个补空间 W1,W2，并保证二者交为 {0}。"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "通过选取从补空间到 V1 的单射线性映射来构造第二个补空间。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $A,B$ 为 $n$ 阶实正交阵，则\n\n$$A^T A=I,\\qquad |A|=\\pm1,\\qquad |B|=\\pm1.$$\n\n记\n\n$$C=A^T B.$$\n\n则 $C$ 仍为正交阵，且\n\n$$|C|=|A^T||B|=|A||B|.$$\n\n**(1)** 已知 $|A|+|B|=0$。因正交阵行列式为 $\\pm1$，故 $|A|=-|B|$,\n\n从而 $|C|=|A||B|=-|A|^2=-1$.\n\n又\n\n```math\n|A+B|\n=|A(I+A^TB)|\n=|A|\\,|I+C|.\n```\n\n由于 $C$ 正交，$C(C^T+I)=CC^T+C=I+C$，于是\n\n$$|I+C|=|C|\\,|C^T+I|.$$\n\n而\n\n$$|C^T+I|=|(I+C)^T|=|I+C|,$$\n\n故\n\n$$|I+C|=|C|\\,|I+C|=-|I+C|.$$\n\n移项得\n\n$$2|I+C|=0,$$\n\n从而 $|I+C|=0$，于是\n\n$$|A+B|=|A|\\,|I+C|=0.$$\n\n即 $|A+B|=0$。\n\n**(2)** 设 $n$ 为奇数。仍令\n\n$$C=A^T B,$$\n\n则 $C$ 为奇数阶实正交阵。有 $A-B=A(I-A^TB)=A(I-C)$,\n\n$$A+B=A(I+A^TB)=A(I+C).$$\n\n因此\n\n```math\n|(A-B)(A+B)|\n=|A(I-C)|\\cdot |A(I+C)|\n=|A|^2\\,|I-C|\\,|I+C|.\n```\n\n只需证明 $|I-C||I+C|=0$，即证明 $C$ 有特征值 $1$ 或 $-1$。\n\n$C$ 为奇数阶实矩阵，其特征多项式是奇数次实系数多项式，故至少有一个实特征值 $\\lambda$。设 $Cx=\\lambda x$，其中 $x\\neq0$ 为实特征向量。由 $C$ 正交，\n\n$$\\|Cx\\|=\\|x\\|,$$\n\n故\n\n$$|\\lambda|\\,\\|x\\|=\\|x\\|,$$\n\n从而 $|\\lambda|=1$。因 $\\lambda\\in\\mathbb R$，所以 $\\lambda=\\pm1$.\n\n若 $\\lambda=1$，则 $(I-C)x=0$，故 $|I-C|=0$；若 $\\lambda=-1$，则 $(I+C)x=0$，故 $|I+C|=0$。因此无论哪种情形，都有\n\n$$|I-C|\\,|I+C|=0.$$\n\n于是 $|(A-B)(A+B)|=0$.\n\n#### 拓展与思考\n正交阵在实空间中的特征值模长为 $1$，非实特征值成共轭对出现；这一结构使奇数阶正交阵必有实特征值 $\\pm1$。第 (1) 问还可用行列式恒等式直接处理：若 $C$ 正交且 $|C|=-1$，则 $|I+C|=-|I+C|$，故必为零。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正交变换与酉变换",
+        "brief": "利用正交阵满足 A^T A=I 及行列式为 ±1 的性质进行化简。"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "奇数阶实正交阵必有实特征值，且实特征值只能为 ±1。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $A$ 的 $n$ 个互异特征值为 $\\lambda_1,\\lambda_2,\\dots,\\lambda_n$，对应的特征子空间为 $V_{\\lambda_i}$。由于特征值互异，各 $V_{\\lambda_i}$ 的直和为全空间，且 $A$ 可对角化，每个 $V_{\\lambda_i}$ 都是一维的。\n\n任取 $0\\ne \\xi_i\\in V_{\\lambda_i}$，则 $A\\xi_i=\\lambda_i\\xi_i$。由 $AB=BA$，有\n\n$$A(B\\xi_i)=B(A\\xi_i)=\\lambda_i B\\xi_i.$$\n\n因此 $B\\xi_i\\in V_{\\lambda_i}$。由于 $V_{\\lambda_i}$ 是一维的，存在常数 $\\mu_i$，使得\n\n$$B\\xi_i=\\mu_i\\xi_i.$$\n\n由于 $\\lambda_1,\\dots,\\lambda_n$ 两两不同，可用拉格朗日插值构造次数不超过 $n-1$ 的多项式\n\n$$f(x)=\\sum_{i=1}^n \\mu_i\\prod_{j\\ne i}\\frac{x-\\lambda_j}{\\lambda_i-\\lambda_j}.$$\n\n于是 $f(\\lambda_i)=\\mu_i$，从而\n\n$$f(A)\\xi_i=f(\\lambda_i)\\xi_i=\\mu_i\\xi_i=B\\xi_i,\\qquad i=1,2,\\dots,n.$$\n\n因为 $\\xi_1,\\dots,\\xi_n$ 线性无关，构成全空间的一组基，故由线性变换在基上的作用相同可得 $B=f(A)$.\n\n#### 拓展与思考\n\n一般结论是：若 $A$ 可对角化，则与 $A$ 交换的矩阵不一定能写成 $A$ 的多项式，因为同一特征子空间上还可能有非标量作用；本题“特征值互异”保证各特征子空间均为一维。若特征值有重根，应把条件加强为 $A$ 的最小多项式无重根且 $B$ 在每个特征子空间上为标量。也可用最小多项式与中国剩余定理的语言统一表述。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "利用互异特征值将全空间分解为一维特征子空间的直和，从而确定矩阵在特征向量上的作用"
+      },
+      {
+        "name": "不变子空间",
+        "brief": "由 AB=BA 说明 B 保持 A 的每个特征子空间"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "用拉格朗日插值多项式在不同特征值处预先指定取值"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWJTU-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:26:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n因为 $B$ 正定，所以存在正定矩阵 $C$，使得\n\n$$B=C^2.$$\n\n这可由 $B$ 的正交对角化 $B=Q\\mathrm{diag}(\\beta_1,\\dots,\\beta_n)Q^T$ 后，对每个 $\\beta_i>0$ 开平方得到。\n\n令\n\n$$D=C^{-1}AC^{-1}.$$\n\n对任意非零列向量 $x$，有 $x^TDx=(C^{-1}x)^TA(C^{-1}x)\\ge 0$,\n\n故 $D$ 为半正定矩阵。又\n\n$$A+B=CDC+C^2=C(D+I)C,$$\n\n于是\n\n$$|A+B|=|C|^2|D+I|=|B|\\,|I+D|.$$\n\n由于 $D$ 是半正定实对称矩阵，存在正交矩阵 $P$，使得\n\n$$D=P\\mathrm{diag}(\\mu_1,\\dots,\\mu_n)P^T,\\qquad \\mu_i\\ge 0.$$\n\n因此 $|I+D|=\\prod_{i=1}^n(1+\\mu_i)\\ge 1$.\n\n又 $|B|>0$，故 $|A+B|\\ge |B|$.\n\n等号成立当且仅当 $\\prod_{i=1}^n(1+\\mu_i)=1$，即 $\\mu_1=\\cdots=\\mu_n=0$，从而 $D=O$。由于 $C$ 可逆，\n\n$$D=O\\iff A=O.$$\n\n所以等号成立当且仅当 $A=O$。\n\n#### 拓展与思考\n\n本题本质上是正定矩阵的同时合同标准化：存在可逆矩阵 $P$，使得 $P^TBP=I$，$P^TAP$ 为半正定对角阵。若 $B$ 仅半正定，则本题结论一般不成立，例如可考察 $A,B$ 的正交投影情形。等号条件也可从广义特征值全部为零来理解。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "利用正定矩阵的平方根分解及半正定矩阵的正交对角化比较行列式"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "将半正定矩阵化为对角形并比较特征值乘积"
+      },
+      {
+        "name": "二次型与惯性定理",
+        "brief": "半正定二次型的标准形给出非负惯性指数，从而判断等号条件"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:29:35+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n将第 $2,3,4,5$ 行依次加到第 $1$ 行，第一行每个元素都变为 $a+4b$，提出公因子：\n\n$$\nD=(a+4b)\n\\begin{vmatrix}\n1&1&1&1&1\\\\\nb&a&b&b&b\\\\\nb&b&a&b&b\\\\\nb&b&b&a&b\\\\\nb&b&b&b&a\n\\end{vmatrix}.\n$$\n\n对第 $2,3,4,5$ 行分别施行变换 $r_i\\leftarrow r_i-br_1$，得到\n\n$$\nD=(a+4b)\n\\begin{vmatrix}\n1&1&1&1&1\\\\\n0&a-b&0&0&0\\\\\n0&0&a-b&0&0\\\\\n0&0&0&a-b&0\\\\\n0&0&0&0&a-b\n\\end{vmatrix}.\n$$\n\n按第一列展开，得\n\n$$\nD=(a+4b)(a-b)^4.\n$$\n\n当 $a=b$ 或 $a+4b=0$ 时，该式仍成立。\n\n#### 拓展与思考\n\n一般地，$n$ 阶矩阵“对角元为 $a$、其余元为 $b$”的行列式为\n\n$$\n(a+(n-1)b)(a-b)^{n-1}.\n$$\n\n也可写成 $(a-b)I_n+bJ_n$，其中 $J_n$ 为全 $1$ 矩阵，利用 $J_n$ 的特征值 $n,0,\\dots,0$ 立即得到结果。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "行列式的性质与展开",
+        "brief": "通过行变换把各行之和提出，再化为对角形计算"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "该矩阵可写成 (a-b)I+bJ，利用 J 的特征值得到行列式"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-HA-SWUFE-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "qwen4-max",
+        "author": "qwen4 max",
+        "solved_at": "2026-12-30T18:20:17+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n**(1) 求 $|A|$。** 按第 4 行展开（该行只有 $(4,4)$ 元非零，符号为 $+$）：\n\n$$|A^{*}|=(-2)\\cdot\\begin{vmatrix}1&1&-1\\\\-1&1&1\\\\1&-1&1\\end{vmatrix}=(-2)\\big[1(1+1)-1(-1-1)+(-1)(1-1)\\big]=(-2)\\cdot 4=-8 .$$\n\n由 $|A^{*}|=|A|^{n-1}=|A|^{3}$ 得 $|A|^{3}=-8$，在实数域中立方根唯一，故\n\n$$|A|=-2\\neq 0,\\qquad A\\ \\text{可逆},\\qquad A^{-1}=\\frac{1}{|A|}A^{*}=-\\frac12 A^{*}.$$\n\n**(2) 求 $B$。** 在 $A^{*}BA=2BA+E$ 两端右乘 $A^{-1}$：\n\n$$A^{*}B=2B+A^{-1}\\ \\Longrightarrow\\ (A^{*}-2E)B=A^{-1}=-\\tfrac12 A^{*}.$$\n\n记 $C=A^{*}-2E$。把右端写成 $-\\frac12 A^{*}=-\\frac12 C-E$，则只要 $C$ 可逆就有\n\n$$B=-\\tfrac12 E-C^{-1}.$$\n\n而\n\n```math\nC=\\begin{pmatrix}-1&1&-1&1\\\\-1&-1&1&1\\\\1&-1&-1&1\\\\0&0&0&-4\\end{pmatrix}=\\begin{pmatrix}M&u\\\\0&-4\\end{pmatrix},\\quad\nM=\\begin{pmatrix}-1&1&-1\\\\-1&-1&1\\\\1&-1&-1\\end{pmatrix},\\ u=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}.\n```\n\n$|M|=-4$，故 $|C|=(-4)(-4)=16\\neq0$，$C$ 可逆。由伴随矩阵法\n\n$$M^{-1}=\\frac{1}{-4}\\begin{pmatrix}2&2&0\\\\0&2&2\\\\2&0&2\\end{pmatrix}=-\\frac12\\begin{pmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{pmatrix},\\qquad M^{-1}u=-\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}.$$\n\n用分块上三角求逆公式\n\n$$\\begin{pmatrix}M&u\\\\0&d\\end{pmatrix}^{-1}=\\begin{pmatrix}M^{-1}&-d^{-1}M^{-1}u\\\\0&d^{-1}\\end{pmatrix},\\qquad d=-4,$$\n\n得\n\n```math\nC^{-1}=\\begin{pmatrix}-\\frac12&-\\frac12&0&-\\frac14\\\\[2pt]0&-\\frac12&-\\frac12&-\\frac14\\\\[2pt]-\\frac12&0&-\\frac12&-\\frac14\\\\[2pt]0&0&0&-\\frac14\\end{pmatrix}.\n```\n\n于是\n\n```math\nB=-\\frac12E-C^{-1}=\\frac14\\begin{pmatrix}0&2&0&1\\\\0&0&2&1\\\\2&0&0&1\\\\0&0&0&-1\\end{pmatrix}.\n```\n\n（代回可验证 $(A^{*}-2E)B=-\\frac12A^{*}$，即 $A^{*}BA=2BA+E$。）\n\n#### 解法二（左乘 $A$、右乘 $A^{-1}$，先解出 $A$）\n\n对 $A^{*}BA=2BA+E$ 左乘 $A$、右乘 $A^{-1}$，利用 $AA^{*}=|A|E$：\n\n$$|A|B=2AB+E\\ \\Longrightarrow\\ -2B-2AB=E\\ \\Longrightarrow\\ (A+E)B=-\\tfrac12E,\\quad B=-\\tfrac12(A+E)^{-1}.$$\n\n由 $A=|A|(A^{*})^{-1}=-2(A^{*})^{-1}$，对 $A^{*}=\\begin{pmatrix}N&u\\\\0&-2\\end{pmatrix}$（$N$ 为左上三阶块，$|N|=4$）用同样的分块公式，\n\n$$N^{-1}=\\frac12\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\quad N^{-1}u=(1,1,1)^{T},\\quad\nA=-2(A^{*})^{-1}=\\begin{pmatrix}-1&0&-1&-1\\\\-1&-1&0&-1\\\\0&-1&-1&-1\\\\0&0&0&1\\end{pmatrix}$$\n\n（可验证 $|A|=-2$，与 (1) 相符）。于是\n\n```math\nA+E=\\begin{pmatrix}0&0&-1&-1\\\\-1&0&0&-1\\\\0&-1&0&-1\\\\0&0&0&2\\end{pmatrix}.\n```\n\n解 $(A+E)X=E$：由第 4 行得 $X$ 的第 4 行为 $(0,0,0,\\frac12)$；再由第 1、2、3 行依次得第 3 行 $(-1,0,0,-\\frac12)$、第 1 行 $(0,-1,0,-\\frac12)$、第 2 行 $(0,0,-1,-\\frac12)$。故\n\n```math\nB=-\\frac12(A+E)^{-1}=\\frac14\\begin{pmatrix}0&2&0&1\\\\0&0&2&1\\\\2&0&0&1\\\\0&0&0&-1\\end{pmatrix},\n```\n\n与解法一一致。\n\n#### 拓展与思考\n\n核心恒等式只有两条：$AA^{*}=A^{*}A=|A|E$ 与 $|A^{*}|=|A|^{n-1}$；凡含 $A^{*}$ 的矩阵方程，先用它们把 $A^{*}$ 换成 $|A|A^{-1}$，再左/右乘可逆矩阵\"剥离\"因子。注意矩阵不可交换，$A^{*}BA=2BA+E$ 不能直接约去 $BA$。本题 $n=4$ 使 $|A|^{3}=-8$ 实根唯一；若 $n=3$ 则 $|A|^{2}=|A^{*}|$ 会出现 $\\pm$ 两种可能，需附加条件筛选。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随矩阵与矩阵方程",
+        "brief": "用 AA^*=|A|E 与 |A^*|=|A|^{n-1} 定出 |A|，并把矩阵方程化为一元可解形式"
+      },
+      {
+        "name": "Laplace 展开定理",
+        "brief": "按第四行展开计算四阶行列式 |A^*|"
+      },
+      {
+        "name": "分块矩阵与降阶公式",
+        "brief": "用分块上三角矩阵的求逆公式快速求 (A^*-2E)^{-1} 与 (A^*)^{-1}"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:08+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设 $s\\ge 2$，记矩阵\n$$\nA=(\\alpha_1,\\alpha_2,\\cdots,\\alpha_s),\\qquad\nB=(\\beta_1,\\beta_2,\\cdots,\\beta_s).\n$$\n由题设，$B=AC$，其中\n$$\nC=J_s-I_s=\n\\begin{pmatrix}\n0&1&\\cdots&1\\\\\n1&0&\\cdots&1\\\\\n\\vdots&\\vdots&\\ddots&\\vdots\\\\\n1&1&\\cdots&0\n\\end{pmatrix}.\n$$\n矩阵 $J_s$ 的特征值为 $s,0,\\cdots,0$（$s$ 为 $s$ 重？准确说 $J_s$ 的特征值为 $s$ 一重、$0$ 为 $s-1$ 重），故 $C=J_s-I_s$ 的特征值为 $s-1$（一重）、$-1$（$s-1$ 重）。于是\n$$\n\\det C=(s-1)(-1)^{s-1}\\neq 0,\n$$\n$C$ 可逆。因此\n$$\nB=AC,\\qquad A=BC^{-1},\n$$\n说明向量组 $\\{\\alpha_i\\}$ 与 $\\{\\beta_i\\}$ 可以互相线性表出，二者等价，故秩相同。\n\n#### 解法二（直接互表）\n\n记 $S=\\sum_{i=1}^s\\alpha_i$。由定义\n$$\n\\beta_i=\\sum_{j\\ne i}\\alpha_j=S-\\alpha_i.\n$$\n于是\n$$\n\\sum_{j=1}^s\\beta_j=(s-1)S.\n$$\n当 $s\\ge 2$ 时 $s-1\\ne 0$，故\n$$\nS=\\frac{1}{s-1}\\sum_{j=1}^s\\beta_j,\n\\qquad\n\\alpha_i=S-\\beta_i=\\frac{1}{s-1}\\sum_{j=1}^s\\beta_j-\\beta_i.\n$$\n因此两向量组互相线性表出，秩相同。\n\n#### 拓展与思考\n\n本题本质是系数矩阵 $C=J_s-I_s$ 是否可逆；$s\\ge 2$ 时 $\\det C=(s-1)(-1)^{s-1}\\ne0$，故两向量组等价。若 $s=1$，题设中 $\\beta_1$ 为空和 $0$，此时两向量组秩一般不相等，说明条件 $s\\ge2$ 不可省。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "矩阵的秩与 Sylvester 不等式",
+        "brief": "用系数矩阵可逆推出两向量组等价，从而秩相同"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n由题意\n$$\nQ^{\\mathrm T}AQ=\\mathrm{diag}(0,1,1),\n$$\n故 $A$ 的特征值为 $0,1,1$，且标准形中第一个变量 $y_1$ 对应的特征向量正是 $Q$ 的第一列\n$$\nq_1=\\left(\\frac{\\sqrt2}{2},0,\\frac{\\sqrt2}{2}\\right)^{\\mathrm T}.\n$$\n于是\n$$\nAq_1=0,\\qquad A v=v\\quad(v\\perp q_1).\n$$\n也就是说，$A$ 在 $q_1$ 方向的特征值为 $0$，在正交补 $q_1^\\perp$ 上的特征值为 $1$。因此\n$$\nA=I-q_1q_1^{\\mathrm T}.\n$$\n计算\n$$\nq_1q_1^{\\mathrm T}\n=\n\\begin{pmatrix}\n\\frac{\\sqrt2}{2}\\\\0\\\\ \\frac{\\sqrt2}{2}\n\\end{pmatrix}\n\\begin{pmatrix}\n\\frac{\\sqrt2}{2}&0&\\frac{\\sqrt2}{2}\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n\\frac12&0&\\frac12\\\\[2pt]\n0&0&0\\\\[2pt]\n\\frac12&0&\\frac12\n\\end{pmatrix}.\n$$\n所以\n$$\nA=\n\\begin{pmatrix}\n\\frac12&0&-\\frac12\\\\\n0&1&0\\\\\n-\\frac12&0&\\frac12\n\\end{pmatrix}.\n$$\n\n#### 拓展与思考\n\n标准形中缺少的变量对应的正交列即为零特征值方向，这是“由标准形反求原矩阵”的常用切口。一般地，若 $Q^{\\mathrm T}AQ=\\mathrm{diag}(\\lambda_1,\\lambda_2,\\lambda_3)$，则 $A=\\sum_{i=1}^3\\lambda_i q_iq_i^{\\mathrm T}$。本题 $0,1,1$ 的重数决定零空间是一维的。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "由标准形确定二次型矩阵的特征值为 0,1,1"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "利用正交对角化 $Q^{\\mathrm T}AQ=\\mathrm{diag}(0,1,1)$ 反求 $A$"
+      },
+      {
+        "name": "正交变换与酉变换",
+        "brief": "由正交矩阵列的几何关系确定零特征值方向"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $\\alpha=\\sqrt2+\\sqrt3$，则\n$$\n\\alpha^2=5+2\\sqrt6,\n$$\n于是\n$$\n(\\alpha^2-5)^2=24,\n$$\n即\n$$\n\\alpha^4-10\\alpha^2+1=0.\n$$\n令\n$$\nf(x)=x^4-10x^2+1\\in\\mathbb Q[x].\n$$\n下面证明 $f(x)$ 在 $\\mathbb Q$ 上不可约。由\n$$\n\\sqrt6=\\frac{\\alpha^2-5}{2}\\in\\mathbb Q(\\alpha),\n\\qquad\n\\sqrt3-\\sqrt2=\\frac1\\alpha\\in\\mathbb Q(\\alpha),\n$$\n可得\n$$\n\\sqrt3=\\frac{\\alpha+\\frac1\\alpha}{2}\\in\\mathbb Q(\\alpha),\n\\qquad\n\\sqrt2=\\frac{\\alpha-\\frac1\\alpha}{2}\\in\\mathbb Q(\\alpha).\n$$\n因此\n$$\n\\mathbb Q(\\alpha)=\\mathbb Q(\\sqrt2,\\sqrt3).\n$$\n而 $\\sqrt2,\\sqrt3$ 均为二次无理数且 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$，故\n$$\n[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=4.\n$$\n所以 $\\alpha$ 在 $\\mathbb Q$ 上的最小多项式次数为 $4$。由于 $f(x)$ 是首一四次有理系数多项式且以 $\\alpha$ 为根，故 $f(x)$ 就是 $\\alpha$ 的最小多项式，从而不可约。\n\n因此所求不可约多项式为\n$$\n\\boxed{x^4-10x^2+1}.\n$$\n\n#### 拓展与思考\n\n求代数数的不可约多项式，通常先消去根式得到候选多项式，再通过证明域扩张次数等于多项式次数来确认最小性。注意 $\\sqrt2+\\sqrt3$ 的四次共轭为 $\\pm(\\sqrt2+\\sqrt3),\\pm(\\sqrt2-\\sqrt3)$，故 $f$ 的四个根均为实根；这也与最小多项式次数为 $4$ 一致。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "不可约多项式与 Eisenstein 判别法",
+        "brief": "确定 $\\sqrt2+\\sqrt3$ 的最小多项式并判断不可约"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "由最小多项式整除四次多项式且次数相同确定多项式"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:08+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $x\\in V_1\\cap V_2$，则存在 $k_1,k_2,l_1,l_2$，使得\n$$\nx=k_1\\alpha_1+k_2\\alpha_2=l_1\\beta_1+l_2\\beta_2.\n$$\n即\n$$\nk_1\\alpha_1+k_2\\alpha_2-l_1\\beta_1-l_2\\beta_2=0.\n$$\n代入坐标得齐次线性方程组\n```math\n\\begin{cases}\nk_1-k_2-2l_1-l_2=0,\\\\\n2k_1+k_2+l_1+l_2=0,\\\\\nk_1+k_2-3l_2=0,\\\\\nk_2-l_1-7l_2=0.\n\\end{cases}\n```\n由第三式 $k_1=-k_2+3l_2$，由第四式 $l_1=k_2-7l_2$。代入第一式：\n$$\n(-k_2+3l_2)-k_2-2(k_2-7l_2)-l_2=0,\n$$\n化简得\n$$\n-4k_2+16l_2=0,\n$$\n故 $k_2=4l_2$。于是\n$$\nk_1=-4l_2+3l_2=-l_2,\\qquad\nl_1=4l_2-7l_2=-3l_2.\n$$\n令 $l_2=t$，则\n$$\n(k_1,k_2,l_1,l_2)=t(-1,4,-3,1).\n$$\n因此交空间中的向量为\n$$\nx=-t\\alpha_1+4t\\alpha_2\n=t(-5,2,3,4)^{\\mathrm T}.\n$$\n也可用 $V_2$ 验证：\n$$\n-3t\\beta_1+t\\beta_2=t(-5,2,3,4)^{\\mathrm T}.\n$$\n故\n$$\nV_1\\cap V_2=L\\big((-5,2,3,4)^{\\mathrm T}\\big).\n$$\n因此 $V_1\\cap V_2$ 的基为\n$$\n\\boxed{(-5,2,3,4)^{\\mathrm T}},\n$$\n维数为\n$$\n\\boxed{1}.\n$$\n\n#### 拓展与思考\n\n求两个生成子空间的交，标准做法是令两组线性组合相等，转化为齐次线性方程组的解空间；方程组的非零解给出交向量的系数。本题 $\\alpha_1,\\alpha_2$ 线性无关，$\\beta_1,\\beta_2$ 也线性无关，且交集为一维，因此 $\\dim(V_1+V_2)=2+2-1=3$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子空间与直和分解",
+        "brief": "通过求 $V_1$ 与 $V_2$ 的交空间确定基与维数"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "将公共向量条件转化为齐次线性方程组求通解"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:59+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $X=(x_1,x_2,x_3,x_4)^T$ 为向量在基 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 下的坐标列，则 $T$ 对应矩阵 $A$。对 $A$ 作初等行变换：\n\n```math\nA=\n\\begin{pmatrix}\n-1&3&4&2\\\\\n-2&5&1&3\\\\\n-6&17&9&11\\\\\n-7&18&-17&11\n\\end{pmatrix}\n\\to\n\\begin{pmatrix}\n1&0&0&1\\\\\n0&1&0&1\\\\\n0&0&1&0\\\\\n0&0&0&0\n\\end{pmatrix}.\n```\n\n于是方程 $AX=0$ 等价于\n\n```math\nx_1+x_4=0,\\qquad x_2+x_4=0,\\qquad x_3=0.\n```\n\n令 $x_4=1$，得基础解系 $(-1,-1,0,1)^T$。故\n\n```math\n\\ker T=\\{\\,k(-\\alpha_1-\\alpha_2+\\alpha_4): k\\in P\\,\\}.\n```\n\n核的一组基为\n\n```math\n\\{-\\alpha_1-\\alpha_2+\\alpha_4\\}.\n```\n\n又矩阵的列空间由前三个主元列张成，且第四列等于前两列之和。由于矩阵第 $j$ 列就是 $T(\\alpha_j)$ 的坐标，故\n\n```math\n\\mathrm{Im}\\,T\n=\\mathrm{span}\\{T(\\alpha_1),T(\\alpha_2),T(\\alpha_3)\\}.\n```\n\n具体地，值域的一组基为\n\n```math\n\\left\\{\n\\begin{aligned}\n&-\\alpha_1-2\\alpha_2-6\\alpha_3-7\\alpha_4,\\\\\n&3\\alpha_1+5\\alpha_2+17\\alpha_3+18\\alpha_4,\\\\\n&4\\alpha_1+\\alpha_2+9\\alpha_3-17\\alpha_4\n\\end{aligned}\n\\right\\}.\n```\n\n因此 $\\dim\\ker T=1$，$\\dim\\mathrm{Im}\\,T=3$，且满足秩—零化度关系。\n\n#### 拓展与思考\n\n矩阵 $A$ 的列向量给出的线性关系 $(-\\alpha_1-\\alpha_2+\\alpha_4)$ 正好对应零空间向量；求核就是解 $AX=0$，求值域就是求列空间。一般可用行最简形的主元列确定值域基，用自由未知量确定核基。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性变换的核与像",
+        "brief": "在给定基下将核与值域分别转化为矩阵零空间与列空间"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "通过齐次线性方程组的行最简形求核空间的一组基"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-SWUFE-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:30:59+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n(1) 任取 $\\alpha,\\beta\\in V$。因 $(\\eta,\\eta)=1$，\n\n```math\n\\begin{aligned}\n(\\sigma(\\alpha),\\sigma(\\beta))\n&=\\bigl(\\alpha-2(\\alpha,\\eta)\\eta,\\ \\beta-2(\\beta,\\eta)\\eta\\bigr)\\\\\n&=(\\alpha,\\beta)-2(\\beta,\\eta)(\\alpha,\\eta)-2(\\alpha,\\eta)(\\eta,\\beta)\n   +4(\\alpha,\\eta)(\\beta,\\eta)(\\eta,\\eta)\\\\\n&=(\\alpha,\\beta).\n\\end{aligned}\n```\n\n又 $\\sigma$ 显然是线性变换且保持内积，故 $\\sigma$ 是正交变换。\n\n(2) 设所取标准正交基为 $e_1,\\dots,e_n$，令 $\\eta$ 在该基下的坐标列为 $u$，则 $u^Tu=1$，且\n\n```math\nA=I-2uu^T.\n```\n\n若 $v\\perp u$，即 $u^Tv=0$，则 $Av=v$；而 $Au=u-2u(u^Tu)=-u$。因此 $A$ 的特征值为 $-1$（沿 $\\eta$ 方向）与 $1$（在 $\\eta^\\perp$ 上，重数为 $n-1$）。所以\n\n```math\n|A|=(-1)\\cdot 1^{n-1}=-1.\n```\n\n若换用任意一组标准正交基，过渡矩阵为正交矩阵，矩阵只作正交相似变换，行列式不变。故 $|A|=-1$。\n\n#### 拓展与思考\n\n这是超平面反射：它固定 $\\eta^\\perp$ 而把 $\\eta$ 变为 $-\\eta$，故特征值为 $-1,1,\\dots,1$。一般正交变换的行列式为 $\\pm1$；其中反射型正交变换的行列式为 $-1$，旋转型通常为 $1$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正交变换与酉变换",
+        "brief": "证明沿单位向量方向的反射变换保持内积"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由反射矩阵的特征值 -1 与 1 求其行列式"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-XDU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:36:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记题中行列式为 $D$，并记最后一行的第 $j$ 个元素为 $b_j$。按题面，$b_j=a_ja_{j+1}\\ (1\\le j\\le n-1)$，$b_n=a_n^2$。\n\n令\n\n$$\nV=\\left|\n\\begin{array}{cccc}\n1&1&\\cdots&1\\\\\na_1&a_2&\\cdots&a_n\\\\\na_1^2&a_2^2&\\cdots&a_n^2\\\\\n\\vdots&\\vdots&&\\vdots\\\\\na_1^{n-1}&a_2^{n-1}&\\cdots&a_n^{n-1}\n\\end{array}\n\\right|\n=\\prod_{1\\le i<j\\le n}(a_j-a_i),\n$$\n\n并记\n\n$$\nw_j=\\prod_{\\substack{k=1\\\\k\\ne j}}^n(a_j-a_k).\n$$\n\n由于 $a_1,a_2,\\ldots,a_n$ 两两不同，存在唯一的次数不超过 $n-1$ 的多项式 $P(x)$，使得\n\n$$\nP(a_j)=b_j,\\qquad j=1,2,\\ldots,n.\n$$\n\n由 Lagrange 插值公式，$P(x)$ 的最高次项系数为\n\n$$\nc_{n-1}=\\sum_{j=1}^n\\frac{b_j}{w_j}.\n$$\n\n现在对 $D$ 作行变换：将最后一行的列向量 $(b_1,\\ldots,b_n)$ 表示为\n\n$$\nb_j=P(a_j)=c_0+c_1a_j+\\cdots+c_{n-1}a_j^{n-1}.\n$$\n\n用前 $n-1$ 行分别乘以 $c_0,c_1,\\ldots,c_{n-2}$ 并从最后一行减去，最后一行就变为\n\n$$\n\\big(c_{n-1}a_1^{n-1},c_{n-1}a_2^{n-1},\\ldots,c_{n-1}a_n^{n-1}\\big).\n$$\n\n因此\n\n$$\nD=c_{n-1}V.\n$$\n\n代入 $b_j$，得到\n\n$$\nD\n=\n\\left(\\prod_{1\\le i<j\\le n}(a_j-a_i)\\right)\n\\left(\n\\sum_{j=1}^{n-1}\n\\frac{a_ja_{j+1}}{\\prod_{\\substack{k=1\\\\k\\ne j}}^n(a_j-a_k)}\n+\n\\frac{a_n^2}{\\prod_{k=1}^{n-1}(a_n-a_k)}\n\\right).\n$$\n\n若题面末项 $a_na_n$ 是 $a_na_1$ 的笔误，则将上式最后一项中的 $a_n^2$ 改为 $a_na_1$ 即可；一般情形下，只要把最后一行的对应元素 $b_j$ 代入公式 $D=V\\sum_{j=1}^n b_j/w_j$ 即可。\n\n#### 拓展与思考\n\n本题实质是“缺行 Vandermonde 行列式”。一般地，若前 $n-1$ 行是 $a_j$ 的 $0,1,\\ldots,n-2$ 次幂，而最后一行为 $b_j$，则行列式等于 Vandermonde 行列式乘以 $b_j$ 的 $n-1$ 阶差商：\n\n$$\nD=V\\cdot\\sum_{j=1}^n\\frac{b_j}{\\prod_{k\\ne j}(a_j-a_k)}.\n$$\n\n这是插值多项式首项系数的标准表达。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Vandermonde 行列式",
+        "brief": "将原行列式看作缺去最高次幂行的广义 Vandermonde 行列式。"
+      },
+      {
+        "name": "Lagrange 插值",
+        "brief": "由最后一行的 n 个数据构造次数不超过 n-1 的插值多项式，行列式等于其首项系数乘 Vandermonde 行列式。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-XDU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:36:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先指出题面结论有误：按所给条件应能推出 $f_1,\\ldots,f_n$ **线性相关**，而不是线性无关。\n\n反例：取 $n=2$，$f_1(x)=1$，$f_2(x)=2$。二者次数均为 $0$，次数和 $0+0=0<\\dfrac{2\\cdot1}{2}=1$，但 $f_1,f_2$ 显然线性相关。因此题面结论“线性无关”不成立；正确命题应为“线性相关”。\n\n下面证明修正后的结论。\n\n若某个 $f_i(x)$ 是零多项式，则结论显然成立。以下设每个 $f_i$ 均为非零多项式，其次数为 $d_i$。\n\n反设 $f_1,f_2,\\ldots,f_n$ 线性无关。对这组多项式反复作如下操作：若其中有两个多项式次数相同，则用较低次数者消去较高次数者的最高次项，并以所得的非零多项式替换原来那个较高次数多项式。因为原组线性无关，所得多项式不可能为零；每次替换后，该多项式的次数严格降低，而整组仍张成同一线性空间且保持线性无关。经过有限次操作，可得到 $n$ 个线性无关且次数两两不同的多项式，记其次数为\n\n$$\n0\\le e_1<e_2<\\cdots<e_n.\n$$\n\n每次消去最高次项都不会使次数和增大，故\n\n$$\n\\sum_{i=1}^n d_i\\ge e_1+e_2+\\cdots+e_n.\n$$\n\n而 $e_i$ 是互不相同的非负整数，因此\n\n$$\ne_i\\ge i-1,\\qquad i=1,2,\\ldots,n,\n$$\n\n从而\n\n$$\n\\sum_{i=1}^n d_i\\ge\\sum_{i=1}^n(e_i)\\ge 0+1+\\cdots+(n-1)=\\frac{n(n-1)}2,\n$$\n\n这与题设\n\n$$\n\\sum_{i=1}^n d_i<\\frac{n(n-1)}2\n$$\n\n矛盾。故 $f_1,f_2,\\ldots,f_n$ 必线性相关。\n\n#### 拓展与思考\n\n一般结论是：$n$ 个线性无关的多项式，其次数之和至少为\n\n$$\n0+1+\\cdots+(n-1)=\\frac{n(n-1)}2.\n$$\n\n其本质是：次数空间 $\\mathbb R[x]_{\\le m}$ 的维数为 $m+1$，线性无关组可经消元化为次数严格递增的“阶梯形”多项式组。若题目确实要求证明线性无关，则还需附加“次数两两不同且最小次数和达到下界”等条件；原题条件不足。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式线性相关与次数估计",
+        "brief": "通过消去同次数多项式的最高次项，得到互异次数基，从而得到线性无关时次数和的下界。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-XDU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:36:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n由\n\n$$\nA^3-2A^2-A+2E=O\n$$\n\n因式分解得\n\n$$\n(A-E)(A+E)(A-2E)=O.\n$$\n\n记\n\n$$\nV_1=\\ker(A-E),\\qquad V_{-1}=\\ker(A+E),\\qquad V_2=\\ker(A-2E).\n$$\n\n因为一次多项式 $x-1,x+1,x-2$ 两两互素，所以\n\n$$\nV=V_1\\oplus V_{-1}\\oplus V_2.\n$$\n\n具体地说，可构造投影多项式：例如令\n\n$$\np_1(x)=\\frac{(x+1)(x-2)}{(1+1)(1-2)},\\quad\np_{-1}(x)=\\frac{(x-1)(x-2)}{(-1-1)(-1-2)},\\quad\np_2(x)=\\frac{(x-1)(x+1)}{(2-1)(2+1)},\n$$\n\n则对任意 $v\\in V$，有\n\n$$\nv=p_1(A)v+p_{-1}(A)v+p_2(A)v,\n$$\n\n且由 $(A-E)(A+E)(A-2E)=O$ 可得\n\n$$\np_1(A)v\\in V_1,\\qquad p_{-1}(A)v\\in V_{-1},\\qquad p_2(A)v\\in V_2.\n$$\n\n又由于三个特征值不同，对应特征子空间两两交为零，故确为直和。\n\n令\n\n$$\nn_1=\\dim V_1,\\qquad n_{-1}=\\dim V_{-1},\\qquad n_2=\\dim V_2,\n$$\n\n则\n\n$$\nn_1+n_{-1}+n_2=n.\n$$\n\n考察线性变换 $A-E$：它在 $V_1$ 上为零，在 $V_{-1}$ 上等于 $-2E$，在 $V_2$ 上等于 $E$。后两个子空间上的限制均可逆，因此\n\n$$\n\\mathrm{rank}(A-E)=\\dim V_{-1}+\\dim V_2=n-n_1.\n$$\n\n同理，\n\n$$\n\\mathrm{rank}(A+E)=\\dim V_1+\\dim V_2=n-n_{-1},\n$$\n\n$$\n\\mathrm{rank}(A-2E)=\\dim V_1+\\dim V_{-1}=n-n_2.\n$$\n\n三式相加得\n\n$$\n\\begin{aligned}\n&\\mathrm{rank}(A-E)+\\mathrm{rank}(A+E)+\\mathrm{rank}(A-2E)\\\\\n&=(n-n_1)+(n-n_{-1})+(n-n_2)\\\\\n&=3n-(n_1+n_{-1}+n_2)=3n-n=2n.\n\\end{aligned}\n$$\n\n故结论成立。\n\n#### 拓展与思考\n\n本题的一般规律是：若 $A$ 的最小多项式整除\n\n$$\n(x-\\lambda_1)(x-\\lambda_2)\\cdots(x-\\lambda_m)\n$$\n\n且 $\\lambda_1,\\ldots,\\lambda_m$ 两两不同，则 $A$ 可对角化，并且\n\n$$\n\\sum_{i=1}^m\\mathrm{rank}(A-\\lambda_iE)=(m-1)n.\n$$\n\n本题 $m=3$，特征值为 $1,-1,2$，故秩和为 $2n$。核心是把矩阵按特征子空间作直和分解，再分别考察各多项式在子空间上的可逆性。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由矩阵多项式分解得到特征值只能是 1,-1,2，且三个特征子空间直和。"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "利用互素多项式核分解证明全空间分解为三个特征子空间的直和。"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "矩阵满足无重根的一次因式乘积，故最小多项式无重根，矩阵可对角化。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-XDU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:01+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设\n$$\nf(\\lambda)=|\\lambda I-A|\n$$\n为 $A$ 的特征多项式。由 $(f(\\lambda),f'(\\lambda))=\\lambda$ 可知：\n\n1. $\\lambda\\mid f(\\lambda)$，故 $f(0)=0$，即 $0$ 是 $A$ 的特征值；\n2. $\\lambda\\mid f'(\\lambda)$，故 $f'(0)=0$，从而 $0$ 至少为二重根；\n3. 若 $0$ 是 $f$ 的 $k$ 重根，则 $0$ 是 $f'$ 的 $k-1$ 重根，故 $(f,f')$ 中 $\\lambda$ 的次数为 $k-1$。于是 $k-1=1$，即 $0$ 恰为 $f$ 的二重根；\n4. 若某个非零特征值 $\\alpha$ 是 $f$ 的重根，则 $\\lambda-\\alpha$ 同时整除 $f$ 与 $f'$，与 $(f,f')=\\lambda$ 矛盾。因此 $f$ 的非零根均为单根。\n\n故 $f(\\lambda)$ 的根重数结构为：$0$ 是二重根，其余特征值均为单根。\n\n下面考察 $A$ 的若尔当标准型。由于非零特征值均为单根，它们对应的若尔当块均为一阶。只需考察零特征值对应的若尔当块。\n\n若 $A$ 的零特征值部分含有阶数 $m\\ge 2$ 的若尔当块 $J_m(0)$，则\n$$\n\\mathrm{rank}(J_m(0))=m-1,\\qquad \n\\mathrm{rank}(J_m(0)^2)=m-2,\n$$\n两者相差 $1$。而一阶零若尔当块以及非零特征值对应的若尔当块均不造成 $\\mathrm{rank}(A)$ 与 $\\mathrm{rank}(A^2)$ 的差。于是存在 $m\\ge 2$ 的零若尔当块时，必有\n$$\n\\mathrm{rank}(A)>\\mathrm{rank}(A^2),\n$$\n与题设 $\\mathrm{rank}(A)=\\mathrm{rank}(A^2)$ 矛盾。\n\n因此，零特征值对应的若尔当块全为一阶。结合非零特征值均为单根，$A$ 的所有若尔当块均为一阶，故\n$$\nA\\text{ 可相似对角化}.\n$$\n\n#### 拓展与思考\n\n一般地，$f$ 与 $f'$ 的最大公因式反映 $f$ 的重根结构；而 $\\mathrm{rank}(A)=\\mathrm{rank}(A^2)$ 等价于零特征值部分无高阶若尔当块。更本质地，矩阵可对角化当且仅当其最小多项式无重根，本题条件正是排除了零特征值部分最小多项式中 $\\lambda^2$ 的可能。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式的最大公因式",
+        "brief": "由最大公因式为 λ 判断特征多项式的根及其重数结构"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "利用特征根的重数与若尔当块判断矩阵是否可相似对角化"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "用最小多项式无重根刻画可对角化条件"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-HA-XDU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:01+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设二次型 $f$ 的正惯性指数为 $p$，负惯性指数为 $q$。由于 $f$ 的秩为 $n$，有\n$$\np+q=n.\n$$\n若符号差定义为 $s=p-q$，则\n$$\n|s|=|p-q|,\\qquad \n\\frac{n-|s|}{2}\n=\\frac{p+q-|p-q|}{2}\n=\\min\\{p,q\\}.\n$$\n若符号差取相反符号，结论同样只与 $|s|$ 有关。\n\n由惯性定理，存在非退化线性替换\n$$\nX=CY\\qquad (C\\text{ 可逆}),\n$$\n使\n$$\nf(X)=y_1^2+\\cdots+y_p^2-y_{p+1}^2-\\cdots-y_{p+q}^2.\n$$\n\n不妨先设 $p\\ge q$，此时 $|s|=p-q$，且\n$$\n\\frac{n-|s|}{2}=q.\n$$\n在 $Y$ 空间中取子空间\n$$\nW=\\left\\{y=(t_1,\\cdots,t_q,0,\\cdots,0,t_1,\\cdots,t_q)\\in\\mathbb{R}^n:\nt_1,\\cdots,t_q\\in\\mathbb{R}\\right\\},\n$$\n其中正坐标部分取前 $q$ 个，负坐标部分取对应的 $q$ 个。换言之，\n$$\ny_j=t_j,\\quad y_{p+j}=t_j\\quad (j=1,\\cdots,q),\n$$\n其余坐标均为 $0$。显然 $\\dim W=q$。对任意 $y\\in W$，有\n$$\nf(X)=\\sum_{j=1}^{q}t_j^2-\\sum_{j=1}^{q}t_j^2=0.\n$$\n令\n$$\nV_1=CW.\n$$\n由于 $C$ 可逆，$\\dim V_1=\\dim W=q=\\dfrac{n-|s|}{2}$。且对任意 $X\\in V_1$，相应的 $Y=C^{-1}X\\in W$，故 $f(X)=0$。\n\n当 $p<q$ 时，同理取\n$$\n\\frac{n-|s|}{2}=p,\n$$\n将每一个正坐标与一个负坐标配成 $p$ 对，并在 $Y$ 空间中令每一对坐标相等、其余坐标为零，所得子空间维数为 $p$，且 $f$ 在其上恒为零。\n\n因此，存在维数为\n$$\n\\frac{n-|s|}{2}\n$$\n的子空间 $V_1$，使对任意 $X\\in V_1$，均有 $f(X)=0$。\n\n#### 拓展与思考\n\n本题实质是构造二次型的极大全各向同性子空间。非退化实二次型的全各向同性子空间最大维数恰为 $\\min\\{p,q\\}=(n-|s|)/2$；若只要求存在某个非零向量使 $f(X)=0$，则只需 $p,q$ 均非零。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "用标准形与正负惯性指数刻画二次型并计算符号差"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "在标准坐标下构造满足二次型恒为零的线性子空间"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-HA-XDU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:01+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n因为 $B$ 正定，所以存在正定矩阵 $B^{1/2}$，且 $B^{1/2}$ 可逆。令\n$$\nC=B^{-1/2}AB^{-1/2}.\n$$\n由于 $A$ 为实对称矩阵，$B^{-1/2}$ 为实对称正定矩阵，故 $C$ 为实对称矩阵。\n\n又因为 $A-B$ 半正定，所以\n$$\nB^{-1/2}(A-B)B^{-1/2}=C-I\n$$\n也半正定。于是 $C$ 为实对称矩阵且 $C-I$ 半正定，故 $C$ 的特征值 $\\mu_1,\\cdots,\\mu_n$ 均满足\n$$\n\\mu_i\\ge 1.\n$$\n\n另一方面，\n$$\nA-\\lambda B\n=B^{1/2}(C-\\lambda I)B^{1/2},\n$$\n从而\n$$\n|A-\\lambda B|\n=|B^{1/2}|\\,|C-\\lambda I|\\,|B^{1/2}|\n=|B|\\,|C-\\lambda I|.\n$$\n由于 $|B|>0$，方程 $|A-\\lambda B|=0$ 等价于\n$$\n|C-\\lambda I|=0.\n$$\n因此 $f(\\lambda)=|A-\\lambda B|$ 的根恰为 $C$ 的特征值 $\\mu_1,\\cdots,\\mu_n$，从而\n$$\n\\mu_i\\ge 1\\qquad (i=1,\\cdots,n).\n$$\n这证明了 $f(\\lambda)=0$ 的根均大于等于 $1$。\n\n由上式，\n$$\n|A|=|A-0\\cdot B|=|B|\\,|C|=|B|\\prod_{i=1}^n\\mu_i.\n$$\n因为 $|B|>0$ 且每个 $\\mu_i\\ge 1$，所以\n$$\n\\prod_{i=1}^n\\mu_i\\ge 1,\n$$\n故\n$$\n|A|\\ge |B|.\n$$\n\n#### 拓展与思考\n\n更一般地，若 $M,N$ 均为正定矩阵且 $M\\succeq N$（即 $M-N$ 半正定），则 $|M|\\ge |N|$。证明套路正是同时合同变换把 $N$ 化为 $I$，再比较实对称矩阵的特征值。本题将 $A$ 的正定性由 $A-B$ 半正定与 $B$ 正定自动推出。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "利用半正定条件推出合同变换后矩阵的特征值均大于等于 1"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "通过实对称矩阵的特征值研究广义特征多项式与行列式大小"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-HA-XDU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:01+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n由\n$$\n\\mathrm{rank}(A)=n-1\n$$\n知 $|A|=0$，并且伴随矩阵满足\n$$\n\\mathrm{rank}(A^*)=1.\n$$\n同时\n$$\nAA^*=A^*A=|A|I=0.\n$$\n于是\n$$\n\\mathrm{Im}(A^*)\\subseteq \\ker A,\\qquad \n\\mathrm{Im}(A)\\subseteq \\ker A^*.\n$$\n记\n$$\nV_A=\\ker A,\\qquad V_{A^*}=\\ker A^*.\n$$\n因为 $\\mathrm{rank}(A)=n-1$，所以\n$$\n\\dim V_A=1.\n$$\n又因 $\\mathrm{rank}(A^*)=1$，所以 $\\mathrm{Im}(A^*)$ 是一维的，而 $\\mathrm{Im}(A^*)\\subseteq V_A$，故\n$$\nV_A=\\mathrm{Im}(A^*).\n$$\n另外\n$$\n\\dim V_{A^*}=n-\\mathrm{rank}(A^*)=n-1.\n$$\n因此\n$$\n\\dim V_A+\\dim V_{A^*}=1+(n-1)=n,\n$$\n从而\n$$\n\\mathbb{P}^n=V_A\\oplus V_{A^*}\n\\iff V_A\\cap V_{A^*}=\\{0\\}.\n$$\n\n由于 $\\mathrm{rank}(A^*)=1$，可取非零向量 $u\\in\\mathbb{P}^n$ 及非零列向量 $v$，使\n$$\nA^*=uv^{\\mathrm{T}},\n\\qquad V_A=\\mathrm{Im}(A^*)=\\operatorname{span}\\{u\\}.\n$$\n于是\n$$\n\\operatorname{tr}(A^*)=\\operatorname{tr}(uv^{\\mathrm{T}})=v^{\\mathrm{T}}u.\n$$\n并且\n$$\nA^*u=uv^{\\mathrm{T}}u=(v^{\\mathrm{T}}u)u\n=\\operatorname{tr}(A^*)\\,u.\n$$\n因为 $V_{A^*}=\\ker A^*$，所以\n$$\nV_A\\cap V_{A^*}\n=\\operatorname{span}\\{u\\}\\cap\\ker A^*.\n$$\n若 $\\operatorname{tr}(A^*)\\ne 0$，则\n$$\nA^*u=\\operatorname{tr}(A^*)\\,u\\ne 0,\n$$\n故 $u\\notin\\ker A^*$。由于 $V_A$ 是一维的，必有\n$$\nV_A\\cap V_{A^*}=\\{0\\},\n$$\n从而\n$$\n\\mathbb{P}^n=V_A\\oplus V_{A^*}.\n$$\n\n反之，若 $\\operatorname{tr}(A^*)=0$，则\n$$\nA^*u=\\operatorname{tr}(A^*)\\,u=0,\n$$\n即 $u\\in\\ker A^*=V_{A^*}$，于是\n$$\nV_A\\cap V_{A^*}=\\operatorname{span}\\{u\\}\\ne\\{0\\},\n$$\n故 $V_A$ 与 $V_{A^*}$ 不可能直和。\n\n综上，\n$$\n\\mathbb{P}^n=V_A\\oplus V_{A^*}\n\\iff \\operatorname{tr}(A^*)\\ne 0.\n$$\n\n#### 拓展与思考\n\n秩为 $n-1$ 的矩阵，其伴随矩阵必为秩一矩阵；秩一矩阵 $uv^{\\mathrm{T}}$ 在像空间 $\\operatorname{span}\\{u\\}$ 上的特征值正是 $\\operatorname{tr}(A^*)=v^{\\mathrm{T}}u$。这解释了“迹是否为 $0$”恰好控制 $V_A$ 是否落入 $V_{A^*}$ 中。该结论也可从 $A^*$ 的秩一分解或 Jordan 块角度理解。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随矩阵与矩阵方程",
+        "brief": "利用 AA^*=A^*A=|A|I 及秩一矩阵的迹性质分析 A^* 的像与核"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "把 AX=0 与 A^*X=0 的解空间识别为相应核空间"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "由秩一伴随矩阵确定其像空间与核空间，并判断两核空间是否直和"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-HA-XDU-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:49+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先证明 $A$ 有 $n$ 个互异的实特征值。设 $A\\alpha=\\lambda\\alpha$，其中 $\\alpha=(v_1,\\dots,v_n)^T\\ne0$，并约定 $v_0=v_{n+1}=0$。由 $A$ 的三对角结构可得\n\n$$\nv_{i-1}+2i\\,v_i+v_{i+1}=\\lambda v_i,\\qquad i=1,2,\\dots,n.\n$$\n\n由此递推\n$$\nv_2=(\\lambda-2)v_1,\\qquad\nv_{i+1}=(\\lambda-2i)v_i-v_{i-1}\\quad(i=2,\\dots,n-1).\n$$\n\n若 $v_1=0$，则依次得到 $v_2=v_3=\\cdots=v_n=0$，与 $\\alpha\\ne0$ 矛盾。因此每个非零特征向量均由第一分量唯一确定，故每个特征值对应的特征子空间维数至多为 $1$。\n\n又 $A$ 是实对称矩阵，必可正交对角化，从而每个特征值的代数重数等于其几何重数，均不超过 $1$。于是 $A$ 有 $n$ 个互异实特征值 $\\lambda_1,\\dots,\\lambda_n$。\n\n(1) 取对应的标准正交特征向量 $\\alpha_1,\\dots,\\alpha_n$，即\n$$\nA\\alpha_i=\\lambda_i\\alpha_i,\\qquad \\lambda_i\\ne\\lambda_j\\ (i\\ne j).\n$$\n设 $AB=BA$。对任意 $i$，有\n$$\nA(B\\alpha_i)=B(A\\alpha_i)=\\lambda_i B\\alpha_i,\n$$\n故 $B\\alpha_i$ 属于特征值 $\\lambda_i$ 的特征子空间。由于该特征子空间是一维的，存在 $\\mu_i\\in\\mathbb R$ 使\n$$\nB\\alpha_i=\\mu_i\\alpha_i.\n$$\n因此 $B$ 在基 $\\alpha_1,\\dots,\\alpha_n$ 下为对角矩阵，故 $B$ 可对角化。\n\n(2) 由上面的讨论，$AB=BA$ 当且仅当 $B$ 在上述特征基下为任意对角矩阵\n$$\nB\\sim \\mathrm{diag}(\\mu_1,\\dots,\\mu_n).\n$$\n对角矩阵空间的维数为 $n$，换基是同构，故\n$$\n\\dim C(A)=n.\n$$\n\n#### 拓展与思考\n本题的关键是：对角元严格递增的三对角 Jacobi 型矩阵有互异特征值。一般地，若实对称矩阵 $A$ 有 $n$ 个互异特征值，则其中心化子恰为 $A$ 的多项式全体 $\\mathbb R[A]$，维数为 $n$。若 $A$ 有重特征值，则交换矩阵未必可对角化，例如 $A=I$ 时任何矩阵都与其交换。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "证明该三对角实对称矩阵特征值互异，并利用交换矩阵在特征基下同时对角化"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "互异特征值使极小多项式无重根，从而中心化子中的矩阵可对角化"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-HA-XDU-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:49+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n(1) 对任意 $f,g\\in V$，由定义\n$$\n(\\sigma f,g)=\\int_0^1 f(1-x)g(x)\\,\\mathrm dx.\n$$\n令 $t=1-x$，则 $\\mathrm dx=-\\mathrm dt$，积分上下限互换后得\n$$\n(\\sigma f,g)\n=\\int_0^1 f(t)g(1-t)\\,\\mathrm dt\n=(f,\\sigma g).\n$$\n因此 $\\sigma$ 是对称变换。\n\n(2) 基为 $1,x,x^2$。计算像：\n$$\n\\sigma(1)=1,\\qquad \\sigma(x)=1-x,\\qquad \\sigma(x^2)=(1-x)^2=1-2x+x^2.\n$$\n将其坐标按列写出，得到 $\\sigma$ 在该基下的矩阵\n\n```math\nM=\n\\begin{pmatrix}\n1&1&1\\\\\n0&-1&-2\\\\\n0&0&1\n\\end{pmatrix}.\n```\n\n例如第一列对应 $\\sigma(1)=1\\cdot1+0\\cdot x+0\\cdot x^2$，第二列对应 $\\sigma(x)=1\\cdot1-1\\cdot x+0\\cdot x^2$，第三列对应 $\\sigma(x^2)=1\\cdot1-2\\cdot x+1\\cdot x^2$。\n\n#### 拓展与思考\n这里 σ 是对合变换，故 $M^2=I$。要注意基 $1,x,x^2$ 关于积分内积并不标准正交，因此对称变换的矩阵未必对称；若设 Gram 矩阵为 $G$，则对称性等价于 $GM=M^TG$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "内积空间中的对称变换",
+        "brief": "通过积分换元验证 (σf,g)=(f,σg)"
+      },
+      {
+        "name": "线性变换的矩阵表示",
+        "brief": "将 σ(1),σ(x),σ(x²) 的坐标列为矩阵"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-XDU-11": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:37:49+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n(1) 取 $V$ 的一组标准正交基 $\\varepsilon_1,\\dots,\\varepsilon_n$。设 $\\sigma,\\tau$ 在该基下的矩阵分别为 $A,B$。对任意 $\\alpha,\\beta\\in V$，记其坐标列向量为 $x,y$，则\n$$\n(\\sigma\\alpha,\\beta)=(Ax)^Ty=x^TA^Ty,\n$$\n而\n$$\n(\\alpha,\\tau\\beta)=x^T(By).\n$$\n因此共轭条件等价于\n$$\nx^TA^Ty=x^TBy\\qquad(\\forall x,y\\in\\mathbb R^n).\n$$\n取 $x=e_i,y=e_j$ 可知这等价于 $A^T=B$，即 $B=A^T$。所以 $\\sigma$ 与 $\\tau$ 互为共轭变换的充要条件是它们在标准正交基下的矩阵互为转置矩阵。\n\n(2) 先证包含关系。任取 $\\alpha\\in V$ 及 $\\beta\\in\\mathrm{Ker}\\,\\tau$，则 $\\tau\\beta=0$，于是\n$$\n(\\sigma\\alpha,\\beta)=(\\alpha,\\tau\\beta)=(\\alpha,0)=0.\n$$\n这说明 $\\sigma\\alpha$ 与 $\\mathrm{Ker}\\,\\tau$ 中每个向量正交，故\n$$\n\\mathrm{Im}\\,\\sigma\\subseteq(\\mathrm{Ker}\\,\\tau)^\\perp.\n$$\n\n再比较维数。由 (1)，在标准正交基下 $B=A^T$，因此\n$$\n\\dim\\mathrm{Im}\\,\\sigma=\\mathrm{rank}\\,A=\\mathrm{rank}\\,A^T=\\dim\\mathrm{Im}\\,\\tau.\n$$\n另一方面，有限维欧氏空间中有\n$$\n\\dim(\\mathrm{Ker}\\,\\tau)^\\perp\n=n-\\dim\\mathrm{Ker}\\,\\tau\n=\\dim\\mathrm{Im}\\,\\tau.\n$$\n于是\n$$\n\\dim\\mathrm{Im}\\,\\sigma=\\dim(\\mathrm{Ker}\\,\\tau)^\\perp.\n$$\n结合已证的包含关系，得到\n$$\n\\mathrm{Im}\\,\\sigma=(\\mathrm{Ker}\\,\\tau)^\\perp.\n$$\n\n#### 拓展与思考\n共轭变换即伴随变换。一般地，对任意线性变换 $\\sigma$ 及其伴随 $\\sigma^*$，都有\n$$\n\\mathrm{Im}\\,\\sigma=(\\mathrm{Ker}\\,\\sigma^*)^\\perp,\\qquad\n\\mathrm{Ker}\\,\\sigma=(\\mathrm{Im}\\,\\sigma^*)^\\perp.\n$$\n本题把转置矩阵、秩相等与正交补的维数公式结合起来，是处理伴随变换的标准套路。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随变换与共轭变换",
+        "brief": "标准正交基下伴随变换的矩阵等于原矩阵的转置"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "利用包含关系与维数相等证明值域等于核空间正交补"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:02:28+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n已知\n$$A^{*}=\\begin{pmatrix}2&0&0\\\\0&8&0\\\\0&0&1\\end{pmatrix}.$$\n\n对三阶矩阵，有 $|A^{*}|=|A|^{2}$.\n而\n$$|A^{*}|=2\\cdot 8\\cdot 1=16,$$\n又 $|A|>0$，故 $|A|=4$.\n\n由\n$$AA^{*}=|A|E=4E$$\n得\n$$A=4(A^{*})^{-1}.$$\n\n计算\n$$(A^{*})^{-1}=\\begin{pmatrix}\\frac12&0&0\\\\0&\\frac18&0\\\\0&0&1\\end{pmatrix},$$\n所以\n$$A=\\begin{pmatrix}2&0&0\\\\0&\\frac12&0\\\\0&0&4\\end{pmatrix}.$$\n\n对矩阵方程\n$$ABA^{-1}=BA^{-1}+2E$$\n两边右乘 $A$，得\n$$AB=B+2A,$$\n即 $(A-E)B=2A$.\n\n因为\n$$A-E=\\begin{pmatrix}1&0&0\\\\0&-\\frac12&0\\\\0&0&3\\end{pmatrix}$$\n可逆，故 $B=2(A-E)^{-1}A$.\n\n而\n$$(A-E)^{-1}=\\begin{pmatrix}1&0&0\\\\0&-2&0\\\\0&0&\\frac13\\end{pmatrix},$$\n于是\n$$B=2\\begin{pmatrix}1&0&0\\\\0&-2&0\\\\0&0&\\frac13\\end{pmatrix}\n\\begin{pmatrix}2&0&0\\\\0&\\frac12&0\\\\0&0&4\\end{pmatrix}\n=2\\begin{pmatrix}2&0&0\\\\0&-1&0\\\\0&0&\\frac43\\end{pmatrix}.$$\n\n因此\n$$B=\\begin{pmatrix}4&0&0\\\\0&-2&0\\\\0&0&\\frac83\\end{pmatrix}.$$\n\n#### 拓展与思考\n\n由 $AA^{*}=|A|E$ 求原矩阵时，三阶情形满足 $|A^{*}|=|A|^{2}$，再结合 $|A|$ 的符号确定唯一原矩阵。矩阵方程中遇到 $ABA^{-1}$，优先右乘 $A$ 消去逆矩阵，化为普通线性矩阵方程。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随矩阵与矩阵方程",
+        "brief": "由伴随矩阵求原矩阵，并化简所给矩阵方程"
+      },
+      {
+        "name": "对角矩阵的运算",
+        "brief": "利用对角矩阵求逆并计算 B"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-01-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:02:58+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设方程组的未知量为 $x_1,\\dots,x_n$，系数矩阵记为\n\n```math\nM=\n\\begin{pmatrix}\na+b & a & \\cdots & a\\\\\na & a+b & \\cdots & a\\\\\n\\vdots & \\vdots & \\ddots & \\vdots\\\\\na & a & \\cdots & a+b\n\\end{pmatrix}.\n```\n\n将第 $i$ 个方程减去第 $j$ 个方程，得\n\n$$\nb(x_i-x_j)=0.\n$$\n\n分情况讨论。\n\n若 $b\\neq 0$，则 $x_1=x_2=\\cdots=x_n=t$。代入任一方程，得\n\n$$\n(a+b)t+(n-1)at=(an+b)t=0.\n$$\n\n于是：\n\n- 当 $an+b\\neq 0$ 时，$t=0$，方程组仅有零解；\n- 当 $an+b=0$ 时，$t$ 任意，方程组有非零解，通解为\n\n$$\n(x_1,\\dots,x_n)=c(1,\\dots,1),\\qquad c\\in\\mathbb{R}.\n$$\n\n若 $b=0$，则每个方程都化为\n\n$$\na(x_1+x_2+\\cdots+x_n)=0.\n$$\n\n因 $a\\neq 0$，故\n\n$$\nx_1+x_2+\\cdots+x_n=0.\n$$\n\n此时方程组有非零解，自由未知量可取 $x_2,\\dots,x_n$，通解为\n\n$$\nx_1=-x_2-\\cdots-x_n,\n$$\n\n其基础解系可取\n\n```math\n\\eta_1=(-1,1,0,\\dots,0)^T,\\quad\n\\eta_2=(-1,0,1,\\dots,0)^T,\\quad\n\\cdots,\\quad\n\\eta_{n-1}=(-1,0,\\dots,0,1)^T.\n```\n\n因此通解为\n\n$$\n(x_1,\\dots,x_n)=c_1\\eta_1+\\cdots+c_{n-1}\\eta_{n-1},\n\\qquad c_i\\in\\mathbb{R}.\n$$\n\n综上：\n\n1. 方程组仅有零解的充要条件是\n\n$$\nb\\neq 0,\\qquad an+b\\neq 0.\n$$\n\n2. 方程组有非零解的充要条件是\n\n$$\nb=0\\quad\\text{或}\\quad an+b=0.\n$$\n\n由于 $a\\neq 0$、$n\\geq 2$，这两种情况不可能同时成立。具体通解为：\n\n- 当 $b=0$ 时，$x_1+x_2+\\cdots+x_n=0$，通解由上述 $\\eta_1,\\dots,\\eta_{n-1}$ 张成；\n- 当 $an+b=0$（此时 $b=-an\\neq 0$）时，通解为\n\n$$\n(x_1,\\dots,x_n)=c(1,\\dots,1),\\qquad c\\in\\mathbb{R}.\n$$\n\n#### 解法二（矩阵特征值视角）\n\n令 $J$ 为 $n$ 阶全 $1$ 矩阵，则\n\n$$\nM=bI_n+aJ.\n$$\n\n矩阵 $J$ 的特征值为 $n$（重数 $1$）与 $0$（重数 $n-1$），相应特征向量分别为 $(1,\\dots,1)^T$ 以及与 $(1,\\dots,1)^T$ 正交的向量。因此 $M$ 的特征值为\n\n$$\nan+b,\\qquad b,\\dots,b.\n$$\n\n于是\n\n$$\n\\det M=(an+b)b^{n-1}.\n$$\n\n齐次方程组仅有零解当且仅当 $\\det M\\neq 0$，即\n\n$$\nb\\neq 0,\\qquad an+b\\neq 0.\n$$\n\n当 $b=0$ 时，$M=aJ$，核为超平面 $x_1+\\cdots+x_n=0$；当 $an+b=0$ 时，核由 $(1,\\dots,1)^T$ 张成。结论与解法一一致。\n\n#### 拓展与思考\n\n系数矩阵具有形式“数量矩阵 $+$ 常数倍全 $1$ 矩阵”，是秩 $1$ 扰动问题，其特征值可在常数时间内看出。类似地，若对角元与非对角元分别不同，可同样利用矩阵分解与特征向量讨论奇异性；注意 $b=0$ 与 $an+b=0$ 不可能同时成立是本题分类不重叠的关键。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性方程组解的结构",
+        "brief": "通过齐次方程组系数矩阵的秩判断零解与非零解，并写出基础解系。"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "将系数矩阵写成数量矩阵与全1矩阵之和，用特征值快速判断其奇异性。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:02:58+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n由\n\n$$\n|A-E|=|A-2E|=|A+E|=0\n$$\n\n可知 $1,2,-1$ 都是 $A$ 的特征值。因为 $A$ 是 $3$ 阶方阵，而 $1,2,-1$ 两两不同，所以 $A$ 的全部特征值恰为\n\n$$\n1,\\quad 2,\\quad -1.\n$$\n\n矩阵 $A+3E$ 的特征值为\n\n$$\n1+3=4,\\qquad 2+3=5,\\qquad -1+3=2.\n$$\n\n故行列式等于特征值之积：\n\n$$\n|A+3E|=4\\cdot 5\\cdot 2=40.\n$$\n\n因此应填\n\n$$\n\\boxed{40}.\n$$\n\n#### 拓展与思考\n\n若已知的是 $A$ 的三个互异特征值，则 $A$ 必可对角化，且对任意多项式 $f$，$f(A)$ 的特征值为 $f(\\lambda_i)$。如果条件中特征值有重根，则仅凭这些信息一般不足以确定 $|A+3E|$，还需借助最小多项式或 Jordan 标准型判断重数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由行列式方程确定矩阵特征值，并利用特征值的多项式映射求目标行列式。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-ZZU-02-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:02:58+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先考察 $V_1$。向量组\n\n$$\n\\alpha_1=(1,0,-1,0),\\quad\n\\alpha_2=(0,0,1,-1),\\quad\n\\alpha_3=(1,-1,0,0)\n$$\n\n线性无关。事实上，若\n\n$$\nc_1\\alpha_1+c_2\\alpha_2+c_3\\alpha_3=0,\n$$\n\n比较各分量得\n\n$$\nc_1+c_3=0,\\qquad -c_3=0,\\qquad -c_1+c_2=0,\\qquad -c_2=0,\n$$\n\n从而 $c_1=c_2=c_3=0$。故\n\n$$\n\\dim V_1=3.\n$$\n\n又 $\\alpha_1,\\alpha_2,\\alpha_3$ 的每个向量坐标和均为 $0$，所以\n\n$$\nV_1\\subseteq \\{x=(x_1,x_2,x_3,x_4):x_1+x_2+x_3+x_4=0\\}.\n$$\n\n右侧超平面的维数为 $3$，而 $\\dim V_1=3$，故\n\n$$\nV_1=\\{x:x_1+x_2+x_3+x_4=0\\}.\n$$\n\n再考察 $V_2$。由\n\n```math\nc_1\\beta_1+c_2\\beta_2+c_3\\beta_3=0\n```\n\n比较第一、第四等分量，得 $c_1=0$，进而 $c_3=0$，再得 $c_2=0$，故 $\\beta_1,\\beta_2,\\beta_3$ 线性无关，于是\n\n$$\n\\dim V_2=3.\n$$\n\n由于 $\\beta_1=(1,2,-1,2)$ 的坐标和为 $1+2-1+2=4\\neq 0$，故 $\\beta_1\\notin V_1$。于是\n\n$$\n\\dim(V_1+V_2)\\geq \\dim V_1+1=4,\n$$\n\n而 $V_1+V_2\\subseteq\\mathbb{R}^4$，所以\n\n$$\nV_1+V_2=\\mathbb{R}^4,\\qquad \\dim(V_1+V_2)=4.\n$$\n\n例如\n\n$$\n\\alpha_1,\\ \\alpha_2,\\ \\alpha_3,\\ \\beta_1\n$$\n\n线性无关，可作为 $V_1+V_2$ 的一个基。\n\n下面求 $V_1\\cap V_2$。设\n\n```math\nx=c_1\\beta_1+c_2\\beta_2+c_3\\beta_3\n=(c_1,\\ 2c_1+c_2+2c_3,\\ -c_1-c_2+c_3,\\ 2c_1-c_3).\n```\n\n由 $x\\in V_1$，需满足坐标和为 $0$，即\n\n$$\nc_1+(2c_1+c_2+2c_3)+(-c_1-c_2+c_3)+(2c_1-c_3)=0,\n$$\n\n化简得\n\n$$\n4c_1+2c_3=0,\n$$\n\n即\n\n$$\nc_3=-2c_1.\n$$\n\n因此\n\n```math\nx=c_1(\\beta_1-2\\beta_3)+c_2\\beta_2.\n```\n\n计算得\n\n$$\n\\beta_1-2\\beta_3=(1,-2,-3,4).\n$$\n\n且 $(1,-2,-3,4)$ 与 $\\beta_2=(0,1,-1,0)$ 线性无关，并且均满足坐标和为零，故\n\n$$\nV_1\\cap V_2=\n\\operatorname{span}\\{(1,-2,-3,4),\\ (0,1,-1,0)\\}.\n$$\n\n于是\n\n$$\n\\dim(V_1\\cap V_2)=2.\n$$\n\n综上：\n\n- $V_1+V_2=\\mathbb{R}^4$，维数为 $4$，一个基可取\n\n$$\n\\alpha_1=(1,0,-1,0),\\quad\n\\alpha_2=(0,0,1,-1),\\quad\n\\alpha_3=(1,-1,0,0),\\quad\n\\beta_1=(1,2,-1,2).\n$$\n\n- $V_1\\cap V_2$ 的维数为 $2$，一个基可取\n\n$$\n(1,-2,-3,4),\\qquad (0,1,-1,0).\n$$\n\n#### 拓展与思考\n\n求生成子空间的和，常将两组生成向量合并后求秩；求交则可把其中一个子空间写成齐次线性方程组的解空间，再在另一个子空间的参数表示中代入约束。最后可用\n\n$$\n\\dim(V_1+V_2)=\\dim V_1+\\dim V_2-\\dim(V_1\\cap V_2)\n$$\n\n检验结果。本题中 $3+3-4=2$，与所得交空间维数一致。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子空间与直和分解",
+        "brief": "求生成子空间的和与交的基和维数，并用维数公式验证。"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "将子空间表示为齐次线性方程组的解空间，从而刻画交空间。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:02:58+08:00",
+        "verified": false,
+        "content": "#### 解法一（带余除法）\n\n设\n\n$$\nn=3q+r,\\qquad r\\in\\{0,1,2\\}.\n$$\n\n因为\n\n$$\nx^3\\equiv 1\\pmod{x^3-1},\n$$\n\n所以\n\n$$\nx^n-1=x^{3q+r}-1\\equiv x^r-1\\pmod{x^3-1}.\n$$\n\n于是\n\n$$\n(x^3-1)\\mid (x^n-1)\n$$\n\n当且仅当 $x^r-1$ 为零多项式。由于 $r\\in\\{0,1,2\\}$：\n\n- 当 $r=0$ 时，余式为 $0$；\n- 当 $r=1$ 时，余式为 $x-1\\neq 0$；\n- 当 $r=2$ 时，余式为 $x^2-1\\neq 0$。\n\n故题设充要条件为\n\n$$\n\\boxed{\\,3\\mid n\\,}.\n$$\n\n#### 解法二（单位根视角）\n\n在复数域中，\n\n$$\nx^3-1=(x-1)(x-\\omega)(x-\\omega^2),\n\\qquad \\omega=e^{\\frac{2\\pi i}{3}},\n$$\n\n且三个根互不相同。因此\n\n$$\n(x^3-1)\\mid (x^n-1)\n$$\n\n当且仅当 $x^3-1$ 的三个根都是 $x^n-1$ 的根。\n\n显然 $1^n=1$。又因为 $\\omega$ 是本原三次单位根，故\n\n$$\n\\omega^n=1\\iff 3\\mid n.\n$$\n\n只要 $3\\mid n$，便有 $\\omega^n=(\\omega^2)^n=1$。因此充要条件仍为\n\n$$\n\\boxed{\\,3\\mid n\\,}.\n$$\n\n#### 拓展与思考\n\n在特征为 $0$ 的域（如 $\\mathbb{R}$、$\\mathbb{C}$）上有一般结论：\n\n$$\n(x^m-1)\\mid (x^n-1)\\iff m\\mid n.\n$$\n\n其本质是 $x^m-1$ 的根为本原 $m$ 次单位根，而 $x^n-1$ 包含全部 $m$ 次单位根当且仅当 $m\\mid n$。注意在正特征域中，若特征整除 $m$，则 $x^m-1$ 可能出现重根，结论需重新讨论。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "利用带余除法研究 x^n-1 被 x^3-1 整除的条件，也可借助单位根判断。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-ZZU-03-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:03:42+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n```math\n\\xi_1=(-1,0,2)^{\\mathrm T},\\qquad\n\\xi_2=(0,1,1)^{\\mathrm T},\\qquad\n\\xi_3=(3,-1,-6)^{\\mathrm T}.\n```\n\n(1) 将 $\\varphi(\\xi_1),\\varphi(\\xi_2),\\varphi(\\xi_3)$ 分别表为 $\\xi_1,\\xi_2,\\xi_3$ 的线性组合。计算得\n```math\n\\begin{aligned}\n\\varphi(\\xi_1)&=\\xi_1-\\xi_2-\\xi_3? \n\\end{aligned}\n```\n应逐项核对如下：\n```math\n\\begin{aligned}\n\\varphi(\\xi_1)&=-2\\xi_1-\\xi_2-\\xi_3,\\\\\n\\varphi(\\xi_2)&=9\\xi_1+2\\xi_2+3\\xi_3,\\\\\n\\varphi(\\xi_3)&=7\\xi_1+\\xi_2+2\\xi_3.\n\\end{aligned}\n```\n因此 $\\varphi$ 在基 $\\xi_1,\\xi_2,\\xi_3$ 下的矩阵为\n```math\nA=\n\\begin{pmatrix}\n-2&9&7\\\\\n-1&2&1\\\\\n-1&3&2\n\\end{pmatrix}.\n```\n\n(2) 设 $\\boldsymbol x=d_1\\xi_1+d_2\\xi_2+d_3\\xi_3$。由\n```math\n\\begin{cases}\n-d_1+3d_3=1,\\\\\nd_2-d_3=2,\\\\\n2d_1+d_2-6d_3=1,\n\\end{cases}\n```\n解得 $d_1=2,d_2=3,d_3=1$，即\n```math\n\\boldsymbol x=2\\xi_1+3\\xi_2+\\xi_3.\n```\n于是\n```math\n\\begin{aligned}\n\\varphi(\\boldsymbol x)\n&=2\\varphi(\\xi_1)+3\\varphi(\\xi_2)+\\varphi(\\xi_3)\\\\\n&=2(-1,0,1)^{\\mathrm T}+3(0,-1,2)^{\\mathrm T}+(-1,-1,3)^{\\mathrm T}\\\\\n&=(-3,-4,11)^{\\mathrm T}.\n\\end{aligned}\n```\n\n(3) 令\n```math\n\\eta_1=\\xi_1-\\xi_3,\\qquad\n\\eta_2=\\xi_2,\\qquad\n\\eta_3=\\xi_1+\\xi_2+\\xi_3.\n```\n它们关于基 $\\xi_1,\\xi_2,\\xi_3$ 的坐标过渡矩阵为\n```math\nP=\n\\begin{pmatrix}\n1&0&1\\\\\n0&1&1\\\\\n-1&0&1\n\\end{pmatrix}.\n```\n计算得 $\\det P=2\\ne 0$，故 $\\eta_1,\\eta_2,\\eta_3$ 线性无关，从而是 $\\mathbb R^3$ 的一组基。\n\n同一线性变换在新基下的矩阵为\n```math\nB=P^{-1}AP.\n```\n分别求 $\\varphi(\\eta_1),\\varphi(\\eta_2),\\varphi(\\eta_3)$ 在基 $\\eta_1,\\eta_2,\\eta_3$ 下的坐标，得\n```math\n[\\varphi(\\eta_1)]_\\eta=(-3,4,-6)^{\\mathrm T},\\quad\n[\\varphi(\\eta_2)]_\\eta=(3,-4,6)^{\\mathrm T},\\quad\n[\\varphi(\\eta_3)]_\\eta=(5,-7,9)^{\\mathrm T}.\n```\n故\n```math\nB=\n\\begin{pmatrix}\n-3&3&5\\\\\n4&-4&-7\\\\\n-6&6&9\n\\end{pmatrix}.\n```\n\n#### 拓展与思考\n\n线性变换的表示矩阵必须“按像的坐标逐列写出”；换基时牢记 $B=P^{-1}AP$ 的方向。求像向量时，既可先求坐标作用矩阵，也可直接利用线性性组合已知像。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性变换的矩阵与基变换",
+        "brief": "由像向量在给定基下的坐标写出表示矩阵，并用过渡矩阵求新基下的表示矩阵。"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "将向量表为基向量的线性组合，通过解线性方程组确定坐标。"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "同一线性变换在两组基下的矩阵满足相似关系 B=P^{-1}AP。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:03:42+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n```math\nA=I+10N,\\qquad\nN=\n\\begin{pmatrix}\n0&0&0\\\\\n1&0&0\\\\\n0&1&0\n\\end{pmatrix}.\n```\n由于纯量矩阵 $I$ 与任意矩阵可交换，故\n```math\nXA=AX\\iff XN=NX.\n```\n设\n```math\nX=\n\\begin{pmatrix}\na&b&c\\\\\nd&e&f\\\\\ng&h&i\n\\end{pmatrix}.\n```\n直接计算\n```math\nXN=\n\\begin{pmatrix}\nb&c&0\\\\\ne&f&0\\\\\nh&i&0\n\\end{pmatrix},\n\\qquad\nNX=\n\\begin{pmatrix}\n0&0&0\\\\\na&b&c\\\\\nd&e&f\n\\end{pmatrix}.\n```\n比较对应元素得\n```math\nb=c=f=0,\\qquad e=a,\\qquad h=d,\\qquad i=a.\n```\n故\n```math\nX=\n\\begin{pmatrix}\na&0&0\\\\\nd&a&0\\\\\ng&d&a\n\\end{pmatrix}\n=a I+dN+gN^2,\n\\qquad a,d,g\\in\\mathbb R.\n```\n因此 $V$ 的一组基为 $I,N,N^2$，从而\n```math\n\\dim V=3.\n```\n填空答案为 $3$。\n\n#### 拓展与思考\n\n一般地，与单个 $n$ 阶 Jordan 块可交换的矩阵恰为该 Jordan 块的多项式，维数为 $n$。若 Jordan 块有多个且大小不同，中心化子维数要按各特征值的分块计数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Jordan 标准型",
+        "brief": "矩阵 A=I+10N 对应单个三阶幂零 Jordan 块，中心化子由 N 的多项式构成。"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "由交换条件 XN=NX 得到线性约束，自由变量个数即为维数。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-04-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:03:42+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n将向量在基 $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3,\\varepsilon_4$ 下的坐标仍记为列向量。于是 $\\varepsilon_1$ 的坐标为 $e_1=(1,0,0,0)^{\\mathrm T}$。\n\n(1) 记\n```math\nv_0=e_1,\\qquad v_1=Ae_1,\\qquad v_2=A^2e_1,\\qquad v_3=A^3e_1.\n```\n计算得\n```math\nv_1=(4,0,-2,-1)^{\\mathrm T},\n```\n```math\nv_2=A v_1=(8,0,-5,-3)^{\\mathrm T},\n```\n```math\nv_3=A v_2=(13,0,-9,-6)^{\\mathrm T}.\n```\n容易验证 $v_0,v_1,v_2$ 线性无关，且\n```math\nv_3=v_0-3v_1+3v_2.\n```\n因此\n```math\nW=\\operatorname{span}\\{\\varepsilon_1,\\sigma\\varepsilon_1,\\sigma^2\\varepsilon_1\\}\n```\n是包含 $\\varepsilon_1$ 的 $\\sigma$-不变子空间，且维数为 $3$。由于任何包含 $\\varepsilon_1$ 的 $\\sigma$-不变子空间都必须包含 $\\sigma\\varepsilon_1,\\sigma^2\\varepsilon_1,\\ldots$，故 $W$ 即为最小的 $\\sigma$-不变子空间。\n\n(2) 取 $W$ 的基\n```math\n\\varepsilon_1,\\ \\sigma\\varepsilon_1,\\ \\sigma^2\\varepsilon_1.\n```\n在该基下，由\n```math\n\\sigma(\\varepsilon_1)=\\sigma\\varepsilon_1,\\quad\n\\sigma(\\sigma\\varepsilon_1)=\\sigma^2\\varepsilon_1,\\quad\n\\sigma(\\sigma^2\\varepsilon_1)=\\varepsilon_1-3\\sigma\\varepsilon_1+3\\sigma^2\\varepsilon_1,\n```\n得到限制 $\\sigma_1$ 的矩阵\n```math\nA_1=\n\\begin{pmatrix}\n0&0&1\\\\\n1&0&-3\\\\\n0&1&3\n\\end{pmatrix}.\n```\n其特征多项式为\n```math\n\\det(\\lambda I-A_1)=(\\lambda-1)^3.\n```\n又因为 $\\varepsilon_1$ 是循环向量，$(A_1-I)^2e_1\\ne 0$，故最小多项式为 $(\\lambda-1)^3$，从而 Jordan 标准形为\n```math\nJ_3(1)=\n\\begin{pmatrix}\n1&1&0\\\\\n0&1&1\\\\\n0&0&1\n\\end{pmatrix}.\n```\n即 $\\sigma_1$ 在 $W$ 上的矩阵的 Jordan 标准形为一个三阶 Jordan 块。\n\n#### 拓展与思考\n\n包含某向量的最小不变子空间就是该向量生成的循环子空间。若生成过程中首次出现线性关系，则其次数即限制变换的最小多项式次数；本题关系对应 $(t-1)^3$，故是一个三阶 Jordan 块。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "不变子空间",
+        "brief": "包含 ε1 的最小 σ-不变子空间是由 ε1,σε1,σ^2ε1 生成的循环子空间。"
+      },
+      {
+        "name": "Jordan 标准型",
+        "brief": "限制变换在循环基下对应单个 Jordan 块，需确定其阶数与特征值。"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "由循环向量的线性关系得到限制变换的最小多项式为 (t-1)^3。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-HA-ZZU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:03:42+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设 $\\boldsymbol x=x_1\\varepsilon_1+x_2\\varepsilon_2+x_3\\varepsilon_3$。由表示矩阵可知，$\\sigma(\\boldsymbol x)=0$ 等价于\n```math\n\\begin{pmatrix}\n1&1&3\\\\\n-1&2&0\n\\end{pmatrix}\n\\begin{pmatrix}\nx_1\\\\x_2\\\\x_3\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0\\\\0\n\\end{pmatrix}.\n```\n即\n```math\n\\begin{cases}\nx_1+x_2+3x_3=0,\\\\\n-x_1+2x_2=0.\n\\end{cases}\n```\n由第二式得 $x_1=2x_2$，代入第一式得\n```math\n3x_2+3x_3=0\\Longrightarrow x_3=-x_2.\n```\n令 $x_2=t$，则\n```math\n(x_1,x_2,x_3)=t(2,1,-1),\\qquad t\\in P.\n```\n因此\n```math\n\\ker\\sigma\n=\\operatorname{span}\\{2\\varepsilon_1+\\varepsilon_2-\\varepsilon_3\\}\n=\\{t(2\\varepsilon_1+\\varepsilon_2-\\varepsilon_3)\\mid t\\in P\\}.\n```\n填空答案为\n```math\n\\operatorname{span}\\{2\\varepsilon_1+\\varepsilon_2-\\varepsilon_3\\}.\n```\n\n#### 拓展与思考\n\n线性映射的核可直接由表示矩阵的零空间求出，但最后必须按给定基还原成 $V$ 中的向量。注意表示矩阵是 $2\\times 3$ 的非方阵，其列空间对应像空间，零空间对应核空间。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性变换的核与像",
+        "brief": "核空间由表示矩阵的零空间坐标确定，并还原为 V 中的向量组合。"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "解齐次线性方程组得到核向量坐标的比例关系。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-HA-ZZU-05-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:04:33+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n记 $V_1=\\ker A$，$V_2=\\ker B$，则 $V_1,V_2$ 都是 $P^n$ 的子空间，且 $V$ 是线性变换 $X\\mapsto ABX$ 的核。\n\n首先证明 $V_1,V_2\\subseteq V$。若 $X\\in V_1$，则 $AX=0$；由 $A,B$ 可交换，\n$$ABX=BAX=0,$$\n故 $X\\in V$。若 $X\\in V_2$，则 $BX=0$，从而 $ABX=A(BX)=0$,\n故 $X\\in V$。于是 $V_1+V_2\\subseteq V$。\n\n其次证明 $V_1\\cap V_2=\\{0\\}$。若 $X\\in V_1\\cap V_2$，则 $AX=BX=0$。由 $AC+BD=E$ 以及可交换性，\n$$X=EX=(AC+BD)X=ACX+BDX=C(AX)+D(BX)=0,$$\n故 $V_1\\cap V_2=\\{0\\}$。\n\n最后证明 $V\\subseteq V_1+V_2$。任取 $X\\in V$，则 $ABX=0$。由 $AC+BD=E$，\n$$X=EX=(AC+BD)X=BDX+ACX.$$\n令\n$$X_1=BDX,\\qquad X_2=ACX.$$\n利用 $A,B,C,D$ 两两可交换，\n$$AX_1=ABDX=DABX=0,$$\n故 $X_1\\in V_1$；同理\n$$BX_2=BACX=CABX=0,$$\n故 $X_2\\in V_2$。于是 $X=X_1+X_2\\in V_1+V_2$。\n\n综上，$V=V_1+V_2$ 且 $V_1\\cap V_2=\\{0\\}$，所以 $V=V_1\\oplus V_2$.\n\n#### 拓展与思考\n本题本质上是利用恒等式 $AC+BD=E$ 在 $\\ker(AB)$ 上构造投影分解，而两两可交换保证分量分别落入 $\\ker A$ 与 $\\ker B$。更一般地，若矩阵恒等式能给出两个互补核空间，则可类似证明直和分解；交换性条件不可随意去掉。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "子空间与直和分解",
+        "brief": "证明两个核空间交为零且和等于全空间，从而得到直和分解"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "把矩阵方程的解集看作核空间并刻画其包含关系"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "利用矩阵乘积为零判定向量属于相应核空间"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:04:33+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n(1) 设 $\\lambda$ 是 $A$ 的特征值，取对应的非零复特征向量 $\\alpha\\in\\mathbb C^n$，即\n$$A\\alpha=\\lambda\\alpha.$$\n两边左乘共轭转置 $\\alpha^{\\mathrm H}$，得\n$$\\alpha^{\\mathrm H}A\\alpha=\\lambda\\alpha^{\\mathrm H}\\alpha.$$\n因为 $A$ 为实反对称矩阵，所以 $A^{\\mathrm T}=-A$，从而 $A^{\\mathrm H}=-A$。对上式取共轭转置，得\n$$\\bar\\lambda\\,\\alpha^{\\mathrm H}\\alpha\n=(\\alpha^{\\mathrm H}A\\alpha)^{\\mathrm H}\n=\\alpha^{\\mathrm H}A^{\\mathrm H}\\alpha\n=-\\alpha^{\\mathrm H}A\\alpha\n=-\\lambda\\alpha^{\\mathrm H}\\alpha.\n$$\n由于 $\\alpha^{\\mathrm H}\\alpha>0$，故 $\\lambda+\\bar\\lambda=0$,\n即 $\\mathrm{Re}\\lambda=0$。\n\n(2) 由 $A^{\\mathrm T}=-A$，有\n$$(A^2)^{\\mathrm T}=(A^{\\mathrm T})^2=(-A)^2=A^2,$$\n故 $A^2$ 是 $n$ 阶实对称矩阵。由实对称矩阵的正交相似对角化定理，存在正交矩阵 $P$，使得\n$$P^{-1}A^2P=P^{\\mathrm T}A^2P$$\n为实对角矩阵。\n\n#### 拓展与思考\n实反对称矩阵的复特征值只能是纯虚数或 $0$，且非零特征值成共轭对出现。其平方为实对称半负定矩阵，故可用正交变换对角化；进一步可将实反对称矩阵化为含二阶旋转块的标准形。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "取复特征向量并利用共轭转置证明实反对称矩阵特征值的实部为零"
+      },
+      {
+        "name": "正交变换与酉变换",
+        "brief": "利用实对称矩阵可经正交变换对角化处理 A 的平方"
+      },
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "说明 A 的平方为实对称且半负定矩阵"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:04:33+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n先证明当 $a>2$ 时 $A$ 正定。显然\n$$A^{\\mathrm T}=A.$$\n计算 $A$ 的各阶顺序主子式：\n```math\n\\Delta_1=a,\\qquad\n\\Delta_2=\n\\begin{vmatrix}\na&1\\\\\n1&a\n\\end{vmatrix}\n=a^2-1,\n```\n以及\n```math\n\\Delta_3=\n\\begin{vmatrix}\na&1&1\\\\\n1&a&-1\\\\\n1&-1&a\n\\end{vmatrix}\n=a^3-3a-2=(a-2)(a+1)^2.\n```\n当 $a>2$ 时，\n$$\\Delta_1>0,\\qquad \\Delta_2>0,\\qquad \\Delta_3>0.$$\n由顺序主子式判别法，$A$ 为正定矩阵。\n\n任取 $3$ 阶正定矩阵 $B$。由于 $A$ 正定，存在可逆实矩阵 $C$，使得\n$$A=C^{\\mathrm T}C.$$\n于是\n$$\\mathrm{tr}(AB)\n=\\mathrm{tr}(C^{\\mathrm T}CB)\n=\\mathrm{tr}(CBC^{\\mathrm T}).$$\n因为 $B$ 正定且 $C$ 可逆，所以 $CBC^{\\mathrm T}$ 也是正定矩阵。正定矩阵的对角元均为正，故其迹大于 $0$，即\n$$\\mathrm{tr}(AB)=\\mathrm{tr}(CBC^{\\mathrm T})>0.$$\n\n#### 拓展与思考\n一般地，若 $A,B$ 均为正定矩阵，则 $\\mathrm{tr}(AB)>0$；若半正定，则 $\\mathrm{tr}(AB)\\ge 0$。本题中 $a=2$ 时 $\\det A=0$，$A$ 仅为半正定，此时取 $B$ 为沿 $A$ 的零空间方向的投影矩阵即可使迹为 $0$，说明条件 $a>2$ 是本质的。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "用顺序主子式判定 A 正定，并利用正定矩阵的合同分解证明迹为正"
+      },
+      {
+        "name": "二次型与惯性定理",
+        "brief": "由各阶顺序主子式全正得到二次型正定，从而矩阵 A 正定"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "正定矩阵可作谱分解，将矩阵乘积的迹化为正项之和"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-HA-ZZU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:04:33+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n记\n$$U=\\ker(A-E),\\qquad W=\\ker(A^2+A+E).$$\n由 $A^3=E$，\n$$(A-E)(A^2+A+E)=A^3-E=0.$$\n\n先证 $U\\cap W=\\{0\\}$。若 $X\\in U\\cap W$，则 $AX=X$，从而 $(A^2+A+E)X=(E+E+E)X=3X=0$.\n在实向量空间中 $3\\neq 0$，故 $X=0$，即 $U\\cap W=\\{0\\}$。\n\n再证 $U+W=\\mathbb R^n$。利用恒等式\n$$(t^2+t+1)-(t+2)(t-1)=3,$$\n将 $t$ 换成 $A$，得\n```math\nE=\\frac13(A^2+A+E)-\\frac13(A+2E)(A-E).\n```\n于是对任意 $X\\in\\mathbb R^n$，可分解为\n```math\nX=\\frac13(A^2+A+E)X-\\frac13(A+2E)(A-E)X.\n```\n令\n$$X_1=\\frac13(A^2+A+E)X,\\qquad\nX_2=-\\frac13(A+2E)(A-E)X.$$\n由于 $(A-E)(A^2+A+E)=0$，有 $X_1\\in U$。又因为 $(A^2+A+E)(A-E)=0$,\n且各多项式均为 $A$ 的多项式、彼此可交换，所以 $(A^2+A+E)X_2=0$,\n即 $X_2\\in W$。因此 $\\mathbb R^n=U+W$。\n\n综上，\n$$\\mathbb R^n=U\\oplus W,$$\n从而 $\\dim U+\\dim W=n$.\n由秩-零化度定理，\n$$\\dim U=n-\\mathrm{rank}(A-E),\\qquad\n\\dim W=n-\\mathrm{rank}(A^2+A+E).$$\n代入上式得\n```math\nn-\\mathrm{rank}(A-E)+n-\\mathrm{rank}(A^2+A+E)=n,\n```\n即 $\\mathrm{rank}(A-E)+\\mathrm{rank}(A^2+A+E)=n$.\n\n#### 解法二（特征值视角）\n在复数域上考察 $A$。因为\n$$x^3-1=(x-1)(x-\\omega)(x-\\omega^2),\\qquad \\omega=e^{\\frac{2\\pi i}{3}},$$\n且三个根互异，而 $A^3=E$，所以 $A$ 的最小多项式整除 $x^3-1$，无重根，故 $A$ 可对角化，且特征值只能为 $1,\\omega,\\omega^2$。设对应的特征子空间维数分别为 $d_1,d_\\omega,d_{\\omega^2}$，则\n$$d_1+d_\\omega+d_{\\omega^2}=n.$$\n矩阵 $A-E$ 在特征值 $1$ 的子空间上为零，在另外两个特征子空间上分别为乘以非零数 $1-\\omega$、$1-\\omega^2$，故\n$$\\mathrm{rank}(A-E)=d_\\omega+d_{\\omega^2}.$$\n而 $A^2+A+E$ 在特征值 $1$ 的子空间上等于 $3E$，在特征值 $\\omega,\\omega^2$ 的子空间上等于零，故\n$$\\mathrm{rank}(A^2+A+E)=d_1.$$\n两式相加即得所证。\n\n#### 拓展与思考\n更一般地，若 $f(A)g(A)=0$ 且 $f,g$ 互素，则全空间可分解为 $\\ker f(A)\\oplus\\ker g(A)$，进而有相应的秩和公式。本题对应 $f(t)=t-1$、$g(t)=t^2+t+1$，而 $A^3=E$ 保证了这一互素分解。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性变换的核与像",
+        "brief": "将两个矩阵的秩分别转化为相应核空间的余维数"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "证明两个互素多项式对应的核空间直和为全空间"
+      },
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "利用两个互素因子的多项式恒等式构造空间分解"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "由最小多项式整除无重根的 x 的三次减一多项式得到可对角化视角"
+      }
+    ],
+    "difficulty": 3
+  }
+}

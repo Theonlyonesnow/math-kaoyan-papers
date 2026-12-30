@@ -13,13 +13,15 @@ data/
 ├── id_map.json              # 旧中文 ID -> 新英文短 ID 兼容映射
 └── 2026/
     ├── questions.json       # 仅存元数据 + 题干（不含长解答正文）
-    └── solutions/           # 解答按科目分包（前端展开时按需懒加载）
-        ├── MA.json          # 数学分析解答包
-        ├── HA.json          # 高等代数解答包
-        └── MIX.json         # 综合/合并卷解答包
+    └── solutions/           # 解答按科目/整卷分组并按体积分片，前端按需懒加载
+        ├── MA-01.json       # 约 125 KiB 目标体积的编号 shard
+        ├── HA-01.json
+        └── MIX-01.json
 ```
 
 新题目 ID 规则：`<YEAR>-<SUBJ_CODE>-<SCHOOL_CODE>-<QNUM_2DIGIT>`（如 `2026-MA-SJTU-06`），同时保留 `legacy_id` 兼容旧链接。
+
+重新整理年度解答分片：`python scripts/repack_solutions.py --year 2026`。默认目标约 125 KiB，整卷尽量放在同一 shard；单卷超过 160 KiB 时才按题拆分。题目元数据通过 `solution_shard` 定位分包，manifest 索引 shard 路径、题数、字节数和学校列表。
 
 ## 流水线总览
 
@@ -53,6 +55,8 @@ data/
 | 5 | `.\.venv\Scripts\python.exe scripts/solve_questions.py --stats` | 基于分片与 `manifest.json` 统计进度（含人工/AI 解答数） |
 | 6 | `.\.venv\Scripts\python.exe scripts/build_pages.py` | 自动刷新轻量化 `topics/`、`wiki/` 与 `papers/<year>/README.md` |
 | 7（可选） | `.\.venv\Scripts\python.exe scripts/solve_questions.py --topic 一致连续 --limit 4 --batch-size 4` | 生成多解法 AI 参考解答与知识点（自动跳过 `incomplete` 与已有 AI 初稿，绝不改动 `human_solutions`） |
+
+排版预览：`python scripts/polish_solutions.py --dry-run` 会遍历编号 shard；人工检查后再加 `--write`。
 
 ## 注意事项
 

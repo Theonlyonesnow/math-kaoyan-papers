@@ -437,6 +437,7 @@ def main() -> None:
     years = [args.year] if args.year else ds.list_data_years()
     year_questions: dict[int, list[dict]] = {}
     year_packs: dict[int, dict[str, dict[str, dict]]] = {}
+    touched_shards: dict[int, set[str]] = defaultdict(set)
     candidates: list[dict] = []
     skipped_poison = 0
 
@@ -457,8 +458,7 @@ def main() -> None:
                     and school_filter != str(q.get("school_code", "")).lower()
                 ):
                     continue
-            pack = q.get("solution_pack") or ds.get_solution_pack(q.get("subject", ""))
-            entry = packs.get(pack, {}).get(q["id"])
+            _, entry = ds.find_solution_shard(q, packs)
             ai_list = (entry or {}).get("ai_solutions") or []
             if ai_list and not args.overwrite:
                 continue
@@ -521,7 +521,8 @@ def main() -> None:
                 continue
             q = batch_map[qid]
             y = int(q["year"])
-            pack = q.get("solution_pack") or ds.get_solution_pack(q.get("subject", ""))
+            packs = year_packs[y]
+            shard_id, located_entry = ds.find_solution_shard(q, packs)
             kps = normalize_knowledge_points(
                 item["knowledge_points"],
                 alias_to_canon,
@@ -530,8 +531,7 @@ def main() -> None:
                 q.get("subject", ""),
             )
 
-            pack_map = year_packs[y].setdefault(pack, {})
-            existing = pack_map.get(qid) or {
+            existing = located_entry or {
                 "human_solutions": [],
                 "ai_solutions": [],
                 "knowledge_points": [],
@@ -563,6 +563,13 @@ def main() -> None:
             existing["knowledge_points"] = kps or existing.get("knowledge_points") or []
             if item["difficulty"] is not None:
                 existing["difficulty"] = item["difficulty"]
+            if not shard_id:
+                shard_id = ds.assign_solution_shard(
+                    q, packs, year_questions[y], existing
+                )
+            else:
+                q["solution_shard"] = shard_id
+            pack_map = packs.setdefault(shard_id, {})
             pack_map[qid] = existing
 
             q["has_human_solution"] = bool(human_sols)
@@ -573,12 +580,15 @@ def main() -> None:
 
             prov_fails.pop(qid, None)
             touched_years.add(y)
+            touched_shards[y].add(shard_id)
             saved_ids.append(qid)
             print(f"  ✓ {qid} | 难度 {item['difficulty']} | 知识点：{[k['name'] for k in kps]}")
 
         if saved_ids:
             for y in touched_years:
-                ds.save_year_solutions(y, year_packs[y])
+                ds.save_year_solutions(
+                    y, year_packs[y], changed_shards=touched_shards[y]
+                )
                 ds.save_year_questions(y, year_questions[y])
             ds.KNOWLEDGE_PATH.write_text(
                 json.dumps(knowledge, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

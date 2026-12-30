@@ -220,8 +220,24 @@ def scan_questions_json(add_issue) -> int:
         qs = ds.load_year_questions(year)
         packs = ds.load_year_solutions(year)
         sol_flat: dict[str, dict] = {}
+        solution_shards_by_qid: dict[str, str] = {}
         for pm in packs.values():
-            sol_flat.update(pm)
+            for qid, entry in pm.items():
+                if qid in solution_shards_by_qid:
+                    add_issue(
+                        "error",
+                        "sol_duplicate_shard_id",
+                        f"data/{year}/solutions/",
+                        0,
+                        f"解答 ID {qid} 同时出现在 {solution_shards_by_qid[qid]}.json 和另一分包",
+                    )
+                    continue
+                sol_flat[qid] = entry
+                solution_shards_by_qid[qid] = next(
+                    name for name, shard in packs.items() if qid in shard
+                )
+
+        year_qids = {str(q.get("id", "")) for q in qs}
 
         for idx, q in enumerate(qs, 1):
             total += 1
@@ -252,17 +268,76 @@ def scan_questions_json(add_issue) -> int:
             if "ai_solution" in q:
                 add_issue("error", "q_unsharded_solution", rel, idx, f"{qid} 残留未分片的 ai_solution 字段")
 
+            actual_shard = solution_shards_by_qid.get(str(qid))
+            declared_shard = q.get("solution_shard")
+            if actual_shard and declared_shard != actual_shard:
+                add_issue(
+                    "error",
+                    "q_solution_shard_mismatch",
+                    rel,
+                    idx,
+                    f"{qid} 声明 shard={declared_shard!r}，实际位于 {actual_shard}.json",
+                )
+            if q.get("has_solution") and not actual_shard:
+                add_issue("error", "q_solution_missing_shard", rel, idx, f"{qid} 标记有解答但未找到解答条目")
+            if declared_shard and declared_shard not in packs:
+                add_issue("error", "q_solution_shard_missing", rel, idx, f"{qid} 引用不存在的 shard {declared_shard}")
+
         # Validate solution pack entries have required structure
         for pack_name, pack_map in packs.items():
             srel = f"data/{year}/solutions/{pack_name}.json"
             for qid, entry in pack_map.items():
-                if qid not in seen_ids:
+                if str(qid) not in year_qids:
                     add_issue("warn", "sol_orphan_id", srel, 0, f"解答条目 {qid} 未匹配到对应题目")
                 if not isinstance(entry, dict):
                     add_issue("error", "sol_invalid_entry", srel, 0, f"{qid} 解答条目不是对象")
                     continue
                 if "human_solutions" not in entry or "ai_solutions" not in entry:
                     add_issue("warn", "sol_missing_lists", srel, 0, f"{qid} 缺少 human_solutions 或 ai_solutions 字段")
+
+        if ds.MANIFEST_PATH.exists():
+            manifest = json.loads(ds.MANIFEST_PATH.read_text(encoding="utf-8"))
+            summary = next(
+                (item for item in manifest.get("years", []) if item.get("year") == year),
+                None,
+            )
+            if summary is None:
+                add_issue("error", "manifest_year_missing", "data/manifest.json", 0, f"manifest 缺少 {year} 年索引")
+            else:
+                descriptors = summary.get("solution_shards")
+                if not isinstance(descriptors, list):
+                    add_issue("error", "manifest_shards_missing", "data/manifest.json", 0, f"manifest 缺少 {year} 年 solution_shards")
+                    descriptors = []
+                described_ids = [str(item.get("id", "")) for item in descriptors]
+                if len(described_ids) != len(set(described_ids)):
+                    add_issue("error", "manifest_shard_duplicate", "data/manifest.json", 0, f"{year} 年 manifest 有重复 shard ID")
+                if set(described_ids) != set(packs):
+                    add_issue("error", "manifest_shard_files_mismatch", "data/manifest.json", 0, f"{year} 年 manifest shard 清单与实际分包不一致")
+                sol_dir = ds.DATA_DIR / str(year) / "solutions"
+                for descriptor in descriptors:
+                    shard_id = str(descriptor.get("id", ""))
+                    if shard_id not in packs:
+                        continue
+                    shard_path = sol_dir / f"{shard_id}.json"
+                    if descriptor.get("path") != f"solutions/{shard_id}.json":
+                        add_issue("error", "manifest_shard_path", "data/manifest.json", 0, f"{shard_id} 的 manifest path 不匹配")
+                    if descriptor.get("count") != len(packs[shard_id]):
+                        add_issue("error", "manifest_shard_count", "data/manifest.json", 0, f"{shard_id} 的 manifest count 不匹配")
+                    if descriptor.get("bytes") != shard_path.stat().st_size:
+                        add_issue("error", "manifest_shard_bytes", "data/manifest.json", 0, f"{shard_id} 的 manifest bytes 不匹配")
+                    actual_schools = sorted(
+                        {
+                            str(q.get("school_code") or q.get("school"))
+                            for q in qs
+                            if str(q.get("id", "")) in packs[shard_id]
+                            and (q.get("school_code") or q.get("school"))
+                        }
+                    )
+                    if descriptor.get("schools") != actual_schools:
+                        add_issue("error", "manifest_shard_schools", "data/manifest.json", 0, f"{shard_id} 的 schools 列表不匹配")
+                expected_packs = sorted({str(item.get("pack")) for item in descriptors})
+                if sorted(summary.get("packs", [])) != expected_packs:
+                    add_issue("error", "manifest_pack_summary", "data/manifest.json", 0, f"{year} 年逻辑 packs 汇总不匹配")
 
     if not ds.MANIFEST_PATH.exists():
         add_issue("warn", "missing_manifest", "data/manifest.json", 0, "缺少 data/manifest.json")

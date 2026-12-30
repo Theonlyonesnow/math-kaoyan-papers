@@ -13,45 +13,68 @@ const PUBLIC_DATA_DIR = path.join(ROOT_DIR, 'public', 'data')
 function copyIfChanged(src: string, dst: string): void {
   if (!fs.existsSync(src)) return
   fs.mkdirSync(path.dirname(dst), { recursive: true })
+  const sourceStat = fs.statSync(src)
   if (fs.existsSync(dst)) {
-    const s = fs.statSync(src)
-    const d = fs.statSync(dst)
-    if (s.size === d.size && s.mtimeMs <= d.mtimeMs) return
+    const destinationStat = fs.statSync(dst)
+    if (
+      sourceStat.size === destinationStat.size &&
+      Math.abs(sourceStat.mtimeMs - destinationStat.mtimeMs) < 10
+    ) {
+      return
+    }
   }
   fs.copyFileSync(src, dst)
+  fs.utimesSync(dst, sourceStat.atime, sourceStat.mtime)
 }
 
 function syncPublicData(): void {
   if (!fs.existsSync(DATA_DIR)) return
   fs.mkdirSync(PUBLIC_DATA_DIR, { recursive: true })
-
-  // Remove stale v2 monolithic questions.json if present
-  const staleV2 = path.join(PUBLIC_DATA_DIR, 'questions.json')
-  if (fs.existsSync(staleV2)) {
-    fs.unlinkSync(staleV2)
+  const expected = new Set<string>()
+  const syncFile = (src: string, dst: string) => {
+    if (!fs.existsSync(src)) return
+    const relative = path.relative(PUBLIC_DATA_DIR, dst).split(path.sep).join('/')
+    expected.add(relative)
+    copyIfChanged(src, dst)
   }
 
-  // Top-level lightweight metadata files
-  for (const name of ['manifest.json', 'schools.json', 'taxonomy.json', 'knowledge.json']) {
-    copyIfChanged(path.join(DATA_DIR, name), path.join(PUBLIC_DATA_DIR, name))
+  // Small metadata includes id_map.json for legacy deep-link resolution.
+  for (const name of ['manifest.json', 'schools.json', 'taxonomy.json', 'knowledge.json', 'id_map.json']) {
+    syncFile(path.join(DATA_DIR, name), path.join(PUBLIC_DATA_DIR, name))
   }
 
-  // Per-year sharded questions + solution packs
+  // Year questions and every dynamically named solution shard.
   for (const entry of fs.readdirSync(DATA_DIR, { withFileTypes: true })) {
     if (!entry.isDirectory() || !/^\d{4}$/.test(entry.name)) continue
     const yearDir = path.join(DATA_DIR, entry.name)
     const dstYearDir = path.join(PUBLIC_DATA_DIR, entry.name)
-    copyIfChanged(path.join(yearDir, 'questions.json'), path.join(dstYearDir, 'questions.json'))
+    syncFile(path.join(yearDir, 'questions.json'), path.join(dstYearDir, 'questions.json'))
 
     const solDir = path.join(yearDir, 'solutions')
     if (fs.existsSync(solDir)) {
       for (const f of fs.readdirSync(solDir, { withFileTypes: true })) {
         if (f.isFile() && f.name.endsWith('.json')) {
-          copyIfChanged(path.join(solDir, f.name), path.join(dstYearDir, 'solutions', f.name))
+          syncFile(path.join(solDir, f.name), path.join(dstYearDir, 'solutions', f.name))
         }
       }
     }
   }
+
+  // Prune stale JSON only inside the generated public/data tree, after copying succeeds.
+  const pruneStaleJson = (directory: string) => {
+    if (!fs.existsSync(directory)) return
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const absolute = path.join(directory, entry.name)
+      if (entry.isDirectory()) {
+        pruneStaleJson(absolute)
+        if (fs.readdirSync(absolute).length === 0) fs.rmdirSync(absolute)
+      } else if (entry.isFile() && entry.name.endsWith('.json')) {
+        const relative = path.relative(PUBLIC_DATA_DIR, absolute).split(path.sep).join('/')
+        if (!expected.has(relative)) fs.unlinkSync(absolute)
+      }
+    }
+  }
+  pruneStaleJson(PUBLIC_DATA_DIR)
 }
 
 syncPublicData()

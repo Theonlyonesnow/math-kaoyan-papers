@@ -13,6 +13,645 @@
         "MA",
         "HA",
         "MIX"
+      ],
+      "solution_shards": [
+        {
+          "id": "HA-01",
+          "pack": "HA",
+          "path": "solutions/HA-01.json",
+          "count": 45,
+          "bytes": 119960,
+          "schools": [
+            "DHU",
+            "NEU",
+            "SHU",
+            "SJTU",
+            "SUFE"
+          ],
+          "papers": [
+            "papers/2026/高等代数/上海交通大学.md",
+            "papers/2026/高等代数/上海大学.md",
+            "papers/2026/高等代数/上海财经大学.md",
+            "papers/2026/高等代数/东北大学.md",
+            "papers/2026/高等代数/东华大学.md"
+          ]
+        },
+        {
+          "id": "HA-02",
+          "pack": "HA",
+          "path": "solutions/HA-02.json",
+          "count": 51,
+          "bytes": 124962,
+          "schools": [
+            "CSU",
+            "CUMT",
+            "CUMTB",
+            "OUC",
+            "RUC"
+          ],
+          "papers": [
+            "papers/2026/高等代数/中南大学.md",
+            "papers/2026/高等代数/中国人民大学.md",
+            "papers/2026/高等代数/中国海洋大学.md",
+            "papers/2026/高等代数/中国矿业大学.md",
+            "papers/2026/高等代数/中国矿业大学（北京）.md"
+          ]
+        },
+        {
+          "id": "HA-03",
+          "pack": "HA",
+          "path": "solutions/HA-03.json",
+          "count": 49,
+          "bytes": 112017,
+          "schools": [
+            "BIT",
+            "BJUT",
+            "SYSU",
+            "UCAS",
+            "YNU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/中国科学院大学.md",
+            "papers/2026/高等代数/中山大学.md",
+            "papers/2026/高等代数/云南大学.md",
+            "papers/2026/高等代数/北京工业大学.md",
+            "papers/2026/高等代数/北京理工大学.md"
+          ]
+        },
+        {
+          "id": "HA-04",
+          "pack": "HA",
+          "path": "solutions/HA-04.json",
+          "count": 47,
+          "bytes": 110416,
+          "schools": [
+            "CCNU",
+            "ECNU",
+            "ECUST",
+            "USTB"
+          ],
+          "papers": [
+            "papers/2026/高等代数/北京科技大学.md",
+            "papers/2026/高等代数/华东师范大学.md",
+            "papers/2026/高等代数/华东理工大学.md",
+            "papers/2026/高等代数/华中师范大学.md"
+          ]
+        },
+        {
+          "id": "HA-05",
+          "pack": "HA",
+          "path": "solutions/HA-05.json",
+          "count": 47,
+          "bytes": 121524,
+          "schools": [
+            "HUST",
+            "NJUST",
+            "NKU",
+            "NNU",
+            "NUAA",
+            "SCUT"
+          ],
+          "papers": [
+            "papers/2026/高等代数/华中科技大学.md",
+            "papers/2026/高等代数/华南理工大学.md",
+            "papers/2026/高等代数/南京师范大学.md",
+            "papers/2026/高等代数/南京理工大学.md",
+            "papers/2026/高等代数/南京航空航天大学.md",
+            "papers/2026/高等代数/南开大学.md"
+          ]
+        },
+        {
+          "id": "HA-06",
+          "pack": "HA",
+          "path": "solutions/HA-06.json",
+          "count": 46,
+          "bytes": 104589,
+          "schools": [
+            "HFUT",
+            "HIT",
+            "SUSTECH",
+            "XMU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/南方科技大学.md",
+            "papers/2026/高等代数/厦门大学.md",
+            "papers/2026/高等代数/合肥工业大学.md",
+            "papers/2026/高等代数/哈尔滨工业大学.md"
+          ]
+        },
+        {
+          "id": "HA-07",
+          "pack": "HA",
+          "path": "solutions/HA-07.json",
+          "count": 46,
+          "bytes": 115929,
+          "schools": [
+            "DLUT",
+            "SCU",
+            "TIJU",
+            "TYUT"
+          ],
+          "papers": [
+            "papers/2026/高等代数/四川大学.md",
+            "papers/2026/高等代数/大连理工大学.md",
+            "papers/2026/高等代数/天津大学.md",
+            "papers/2026/高等代数/太原理工大学.md"
+          ]
+        },
+        {
+          "id": "HA-08",
+          "pack": "HA",
+          "path": "solutions/HA-08.json",
+          "count": 45,
+          "bytes": 102596,
+          "schools": [
+            "AHU",
+            "SXNU",
+            "WHUT",
+            "XJU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/安徽大学.md",
+            "papers/2026/高等代数/山西师范大学.md",
+            "papers/2026/高等代数/新疆大学.md",
+            "papers/2026/高等代数/武汉理工大学.md"
+          ]
+        },
+        {
+          "id": "HA-09",
+          "pack": "HA",
+          "path": "solutions/HA-09.json",
+          "count": 47,
+          "bytes": 107596,
+          "schools": [
+            "HHU",
+            "JNU",
+            "JSNU",
+            "JXNU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/江南大学.md",
+            "papers/2026/高等代数/江苏师范大学.md",
+            "papers/2026/高等代数/江西师范大学.md",
+            "papers/2026/高等代数/河海大学.md"
+          ]
+        },
+        {
+          "id": "HA-10",
+          "pack": "HA",
+          "path": "solutions/HA-10.json",
+          "count": 50,
+          "bytes": 118706,
+          "schools": [
+            "HNU",
+            "HUNNU",
+            "UESTC",
+            "ZJU",
+            "ZJUT"
+          ],
+          "papers": [
+            "papers/2026/高等代数/浙江大学.md",
+            "papers/2026/高等代数/浙江工业大学.md",
+            "papers/2026/高等代数/湖南大学.md",
+            "papers/2026/高等代数/湖南师范大学.md",
+            "papers/2026/高等代数/电子科技大学.md"
+          ]
+        },
+        {
+          "id": "HA-11",
+          "pack": "HA",
+          "path": "solutions/HA-11.json",
+          "count": 52,
+          "bytes": 126448,
+          "schools": [
+            "FZU",
+            "NWPU",
+            "NWU",
+            "SUDA",
+            "USTS"
+          ],
+          "papers": [
+            "papers/2026/高等代数/福州大学.md",
+            "papers/2026/高等代数/苏州大学.md",
+            "papers/2026/高等代数/苏州科技大学.md",
+            "papers/2026/高等代数/西北大学.md",
+            "papers/2026/高等代数/西北工业大学.md"
+          ]
+        },
+        {
+          "id": "HA-12",
+          "pack": "HA",
+          "path": "solutions/HA-12.json",
+          "count": 45,
+          "bytes": 106119,
+          "schools": [
+            "SWJTU",
+            "SWUFE",
+            "XDU",
+            "ZZU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/西南交通大学.md",
+            "papers/2026/高等代数/西南财经大学.md",
+            "papers/2026/高等代数/西安电子科技大学.md",
+            "papers/2026/高等代数/郑州大学.md"
+          ]
+        },
+        {
+          "id": "HA-13",
+          "pack": "HA",
+          "path": "solutions/HA-13.json",
+          "count": 47,
+          "bytes": 118137,
+          "schools": [
+            "CHD",
+            "CNU",
+            "CQTK",
+            "SNNU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/重庆统考.md",
+            "papers/2026/高等代数/长安大学.md",
+            "papers/2026/高等代数/陕西师范大学.md",
+            "papers/2026/高等代数/首都师范大学.md"
+          ]
+        },
+        {
+          "id": "MA-01",
+          "pack": "MA",
+          "path": "solutions/MA-01.json",
+          "count": 52,
+          "bytes": 118519,
+          "schools": [
+            "NENU",
+            "NEU",
+            "SHU",
+            "SJTU",
+            "SUFE"
+          ],
+          "papers": [
+            "papers/2026/数学分析/上海交通大学.md",
+            "papers/2026/数学分析/上海大学.md",
+            "papers/2026/数学分析/上海财经大学.md",
+            "papers/2026/数学分析/东北大学.md",
+            "papers/2026/数学分析/东北师范大学.md"
+          ]
+        },
+        {
+          "id": "MA-02",
+          "pack": "MA",
+          "path": "solutions/MA-02.json",
+          "count": 50,
+          "bytes": 116716,
+          "schools": [
+            "CSU",
+            "CUG",
+            "DHU",
+            "OUC",
+            "RUC"
+          ],
+          "papers": [
+            "papers/2026/数学分析/东华大学.md",
+            "papers/2026/数学分析/中南大学.md",
+            "papers/2026/数学分析/中国人民大学.md",
+            "papers/2026/数学分析/中国地质大学（武汉）.md",
+            "papers/2026/数学分析/中国海洋大学.md"
+          ]
+        },
+        {
+          "id": "MA-03",
+          "pack": "MA",
+          "path": "solutions/MA-03.json",
+          "count": 51,
+          "bytes": 116016,
+          "schools": [
+            "CUMT",
+            "CUMTB",
+            "UCAS",
+            "USTC"
+          ],
+          "papers": [
+            "papers/2026/数学分析/中国矿业大学.md",
+            "papers/2026/数学分析/中国矿业大学（北京）.md",
+            "papers/2026/数学分析/中国科学技术大学.md",
+            "papers/2026/数学分析/中国科学院大学.md"
+          ]
+        },
+        {
+          "id": "MA-04",
+          "pack": "MA",
+          "path": "solutions/MA-04.json",
+          "count": 49,
+          "bytes": 121282,
+          "schools": [
+            "BJTU",
+            "BJUT",
+            "BNU",
+            "SYSU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/中山大学.md",
+            "papers/2026/数学分析/北京交通大学.md",
+            "papers/2026/数学分析/北京工业大学.md",
+            "papers/2026/数学分析/北京师范大学.md"
+          ]
+        },
+        {
+          "id": "MA-05",
+          "pack": "MA",
+          "path": "solutions/MA-05.json",
+          "count": 49,
+          "bytes": 121088,
+          "schools": [
+            "BUPT",
+            "ECNU",
+            "ECUST",
+            "USTB"
+          ],
+          "papers": [
+            "papers/2026/数学分析/北京科技大学.md",
+            "papers/2026/数学分析/北京邮电大学.md",
+            "papers/2026/数学分析/华东师范大学.md",
+            "papers/2026/数学分析/华东理工大学.md"
+          ]
+        },
+        {
+          "id": "MA-06",
+          "pack": "MA",
+          "path": "solutions/MA-06.json",
+          "count": 45,
+          "bytes": 122401,
+          "schools": [
+            "CCNU",
+            "HUST",
+            "NNU",
+            "SCUT"
+          ],
+          "papers": [
+            "papers/2026/数学分析/华中师范大学.md",
+            "papers/2026/数学分析/华中科技大学.md",
+            "papers/2026/数学分析/华南理工大学.md",
+            "papers/2026/数学分析/南京师范大学.md"
+          ]
+        },
+        {
+          "id": "MA-07",
+          "pack": "MA",
+          "path": "solutions/MA-07.json",
+          "count": 46,
+          "bytes": 117660,
+          "schools": [
+            "NJUST",
+            "NKU",
+            "NUAA",
+            "SUSTECH",
+            "XMU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/南京理工大学.md",
+            "papers/2026/数学分析/南京航空航天大学.md",
+            "papers/2026/数学分析/南开大学.md",
+            "papers/2026/数学分析/南方科技大学.md",
+            "papers/2026/数学分析/厦门大学.md"
+          ]
+        },
+        {
+          "id": "MA-08",
+          "pack": "MA",
+          "path": "solutions/MA-08.json",
+          "count": 35,
+          "bytes": 93721,
+          "schools": [
+            "HFUT",
+            "JLU",
+            "TJU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/合肥工业大学.md",
+            "papers/2026/数学分析/吉林大学.md",
+            "papers/2026/数学分析/同济大学.md"
+          ]
+        },
+        {
+          "id": "MA-09",
+          "pack": "MA",
+          "path": "solutions/MA-09.json",
+          "count": 53,
+          "bytes": 127813,
+          "schools": [
+            "DLUT",
+            "HIT",
+            "SCU",
+            "TIJU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/哈尔滨工业大学.md",
+            "papers/2026/数学分析/四川大学.md",
+            "papers/2026/数学分析/大连理工大学.md",
+            "papers/2026/数学分析/天津大学.md"
+          ]
+        },
+        {
+          "id": "MA-10",
+          "pack": "MA",
+          "path": "solutions/MA-10.json",
+          "count": 45,
+          "bytes": 108485,
+          "schools": [
+            "AHU",
+            "SDU",
+            "SXNU",
+            "TYUT"
+          ],
+          "papers": [
+            "papers/2026/数学分析/太原理工大学.md",
+            "papers/2026/数学分析/安徽大学.md",
+            "papers/2026/数学分析/山东大学.md",
+            "papers/2026/数学分析/山西师范大学.md"
+          ]
+        },
+        {
+          "id": "MA-11",
+          "pack": "MA",
+          "path": "solutions/MA-11.json",
+          "count": 52,
+          "bytes": 106936,
+          "schools": [
+            "JNU",
+            "QFNU",
+            "WHUT",
+            "XJU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/新疆大学.md",
+            "papers/2026/数学分析/曲阜师范大学.md",
+            "papers/2026/数学分析/武汉理工大学.md",
+            "papers/2026/数学分析/江南大学.md"
+          ]
+        },
+        {
+          "id": "MA-12",
+          "pack": "MA",
+          "path": "solutions/MA-12.json",
+          "count": 45,
+          "bytes": 105795,
+          "schools": [
+            "HHU",
+            "JSNU",
+            "JXNU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/江苏师范大学.md",
+            "papers/2026/数学分析/江西师范大学.md",
+            "papers/2026/数学分析/河海大学.md"
+          ]
+        },
+        {
+          "id": "MA-13",
+          "pack": "MA",
+          "path": "solutions/MA-13.json",
+          "count": 52,
+          "bytes": 121392,
+          "schools": [
+            "HNU",
+            "HUNNU",
+            "XTU",
+            "ZJU",
+            "ZJUT"
+          ],
+          "papers": [
+            "papers/2026/数学分析/浙江大学.md",
+            "papers/2026/数学分析/浙江工业大学.md",
+            "papers/2026/数学分析/湖南大学.md",
+            "papers/2026/数学分析/湖南师范大学.md",
+            "papers/2026/数学分析/湘潭大学.md"
+          ]
+        },
+        {
+          "id": "MA-14",
+          "pack": "MA",
+          "path": "solutions/MA-14.json",
+          "count": 41,
+          "bytes": 105625,
+          "schools": [
+            "FJNU",
+            "FZU",
+            "SUDA",
+            "UESTC"
+          ],
+          "papers": [
+            "papers/2026/数学分析/电子科技大学.md",
+            "papers/2026/数学分析/福州大学.md",
+            "papers/2026/数学分析/福建师范大学.md",
+            "papers/2026/数学分析/苏州大学.md"
+          ]
+        },
+        {
+          "id": "MA-15",
+          "pack": "MA",
+          "path": "solutions/MA-15.json",
+          "count": 50,
+          "bytes": 117307,
+          "schools": [
+            "NWPU",
+            "NWU",
+            "SWJTU",
+            "SWUFE",
+            "USTS"
+          ],
+          "papers": [
+            "papers/2026/数学分析/苏州科技大学.md",
+            "papers/2026/数学分析/西北大学.md",
+            "papers/2026/数学分析/西北工业大学.md",
+            "papers/2026/数学分析/西南交通大学.md",
+            "papers/2026/数学分析/西南财经大学.md"
+          ]
+        },
+        {
+          "id": "MA-16",
+          "pack": "MA",
+          "path": "solutions/MA-16.json",
+          "count": 54,
+          "bytes": 124646,
+          "schools": [
+            "CHD",
+            "CQTK",
+            "XDU",
+            "ZZU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/西安电子科技大学.md",
+            "papers/2026/数学分析/郑州大学.md",
+            "papers/2026/数学分析/重庆统考.md",
+            "papers/2026/数学分析/长安大学.md"
+          ]
+        },
+        {
+          "id": "MA-17",
+          "pack": "MA",
+          "path": "solutions/MA-17.json",
+          "count": 26,
+          "bytes": 64910,
+          "schools": [
+            "CNU",
+            "SNNU"
+          ],
+          "papers": [
+            "papers/2026/数学分析/陕西师范大学.md",
+            "papers/2026/数学分析/首都师范大学.md"
+          ]
+        },
+        {
+          "id": "MIX-01",
+          "pack": "MIX",
+          "path": "solutions/MIX-01.json",
+          "count": 40,
+          "bytes": 100557,
+          "schools": [
+            "FDU",
+            "NENU",
+            "NUDT"
+          ],
+          "papers": [
+            "papers/2026/数学分析/国防科技大学_数学分析与高等代数.md",
+            "papers/2026/数学分析/复旦大学_分析与代数.md",
+            "papers/2026/高等代数/东北师范大学_高等代数与解析几何.md"
+          ]
+        },
+        {
+          "id": "MIX-02",
+          "pack": "MIX",
+          "path": "solutions/MIX-02.json",
+          "count": 49,
+          "bytes": 121598,
+          "schools": [
+            "BNU",
+            "BUPT",
+            "CUG",
+            "USTC"
+          ],
+          "papers": [
+            "papers/2026/高等代数/中国地质大学（武汉）_解析几何与高等代数.md",
+            "papers/2026/高等代数/中国科学技术大学_线性代数与解析几何.md",
+            "papers/2026/高等代数/北京师范大学_高等代数与解析几何.md",
+            "papers/2026/高等代数/北京邮电大学_高等代数与概率论.md"
+          ]
+        },
+        {
+          "id": "MIX-03",
+          "pack": "MIX",
+          "path": "solutions/MIX-03.json",
+          "count": 21,
+          "bytes": 49822,
+          "schools": [
+            "JLU",
+            "SDU"
+          ],
+          "papers": [
+            "papers/2026/高等代数/吉林大学_高等代数与解析几何.md",
+            "papers/2026/高等代数/山东大学_线性代数与常微分方程.md"
+          ]
+        }
       ]
     }
   ],

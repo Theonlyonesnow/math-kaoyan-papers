@@ -1,0 +1,843 @@
+{
+  "2026-MA-HFUT-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:58:44+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n\n$$\nS_n=\\sum_{k=1}^{n}\\ln\\left(1+\\frac{k}{n^2}\\right).\n$$\n\n对 $x\\ge 0$ 且 $x$ 充分小时，有标准估计\n\n$$\nx-x^2\\le \\ln(1+x)\\le x.\n$$\n\n本题中 $0<\\dfrac{k}{n^2}\\le \\dfrac1n$，当 $n\\ge 2$ 时 $\\dfrac{k}{n^2}\\le \\dfrac12$，故上式适用。于是\n\n$$\n\\sum_{k=1}^{n}\\left(\\frac{k}{n^2}-\\frac{k^2}{n^4}\\right)\n\\le\nS_n\n\\le\n\\sum_{k=1}^{n}\\frac{k}{n^2}.\n$$\n\n计算得\n\n$$\n\\sum_{k=1}^{n}\\frac{k}{n^2}\n=\\frac{n(n+1)}{2n^2}\n=\\frac{n+1}{2n}\\longrightarrow \\frac12,\n$$\n\n以及\n\n$$\n\\sum_{k=1}^{n}\\frac{k^2}{n^4}\n=\\frac{n(n+1)(2n+1)}{6n^4}\\longrightarrow 0.\n$$\n\n因此\n\n$$\n\\sum_{k=1}^{n}\\left(\\frac{k}{n^2}-\\frac{k^2}{n^4}\\right)\\longrightarrow \\frac12.\n$$\n\n由夹逼准则可知 $\\lim\\limits_{n\\to\\infty}S_n$ 存在，且\n\n$$\n\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\ln\\left(1+\\frac{k}{n^2}\\right)=\\frac12.\n$$\n\n#### 拓展与思考\n\n一般遇到 $\\sum \\ln(1+a_{n,k})$ 且 $a_{n,k}$ 一致趋于 $0$ 时，常用展开 $\\ln(1+x)=x+O(x^2)$，从而把问题化为一阶和 $\\sum a_{n,k}$ 与二阶余项 $\\sum a_{n,k}^2$ 的估计。本题中一阶和趋于 $\\frac12$，而二阶余项趋于 $0$，故极限为 $\\frac12$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor 公式",
+        "brief": "利用 $\\ln(1+x)$ 在 $x=0$ 附近的一阶展开估计余项。"
+      },
+      {
+        "name": "数列极限的夹逼准则",
+        "brief": "用 $x-x^2\\le \\ln(1+x)\\le x$ 对部分和作上下界估计。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-MA-HFUT-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T22:58:44+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n分两种情况讨论。\n\n情形一：存在 $c\\in(0,1)$，使得 $f(c)=c$。\n\n在 $[0,c]$ 上对 $f$ 应用 Lagrange 中值定理，存在 $\\xi\\in(0,c)$，使得\n\n$$\nf'(\\xi)=\\frac{f(c)-f(0)}{c-0}=\\frac{c}{c}=1.\n$$\n\n在 $[c,1]$ 上应用 Lagrange 中值定理，存在 $\\eta\\in(c,1)$，使得\n\n$$\nf'(\\eta)=\\frac{f(1)-f(c)}{1-c}\n=\\frac{1-c}{1-c}=1.\n$$\n\n于是\n\n$$\nf'(\\xi)f'(\\eta)=1,\n$$\n\n且 $\\xi<c<\\eta$，所以 $\\xi\\ne\\eta$。\n\n情形二：对任意 $x\\in(0,1)$，都有 $f(x)\\ne x$。\n\n令\n\n$$\ng(x)=f(x)+x-1.\n$$\n\n由 $f(0)=0,\\ f(1)=1$，得\n\n$$\ng(0)=f(0)+0-1=-1<0,\n\\qquad\ng(1)=f(1)+1-1=1>0.\n$$\n\n因为 $g$ 在 $[0,1]$ 上连续，由零点定理，存在 $c\\in(0,1)$，使得\n\n$$\ng(c)=0,\n$$\n\n即\n\n$$\nf(c)=1-c.\n$$\n\n在 $[0,c]$ 上应用 Lagrange 中值定理，存在 $\\xi\\in(0,c)$，使得\n\n$$\nf'(\\xi)=\\frac{f(c)-f(0)}{c}\n=\\frac{1-c}{c}.\n$$\n\n在 $[c,1]$ 上应用 Lagrange 中值定理，存在 $\\eta\\in(c,1)$，使得\n\n$$\nf'(\\eta)=\\frac{f(1)-f(c)}{1-c}\n=\\frac{1-(1-c)}{1-c}\n=\\frac{c}{1-c}.\n$$\n\n于是\n\n$$\nf'(\\xi)f'(\\eta)\n=\\frac{1-c}{c}\\cdot\\frac{c}{1-c}=1.\n$$\n\n又 $\\xi\\in(0,c)$，$\\eta\\in(c,1)$，故 $\\xi\\ne\\eta$。\n\n综上，在 $(0,1)$ 内存在不同的 $\\xi,\\eta$，使得\n\n$$\nf'(\\xi)f'(\\eta)=1.\n$$\n\n#### 拓展与思考\n\n本题的关键是先选取分点 $c$，把区间分成两段，使两段割线斜率互为倒数。分点的选取可归结为解 $f(c)=c$ 或 $f(c)+c=1$：前者使两段割线斜率都为 $1$，后者使两段割线斜率互为倒数。若将条件改为 $f(0)=a,\\ f(1)=b$，则需要相应寻找使两段平均变化率乘积等于某给定值的分点。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Lagrange 中值定理",
+        "brief": "在区间 $[0,c]$ 与 $[c,1]$ 上分别应用中值定理得到两个导数。"
+      },
+      {
+        "name": "介值定理与零点定理",
+        "brief": "用介值定理寻找满足 $f(c)=c$ 或 $f(c)+c=1$ 的分点 $c$。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-HFUT-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T10:25:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n结论：$f(x)$ 在 $[1,+\\infty)$ 上一致连续。\n\n由题设\n\n$$\n\\lim_{x\\to+\\infty}\\bigl[f(x)-3\\sqrt{x}\\bigr]=7,\n$$\n\n可写\n\n$$\nf(x)=3\\sqrt{x}+7+h(x),\n\\qquad\n\\lim_{x\\to+\\infty}h(x)=0,\n$$\n\n且 $h(x)$ 在 $[1,+\\infty)$ 上连续。\n\n先看 $\\sqrt{x}$：对任意 $x,y\\ge1$，由中值定理，\n\n$$\n|\\sqrt{x}-\\sqrt{y}|\n=\\frac{|x-y|}{2\\sqrt{\\xi}}\n\\le \\frac12|x-y|,\n$$\n\n其中 $\\xi$ 介于 $x,y$ 之间。因此 $\\sqrt{x}$ 在 $[1,+\\infty)$ 上一致连续，从而 $3\\sqrt{x}$ 也一致连续。\n\n再看 $h(x)$。由于 $\\lim_{x\\to+\\infty}h(x)=0$，对任意 $\\varepsilon>0$，存在 $N>1$，使得当 $x>N$ 时\n\n$$\n|h(x)|<\\frac{\\varepsilon}{3}.\n$$\n\n另一方面，$h$ 在闭区间 $[1,N+1]$ 上连续，由 Cantor 定理，它在 $[1,N+1]$ 上一致连续，故存在 $\\delta_1>0$，使得当 $x,y\\in[1,N+1]$ 且 $|x-y|<\\delta_1$ 时\n\n$$\n|h(x)-h(y)|<\\frac{\\varepsilon}{3}.\n$$\n\n取\n\n$$\n\\delta=\\min\\left\\{1,\\delta_1\\right\\}.\n$$\n\n若 $x,y\\in[1,+\\infty)$ 且 $|x-y|<\\delta$，则分三种情形：\n\n1. 若 $x,y\\le N+1$，则 $|h(x)-h(y)|<\\varepsilon/3<\\varepsilon$；\n2. 若 $x,y>N$，则\n   $$\n   |h(x)-h(y)|\\le |h(x)|+|h(y)|<\\frac{2\\varepsilon}{3}<\\varepsilon;\n   $$\n3. 若一个不超过 $N+1$，另一个大于 $N+1$，由于 $|x-y|<1$，较小者必大于 $N$，从而仍属于第二种情形。\n\n所以 $h(x)$ 在 $[1,+\\infty)$ 上一致连续。\n\n一致连续函数的和仍一致连续，因此\n\n$$\nf(x)=3\\sqrt{x}+h(x)+7\n$$\n\n在 $[1,+\\infty)$ 上一致连续。\n\n#### 拓展与思考\n\n关键是把 $f$ 分解成“增长部分” $\\sqrt{x}$ 与“趋于常数部分”。$\\sqrt{x}$ 的导数有界，故一致连续；一般地，若 $F(x)$ 在 $[1,+\\infty)$ 上一致连续且 $h(x)\\to c$，则 $F(x)+h(x)$ 仍一致连续。注意“连续且极限存在”本身已足以推出尾部一致连续，因为在无穷远处函数振幅自动变小。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "一致连续与 Cantor 定理",
+        "brief": "有界闭区间上的连续函数一致连续；再结合函数趋于零时在无穷远处的一致控制。"
+      },
+      {
+        "name": "Lagrange 中值定理",
+        "brief": "用导数有界说明 $\\sqrt{x}$ 在 $[1,+\\infty)$ 上一致连续。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-HFUT-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T10:25:55+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n先证 $f$ 有界。对任意 $x_0\\in[a,b]$，由\n\n$$\n\\lim_{x\\to x_0}f(x)=0\n$$\n\n知存在 $x_0$ 的相对邻域 $U_{x_0}$，使得当 $x\\in U_{x_0}$ 且 $x\\ne x_0$ 时\n\n$$\n|f(x)|<1.\n$$\n\n这些相对邻域覆盖闭区间 $[a,b]$。由有限覆盖定理，可取出有限个邻域\n\n$$\nU_{x_1},U_{x_2},\\dots,U_{x_m}\n$$\n\n覆盖 $[a,b]$。于是对任意 $x\\in[a,b]$，若 $x$ 不是某个 $x_i$，则 $x$ 属于某个 $U_{x_i}$ 且 $x\\ne x_i$，从而 $|f(x)|<1$；若 $x$ 恰为某个 $x_i$，则 $f(x_i)$ 为有限数。因此\n\n$$\n|f(x)|\\le M\n$$\n\n对一切 $x\\in[a,b]$ 成立，其中\n\n$$\nM=\\max\\bigl\\{1,|f(x_1)|,\\dots,|f(x_m)|\\bigr\\}.\n$$\n\n再考察不连续点。对任意 $x_0\\in[a,b]$，都有极限 $0$：\n\n- 若 $f(x_0)=0$，则 $f$ 在 $x_0$ 连续；\n- 若 $f(x_0)\\ne0$，则 $f$ 在 $x_0$ 不连续。\n\n所以 $f$ 的不连续点都包含在集合\n\n$$\nD=\\{x\\in[a,b]:f(x)\\ne0\\}\n$$\n\n中，事实上二者相等。\n\n对正整数 $k$，令\n\n$$\nE_k=\\left\\{x\\in[a,b]:|f(x)|\\ge\\frac1k\\right\\}.\n$$\n\n证明每个 $E_k$ 都是有限集。若不然，$E_k$ 为无限集，由致密性定理，存在互不相同的点列\n\n$$\nx_m\\in E_k,\\qquad x_m\\to x^*\\in[a,b].\n$$\n\n其中至多有一个 $x_m$ 等于 $x^*$，故可设 $x_m\\ne x^*$。于是\n\n$$\n|f(x_m)|\\ge\\frac1k,\n$$\n\n这与\n\n$$\n\\lim_{x\\to x^*}f(x)=0\n$$\n\n矛盾。因此每个 $E_k$ 至多有限。\n\n而\n\n$$\nD=\\{f\\ne0\\}=\\bigcup_{k=1}^{\\infty}E_k,\n$$\n\n故 $D$ 至多可数，从而为零测集。于是 $f$ 在 $[a,b]$ 上有界且不连续点集为零测集，由 Riemann 可积的 Lebesgue 判据，$f$ 在 $[a,b]$ 上 Riemann 可积。\n\n最后求积分。由于除至多可数个点外都有 $f(x)=0$，而可数点集积分为零，故\n\n$$\n\\int_a^b f(x)\\,\\mathrm dx=0.\n$$\n\n#### 解法二（直接用达布和）\n\n任取 $\\varepsilon>0$。先证 $|f(x)|\\le M$。取 $k$ 足够大，使\n\n$$\n\\frac{2(b-a)}{k}<\\frac{\\varepsilon}{2}.\n$$\n\n集合\n\n$$\nE_k=\\left\\{x:|f(x)|\\ge\\frac1k\\right\\}\n$$\n\n是有限集。设 $E_k=\\{t_1,t_2,\\dots,t_r\\}$。在每个 $t_i$ 附近取长度总和小于 $\\dfrac{\\varepsilon}{4M}$ 的小区间，把这些小区间作为分割中的特殊小区间。在其余区间上有\n\n$$\n|f(x)|<\\frac1k.\n$$\n\n于是对应分割的上和与下和之差满足\n\n$$\n\\sum \\omega_i\\Delta x_i\n\\le 2M\\cdot\\frac{\\varepsilon}{4M}\n+\\frac{2}{k}(b-a)\n<\\frac{\\varepsilon}{2}+\\frac{\\varepsilon}{2}=\\varepsilon.\n$$\n\n由可积的达布判别法，$f$ 可积。由于在每个不取特殊点的区间上振幅可任意小，且 $f$ 在除可数点外恒为 $0$，其积分只能为\n\n$$\n\\int_a^b f(x)\\,\\mathrm dx=0.\n$$\n\n#### 拓展与思考\n\n本题的典型结构是“每一点去心极限为 $0$”，故非零值点只能是可数个可去间断点。注意函数值可不为零，但非零值点集合必至多可数。更一般地，若每点极限存在，则 $f$ 可积当且仅当函数有界且极限不为零的点集满足适当稀疏条件；本题的零极限条件自动给出可数性。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Riemann 可积准则",
+        "brief": "通过证明函数有界且不连续点集至多可数（零测）来判断可积。"
+      },
+      {
+        "name": "实数完备性基本定理",
+        "brief": "用有限覆盖定理证明函数有界，用致密性定理证明水平集有限。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-MA-HFUT-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:37:12+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\ng(x)=\\frac1{f(x)},\\qquad x\\in[a,b].\n$$\n\n由于 $f(x)$ 在 $[a,b]$ 上连续，且 $\\min_{[a,b]}f(x)=3$，故存在 $x_0\\in[a,b]$ 使 $f(x_0)=3$，并且\n\n$$\n0<g(x)\\le \\frac13,\\qquad g(x_0)=\\frac13.\n$$\n\n记\n\n$$\nI_n=\\int_a^b\\frac{1}{(f(x))^n}\\,\\mathrm dx=\\int_a^b g(x)^n\\,\\mathrm dx.\n$$\n\n先估计上界。由 $0<g(x)\\le \\frac13$，有\n\n$$\n0<I_n\\le (b-a)\\left(\\frac13\\right)^n,\n$$\n\n从而\n\n$$\nI_n^{\\frac1n}\\le (b-a)^{\\frac1n}\\cdot\\frac13\\longrightarrow \\frac13.\n$$\n\n再估计下界。任取 $\\varepsilon\\in\\left(0,\\frac13\\right)$。由于 $g(x)$ 在 $x_0$ 处连续，故存在 $\\delta>0$，使得当 $x\\in[a,b]$ 且 $|x-x_0|<\\delta$ 时，\n\n$$\ng(x)\\ge \\frac13-\\varepsilon.\n$$\n\n取小区间 $J=[a,b]\\cap(x_0-\\delta,x_0+\\delta)$，其长度记为 $\\eta>0$。于是\n\n$$\nI_n=\\int_a^b g(x)^n\\,\\mathrm dx\\ge \\int_J\\left(\\frac13-\\varepsilon\\right)^n\\,\\mathrm dx\n=\\eta\\left(\\frac13-\\varepsilon\\right)^n.\n$$\n\n因此\n\n$$\nI_n^{\\frac1n}\\ge \\eta^{\\frac1n}\\left(\\frac13-\\varepsilon\\right)\n\\longrightarrow \\frac13-\\varepsilon.\n$$\n\n由 $\\varepsilon$ 的任意性，结合上界可得\n\n$$\n\\lim_{n\\to\\infty}I_n^{\\frac1n}=\\frac13.\n$$\n\n即\n\n$$\n\\boxed{\\displaystyle \\lim_{n\\to\\infty}\\left[\\int_a^b\\frac{1}{(f(x))^n}\\,\\mathrm dx\\right]^{\\frac1n}=\\frac13 }.\n$$\n\n#### 拓展与思考\n\n一般地，若 $g(x)$ 在 $[a,b]$ 上连续且非负，则\n\n$$\n\\lim_{n\\to\\infty}\\left(\\int_a^b g(x)^n\\,\\mathrm dx\\right)^{\\frac1n}=\\max_{[a,b]}g(x).\n$$\n\n本题取 $g=1/f$，最大值点对应 $f$ 的最小值点。若 $f$ 在区间上不连续，则极限可能由局部最大值的“平台宽度”决定，结论不一定仍成立。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "连续函数最值定理",
+        "brief": "由 f 连续且最小值为 3，得到 1/f 的最大值为 1/3。"
+      },
+      {
+        "name": "夹逼定理与 n 次根极限",
+        "brief": "利用最大值点附近的小区间给出下界，再用整体上界夹出极限。"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-HFUT-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:37:12+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n\n$$\na_n=\\int_0^{\\frac\\pi4}\\tan^n x\\,\\mathrm dx,\\qquad n\\ge 0.\n$$\n\n利用 $\\tan^2 x+1=\\sec^2 x$，当 $m\\ge 2$ 时，\n\n$$\n\\begin{aligned}\na_{m-2}+a_m\n&=\\int_0^{\\frac\\pi4}\\tan^{m-2}x(1+\\tan^2 x)\\,\\mathrm dx\\\\\n&=\\int_0^{\\frac\\pi4}\\tan^{m-2}x\\sec^2 x\\,\\mathrm dx\\\\\n&=\\left[\\frac{\\tan^{m-1}x}{m-1}\\right]_0^{\\frac\\pi4}\n=\\frac1{m-1}.\n\\end{aligned}\n$$\n\n令 $m=n+2$，则对 $n\\ge 1$ 有\n\n$$\na_n+a_{n+2}=\\frac1{n+1}.\n$$\n\n于是\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{a_n+a_{n+2}}{n}\n=\\sum_{n=1}^{\\infty}\\frac1{n(n+1)}\n=\\sum_{n=1}^{\\infty}\\left(\\frac1n-\\frac1{n+1}\\right)=1.\n$$\n\n再判断级数 $\\displaystyle\\sum_{n=1}^{\\infty}\\frac{a_n}{\\sqrt n}$ 的敛散性。显然 $a_n>0$，且由递推关系\n\n$$\na_n+a_{n+2}=\\frac1{n+1}\n$$\n\n可得\n\n$$\n0<a_n<\\frac1{n+1}.\n$$\n\n因此\n\n$$\n0<\\frac{a_n}{\\sqrt n}<\\frac1{(n+1)\\sqrt n}<\\frac1{n^{3/2}}.\n$$\n\n而 $p$ 级数 $\\displaystyle\\sum_{n=1}^{\\infty}\\frac1{n^{3/2}}$ 收敛（因 $p=\\frac32>1$），故由正项级数的比较判别法，\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{a_n}{\\sqrt n}\n$$\n\n收敛。\n\n#### 拓展与思考\n\n递推关系 $a_n+a_{n+2}=\\frac1{n+1}$ 说明 $a_n$ 的主阶为 $\\frac1{2n}$，因此 $\\frac{a_n}{\\sqrt n}\\sim \\frac1{2n^{3/2}}$，这从渐近角度解释了收敛性。本题求和的关键是先发现“相邻同奇偶项相加可消去三角函数”，再构造望远镜级数。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "定积分递推公式",
+        "brief": "利用 tan 的恒等式得到 a_n+a_{n+2}=1/(n+1)。"
+      },
+      {
+        "name": "裂项级数求和",
+        "brief": "将通项化为 1/[n(n+1)] 后裂项求和。"
+      },
+      {
+        "name": "正项级数比较判别法",
+        "brief": "由 a_n<1/(n+1) 与 p 级数比较判断收敛。"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-HFUT-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:37:12+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n由条件\n\n$$\nF_{xx}''(x_0,y_0)F_y'(x_0,y_0)\\ne 0\n$$\n\n可知\n\n$$\nF_y'(x_0,y_0)\\ne 0,\\qquad F_{xx}''(x_0,y_0)\\ne 0.\n$$\n\n又 $F(x,y)$ 在 $(x_0,y_0)$ 的某邻域内有二阶连续偏导数，且\n\n$$\nF(x_0,y_0)=0,\\qquad F_y'(x_0,y_0)\\ne 0,\n$$\n\n由隐函数存在定理，方程 $F(x,y)=0$ 在点 $(x_0,y_0)$ 的某邻域内唯一确定隐函数 $y=y(x)$，满足\n\n$$\ny(x_0)=y_0,\\qquad F(x,y(x))\\equiv 0,\n$$\n\n并且 $y(x)$ 二阶连续可导。\n\n对恒等式 $F(x,y(x))=0$ 关于 $x$ 求导，得\n\n$$\nF_x'(x,y(x))+F_y'(x,y(x))y'(x)=0.\n$$\n\n令 $x=x_0$，并利用 $F_x'(x_0,y_0)=0$、$F_y'(x_0,y_0)\\ne 0$，得到\n\n$$\ny'(x_0)=-\\frac{F_x'(x_0,y_0)}{F_y'(x_0,y_0)}=0.\n$$\n\n再对\n\n$$\nF_x'(x,y(x))+F_y'(x,y(x))y'(x)=0\n$$\n\n关于 $x$ 求导，得\n\n$$\nF_{xx}''+2F_{xy}''y'+F_{yy}''(y')^2+F_y' y''=0.\n$$\n\n在 $x=x_0$ 处代入 $y'(x_0)=0$，得\n\n$$\nF_{xx}''(x_0,y_0)+F_y'(x_0,y_0)y''(x_0)=0.\n$$\n\n因此\n\n$$\ny''(x_0)=-\\frac{F_{xx}''(x_0,y_0)}{F_y'(x_0,y_0)}\\ne 0.\n$$\n\n于是隐函数 $y=y(x)$ 满足\n\n$$\ny'(x_0)=0,\\qquad y''(x_0)\\ne 0.\n$$\n\n由二阶导数判别法：\n\n- 若 $y''(x_0)>0$，则 $y(x)$ 在 $x_0$ 处取严格极小值；\n- 若 $y''(x_0)<0$，则 $y(x)$ 在 $x_0$ 处取严格极大值。\n\n综上，隐函数 $y=y(x)$ 在点 $x_0$ 处取极值。\n\n#### 拓展与思考\n\n本题实质是隐函数极值判别：先由 $F_x=0$ 得到驻点条件，再由 $y''(x_0)=-\\dfrac{F_{xx}}{F_y}$ 判断极值方向。若 $F_{xx}(x_0,y_0)=0$，则二阶导数判别法失效，需要考察更高阶导数或 Taylor 展开。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "隐函数存在定理",
+        "brief": "由 F_y(x0,y0) 不为零确定唯一的隐函数 y=y(x)。"
+      },
+      {
+        "name": "二阶导数判别法",
+        "brief": "由 y'(x0)=0 且 y''(x0) 不为零判定 y(x) 在 x0 取极值。"
+      },
+      {
+        "name": "复合函数求导",
+        "brief": "对恒等式 F(x,y(x))=0 连续求导计算 y' 与 y''。"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-HFUT-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:37:12+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设交线上点为 $(x,y,z)$，则满足\n\n$$\n\\begin{cases}\nx+2y=1,\\\\\nx^2+2y^2+z^2=1.\n\\end{cases}\n$$\n\n由第一个方程得\n\n$$\nx=1-2y.\n$$\n\n代入第二个方程：\n\n$$\n(1-2y)^2+2y^2+z^2=1.\n$$\n\n化简得\n\n$$\n6y^2-4y+z^2=0,\n$$\n\n即\n\n$$\nz^2=4y-6y^2=y(4-6y).\n$$\n\n因为 $z^2\\ge 0$，所以\n\n$$\ny(4-6y)\\ge 0\\quad\\Longrightarrow\\quad 0\\le y\\le \\frac23.\n$$\n\n点到原点的距离平方为\n\n$$\nd^2=x^2+y^2+z^2.\n$$\n\n利用曲面方程 $x^2+2y^2+z^2=1$，有\n\n$$\nx^2+z^2=1-2y^2,\n$$\n\n从而\n\n$$\nd^2=x^2+y^2+z^2=1-y^2.\n$$\n\n在 $0\\le y\\le \\frac23$ 上，$1-y^2$ 随 $y$ 增大而减小，故当\n\n$$\ny=\\frac23\n$$\n\n时 $d^2$ 取得最小值。此时\n\n$$\nx=1-2\\cdot\\frac23=-\\frac13,\n$$\n\n$$\nz^2=4\\cdot\\frac23-6\\cdot\\left(\\frac23\\right)^2=\\frac83-\\frac83=0,\n$$\n\n所以 $z=0$。\n\n因此距离原点最近的点为\n\n$$\n\\boxed{\\left(-\\frac13,\\frac23,0\\right)}.\n$$\n\n此时最小距离为\n\n$$\nd_{\\min}=\\sqrt{1-\\left(\\frac23\\right)^2}=\\frac{\\sqrt5}{3}.\n$$\n\n#### 解法二（拉格朗日乘数法）\n\n求目标函数\n\n$$\nd^2=x^2+y^2+z^2\n$$\n\n在两个约束\n\n$$\ng_1=x+2y-1=0,\\qquad g_2=x^2+2y^2+z^2-1=0\n$$\n\n下的最小值。构造\n\n$$\nL=x^2+y^2+z^2+\\lambda(x+2y-1)+\\mu(x^2+2y^2+z^2-1).\n$$\n\n令偏导数为零，得\n\n$$\n\\begin{cases}\n2x+\\lambda+2\\mu x=0,\\\\\n2y+2\\lambda+4\\mu y=0,\\\\\n2z+2\\mu z=0.\n\\end{cases}\n$$\n\n由第三式得 $z(1+\\mu)=0$。结合两个约束方程可求得候选点：\n\n$$\n(1,0,0),\\qquad \\left(-\\frac13,\\frac23,0\\right).\n$$\n\n比较距离平方：\n\n$$\n(1,0,0):\\quad d^2=1,\n$$\n\n$$\n\\left(-\\frac13,\\frac23,0\\right):\\quad d^2=\\frac19+\\frac49=\\frac59.\n$$\n\n由于交线是紧集，距离函数必取得最小值，故最近点为\n\n$$\n\\boxed{\\left(-\\frac13,\\frac23,0\\right)}.\n$$\n\n#### 拓展与思考\n\n本题的关键技巧是利用曲面方程直接化简目标函数，使 $d^2=1-y^2$，从而只需确定 $y$ 的范围。一般求空间曲线到定点距离时，可优先考虑消元参数化；若约束形式复杂，则用拉格朗日乘数法。注意须说明交线为紧集，从而最值一定存在。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "空间曲线交线与消元法",
+        "brief": "用平面方程消去 x，将交点参数化为 y 的一元问题。"
+      },
+      {
+        "name": "Lagrange 乘数法",
+        "brief": "将最近点问题转化为两个约束条件下的距离平方极小值问题。"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-HFUT-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:38:16+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n曲面方程左端恒非负，因此必须有 $xyz\\ge 0$。故曲面仅分布在 $xyz>0$ 的四个卦限中，并由原点伸出四片相同的“叶”。由对称性，只需计算第一卦限内所围部分的体积 $V_1$，则 $V=4V_1$。\n\n在第一卦限内令\n\n$$x=r\\sin\\theta\\cos\\varphi,\\qquad y=r\\sin\\theta\\sin\\varphi,\\qquad z=r\\cos\\theta,$$\n\n其中 $0<\\theta<\\frac{\\pi}{2}$，$0<\\varphi<\\frac{\\pi}{2}$。代入曲面方程得\n\n$$r^6=a^3r^3\\sin^2\\theta\\cos\\theta\\sin\\varphi\\cos\\varphi,$$\n\n即\n\n$$r^3=a^3\\sin^2\\theta\\cos\\theta\\sin\\varphi\\cos\\varphi.$$\n\n因此第一卦限内对应的径向范围为\n\n$$0\\le r\\le r_{\\max}(\\theta,\\varphi)=a\\bigl(\\sin^2\\theta\\cos\\theta\\sin\\varphi\\cos\\varphi\\bigr)^{1/3}.$$\n\n于是\n\n$$V_1=\\frac13\\int_0^{\\pi/2}\\int_0^{\\pi/2}r_{\\max}^3(\\theta,\\varphi)\\sin\\theta\\,\\mathrm{d}\\theta\\,\\mathrm{d}\\varphi.$$\n\n代入 $r_{\\max}^3$ 得\n\n$$V_1=\\frac{a^3}{3}\\int_0^{\\pi/2}\\sin^3\\theta\\cos\\theta\\,\\mathrm{d}\\theta\\int_0^{\\pi/2}\\sin\\varphi\\cos\\varphi\\,\\mathrm{d}\\varphi.$$\n\n而\n\n$$\\int_0^{\\pi/2}\\sin^3\\theta\\cos\\theta\\,\\mathrm{d}\\theta=\\frac14,\\qquad \\int_0^{\\pi/2}\\sin\\varphi\\cos\\varphi\\,\\mathrm{d}\\varphi=\\frac12.$$\n\n故\n\n$$V_1=\\frac{a^3}{3}\\cdot\\frac14\\cdot\\frac12=\\frac{a^3}{24}.$$\n\n四个卦限部分体积相等，因此 $V=4V_1=\\frac{a^3}{6}$.\n\n综上，所围立体的体积为 $\\boxed{V=\\frac{a^3}{6}}$.\n\n#### 拓展与思考\n\n处理齐次型曲面围成的立体，球坐标往往能把曲面方程直接化为 $r$ 关于方向的显式表达式。本题中积分区域只在 $xyz\\ge 0$ 的四个卦限出现，这是易被忽略的关键；若误在所有方向积分会得到无意义结果。类似地，遇到 $(x^2+y^2+z^2)^m=c\\cdot x^py^qz^r$ 时可先判断符号区域，再分离径向与角向积分。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "球坐标变换",
+        "brief": "将曲面方程化为球坐标下的径向边界并计算三重积分"
+      },
+      {
+        "name": "积分区域的对称性",
+        "brief": "利用四个卦限体积相等简化体积计算"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-HFUT-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-29T23:38:16+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n\n$$f(t,\\lambda)=\\frac{1-e^{-\\lambda t}}{t}\\cos t\\quad(t>0),\\qquad \\lambda\\ge 0.$$\n\n当 $t\\to 0^+$ 时，$\\dfrac{1-e^{-\\lambda t}}{t}\\to \\lambda$，故可补充定义 $f(0,\\lambda)=\\lambda$。于是对固定的 $\\lambda\\ge0$，$f(t,\\lambda)$ 在 $t=0$ 处连续；同时 $F(0)=0$。\n\n先证连续性。任取 $M>0$，考虑参数范围 $\\lambda\\in[0,M]$。令\n\n$$g(t,\\lambda)=\\frac{1-e^{-\\lambda t}}{t}.$$\n\n当 $\\lambda=0$ 时 $g(t,0)\\equiv0$；当 $\\lambda>0$ 时，$g(t,\\lambda)$ 关于 $t$ 单调递减，并且\n\n$$0\\le g(t,\\lambda)\\le \\min\\left\\{\\lambda,\\frac1t\\right\\}\\le \\frac1t,\\qquad \\lambda\\in[0,M].$$\n\n故当 $t\\to+\\infty$ 时，$g(t,\\lambda)$ 关于 $\\lambda\\in[0,M]$ 一致趋于 $0$。又\n\n$$\\left|\\int_T^R\\cos t\\,\\mathrm{d}t\\right|\\le 2,$$\n\n由 Dirichlet 判别法，反常积分\n\n$$\\int_1^{+\\infty}g(t,\\lambda)\\cos t\\,\\mathrm{d}t$$\n\n关于 $\\lambda\\in[0,M]$ 一致收敛。另一方面，在 $[0,1]$ 上被积函数关于 $(t,\\lambda)$ 连续且有界，故对应的正常积分关于 $\\lambda$ 连续。因此 $F(\\lambda)$ 在 $[0,M]$ 上连续。由于 $M$ 任意，故 $F$ 在 $[0,+\\infty)$ 上连续。\n\n下面证可导性。固定 $\\lambda_0>0$，取 $\\delta>0$ 使\n\n$$[\\lambda_0-\\delta,\\lambda_0+\\delta]\\subset(0,+\\infty).$$\n\n在积分号下对 $\\lambda$ 求偏导：\n\n$$\\frac{\\partial f}{\\partial\\lambda}(t,\\lambda)=e^{-\\lambda t}\\cos t.$$\n\n当 $\\lambda\\in[\\lambda_0-\\delta,\\lambda_0+\\delta]$ 时，\n\n$$\\left|e^{-\\lambda t}\\cos t\\right|\\le e^{-(\\lambda_0-\\delta)t},$$\n\n而\n\n$$\\int_0^{+\\infty}e^{-(\\lambda_0-\\delta)t}\\,\\mathrm{d}t=\\frac{1}{\\lambda_0-\\delta}<+\\infty.$$\n\n由 Weierstrass 判别法，偏导积分关于参数一致收敛，故可在积分号下求导：\n\n$$F'(\\lambda)=\\int_0^{+\\infty}e^{-\\lambda t}\\cos t\\,\\mathrm{d}t,\\qquad \\lambda>0.$$\n\n计算该积分：\n\n$$F'(\\lambda)=\\int_0^{+\\infty}e^{-\\lambda t}\\cos t\\,\\mathrm{d}t\n=\\frac{\\lambda}{\\lambda^2+1},\\qquad \\lambda>0.$$\n\n因此 $F(\\lambda)$ 在 $(0,+\\infty)$ 内可导。\n\n（进一步，由 $F(0)=0$ 及连续性可得 $F(\\lambda)=\\dfrac12\\ln(1+\\lambda^2)$。）\n\n#### 拓展与思考\n\n含参反常积分问题的标准步骤是“先判断是否一致收敛，再交换极限或求导”。本题在 $t\\to\\infty$ 端出现 $\\dfrac{\\cos t}{t}$ 型条件收敛，需用 Dirichlet 判别法；而在 $\\lambda>0$ 内求导后多出指数衰减因子 $e^{-\\lambda t}$，积分变为绝对收敛。注意 $\\lambda=0$ 处不宜直接积分号下求导，因为偏导积分 $\\int_0^\\infty\\cos t\\,\\mathrm{d}t$ 不收敛。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "含参变量积分",
+        "brief": "讨论含参数反常积分的连续性与可导性"
+      },
+      {
+        "name": "Dirichlet 与 Abel 判别法",
+        "brief": "证明无穷区间上积分关于参数一致收敛"
+      },
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "在一致收敛保证下于积分号下对参数求导"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:12:40+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令 $x=\\frac1n$，则 $n\\to\\infty$ 时 $x\\to0^+$，原极限化为\n\n$$\n\\lim_{x\\to0^+}\\frac{\\sin(\\tan x)-\\sin x}{x^3}.\n$$\n\n由带 Peano 余项的 Taylor 公式，\n\n$$\n\\tan x=x+\\frac{x^3}{3}+o(x^3),\n$$\n\n故\n\n$$\n\\tan x-x=\\frac{x^3}{3}+o(x^3)\\sim \\frac{x^3}{3}.\n$$\n\n对 $\\sin$ 在 $x$ 与 $\\tan x$ 之间用 Lagrange 中值定理，存在 $\\xi$ 介于 $x$ 与 $\\tan x$ 之间，使得\n\n$$\n\\sin(\\tan x)-\\sin x=\\cos\\xi\\,(\\tan x-x).\n$$\n\n当 $x\\to0^+$ 时，$\\xi\\to0$，从而 $\\cos\\xi\\to1$。于是\n\n$$\n\\sin(\\tan x)-\\sin x\\sim \\tan x-x\\sim\\frac{x^3}{3}.\n$$\n\n因此\n\n$$\n\\lim_{n\\to\\infty}n^3\\left[\\sin\\left(\\tan\\frac1n\\right)-\\sin\\frac1n\\right]\n=\\lim_{x\\to0^+}\\frac{\\sin(\\tan x)-\\sin x}{x^3}\n=\\frac13.\n$$\n\n#### 拓展与思考\n处理形如 $\\sin f(x)-\\sin g(x)$ 的差式，应优先提取 $f(x)-g(x)$，不能把两个等价无穷小直接相减。本题首项阶数为 $x^3$，故外乘 $n^3$ 后得到非零有限极限。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor 公式",
+        "brief": "展开 tan x 得到 tan x-x 的首项为 x^3/3。"
+      },
+      {
+        "name": "Lagrange 中值定理",
+        "brief": "用中值定理把 sin(tan x)-sin x 化为余弦因子乘 tan x-x。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-MA-JLU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:12:40+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设\n\n$$\na_n=\\frac{\\sqrt[n]{(3n)!}}{n^3}>0.\n$$\n\n取对数得\n\n$$\n\\ln a_n=\\frac{\\ln((3n)!)-3n\\ln n}{n}.\n$$\n\n记\n\n$$\nc_n=\\ln((3n)!)-3n\\ln n.\n$$\n\n由 Stolz 定理，若差分极限存在，则\n\n$$\n\\lim_{n\\to\\infty}\\frac{c_n}{n}\n=\\lim_{n\\to\\infty}(c_{n+1}-c_n).\n$$\n\n计算差分：\n\n$$\nc_{n+1}-c_n\n=\\ln\\frac{(3n+3)!}{(3n)!}\n-3\\bigl[(n+1)\\ln(n+1)-n\\ln n\\bigr].\n$$\n\n其中\n\n$$\n\\ln\\frac{(3n+3)!}{(3n)!}\n=\\ln[(3n+1)(3n+2)(3n+3)].\n$$\n\n又有\n\n$$\n\\ln[(3n+1)(3n+2)(3n+3)]\n=3\\ln(3n)+o(1)\n=3\\ln n+3\\ln3+o(1).\n$$\n\n另一方面，\n\n$$\n(n+1)\\ln(n+1)-n\\ln n\n=\\ln n+(n+1)\\ln\\left(1+\\frac1n\\right).\n$$\n\n由于\n\n$$\n(n+1)\\ln\\left(1+\\frac1n\\right)\\to1,\n$$\n\n故\n\n$$\n(n+1)\\ln(n+1)-n\\ln n\n=\\ln n+1+o(1).\n$$\n\n于是\n\n$$\nc_{n+1}-c_n\n=3\\ln n+3\\ln3+o(1)-3(\\ln n+1+o(1))\n=3\\ln3-3+o(1).\n$$\n\n所以\n\n$$\n\\lim_{n\\to\\infty}\\ln a_n=3\\ln3-3,\n$$\n\n从而\n\n$$\n\\lim_{n\\to\\infty}a_n=e^{3\\ln3-3}\n=\\frac{27}{e^3}.\n$$\n\n即\n\n$$\n\\lim_{n\\to\\infty}\\frac{\\sqrt[n]{(3n)!}}{n^3}\n=\\frac{27}{e^3}.\n$$\n\n#### 拓展与思考\n含有 $n$ 次根号与阶乘的极限，标准做法是“取对数，再用 Stolz 定理”。若用 Stirling 公式，可得 $(3n)!\\sim\\sqrt{6\\pi n}(3n/e)^{3n}$，同样立即得到 $27/e^3$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Stolz 定理",
+        "brief": "对取对数后的数列使用 Stolz 定理求极限。"
+      },
+      {
+        "name": "Taylor 公式",
+        "brief": "计算差分时展开对数项得到首项常数。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:12:40+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n\n$$\nD_n=\\frac{\\ln((n+1)!)}{n+1}-\\frac{\\ln(n!)}n,\n\\qquad\nT_n=\\sum_{k=1}^{n}\\sqrt[k]{k^2+\\sin k}.\n$$\n\n原极限为 $\\lim_{n\\to\\infty}D_nT_n$。分别考察 $nD_n$ 与 $T_n/n$。\n\n先化简 $D_n$：\n\n$$\nD_n\n=\\frac{n\\ln((n+1)!)-(n+1)\\ln(n!)}{n(n+1)}.\n$$\n\n因为 $\\ln((n+1)!)=\\ln(n!)+\\ln(n+1)$，所以\n\n$$\nD_n\n=\\frac{n\\ln(n+1)-\\ln(n!)}{n(n+1)}.\n$$\n\n由 Stirling 公式，\n\n$$\n\\ln(n!)=n\\ln n-n+\\frac12\\ln(2\\pi n)+O(1).\n$$\n\n于是\n\n$$\n\\begin{aligned}\nn\\ln(n+1)-\\ln(n!)\n&=n\\ln n+n\\ln\\left(1+\\frac1n\\right)\n-\\left(n\\ln n-n+\\frac12\\ln(2\\pi n)+O(1)\\right)\\\\\n&=n+n\\ln\\left(1+\\frac1n\\right)\n-\\frac12\\ln(2\\pi n)+O(1).\n\\end{aligned}\n$$\n\n由于 $n\\ln(1+1/n)\\to1$，故\n\n$$\nn\\ln(n+1)-\\ln(n!)=n+1+O(\\ln n).\n$$\n\n从而\n\n$$\nnD_n\n=\\frac{n\\ln(n+1)-\\ln(n!)}{n+1}\n=1+O\\left(\\frac{\\ln n}{n}\\right)\\to1.\n$$\n\n下面证明 $T_n/n\\to1$。\n\n当 $k\\ge2$ 时，$k^2+\\sin k>1$。并且\n\n$$\n\\sqrt[k]{k^2+\\sin k}\n\\le \\sqrt[k]{k^2+1}.\n$$\n\n注意\n\n$$\n\\sqrt[k]{k^2+1}\n=\\exp\\left(\\frac{\\ln(k^2+1)}k\\right),\n$$\n\n而对 $k\\ge2$，存在常数 $C>0$，使得\n\n$$\n\\left|\\sqrt[k]{k^2+1}-1\\right|\n\\le C\\frac{\\ln k+1}{k}.\n$$\n\n又 $k=1$ 时\n\n$$\n\\sqrt[1]{1^2+\\sin1}-1=\\sin1\n$$\n\n为常数。故\n\n$$\n\\left|T_n-n\\right|\n\\le |\\sin1|+C\\sum_{k=2}^{n}\\frac{\\ln k+1}{k}.\n$$\n\n而\n\n$$\n\\sum_{k=2}^{n}\\frac{\\ln k}{k}=O\\bigl((\\ln n)^2\\bigr),\n\\qquad\n\\sum_{k=2}^{n}\\frac1k=O(\\ln n).\n$$\n\n因此\n\n$$\n\\left|T_n-n\\right|=O\\bigl((\\ln n)^2\\bigr)=o(n),\n$$\n\n即\n\n$$\n\\frac{T_n}{n}\\to1.\n$$\n\n综上，\n\n$$\nD_nT_n=(nD_n)\\cdot\\frac{T_n}{n}\\to1\\cdot1=1.\n$$\n\n所以原极限为\n\n$$\n\\boxed{1}.\n$$\n\n#### 拓展与思考\n本题的关键是把复杂乘积拆成两个渐近因子：差分类因子满足 $D_n\\sim1/n$，求和类因子满足 $T_n\\sim n$。求和中 $\\sqrt[k]{k^2+\\sin k}$ 的修正量约为 $\\ln k/k$，其累计量级为 $(\\ln n)^2$，远小于主项 $n$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor 公式",
+        "brief": "利用对数阶乘的渐近展开估计相邻平均值之差。"
+      },
+      {
+        "name": "积分中值定理",
+        "brief": "用积分比较估计阶乘对数并控制求和项的修正量。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-MA-JLU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:12:40+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n当 $x\\to0$ 时，先估计分子。\n\n由 Taylor 公式，\n\n$$\n\\sqrt{1+x^2}=1+\\frac{x^2}{2}+O(x^4),\n$$\n\n且\n\n$$\n\\cos x=1-\\frac{x^2}{2}+O(x^4),\n$$\n\n因此\n\n$$\n\\sqrt{\\cos x}\n=\\left(1-\\frac{x^2}{2}+O(x^4)\\right)^{1/2}\n=1-\\frac{x^2}{4}+O(x^4).\n$$\n\n于是\n\n$$\n\\sqrt{1+x^2}-\\sqrt{\\cos x}\n=\\frac{3x^2}{4}+O(x^4).\n$$\n\n又\n\n$$\n\\tan x^2\\sim x^2,\n$$\n\n故\n\n$$\n(\\sqrt{1+x^2}-\\sqrt{\\cos x})\\tan x^2\n=\\frac{3x^4}{4}+o(x^4).\n$$\n\n下面估计分母。由于 $t\\to0$ 时\n\n$$\n\\ln(1+t^3)=t^3+O(t^6),\n$$\n\n而积分区间端点为 $x$ 与 $x^2$，其长度量级为 $O(|x|)$，故\n\n$$\n\\int_{x^2}^{x}\\ln(1+t^3)\\,dt\n=\\int_{x^2}^{x}t^3\\,dt+O(|x|^7).\n$$\n\n计算得\n\n$$\n\\int_{x^2}^{x}t^3\\,dt\n=\\left[\\frac{t^4}{4}\\right]_{x^2}^{x}\n=\\frac{x^4-x^8}{4}.\n$$\n\n因此\n\n$$\n\\int_{x^2}^{x}\\ln(1+t^3)\\,dt\n=\\frac{x^4}{4}+o(x^4).\n$$\n\n于是原极限为\n\n$$\n\\lim_{x\\to0}\n\\frac{\\frac{3x^4}{4}+o(x^4)}\n{\\frac{x^4}{4}+o(x^4)}\n=3.\n$$\n\n所以\n\n$$\n\\boxed{3}.\n$$\n\n#### 拓展与思考\n变限积分上下限分别为 $x$ 与 $x^2$ 时，要先判断积分长度的主量级。本题被积函数首项为 $t^3$，积分后得到 $x^4$；分子中根式之差的首项为 $x^2$，再乘 $\\tan x^2$ 也得到 $x^4$，阶数恰好匹配。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor 公式",
+        "brief": "分别展开根式和余弦函数，确定分子首项阶数。"
+      },
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "将被积函数 ln(1+t^3) 展开后逐项积分得到分母主项。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:13:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n设\n\n$$I_n=n\\int_0^1 x^n\\ln(1+x)\\,\\mathrm{d}x.$$\n\n对 $I_n$ 分部积分，取\n\n$$u=\\ln(1+x),\\quad \\mathrm{d}v=n x^n\\,\\mathrm{d}x,\\quad v=\\frac{n}{n+1}x^{n+1}.$$\n\n于是\n\n$$I_n=\\left[\\frac{n}{n+1}x^{n+1}\\ln(1+x)\\right]_0^1-\\frac{n}{n+1}\\int_0^1\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x.$$\n\n第一项为 $\\frac{n}{n+1}\\ln 2\\longrightarrow \\ln 2$.\n\n对余项，在 $[0,1]$ 上有 $0\\le \\dfrac{x^{n+1}}{1+x}\\le x^{n+1}$，故\n\n$$0\\le \\frac{n}{n+1}\\int_0^1\\frac{x^{n+1}}{1+x}\\,\\mathrm{d}x\n\\le \\frac{n}{n+1}\\int_0^1 x^{n+1}\\,\\mathrm{d}x\n=\\frac{n}{(n+1)(n+2)}\\longrightarrow 0.$$\n\n因此\n\n$$\\lim_{n\\to\\infty}n\\int_0^1 x^n\\ln(1+x)\\,\\mathrm{d}x=\\ln 2.$$\n\n#### 拓展与思考\n\n一般地，若 $f$ 在 $[0,1]$ 上连续，则\n\n$$\\lim_{n\\to\\infty} n\\int_0^1 x^n f(x)\\,\\mathrm{d}x=f(1).$$\n\n其本质是权重 $n x^n$ 的总质量为 $\\dfrac{n}{n+1}\\to 1$，且质量集中到右端点 $x=1$。若 $f$ 在端点无界，则需另行判断是否可积以及端点的贡献。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "积分中值定理",
+        "brief": "加权积分 n x^n 的质量集中在右端点，极限由被积函数在 x=1 的值决定"
+      },
+      {
+        "name": "分部积分法",
+        "brief": "对含对数因子的积分分部积分，将余项化为可直接估计的积分"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-MA-JLU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:13:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\\begin{cases}\nF(x,y,u,v)=u^2-v-3x-y=0,\\\\\nG(x,y,u,v)=u-2v^2-x+2y=0.\n\\end{cases}$$\n\n关于 $u,v$ 的雅可比行列式为\n\n$$J=\\frac{\\partial(F,G)}{\\partial(u,v)}\n=\\begin{vmatrix}2u&-1\\\\[2mm]1&-4v\\end{vmatrix}\n=1-8uv.$$\n\n题设确定隐函数，故在该点处 $J\\ne 0$。\n\n对两式关于 $x$ 求偏导，得\n\n```math\n\\begin{cases}\n2u\\,u_x-v_x=3,\\\\\nu_x-4v\\,v_x=1.\n\\end{cases}\n```\n\n由 Cramer 法则，\n\n$$u_x=\\frac{1}{J}\n\\begin{vmatrix}3&-1\\\\[2mm]1&-4v\\end{vmatrix}\n=\\frac{1-12v}{1-8uv}.$$\n\n对两式关于 $y$ 求偏导，得\n\n```math\n\\begin{cases}\n2u\\,u_y-v_y=1,\\\\\nu_y-4v\\,v_y=-2.\n\\end{cases}\n```\n\n于是\n\n$$v_y=\\frac{1}{J}\n\\begin{vmatrix}2u&1\\\\[2mm]1&-2\\end{vmatrix}\n=\\frac{-4u-1}{1-8uv}\n=-\\frac{4u+1}{1-8uv}.$$\n\n故\n\n$$\\boxed{\\frac{\\partial u}{\\partial x}\n=\\frac{1-12v}{1-8uv}},\\qquad\n\\boxed{\\frac{\\partial v}{\\partial y}\n=-\\frac{4u+1}{1-8uv}}.$$\n\n#### 拓展与思考\n\n隐函数求导的关键是：先写出雅可比行列式并确认非零，再对原方程组两边分别关于目标变量求偏导，最后解线性方程组。若 $1-8uv=0$，则隐函数定理的条件失效，不能直接套用上述公式，需具体分析方程组的退化情形。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "隐函数存在定理",
+        "brief": "由方程组的雅可比行列式非零建立隐函数，并对两边直接求偏导得到导数"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "求偏导后得到关于 u_x、v_x 或 u_y、v_y 的二元一次方程组并求解"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-MA-JLU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:13:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n两球面的交线满足\n\n$$x^2+y^2+z^2=R^2,\\qquad x^2+y^2+(z-R)^2=R^2.$$\n\n相减得\n\n$$z=\\frac R2.$$\n\n因此公共部分在高度 $z$ 处的截面由以下两个条件共同限制：\n\n$$\\rho^2\\le R^2-z^2,\\qquad\n\\rho^2\\le R^2-(z-R)^2=2Rz-z^2,$$\n\n其中 $\\rho^2=x^2+y^2$。故 $0\\le z\\le R$，且\n\n```math\nA(z)=\n\\begin{cases}\n2Rz-z^2,&0\\le z\\le \\dfrac R2,\\\\[2mm]\nR^2-z^2,&\\dfrac R2\\le z\\le R.\n\\end{cases}\n```\n\n其中 $\\rho^2\\le A(z)$。\n\n采用柱坐标 $(x,y,z)=(\\rho\\cos\\theta,\\rho\\sin\\theta,z)$，体积元为\n$\\rho\\,\\mathrm{d}\\rho\\,\\mathrm{d}\\theta\\,\\mathrm{d}z$，被积函数为 $\\rho^2+z^2$。于是\n\n$$I=\\int_0^R\\int_0^{2\\pi}\\int_0^{\\sqrt{A(z)}}(\\rho^2+z^2)\\rho\\,\\mathrm{d}\\rho\\,\\mathrm{d}\\theta\\,\\mathrm{d}z.$$\n\n先对 $\\rho$ 积分，得\n\n$$I=\\pi\\int_0^R\\left[\\frac{A(z)^2}{2}+z^2A(z)\\right]\\mathrm{d}z.$$\n\n按 $A(z)$ 分段：\n\n$$I=\\pi\\int_0^{R/2}\\left[\\frac{(2Rz-z^2)^2}{2}+z^2(2Rz-z^2)\\right]\\mathrm{d}z\n+\\pi\\int_{R/2}^{R}\\left[\\frac{(R^2-z^2)^2}{2}+z^2(R^2-z^2)\\right]\\mathrm{d}z.$$\n\n令 $z=Rt$，化简得\n\n$$I=\\pi R^5\\int_0^{1/2}\\left(2t^2-\\frac{t^4}{2}\\right)\\mathrm{d}t\n+\\pi R^5\\int_{1/2}^{1}\\frac{1-t^4}{2}\\,\\mathrm{d}t.$$\n\n计算两个定积分：\n\n$$\\int_0^{1/2}\\left(2t^2-\\frac{t^4}{2}\\right)\\mathrm{d}t\n=\\frac{77}{960},$$\n\n$$\\int_{1/2}^{1}\\frac{1-t^4}{2}\\,\\mathrm{d}t\n=\\frac{49}{320}.$$\n\n因此\n\n$$I=\\pi R^5\\left(\\frac{77}{960}+\\frac{49}{320}\\right)\n=\\pi R^5\\cdot\\frac{7}{30}\n=\\frac{7\\pi R^5}{30}.$$\n\n故\n\n$$\\boxed{\\displaystyle\n\\iiint_D(x^2+y^2+z^2)\\,\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z\n=\\frac{7\\pi R^5}{30}}.$$\n\n#### 拓展与思考\n\n柱坐标截面法适用于绕 $z$ 轴旋转的立体。此题的关键是先由两球面方程求出交界面 $z=R/2$，再判断不同高度处哪一个球面给出较小的半径。若被积函数具有轴对称性，先对 $\\rho$ 积分可显著简化计算。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "三重积分与坐标变换",
+        "brief": "利用柱坐标把区域化为分层圆盘，再按交界面分段积分"
+      },
+      {
+        "name": "截面法",
+        "brief": "固定 z 后先求截面圆盘上的积分，再对 z 分段积分"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:13:55+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n注意被积函数在点 $A(1,0)$ 处无定义，而 $A(1,0)$ 位于圆 $x^2+y^2=4$ 的内部。\n\n先直接参数化圆周。取顺时针参数\n\n$$x=2\\cos t,\\qquad y=-2\\sin t,\\qquad 0\\le t\\le 2\\pi.$$\n\n则\n\n$$\\mathrm{d}x=-2\\sin t\\,\\mathrm{d}t,\\qquad\n\\mathrm{d}y=-2\\cos t\\,\\mathrm{d}t.$$\n\n在圆周上有 $(x-1)^2+y^2=x^2+y^2-2x+1=5-4\\cos t$,\n\n且\n\n$$y\\,\\mathrm{d}x+(1-x)\\,\\mathrm{d}y\n=(-2\\sin t)(-2\\sin t)\\,\\mathrm{d}t\n+(1-2\\cos t)(-2\\cos t)\\,\\mathrm{d}t\n=(4-2\\cos t)\\,\\mathrm{d}t.$$\n\n故原积分为\n\n$$I=\\int_0^{2\\pi}\\frac{4-2\\cos t}{5-4\\cos t}\\,\\mathrm{d}t.$$\n\n注意到\n\n$$\\frac{4-2\\cos t}{5-4\\cos t}\n=\\frac12+\\frac{3}{2}\\cdot\\frac{1}{5-4\\cos t}.$$\n\n利用标准公式\n\n$$\\int_0^{2\\pi}\\frac{\\mathrm{d}t}{a-b\\cos t}\n=\\frac{2\\pi}{\\sqrt{a^2-b^2}}\\qquad(a>b>0),$$\n\n取 $a=5,b=4$，得\n\n$$\\int_0^{2\\pi}\\frac{\\mathrm{d}t}{5-4\\cos t}\n=\\frac{2\\pi}{3}.$$\n\n于是\n\n$$I=\\frac12\\cdot 2\\pi+\\frac32\\cdot\\frac{2\\pi}{3}\n=\\pi+\\pi=2\\pi.$$\n\n故\n\n$$\\boxed{\\displaystyle\n\\int_L\\frac{y\\,\\mathrm{d}x+(1-x)\\,\\mathrm{d}y}{(x-1)^2+y^2}=2\\pi}.$$\n\n#### 解法二（挖奇点法）\n\n记\n\n$$P(x,y)=\\frac{y}{(x-1)^2+y^2},\\qquad\nQ(x,y)=\\frac{1-x}{(x-1)^2+y^2}.$$\n\n除奇点 $A(1,0)$ 外，直接计算可得\n\n$$\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}=0.$$\n\n因此被积微分形式在去掉 $A$ 的区域上是闭形式，曲线积分只与绕 $A$ 的绕数有关。取与 $L$ 同向（顺时针）的小圆\n\n$$x=1+\\varepsilon\\cos t,\\qquad y=-\\varepsilon\\sin t,\\qquad 0\\le t\\le 2\\pi.$$\n\n此时\n\n$$(x-1)^2+y^2=\\varepsilon^2,$$\n\n且\n\n$$y\\,\\mathrm{d}x+(1-x)\\,\\mathrm{d}y\n=\\varepsilon^2\\sin^2 t\\,\\mathrm{d}t+\\varepsilon^2\\cos^2 t\\,\\mathrm{d}t\n=\\varepsilon^2\\,\\mathrm{d}t.$$\n\n故小圆上的积分为\n\n$$\\int_0^{2\\pi}\\frac{\\varepsilon^2}{\\varepsilon^2}\\,\\mathrm{d}t=2\\pi.$$\n\n由路径变形原理，原积分也为 $\\boxed{2\\pi}$.\n\n#### 拓展与思考\n\n本题被积形式可看作角度微分的负值。除奇点外旋度为零，因此闭曲线积分由曲线绕奇点的方向与绕数决定。若曲线反向，积分变号；若奇点在曲线外部，则积分为零。计算时务必先判断奇点是否在闭曲线内部及曲线方向。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Green 公式",
+        "brief": "被积形式除奇点外为闭形式，可通过挖去奇点化归为小圆周积分"
+      },
+      {
+        "name": "第二型曲线积分",
+        "brief": "利用顺时针参数化或小圆参数直接计算曲线积分"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:32:00+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令\n\n$$\nu(x,y,z)=\\ln x+2\\ln y+3\\ln z,\n$$\n\n约束条件为\n\n$$\ng(x,y,z)=x^2+y^2+z^2-6=0,\\qquad x,y,z>0.\n$$\n\n当任一变量趋于 $0^+$ 时，由于对数项系数均为正，$u\\to -\\infty$；而约束球面有界，故最大值必在 $x,y,z>0$ 的内部取得。\n\n构造拉格朗日函数\n\n$$\nL(x,y,z,\\lambda)=\\ln x+2\\ln y+3\\ln z-\\lambda(x^2+y^2+z^2-6).\n$$\n\n求偏导并令其为零：\n\n$$\n\\frac1x-2\\lambda x=0,\n$$\n\n$$\n\\frac2y-2\\lambda y=0,\n$$\n\n$$\n\\frac3z-2\\lambda z=0.\n$$\n\n由 $x,y,z>0$，分别得\n\n$$\n2\\lambda x^2=1,\\qquad \\lambda y^2=1,\\qquad 2\\lambda z^2=3.\n$$\n\n故\n\n$$\nx^2=\\frac1{2\\lambda},\\qquad y^2=\\frac1\\lambda,\\qquad z^2=\\frac3{2\\lambda}.\n$$\n\n代入约束条件 $x^2+y^2+z^2=6$，得到\n\n$$\n\\frac1{2\\lambda}+\\frac1\\lambda+\\frac3{2\\lambda}=6,\n$$\n\n即\n\n$$\n\\frac3\\lambda=6,\n$$\n\n从而\n\n$$\n\\lambda=\\frac12.\n$$\n\n于是\n\n$$\nx^2=1,\\qquad y^2=2,\\qquad z^2=3.\n$$\n\n因 $x,y,z>0$，得唯一驻点\n\n$$\n(x,y,z)=(1,\\sqrt2,\\sqrt3).\n$$\n\n此时\n\n$$\nu_{\\max}\n=\\ln1+2\\ln\\sqrt2+3\\ln\\sqrt3\n=\\ln2+\\frac32\\ln3\n=\\ln(6\\sqrt3).\n$$\n\n故最大值为\n\n$$\n\\boxed{\\ln(6\\sqrt3)}.\n$$\n\n#### 解法二（加权平均不等式）\n\n令\n\n$$\nX=x^2,\\qquad Y=y^2,\\qquad Z=z^2,\n$$\n\n则 $X,Y,Z>0$，且 $X+Y+Z=6$。又\n\n$$\ne^u=xyz^3? \\quad\\text{更准确地，}\\quad\ne^u=x\\,y^2z^3=X^{1/2}Y Z^{3/2}.\n$$\n\n取权重\n\n$$\nw_1=\\frac16,\\qquad w_2=\\frac13,\\qquad w_3=\\frac12,\n$$\n\n则 $w_1+w_2+w_3=1$，且目标指数恰好是 $3w_1,3w_2,3w_3$。由加权 AM-GM 不等式，\n\n$$\n\\left(\\frac{X}{w_1}\\right)^{w_1}\n\\left(\\frac{Y}{w_2}\\right)^{w_2}\n\\left(\\frac{Z}{w_3}\\right)^{w_3}\n\\le X+Y+Z=6.\n$$\n\n等号当且仅当\n\n$$\n\\frac{X}{w_1}=\\frac{Y}{w_2}=\\frac{Z}{w_3},\n$$\n\n即\n\n$$\nX:Y:Z=\\frac16:\\frac13:\\frac12=1:2:3.\n$$\n\n结合 $X+Y+Z=6$，得 $X=1,Y=2,Z=3$，即\n\n$$\n(x,y,z)=(1,\\sqrt2,\\sqrt3).\n$$\n\n此时 $e^u=6\\sqrt3$，故最大值为\n\n$$\n\\boxed{\\ln(6\\sqrt3)}.\n$$\n\n#### 拓展与思考\n\n本题的目标函数是变量平方的对数的线性组合，本质上是“加权几何平均在加权和约束下取最大”的问题。拉格朗日条件给出最优时各变量平方与对数系数成比例。若约束球面半径改为 $R$，则最优值按比例缩放。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Lagrange 乘数法",
+        "brief": "在球面约束下求多元函数条件极值"
+      },
+      {
+        "name": "凸函数与 Jensen 不等式",
+        "brief": "可用加权平均不等式给出最大值的另一视角"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:32:00+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n\n$$\na_n=\\ln\\left(1+\\frac1n\\right),\\qquad u_n(x)=a_n\\sin nx.\n$$\n\n**一、证明在 $(0,2\\pi)$ 上逐点收敛**\n\n任取固定的 $x\\in(0,2\\pi)$。由于 $\\sin(x/2)>0$，有部分和估计\n\n$$\n\\left|\\sum_{k=1}^n\\sin kx\\right|\n=\\left|\\frac{\\cos\\frac x2-\\cos\\left(n+\\frac12\\right)x}{2\\sin\\frac x2}\\right|\n\\le \\frac1{\\sin\\frac x2}.\n$$\n\n因此，对固定的 $x$，数列 $\\{\\sum_{k=1}^n\\sin kx\\}$ 有界。\n\n另一方面，$a_n=\\ln(1+1/n)$ 单调递减，且\n\n$$\n\\lim_{n\\to\\infty}a_n=0.\n$$\n\n由 Dirichlet 判别法，级数\n\n$$\n\\sum_{n=1}^{\\infty}a_n\\sin nx\n$$\n\n对每个固定的 $x\\in(0,2\\pi)$ 均收敛，即该函数项级数在 $(0,2\\pi)$ 上逐点收敛。\n\n**二、证明不一致收敛**\n\n下面利用一致收敛的 Cauchy 准则。对充分大的正整数 $n$，取\n\n$$\nx_n=\\frac{\\pi}{4n}\\in(0,2\\pi).\n$$\n\n考虑第 $n+1$ 项到第 $2n$ 项的部分和。当 $n+1\\le k\\le 2n$ 时，\n\n$$\n\\frac{\\pi}{4}<kx_n\\le\\frac{\\pi}{2},\n$$\n\n从而\n\n$$\n\\sin kx_n\\ge \\sin\\frac{\\pi}{4}=\\frac{\\sqrt2}{2}.\n$$\n\n又因为 $a_k=\\ln(1+1/k)$ 单调递减，故当 $k\\le 2n$ 时，\n\n$$\na_k\\ge a_{2n}=\\ln\\left(1+\\frac1{2n}\\right).\n$$\n\n于是\n\n$$\n\\sum_{k=n+1}^{2n}u_k(x_n)\n=\\sum_{k=n+1}^{2n}\\sin(kx_n)\\ln\\left(1+\\frac1k\\right)\n\\ge\nn\\cdot\\frac{\\sqrt2}{2}\\cdot\\ln\\left(1+\\frac1{2n}\\right).\n$$\n\n而\n\n$$\n\\lim_{n\\to\\infty}n\\ln\\left(1+\\frac1{2n}\\right)=\\frac12,\n$$\n\n故\n\n$$\n\\liminf_{n\\to\\infty}\\sum_{k=n+1}^{2n}u_k(x_n)\n\\ge \\frac{\\sqrt2}{4}>0.\n$$\n\n因此存在 $\\varepsilon_0>0$（例如取 $\\varepsilon_0=\\frac14$），使得对任意 $N$，都可取充分大的 $n>N$，有\n\n$$\n\\left|\\sum_{k=n+1}^{2n}u_k(x_n)\\right|\\ge \\varepsilon_0.\n$$\n\n这违反函数项级数一致收敛的 Cauchy 准则，故该级数在 $(0,2\\pi)$ 上不一致收敛。\n\n综上，原级数在 $(0,2\\pi)$ 上逐点收敛但不一致收敛。\n\n#### 拓展与思考\n\n本题的不一致收敛来自“在靠近 $0$ 的点 $x_n\\sim \\frac1n$ 附近，相邻约 $n$ 项的正弦值保持同号且不小于常数，而系数累计贡献不趋于零”。这与经典的 $\\sum \\frac{\\sin nx}{n}$ 在 $(0,2\\pi)$ 上逐点收敛但不一致收敛属于同一类型。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Dirichlet 与 Abel 判别法",
+        "brief": "固定 x 时由 Dirichlet 判别法证明函数项级数逐点收敛"
+      },
+      {
+        "name": "Cauchy 收敛准则",
+        "brief": "选取特殊点列和尾段，证明级数不一致收敛"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-MA-JLU-11": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:32:00+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\nF(x)=\\sum_{n=1}^{\\infty}\\frac{x^n}{n(2n-1)},\\qquad |x|<1.\n$$\n\n原级数即为 $F\\left(-\\frac14\\right)$。\n\n先作部分分式分解：\n\n$$\n\\frac1{n(2n-1)}\n=-\\frac1n+\\frac2{2n-1}.\n$$\n\n因此\n\n$$\nF(x)=-\\sum_{n=1}^{\\infty}\\frac{x^n}{n}\n+2\\sum_{n=1}^{\\infty}\\frac{x^n}{2n-1}.\n$$\n\n第一项由常见展开\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{x^n}{n}=-\\ln(1-x)\n$$\n\n得到\n\n$$\n-\\sum_{n=1}^{\\infty}\\frac{x^n}{n}=\\ln(1-x).\n$$\n\n第二项记为\n\n$$\nG(x)=\\sum_{n=1}^{\\infty}\\frac{x^n}{2n-1}.\n$$\n\n令 $m=n-1$，则\n\n$$\nG(x)=x\\sum_{m=0}^{\\infty}\\frac{x^m}{2m+1}.\n$$\n\n对 $|x|<1$，由逐项积分，\n\n$$\n\\sum_{m=0}^{\\infty}\\frac{x^m}{2m+1}\n=\\int_0^1\\sum_{m=0}^{\\infty}(xt^2)^m\\,dt\n=\\int_0^1\\frac{dt}{1-xt^2}.\n$$\n\n取 $x=-\\frac14$，得\n\n$$\n\\sum_{m=0}^{\\infty}\\frac{\\left(-\\frac14\\right)^m}{2m+1}\n=\\int_0^1\\frac{dt}{1+\\frac14t^2}\n=2\\arctan\\frac12.\n$$\n\n于是\n\n$$\nG\\left(-\\frac14\\right)\n=-\\frac14\\cdot 2\\arctan\\frac12\n=-\\frac12\\arctan\\frac12.\n$$\n\n故原级数之和为\n\n$$\nF\\left(-\\frac14\\right)\n=\\ln\\left(1+\\frac14\\right)\n+2\\left(-\\frac12\\arctan\\frac12\\right)\n=\\ln\\frac54-\\arctan\\frac12.\n$$\n\n因此\n\n$$\n\\boxed{\n\\sum_{n=1}^{\\infty}\\frac{1}{n(2n-1)}\n\\left(-\\frac14\\right)^n\n=\\ln\\frac54-\\arctan\\frac12\n}.\n$$\n\n#### 拓展与思考\n\n一般地，对 $|x|<1$，有\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{x^n}{n(2n-1)}\n=\\ln(1-x)+\\frac{2}{\\sqrt{-x}}\\arctan\\sqrt{-x}\\quad (x<0),\n$$\n\n本题是取 $x=-\\frac14$ 的特殊情形。分解部分分式后再利用常见幂级数展开，是处理分母为相邻一次因式乘积的通用方法。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "通过幂级数积分表示处理分母中的 2n-1"
+      },
+      {
+        "name": "Taylor 公式",
+        "brief": "利用常见对数幂级数展开求和"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-12": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:13:05+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n$$I(p)=\\int_{0}^{+\\infty}\\frac{\\cos\\left(x-\\frac1x\\right)}{x^{p}}\\,\\mathrm dx.$$\n\n先作对称换元，把 $x\\in(0,1)$ 上的部分化到 $(1,+\\infty)$ 上。对\n$$\\int_{0}^{1}\\frac{\\cos\\left(x-\\frac1x\\right)}{x^{p}}\\,\\mathrm dx,$$\n令 $x=1/t$，则 $\\mathrm dx=-t^{-2}\\mathrm dt$，且 $x\\to0^+$ 时 $t\\to+\\infty$，$x=1$ 时 $t=1$，于是\n$$\\int_{0}^{1}\\frac{\\cos\\left(x-\\frac1x\\right)}{x^{p}}\\,\\mathrm dx\n=\\int_{1}^{+\\infty}\\cos\\left(t-\\frac1t\\right)t^{p-2}\\,\\mathrm dt.$$\n\n因此\n$$I(p)=\\int_{1}^{+\\infty}\\left(t^{-p}+t^{p-2}\\right)\\cos\\left(t-\\frac1t\\right)\\mathrm dt.$$\n记\n$$a_p(t)=t^{-p}+t^{p-2},\\qquad \\varphi(t)=t-\\frac1t.$$\n当 $t\\ge1$ 时，$\\varphi'(t)=1+t^{-2}$，且 $\\varphi(t)$ 严格递增趋于 $+\\infty$，$\\varphi'(t)\\in[1,2]$。\n\n先判断条件收敛范围。若 $0<p<2$，则 $-p<0$，$p-2<0$，于是两项 $t^{-p}$ 与 $t^{p-2}$ 都在 $[1,+\\infty)$ 上正且严格递减趋于 $0$，从而 $a_p(t)$ 正且单调递减趋于 $0$。又因\n$$\\left|\\int_{1}^{A}\\cos\\varphi(t)\\,\\mathrm dt\\right|\n=\\left|\\int_{\\varphi(1)}^{\\varphi(A)}\\frac{\\cos u}{1+t(u)^{-2}}\\,\\mathrm du\\right|\n\\le 2\\int_{\\varphi(1)}^{\\varphi(A)}|\\cos u|\\,\\mathrm du\\le 4,\n$$\n故由 Dirichlet 判别法，$I(p)$ 收敛。\n\n若 $p\\le0$，则 $t^{-p}$ 不趋于 $0$；若 $p\\ge2$，则 $t^{p-2}$ 不趋于 $0$。在这两种情形下，令 $u=\\varphi(t)$，可得被积函数的振幅因子最终单调且不趋于 $0$。由振荡积分的基本判别结论：若 $b(u)$ 单调且不趋于 $0$，则 $\\int^{+\\infty}b(u)\\cos u\\,\\mathrm du$ 发散。故 $p\\le0$ 或 $p\\ge2$ 时 $I(p)$ 发散。\n\n下面讨论绝对收敛性。考虑无穷端积分\n$$J(\\alpha)=\\int_{1}^{+\\infty}t^{\\alpha}\\left|\\cos\\left(t-\\frac1t\\right)\\right|\\,\\mathrm dt.$$\n由于相位 $\\varphi(t)=t-1/t$ 的导数介于 $1$ 与 $2$ 之间，在每个间隔为 $\\pi$ 的相位带\n$$\\left\\{t\\ge1:\\varphi(t)\\in\\left[k\\pi-\\frac{\\pi}{4},\\,k\\pi+\\frac{\\pi}{4}\\right]\\right\\}$$\n上，有 $|\\cos\\varphi(t)|\\ge\\sqrt2/2$，且这些区间长度有正下界。于是 $J(\\alpha)$ 的敛散性与级数 $\\sum_{k\\ge1}k^{\\alpha}$ 相同，故\n$$J(\\alpha)\\text{ 收敛}\\iff \\alpha<-1.$$\n\n当 $x\\to+\\infty$ 时，绝对值的积分为\n$$\\int_{1}^{+\\infty}x^{-p}\\left|\\cos\\left(x-\\frac1x\\right)\\right|\\,\\mathrm dx,$$\n它收敛当且仅当 $-p<-1$，即 $p>1$。\n\n当 $x\\to0^+$ 时，仍令 $x=1/t$，绝对值的积分化为\n$$\\int_{1}^{+\\infty}t^{p-2}\\left|\\cos\\left(t-\\frac1t\\right)\\right|\\,\\mathrm dt,$$\n它收敛当且仅当 $p-2<-1$，即 $p<1$。\n\n因此，积分在两端同时绝对收敛必须满足\n$$p>1\\quad\\text{且}\\quad p<1,$$\n这是不可能的。故对任何实数 $p$，该积分都不绝对收敛。\n\n综上：\n\n- 无任何 $p$ 使积分绝对收敛；\n- 当 $0<p<2$ 时，积分条件收敛；\n- 当 $p\\le0$ 或 $p\\ge2$ 时，积分发散。\n\n#### 拓展与思考\n\n本题的关键是把 $x\\to0^+$ 的振荡端通过 $x=1/t$ 对称地搬到 $t\\to+\\infty$，从而把两端问题统一成一个振荡积分。类似地，遇到 $\\cos(x\\pm1/x)$、$\\sin(x\\pm1/x)$ 型积分，应优先寻找相位换元或倒代换合并端点。绝对收敛则要利用 $|\\cos|$ 在周期块上的正平均，将其化归为幂级数 $\\sum k^\\alpha$ 的敛散性。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "含参变量积分",
+        "brief": "讨论含参数 $p$ 的反常积分在不同参数区间的敛散性。"
+      },
+      {
+        "name": "Dirichlet 与 Abel 判别法",
+        "brief": "用于判断带振荡因子的无穷积分条件收敛。"
+      },
+      {
+        "name": "积分中值定理",
+        "brief": "通过相位周期块上的正平均估计证明绝对收敛判据。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-MA-JLU-13": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:13:50+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n$$\ng(x)=x+\\ln\\left(1+\\frac1x\\right),\\qquad h(x)=\\frac{f(x)}{g(x)}\\quad (x\\ge 1).\n$$\n\n首先由 $f$ 的 Lipschitz 条件，对 $x\\ge 1$，有\n$$\n|f(x)|\n\\le |f(1)|+|f(x)-f(1)|\n\\le |f(1)|+L(x-1)\n\\le (|f(1)|+L)x.\n$$\n令 $C=|f(1)|+L$，则 $|f(x)|\\le Cx$。\n\n另一方面，$g(x)=x+\\ln(1+1/x)>x$，故\n$$\n\\frac{|f(x)|}{g(x)}\\le \\frac{Cx}{g(x)}\\le C.\n$$\n\n再估计 $g$ 的增量。因为\n$$\ng'(x)=1-\\frac{1}{x(x+1)},\n$$\n且当 $x\\ge 1$ 时 $0<g'(x)<1$，由 Lagrange 中值定理，\n$$\n|g(x)-g(y)|\\le |x-y|,\\qquad x,y\\ge 1.\n$$\n同时 $g(x)\\ge x\\ge 1$。\n\n于是对任意 $x,y\\ge 1$，\n```math\n\\begin{aligned}\n|h(x)-h(y)|\n&=\\left|\\frac{f(x)}{g(x)}-\\frac{f(y)}{g(y)}\\right| \\\\\n&=\\frac{|f(x)g(y)-f(y)g(x)|}{g(x)g(y)} \\\\\n&=\\frac{|[f(x)-f(y)]g(y)-f(y)[g(x)-g(y)]|}{g(x)g(y)} \\\\\n&\\le \\frac{L|x-y|}{g(x)}\n+\\frac{|f(y)|}{g(y)}\\cdot\\frac{|g(x)-g(y)|}{g(x)} \\\\\n&\\le L|x-y|+C|x-y|\n=(L+C)|x-y|.\n\\end{aligned}\n```\n这说明 $h$ 在 $[1,+\\infty)$ 上是 Lipschitz 函数，从而一致连续。\n\n因此取 $X=1$（当然任取 $X\\ge 1$ 均可），便有\n$$\n\\frac{f(x)}{x+\\ln\\left(1+\\frac1x\\right)}\n$$\n在 $[X,+\\infty)$ 上一致连续。\n\n#### 拓展与思考\n\n本题的关键是把“无穷远区间上的一致连续”转化为证明相应的 Lipschitz 估计：Lipschitz 条件使 $f$ 至多线性增长，而分母 $x+\\ln(1+1/x)$ 与 $x$ 同阶且其一阶导数的绝对值小于 $1$，于是商函数自动具有全局 Lipschitz 性。一般地，若 $f$ 为 Lipschitz 函数、$g$ 正且 $g$ 与 $x$ 同阶并满足 $g'\\in L^\\infty$，则 $f/g$ 在尾部一致连续。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "一致连续与 Cantor 定理",
+        "brief": "通过证明函数满足 Lipschitz 条件，直接推出其在无穷区间上一致连续"
+      },
+      {
+        "name": "Lagrange 中值定理",
+        "brief": "用于估计分母函数 g(x)=x+ln(1+1/x) 的增量并证明其具有 1-Lipschitz 性"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-JLU-14": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:14:45+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先注意 $g(x)$ 是 $f(x)$ 在节点 $0,1,2$ 处的二次插值多项式，即\n$$\ng(0)=f(0),\\qquad g(1)=f(1),\\qquad g(2)=f(2).\n$$\n\n（1）当 $x=0,1,2$ 时，$f(x)-g(x)=0$，而右端含有因子 $x(x-1)(x-2)=0$，任取 $\\xi\\in(0,2)$ 即可。\n\n当 $x\\in[0,2]\\setminus\\{0,1,2\\}$ 时，令\n$$\nK=\\frac{f(x)-g(x)}{x(x-1)(x-2)},\n\\qquad\n\\varphi(t)=f(t)-g(t)-Kt(t-1)(t-2).\n$$\n则 $\\varphi(t)$ 在 $t=0,1,2,x$ 处均为零，共有四个不同零点。由于 $f$ 四次连续可微，故 $\\varphi$ 三阶可导。连续三次应用 Rolle 定理，存在 $\\xi\\in(0,2)$，使得\n$$\n\\varphi'''(\\xi)=0.\n$$\n因为 $g$ 为二次多项式，$g'''=0$，而\n$$\n[t(t-1)(t-2)]'''=6,\n$$\n故\n$$\n0=\\varphi'''(\\xi)=f'''(\\xi)-6K.\n$$\n于是\n$$\nK=\\frac{f'''(\\xi)}{6},\n$$\n从而\n$$\nf(x)-g(x)=\\frac{f'''(\\xi)}{6}x(x-1)(x-2).\n$$\n\n（2）先计算 $g$ 的积分。由于 $g$ 是二次插值多项式，直接积分得\n$$\n\\int_0^2 g(x)\\,\\mathrm dx\n=\\frac13\\bigl[f(0)+4f(1)+f(2)\\bigr].\n$$\n记\n$$\nE(f)=\\int_0^2 f(x)\\,\\mathrm dx-\\frac13\\bigl[f(0)+4f(1)+f(2)\\bigr]\n=\\int_0^2[f(x)-g(x)]\\,\\mathrm dx.\n$$\n\n对 $f$ 在以 $0$ 为基点的带积分余项的 Taylor 公式中展开：\n$$\nf(x)=f(0)+f'(0)x+\\frac{f''(0)}2x^2+\\frac{f'''(0)}6x^3\n+\\frac16\\int_0^x f''''(t)(x-t)^3\\,\\mathrm dt.\n$$\n注意 Simpson 型泛函 $E$ 对不超过三次的多项式恒为零，因此只需计算最后余项部分。把积分余项写成\n$$\nr(x)=\\frac16\\int_0^2 f''''(t)(x-t)_+^3\\,\\mathrm dt,\n\\qquad (u)_+=\\max\\{u,0\\}.\n$$\n则\n$$\nE(f)=\\int_0^2 r(x)\\,\\mathrm dx-\\frac13\\bigl[4r(1)+r(2)\\bigr].\n$$\n交换积分次序，得到\n$$\nE(f)=\\int_0^2 K(t)f''''(t)\\,\\mathrm dt,\n$$\n其中\n$$\nK(t)=\\frac{(2-t)^4}{24}-\\frac{(2-t)^3}{18}\n-\\frac29(1-t)_+^3.\n$$\n化简可得\n```math\nK(t)=\n\\begin{cases}\n-\\dfrac{t^3(4-3t)}{72}, & 0\\le t\\le 1,\\\\[6pt]\n-\\dfrac{(2-t)^3(3t-2)}{72}, & 1\\le t\\le 2.\n\\end{cases}\n```\n于是 $K(t)\\le 0$，且在 $(0,2)$ 内几乎处处严格为负，并且\n$$\n\\int_0^2 K(t)\\,\\mathrm dt=-\\frac1{90}.\n$$\n因为 $f''''$ 在 $[0,2]$ 上连续，$K$ 不变号，由积分中值定理，存在 $\\eta\\in(0,2)$，使得\n$$\n\\int_0^2 K(t)f''''(t)\\,\\mathrm dt\n=f''''(\\eta)\\int_0^2 K(t)\\,\\mathrm dt\n=-\\frac1{90}f''''(\\eta).\n$$\n所以\n$$\n\\int_0^2[f(x)-g(x)]\\,\\mathrm dx=-\\frac1{90}f''''(\\eta).\n$$\n\n（3）令\n$$\nh=\\frac{2}{n},\\qquad\na_i=\\frac{2(i-1)}n,\\quad\nm_i=\\frac{2i-1}{n},\\quad\nb_i=\\frac{2i}{n},\n$$\n则 $[0,2]$ 被等分为 $n$ 个长为 $h$ 的子区间。题中的数值积分正是每一段上的 Simpson 公式之和。由第（2）问的仿射缩放形式，对任意长度为 $h$ 的区间 $[a,b]$，有\n$$\n\\int_a^b f(x)\\,\\mathrm dx-\\frac h6\\left[f(a)+4f\\!\\left(\\frac{a+b}{2}\\right)+f(b)\\right]\n=-\\frac{h^5}{2880}f''''(\\eta),\n$$\n其中 $\\eta\\in(a,b)$。\n\n于是对每个子区间 $[a_i,b_i]$ 应用上式，存在 $\\eta_i\\in(a_i,b_i)$，使得\n$$\n\\varepsilon_n=-\\frac{h^5}{2880}\\sum_{i=1}^n f''''(\\eta_i).\n$$\n由于 $h=\\frac2n$，有\n$$\nn^4\\varepsilon_n\n=-\\frac{n^4h^5}{2880}\\sum_{i=1}^n f''''(\\eta_i)\n=-\\frac{(nh)^4}{2880}\\cdot h\\sum_{i=1}^n f''''(\\eta_i)\n=-\\frac1{180}\\,h\\sum_{i=1}^n f''''(\\eta_i).\n$$\n又 $f''''$ 连续，而 $\\{\\eta_i\\}$ 是各子区间内的任意介点，均匀网格的最大步长 $h\\to0$，故相应的黎曼和收敛：\n$$\nh\\sum_{i=1}^n f''''(\\eta_i)\\longrightarrow \\int_0^2 f''''(x)\\,\\mathrm dx\n=f'''(2)-f'''(0).\n$$\n因此\n$$\n\\lim_{n\\to\\infty}n^4\\varepsilon_n\n=-\\frac1{180}\\bigl[f'''(2)-f'''(0)\\bigr].\n$$\n\n#### 拓展与思考\n\n本题核心是插值型求积公式的余项估计：二次插值给出三次乘积型余项，Simpson 公式的代数精度为 $3$，其误差核在区间内不变号，从而可用积分中值定理提出 $f^{(4)}$。复合 Simpson 误差的主项由 $\\int_a^b f^{(4)}(x)\\,\\mathrm dx=f'''(b)-f'''(a)$ 决定，这正是 Euler–Maclaurin 型渐近展开的首项。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Rolle 定理",
+        "brief": "构造带参数辅助函数并连续使用 Rolle 定理证明二次插值余项公式"
+      },
+      {
+        "name": "Taylor 公式",
+        "brief": "用带积分余项的三阶 Taylor 展开表示 Simpson 误差核"
+      },
+      {
+        "name": "积分中值定理",
+        "brief": "利用误差核不变号，把四阶导数从积分中提出得到 Simpson 余项"
+      },
+      {
+        "name": "定积分定义与黎曼和",
+        "brief": "连续函数的任意介点黎曼和收敛到定积分，由此得到复合 Simpson 误差的极限"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:50:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\n\\rho=\\sqrt{x^2+y^2},\\qquad u=x+y^2,\\qquad v=x^2+y.\n$$\n\n当 $(x,y)\\to(0,0)$ 时，$\\rho\\to0$，且 $|u|=O(\\rho)$，$|v|=O(\\rho)$。由 Taylor 公式，\n\n$$\n\\sin u=u+O(|u|^3),\\qquad \\tan v=v+O(|v|^3).\n$$\n\n因此分子为\n\n$$\n\\begin{aligned}\n\\sin(x+y^2)+\\tan(x^2+y)-x-y\n&=\\left[x+y^2+O(|x+y^2|^3)\\right] \\\\\n&\\quad+\\left[x^2+y+O(|x^2+y|^3)\\right]-x-y \\\\\n&=x^2+y^2+O(\\rho^3).\n\\end{aligned}\n$$\n\n又因为 $t\\to0$ 时 $\\arcsin t=t+O(t^3)$，取 $t=x^2+y^2=\\rho^2$，有\n\n$$\n\\arcsin(x^2+y^2)=\\rho^2+O(\\rho^6).\n$$\n\n于是\n\n$$\n\\frac{\\sin(x+y^2)+\\tan(x^2+y)-x-y}{\\arcsin(x^2+y^2)}\n=\\frac{\\rho^2+O(\\rho^3)}{\\rho^2+O(\\rho^6)}\n=\\frac{1+O(\\rho)}{1+O(\\rho^4)}\\to 1.\n$$\n\n故该二重极限存在，且\n\n$$\n\\boxed{\\displaystyle \\lim_{(x,y)\\to(0,0)}\n\\frac{\\sin(x+y^2)+\\tan(x^2+y)-x-y}{\\arcsin(x^2+y^2)}=1 }.\n$$\n\n#### 拓展与思考\n\n处理二重极限时，先寻找关于 $\\rho=\\sqrt{x^2+y^2}$ 的主部，再用 $O(\\rho^k)$ 统一估计余项，可避免沿特殊路径判断的麻烦。注意本题分子中 $x,y$ 的一次项恰好抵消，真正主部是二次项 $x^2+y^2$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Taylor公式",
+        "brief": "将 sin 与 tan 在零点展开到三阶余项，判断分子主部"
+      },
+      {
+        "name": "等价无穷小替换",
+        "brief": "利用 arcsin t 与 t 等价，确定分母主部"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:50:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n令\n\n$$\nF(x)=e^{-2M(x-a)}f^2(x),\\qquad x\\in[a,b].\n$$\n\n由于 $f$ 在 $[a,b]$ 上可导，故 $F$ 也可导，且\n\n$$\nF'(x)=e^{-2M(x-a)}\\left[2f(x)f'(x)-2Mf^2(x)\\right].\n$$\n\n由条件 $|f'(x)|\\le M|f(x)|$，得\n\n$$\n2f(x)f'(x)\\le 2|f(x)||f'(x)|\\le 2Mf^2(x),\n$$\n\n从而\n\n$$\nF'(x)\\le 0,\\qquad x\\in[a,b].\n$$\n\n因此 $F$ 在 $[a,b]$ 上单调不增。又因 $f(a)=0$，所以\n\n$$\nF(a)=e^0f^2(a)=0.\n$$\n\n于是对任意 $x\\in[a,b]$，有\n\n$$\n0\\le F(x)\\le F(a)=0,\n$$\n\n故 $F(x)\\equiv0$。由于 $e^{-2M(x-a)}>0$，得到 $f^2(x)\\equiv0$，即\n\n$$\n\\boxed{f(x)\\equiv0\\quad (x\\in[a,b])}.\n$$\n\n即 $f(x)$ 恒为常数 $0$。\n\n#### 拓展与思考\n\n这是典型的 Gronwall 型估计：条件 $|f'|\\le M|f|$ 与初值 $f(a)=0$ 共同迫使解为零。辅助函数也可取 $e^{-Mx}|f(x)|$，但 $|f|$ 在零点处不一定可导；取 $f^2$ 可避开这一问题。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "微分不等式",
+        "brief": "由 |f'|≤M|f| 构造指数权函数并判断其单调性"
+      },
+      {
+        "name": "导数与函数单调性",
+        "brief": "利用导数非正推出辅助函数单调不增，从而得到 f 恒为零"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:50:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n当 $a=b$ 时公式显然成立。以下设 $a<b$。令\n\n$$\nw(x)=(x-a)(b-x),\\qquad x\\in[a,b].\n$$\n\n则 $w(x)\\ge0$，且 $w(a)=w(b)=0$。直接计算\n\n$$\nw'(x)=a+b-2x,\\qquad w''(x)=-2.\n$$\n\n对 $w(x)f''(x)$ 在 $[a,b]$ 上分部积分两次：\n\n$$\n\\int_a^b w(x)f''(x)\\,\\mathrm{d}x\n=[w(x)f'(x)]_a^b-\\int_a^b w'(x)f'(x)\\,\\mathrm{d}x.\n$$\n\n由于 $w(a)=w(b)=0$，第一项为零。再次分部积分：\n\n$$\n\\int_a^b w(x)f''(x)\\,\\mathrm{d}x\n=-\\left([w'(x)f(x)]_a^b-\\int_a^b w''(x)f(x)\\,\\mathrm{d}x\\right).\n$$\n\n代入 $w''(x)=-2$，得\n\n$$\n\\int_a^b w(x)f''(x)\\,\\mathrm{d}x\n=-[w'(x)f(x)]_a^b-2\\int_a^b f(x)\\,\\mathrm{d}x.\n$$\n\n而\n\n$$\nw'(b)=a-b=-(b-a),\\qquad w'(a)=b-a,\n$$\n\n所以\n\n$$\n[w'(x)f(x)]_a^b\n=-(b-a)f(b)-(b-a)f(a)\n=-(b-a)\\bigl[f(a)+f(b)\\bigr].\n$$\n\n于是\n\n$$\n\\int_a^b w(x)f''(x)\\,\\mathrm{d}x\n=(b-a)\\bigl[f(a)+f(b)\\bigr]-2\\int_a^b f(x)\\,\\mathrm{d}x.\n$$\n\n整理得\n\n$$\n\\int_a^b f(x)\\,\\mathrm{d}x-\\frac{b-a}{2}\\bigl[f(a)+f(b)\\bigr]\n=-\\frac12\\int_a^b w(x)f''(x)\\,\\mathrm{d}x.\n$$\n\n因为 $w(x)\\ge0$，且 $f''$ 在 $[a,b]$ 上连续，由加权积分中值定理，存在 $\\xi\\in[a,b]$，使得\n\n$$\n\\int_a^b w(x)f''(x)\\,\\mathrm{d}x\n=f''(\\xi)\\int_a^b w(x)\\,\\mathrm{d}x.\n$$\n\n计算\n\n$$\n\\int_a^b w(x)\\,\\mathrm{d}x\n=\\int_a^b (x-a)(b-x)\\,\\mathrm{d}x\n=\\frac{(b-a)^3}{6}.\n$$\n\n故\n\n$$\n\\int_a^b f(x)\\,\\mathrm{d}x-\\frac{b-a}{2}\\bigl[f(a)+f(b)\\bigr]\n=-\\frac12\\cdot f''(\\xi)\\cdot\\frac{(b-a)^3}{6}\n=-\\frac{(b-a)^3}{12}f''(\\xi).\n$$\n\n即\n\n$$\n\\boxed{\\displaystyle\n\\int_a^b f(x)\\,\\mathrm{d}x-\\frac{b-a}{2}\\bigl[f(a)+f(b)\\bigr]\n=-\\frac{(b-a)^3}{12}f''(\\xi),\\quad \\xi\\in[a,b].}\n$$\n\n#### 拓展与思考\n\n更一般地，若积分公式的权函数非负，则误差余项中的高阶导数可用积分中值定理“提出来”。本题也可由线性插值的 Hermite 余项积分得到，关键在于 $w(x)=(x-a)(b-x)\\ge0$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "积分中值定理",
+        "brief": "对非负权函数 w=(x-a)(b-x) 使用加权积分中值定理"
+      },
+      {
+        "name": "分部积分",
+        "brief": "通过两次分部积分得到梯形公式的积分型余项"
+      },
+      {
+        "name": "Taylor公式",
+        "brief": "梯形误差公式本质上是线性插值余项的积分表达"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:50:52+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先说明：第 (2) 问右端应理解为 $\\bigl(T(r_n)\\bigr)^{1+\\varepsilon}$。通常题意中的“$\\varepsilon>0$”指任意给定正数；若只要求存在某个 $\\varepsilon>0$，取 $\\varepsilon=1$ 即可，结论更弱。\n\n**（1）证明。**\n\n由于 $T$ 在 $[r_0,+\\infty)$ 上单调递增且 $T(r_0)\\ge1$，故对一切 $r\\ge r_0$ 有 $T(r)\\ge1>0$，从而 $\\dfrac1{T(r)}$ 有意义。\n\n反设不存在趋于 $+\\infty$ 的序列 $\\{r_n\\}$ 满足\n\n$$\nT\\left(r+\\frac1{T(r)}\\right)<2T(r).\n$$\n\n则存在 $R\\ge r_0$，使得对一切 $r\\ge R$ 都有\n\n$$\nT\\left(r+\\frac1{T(r)}\\right)\\ge 2T(r). \\tag{1}\n$$\n\n任取 $r_1\\ge R$，递推定义\n\n$$\nr_{k+1}=r_k+\\frac1{T(r_k)},\\qquad k=1,2,\\cdots.\n$$\n\n由 (1) 得\n\n$$\nT(r_{k+1})=T\\left(r_k+\\frac1{T(r_k)}\\right)\\ge2T(r_k),\n$$\n\n从而\n\n$$\nT(r_k)\\ge 2^{k-1}T(r_1).\n$$\n\n于是步长满足\n\n$$\nr_{k+1}-r_k=\\frac1{T(r_k)}\n\\le \\frac1{2^{k-1}T(r_1)}.\n$$\n\n因此正项级数 $\\sum\\limits_{k=1}^{\\infty}(r_{k+1}-r_k)$ 收敛，故 $\\{r_k\\}$ 单调递增且有有限极限\n\n$$\n\\lim_{k\\to\\infty}r_k=L<+\\infty.\n$$\n\n由 $T$ 的连续性，\n\n$$\n\\lim_{k\\to\\infty}T(r_k)=T(L)<+\\infty.\n$$\n\n但另一方面由 $T(r_k)\\ge2^{k-1}T(r_1)$ 得 $T(r_k)\\to+\\infty$，矛盾。\n\n所以对任意 $R\\ge r_0$，都存在 $r\\ge R$ 满足\n\n$$\nT\\left(r+\\frac1{T(r)}\\right)<2T(r).\n$$\n\n依次取 $R=n$（并保证 $r_n$ 严格增大）即可得到 $\\{r_n\\}\\subset[r_0,+\\infty)$，满足 $r_n\\to+\\infty$ 且\n\n$$\n\\boxed{\\displaystyle\nT\\left(r_n+\\frac1{T(r_n)}\\right)<2T(r_n).}\n$$\n\n**（2）证明。**\n\n固定任意 $\\varepsilon>0$。先证明：对任意 $R\\ge r_0$，都存在 $r\\ge R$，使得\n\n$$\nT'(r)<\\bigl(T(r)\\bigr)^{1+\\varepsilon}. \\tag{2}\n$$\n\n反设存在某个 $R\\ge r_0$，使得对一切 $r\\ge R$ 都有\n\n$$\nT'(r)\\ge \\bigl(T(r)\\bigr)^{1+\\varepsilon}.\n$$\n\n由于 $T(r)\\ge1>0$，令\n\n$$\nH(r)=\\bigl(T(r)\\bigr)^{-\\varepsilon}.\n$$\n\n则\n\n$$\nH'(r)=-\\varepsilon\\bigl(T(r)\\bigr)^{-\\varepsilon-1}T'(r)\n\\le -\\varepsilon,\\qquad r\\ge R.\n$$\n\n从 $R$ 到 $r$ 积分得\n\n$$\nH(r)\\le H(R)-\\varepsilon(r-R).\n$$\n\n取\n\n$$\nr=R+\\frac{H(R)+1}{\\varepsilon}>R,\n$$\n\n则\n\n$$\nH(r)\\le H(R)-\\bigl(H(R)+1\\bigr)=-1<0,\n$$\n\n这与 $H(r)=\\bigl(T(r)\\bigr)^{-\\varepsilon}>0$ 矛盾。\n\n因此对任意 $R\\ge r_0$，都存在 $r\\ge R$ 满足 (2)。依次取 $R=n$ 并保证 $r_n$ 严格增大，即可构造 $\\{r_n\\}$ 满足 $r_n\\to+\\infty$ 且\n\n$$\n\\boxed{\\displaystyle\nT'(r_n)<\\bigl(T(r_n)\\bigr)^{1+\\varepsilon}.}\n$$\n\n#### 拓展与思考\n\n第 (1) 问的实质是：若每次右移 $1/T$ 都使函数值至少翻倍，则步长按几何级数衰减，递推点列将收敛到有限点，与连续性矛盾。第 (2) 问则利用微分不等式的“有限时间爆破”思想：$T'\\ge T^{1+\\varepsilon}$（$\\varepsilon>0$）会使 $T^{-\\varepsilon}$ 在有限距离内降为负数，从而不可能对所有大 $r$ 成立。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "反证法",
+        "brief": "假设不等式对充分大的 r 恒不成立，导出矛盾"
+      },
+      {
+        "name": "单调有界定理",
+        "brief": "由递推步长构成收敛正项级数，得到 r_n 的有限极限"
+      },
+      {
+        "name": "微分不等式",
+        "brief": "由 T'≥T^{1+ε} 积分推出 T^{-ε} 在有限区间内变负的矛盾"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n按非阿基米德绝对值的标准含义，题中条件应理解为\n$$|x+y|\\le \\max\\{|x|,|y|\\},\\quad x,y\\in F,$$\n且 $|xy|=|x||y|$；若按题面字面写成 $|x\\times y|$，当属笔误。以下按标准定义作答。\n\n(1) 设 $S_n=a_1+a_2+\\cdots+a_n$ 为部分和。称级数 $\\sum_{n=1}^{\\infty}a_n$ 收敛，是指存在 $S\\in F$，使得\n$$\\lim_{n\\to\\infty}|S_n-S|=0.$$\n此时记 $\\sum_{n=1}^{\\infty}a_n=S$。\n\n(2) 在题设完备非阿基米德绝对值下，\n$$\\sum_{n=1}^{\\infty}a_n\\ \\text{收敛}\\iff \\lim_{n\\to\\infty}a_n=0.$$\n\n证明如下。\n\n必要性：若 $S_n\\to S$，则 $S_{n-1}\\to S$，由强三角不等式，\n$$|a_n|=|S_n-S_{n-1}|\\le \\max\\{|S_n-S|,|S_{n-1}-S|\\}\\to0.$$\n\n充分性：设 $\\lim_{n\\to\\infty}a_n=0$。对任意 $\\varepsilon>0$，存在 $N$，当 $k>N$ 时 $|a_k|<\\varepsilon$。于是当 $m>n>N$ 时，由强三角不等式\n```math\n|S_m-S_n|\n=|a_{n+1}+\\cdots+a_m|\n\\le \\max_{n+1\\le k\\le m}|a_k|<\\varepsilon.\n```\n故部分和序列 $\\{S_n\\}$ 是 Cauchy 序列。由于 $F$ 关于该绝对值完备，$\\{S_n\\}$ 收敛，从而所给级数收敛。\n\n#### 拓展与思考\n\n在实数域中，$a_n\\to0$ 不能推出级数收敛，如调和级数；而完备非阿基米德域中“级数收敛等价于通项趋于零”，这是强三角不等式的直接结果。本题的关键正是区分阿基米德与非阿基米德绝对值。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Cauchy 收敛准则",
+        "brief": "完备非阿基米德域中部分和序列满足 Cauchy 条件即收敛"
+      },
+      {
+        "name": "非阿基米德绝对值",
+        "brief": "利用强三角不等式控制有限和与通项的关系"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记题中点 $\\mathbf{x}$ 为 $\\mathbf{x}_0$，令\n$$A=Jf(\\mathbf{x}_0).$$\n由题设 $\\det A\\ne0$，故 $A$ 可逆。令\n$$c=\\|A^{-1}\\|>0,$$\n其中矩阵范数取与向量 2-范数相容的诱导范数。\n\n由于 $f$ 是 $C^1$ 映射，$Jf$ 在 $\\mathbf{x}_0$ 连续。因此存在开球 $U=B(\\mathbf{x}_0,\\delta)$，使得对任意 $\\mathbf{y}\\in U$，\n$$\\|A^{-1}(Jf(\\mathbf{y})-A)\\|\\le \\frac12.$$\n\n任取 $\\mathbf{x}',\\mathbf{x}''\\in U$。因为 $U$ 是凸集，线段 $\\mathbf{x}''+t(\\mathbf{x}'-\\mathbf{x}'')$ 包含于 $U$。由积分中值公式，\n```math\nf(\\mathbf{x}')-f(\\mathbf{x}'')\n=\\int_{0}^{1}Jf\\bigl(\\mathbf{x}''+t(\\mathbf{x}'-\\mathbf{x}'')\\bigr)\n(\\mathbf{x}'-\\mathbf{x}'')\\,\\mathrm{d}t.\n```\n左乘 $A^{-1}$，并利用 $\\int_0^1 A(\\mathbf{x}'-\\mathbf{x}'')\\mathrm{d}t=A(\\mathbf{x}'-\\mathbf{x}'')$，得\n```math\nA^{-1}\\bigl(f(\\mathbf{x}')-f(\\mathbf{x}'')\\bigr)\n=(\\mathbf{x}'-\\mathbf{x}'')\n+\\int_{0}^{1}A^{-1}\\Bigl[Jf\\bigl(\\mathbf{x}''+t(\\mathbf{x}'-\\mathbf{x}'')\\bigr)-A\\Bigr]\n(\\mathbf{x}'-\\mathbf{x}'')\\,\\mathrm{d}t.\n```\n取范数，得\n```math\n\\begin{aligned}\n\\bigl\\|A^{-1}(f(\\mathbf{x}')-f(\\mathbf{x}''))\\bigr\\|\n&\\ge \\|\\mathbf{x}'-\\mathbf{x}''\\|\\\\\n&\\quad-\\int_{0}^{1}\n\\bigl\\|A^{-1}\\bigl(Jf(\\cdots)-A\\bigr)\\bigr\\|\n\\|\\mathbf{x}'-\\mathbf{x}''\\|\\,\\mathrm{d}t\\\\\n&\\ge \\frac12\\|\\mathbf{x}'-\\mathbf{x}''\\|.\n\\end{aligned}\n```\n另一方面，\n$$\\bigl\\|A^{-1}(f(\\mathbf{x}')-f(\\mathbf{x}''))\\bigr\\|\n\\le \\|A^{-1}\\|\\,\\|f(\\mathbf{x}')-f(\\mathbf{x}'')\\|\n=c\\|f(\\mathbf{x}')-f(\\mathbf{x}'')\\|.$$\n于是\n$$\\|f(\\mathbf{x}')-f(\\mathbf{x}'')\\|\n\\ge \\frac{1}{2c}\\|\\mathbf{x}'-\\mathbf{x}''\\|.$$\n取\n$$\\omega=\\frac{1}{2\\|A^{-1}\\|}>0,$$\n即得所证不等式。\n\n#### 拓展与思考\n\n这是局部逆映射定理的定量形式：Jacobi 行列式非零使 $f$ 在局部成为双 Lipschitz 的微分同胚。若 $\\det Jf(\\mathbf{x}_0)=0$，结论可能失效，例如 $f(t)=t^2$ 在 $t=0$ 附近不能有正的比例下界。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "隐函数存在定理",
+        "brief": "Jacobi 行列式非零是局部逆映射定理的核心条件"
+      },
+      {
+        "name": "一致连续与 Cantor 定理",
+        "brief": "Jacobi 矩阵在局部紧球上一致连续，可选足够小邻域使其接近常矩阵"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n固定 $\\mathbf{x}_0\\in U$，取 $r>0$ 使闭球 $\\overline{B(\\mathbf{x}_0,r)}\\subset U$。对 $0<\\rho\\le r$，定义球面平均\n$$M(\\rho)=\\frac{1}{|\\partial B(\\mathbf{x}_0,\\rho)|}\n\\iint_{\\partial B(\\mathbf{x}_0,\\rho)}u\\,\\mathrm{d}S.$$\n在三维情形，$|\\partial B(\\mathbf{x}_0,\\rho)|=4\\pi\\rho^2$。\n\n令 $\\mathbf{y}=\\mathbf{x}_0+\\rho\\boldsymbol{\\omega}$，其中 $\\boldsymbol{\\omega}\\in S^2$ 为单位球面，则 $\\mathrm{d}S=\\rho^2\\mathrm{d}\\sigma$，从而\n$$M(\\rho)=\\frac{1}{4\\pi}\\int_{S^2}u(\\mathbf{x}_0+\\rho\\boldsymbol{\\omega})\\,\\mathrm{d}\\sigma(\\boldsymbol{\\omega}).$$\n由于 $u\\in C^2$，可对参数 $\\rho$ 求导：\n```math\nM'(\\rho)\n=\\frac{1}{4\\pi}\\int_{S^2}\n\\nabla u(\\mathbf{x}_0+\\rho\\boldsymbol{\\omega})\\cdot\\boldsymbol{\\omega}\n\\,\\mathrm{d}\\sigma(\\boldsymbol{\\omega}).\n```\n另一方面，\n```math\n\\iint_{\\partial B(\\mathbf{x}_0,\\rho)}\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S\n=\\rho^2\\int_{S^2}\\nabla u(\\mathbf{x}_0+\\rho\\boldsymbol{\\omega})\n\\cdot\\boldsymbol{\\omega}\\,\\mathrm{d}\\sigma(\\boldsymbol{\\omega}),\n```\n故\n$$M'(\\rho)=\\frac{1}{4\\pi\\rho^2}\n\\iint_{\\partial B(\\mathbf{x}_0,\\rho)}\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S.$$\n由 Gauss 公式（散度定理）及 $\\Delta u=0$，\n```math\n\\iint_{\\partial B(\\mathbf{x}_0,\\rho)}\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S\n=\\iiint_{B(\\mathbf{x}_0,\\rho)}\\Delta u\\,\\mathrm{d}x=0.\n```\n因此 $M'(\\rho)=0$，即 $M(\\rho)$ 在 $(0,r]$ 上为常数。\n\n又因 $u$ 在 $\\mathbf{x}_0$ 连续，\n```math\n|M(\\rho)-u(\\mathbf{x}_0)|\n\\le \\frac{1}{4\\pi}\\int_{S^2}\n\\bigl|u(\\mathbf{x}_0+\\rho\\boldsymbol{\\omega})-u(\\mathbf{x}_0)\\bigr|\n\\,\\mathrm{d}\\sigma(\\boldsymbol{\\omega})\\to0\n\\quad(\\rho\\to0^+).\n```\n所以该常数就是 $u(\\mathbf{x}_0)$，特别地\n$$M(r)=u(\\mathbf{x}_0),$$\n即\n$$u(\\mathbf{x}_0)=\\frac{1}{|\\partial B(\\mathbf{x}_0,r)|}\n\\iint_{\\partial B(\\mathbf{x}_0,r)}u\\,\\mathrm{d}S.$$\n\n#### 拓展与思考\n\n本题证明的是调和函数的球面平均值性质；由该性质可进一步推出调和函数的极值原理、均值公式及解析性。核心是把对半径的导数转化为球面法向导数的通量，再用 $\\Delta u=0$ 使通量为零。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Gauss 与 Stokes 公式",
+        "brief": "用散度定理将球面上的法向导数积分化为球内 Laplace 积分"
+      },
+      {
+        "name": "含参变量积分",
+        "brief": "对球面平均关于半径求导，化为球面上的积分"
+      },
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "在球面参数化后对半径参数求导并取极限"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-08-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:10+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n被积函数\n$$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$$\n在 $D=\\{(x,y):x\\ge1,\\ y\\ge1\\}$ 上连续，只有无穷远处的广义积分问题。\n\n先考察绝对可积性。取极坐标 $x=r\\cos\\theta$，$y=r\\sin\\theta$，则\n```math\nf(x,y)=\\frac{r^2(\\cos^2\\theta-\\sin^2\\theta)}{r^4}\n=\\frac{\\cos2\\theta}{r^2},\n\\qquad \\mathrm{d}x\\,\\mathrm{d}y=r\\,\\mathrm{d}r\\,\\mathrm{d}\\theta.\n```\n在 $D$ 内有 $0<\\theta<\\dfrac{\\pi}{2}$，且\n$$r\\ge \\rho(\\theta)=\\max\\left\\{\\frac{1}{\\cos\\theta},\\frac{1}{\\sin\\theta}\\right\\}.$$\n于是\n```math\n\\iint_D |f(x,y)|\\,\\mathrm{d}x\\,\\mathrm{d}y\n=\\int_{0}^{\\pi/2}|\\cos2\\theta|\n\\left(\\int_{\\rho(\\theta)}^{\\infty}\\frac{\\mathrm{d}r}{r}\\right)\\mathrm{d}\\theta.\n```\n例如在角区间 $\\theta\\in\\left[\\dfrac{\\pi}{8},\\dfrac{\\pi}{6}\\right]$ 上有 $|\\cos2\\theta|\\ge \\dfrac12$，且 $\\rho(\\theta)\\le 2$，故\n```math\n\\iint_D |f(x,y)|\\,\\mathrm{d}x\\,\\mathrm{d}y\n\\ge \\frac12\\int_{\\pi/8}^{\\pi/6}\\mathrm{d}\\theta\n\\int_{2}^{\\infty}\\frac{\\mathrm{d}r}{r}=+\\infty.\n```\n所以积分不绝对收敛。\n\n再证明按一般无界区域上反常二重积分的定义，它也不收敛。计算矩形截断积分\n$$I(A,B)=\\int_1^A\\int_1^B f(x,y)\\,\\mathrm{d}y\\,\\mathrm{d}x.$$\n注意\n```math\n\\frac{\\partial}{\\partial y}\\left(\\frac{y}{x^2+y^2}\\right)\n=\\frac{x^2-y^2}{(x^2+y^2)^2}=f(x,y).\n```\n故\n```math\n\\begin{aligned}\nI(A,B)\n&=\\int_1^A\\left(\\frac{B}{x^2+B^2}-\\frac{1}{x^2+1}\\right)\\mathrm{d}x\\\\\n&=\\arctan\\frac{A}{B}-\\arctan\\frac{1}{B}\n-\\arctan A+\\frac{\\pi}{4}.\n\\end{aligned}\n```\n当取 $A=B=R$ 时，\n$$\\lim_{R\\to\\infty}I(R,R)=0.$$\n但当取 $A=R$，$B=cR$（$c>0$）时，\n$$\\lim_{R\\to\\infty}I(R,cR)=\\arctan\\frac{1}{c}-\\frac{\\pi}{4}.$$\n该极限随 $c$ 改变，例如 $c=1$ 时为 $0$，$c=2$ 时为 $\\arctan\\dfrac12-\\dfrac{\\pi4}{}<0$，$c=\\dfrac12$ 时大于 $0$。因此二重反常积分的极限与区域扩张方式有关，积分发散。\n\n此外，两个累次积分也不相等：\n```math\n\\int_1^\\infty \\mathrm{d}x\\int_1^\\infty f(x,y)\\,\\mathrm{d}y\n=-\\frac{\\pi}{4},\\qquad\n\\int_1^\\infty \\mathrm{d}y\\int_1^\\infty f(x,y)\\,\\mathrm{d}x\n=\\frac{\\pi}{4},\n```\n这也从侧面说明该积分不能作为通常意义下的二重反常积分收敛。\n\n结论：该反常二重积分发散；沿正方形 $[1,R]\\times[1,R]$ 截断所得极限 $0$ 只是某种对称主值，不能作为积分收敛的依据。\n\n#### 拓展与思考\n\n对于变号的二重广义积分，即使某个对称截断趋于有限值，也不能直接断言收敛；必须考察扩张方式是否无关。极坐标下被积函数呈 $r^{-2}$ 量级，面积元带来 $r\\,\\mathrm{d}r$，因而径向积分呈 $\\mathrm{d}r/r$ 型对数发散，这是判断本题的关键。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "反常二重积分",
+        "brief": "考察无界区域上二重积分是否与区域扩张方式无关"
+      },
+      {
+        "name": "二重积分与极坐标变换",
+        "brief": "用极坐标把被积函数化为角向因子除以半径平方，并判断绝对可积性"
+      }
+    ],
+    "difficulty": null
+  },
+  "2026-MA-TJU-08-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n记\n$$\nI=\\iiint_D \\frac{\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z}{(x+y+z)^2}.\n$$\n被积函数非负，且在区域内部连续；唯一可能的瑕点是 $(0,0,0)$。由非负函数的 Tonelli 定理，可先对 $z$ 积分：\n$$\nI=\\int_{x>0,\\,y>0,\\,x+y<1}\\mathrm{d}x\\,\\mathrm{d}y\n\\int_0^{1-x-y}\\frac{\\mathrm{d}z}{(x+y+z)^2}.\n$$\n固定 $x,y$，有\n$$\n\\int_0^{1-x-y}\\frac{\\mathrm{d}z}{(x+y+z)^2}\n=\\left[-\\frac1{x+y+z}\\right]_{z=0}^{z=1-x-y}\n=\\frac1{x+y}-1.\n$$\n于是\n$$\nI=\\iint_{x>0,\\,y>0,\\,x+y<1}\\left(\\frac1{x+y}-1\\right)\\mathrm{d}x\\,\\mathrm{d}y.\n$$\n令 $s=x+y$，则 $0<s<1$，对固定 $s$ 有 $0<x<s$，且面积元素化为\n$$\n\\mathrm{d}x\\,\\mathrm{d}y=\\mathrm{d}x\\,\\mathrm{d}s,\n$$\n故\n$$\nI=\\int_0^1\\int_0^s\\left(\\frac1s-1\\right)\\mathrm{d}x\\,\\mathrm{d}s\n=\\int_0^1 s\\left(\\frac1s-1\\right)\\mathrm{d}s\n=\\int_0^1(1-s)\\,\\mathrm{d}s\n=\\frac12.\n$$\n所得累次积分有限，因此原非负三重反常积分收敛，且\n$$\n\\iiint_D\\frac{\\mathrm{d}x\\,\\mathrm{d}y\\,\\mathrm{d}z}{(x+y+z)^2}=\\frac12.\n$$\n\n#### 拓展与思考\n\n本题的瑕点只在 $x+y+z=0$ 处，三维体积元在原点附近为 $O(r^2)$，被积函数为 $O(r^{-2})$，故径向积分 $\\int r^0\\,\\mathrm{d}r$ 可积。一般判断重积分收敛时，应结合瑕点处的“被积函数阶数”和空间维数比较。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "反常重积分的敛散性",
+        "brief": "判断原点附近无界被积函数的三重反常积分是否收敛"
+      },
+      {
+        "name": "累次积分与变量代换",
+        "brief": "利用非负函数化累次积分并令 $s=x+y$ 计算积分值"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-TJU-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:55+08:00",
+        "verified": false,
+        "content": "#### 参考解答\n\n先对 $x$ 求偏导。由于 $x,y>0$，在任意闭区间 $[a,b]\\subset(0,+\\infty)$ 上，\n$$\n\\frac{\\partial}{\\partial x}\\left(\\frac{\\arctan(xt)\\arctan(yt)}{t^2}\\right)\n=\\frac{\\arctan(yt)}{t(1+x^2t^2)},\n$$\n且当 $t\\to+\\infty$ 时该式与 $O(t^{-3})$ 同阶，当 $t\\to0^+$ 时有界，故可积分号下求导，得\n$$\n\\frac{\\partial f}{\\partial x}\n=\\int_0^{+\\infty}\\frac{\\arctan(yt)}{t(1+x^2t^2)}\\,\\mathrm{d}t.\n$$\n再对 $y$ 求偏导：\n$$\n\\frac{\\partial^2 f}{\\partial x\\partial y}\n=\\int_0^{+\\infty}\n\\frac{1}{(1+x^2t^2)(1+y^2t^2)}\\,\\mathrm{d}t.\n$$\n同样地，在 $x,y$ 的局部闭区间上该积分一致收敛，故上述求导合法。\n\n计算该积分。令 $u=xt$，则 $\\mathrm{d}t=\\mathrm{d}u/x$，有\n$$\n\\frac{\\partial^2 f}{\\partial x\\partial y}\n=\\frac1x\\int_0^{+\\infty}\n\\frac{\\mathrm{d}u}{(1+u^2)\\left(1+\\frac{y^2}{x^2}u^2\\right)}.\n$$\n也可直接使用部分分式。设 $x\\ne y$，则\n$$\n\\frac{1}{(1+x^2t^2)(1+y^2t^2)}\n=\\frac{1}{y^2-x^2}\\left(\\frac{x^2}{1+x^2t^2}-\\frac{y^2}{1+y^2t^2}\\right)\n\\cdot \\frac{y^2-x^2}{?}\n$$\n更直接地，由\n$$\n\\int_0^{+\\infty}\\frac{\\mathrm{d}t}{1+x^2t^2}=\\frac{\\pi}{2x},\n$$\n并作部分分式分解得\n$$\n\\int_0^{+\\infty}\\frac{\\mathrm{d}t}{(1+x^2t^2)(1+y^2t^2)}\n=\\frac{\\pi}{2(x+y)}.\n$$\n当 $x=y$ 时，亦可直接得\n$$\n\\int_0^{+\\infty}\\frac{\\mathrm{d}t}{(1+x^2t^2)^2}\n=\\frac{\\pi}{4x}\n=\\frac{\\pi}{2(x+y)}.\n$$\n因此对一切 $x>0,\\ y>0$，\n$$\n\\boxed{\\frac{\\partial^2 f}{\\partial x\\partial y}\n=\\frac{\\pi}{2(x+y)}}.\n$$\n\n#### 拓展与思考\n\n含参变量积分求导的关键是验证局部一致收敛；本题二阶混合偏导对应的被积函数为 $O(t^{-4})$，故在参数闭区间上一致可积。一般地，先求一次偏导后再求导，比直接对原被积函数求二阶导更稳妥。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "含参变量积分",
+        "brief": "在积分号下对参数求导并验证局部一致收敛性"
+      },
+      {
+        "name": "反常积分计算",
+        "brief": "计算含两个二次因子的无穷限有理积分"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-MA-TJU-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T16:52:55+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n曲面 $S:z=\\sqrt{4-x^2-y^2}$ 是上半球面，上侧法向量即外侧法向量。由右手法则，与上侧定向相符的边界曲线取为\n$$\n\\partial S:\\quad x^2+y^2=4,\\quad z=0,\n$$\n从 $z$ 轴正向看去为逆时针方向。\n\n由 Stokes 公式，\n$$\n\\iint_S \\mathrm{rot}\\,\\mathbf F\\cdot\\mathbf n\\,\\mathrm{d}S\n=\\oint_{\\partial S}\\mathbf F\\cdot\\mathrm{d}\\mathbf r.\n$$\n在 $z=0$ 上，\n$$\n\\mathbf F=(x,\\,x^3,\\,-3xy^2),\\qquad \\mathrm{d}\\mathbf r=(\\mathrm{d}x,\\mathrm{d}y,0),\n$$\n所以\n$$\n\\oint_{\\partial S}\\mathbf F\\cdot\\mathrm{d}\\mathbf r\n=\\oint_{x^2+y^2=4}(x\\,\\mathrm{d}x+x^3\\,\\mathrm{d}y).\n$$\n参数化圆周：\n$$\nx=2\\cos\\theta,\\qquad y=2\\sin\\theta,\\qquad 0\\le\\theta\\le2\\pi.\n$$\n则 $\\mathrm{d}x=-2\\sin\\theta\\,\\mathrm{d}\\theta$，$\\mathrm{d}y=2\\cos\\theta\\,\\mathrm{d}\\theta$，于是\n$$\n\\oint x\\,\\mathrm{d}x=0,\n$$\n而\n$$\n\\oint x^3\\,\\mathrm{d}y\n=\\int_0^{2\\pi}(2\\cos\\theta)^3\\cdot 2\\cos\\theta\\,\\mathrm{d}\\theta\n=16\\int_0^{2\\pi}\\cos^4\\theta\\,\\mathrm{d}\\theta.\n$$\n利用\n$$\n\\int_0^{2\\pi}\\cos^4\\theta\\,\\mathrm{d}\\theta=\\frac{3\\pi}{4},\n$$\n得到\n$$\n\\iint_S\\mathrm{rot}\\,\\mathbf F\\cdot\\mathbf n\\,\\mathrm{d}S\n=16\\cdot\\frac{3\\pi}{4}=12\\pi.\n$$\n\n#### 解法二（补面用 Gauss 公式）\n\n计算\n$$\n\\mathrm{rot}\\,\\mathbf F\n=\\left(\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z},\n\\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x},\n\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\n=(y-6xy,\\ 3y^2-1,\\ 3x^2).\n$$\n取上半球面 $S$ 与底面圆盘 $D:z=0,\\ x^2+y^2\\le4$ 组成闭曲面，外侧定向。由于旋度的散度为零，闭曲面上通量为零：\n$$\n\\iint_S\\mathrm{rot}\\,\\mathbf F\\cdot\\mathbf n\\,\\mathrm{d}S\n+\\iint_D\\mathrm{rot}\\,\\mathbf F\\cdot(0,0,-1)\\,\\mathrm{d}S=0.\n$$\n而\n$$\n\\iint_D\\mathrm{rot}\\,\\mathbf F\\cdot(0,0,-1)\\,\\mathrm{d}S\n=-\\iint_D3x^2\\,\\mathrm{d}S.\n$$\n由圆盘对称性，\n$$\n\\iint_Dx^2\\,\\mathrm{d}S\n=\\frac12\\iint_D(x^2+y^2)\\,\\mathrm{d}S\n=\\frac12\\int_0^{2\\pi}\\int_0^2r^3\\,\\mathrm{d}r\\,\\mathrm{d}\\theta\n=4\\pi.\n$$\n故底面积分为 $-12\\pi$，从而\n$$\n\\iint_S\\mathrm{rot}\\,\\mathbf F\\cdot\\mathbf n\\,\\mathrm{d}S=12\\pi.\n$$\n\n#### 拓展与思考\n\n遇到“旋度的曲面积分”优先考虑 Stokes 公式；若曲面不封闭，也可补面后用 Gauss 公式（因 $\\mathrm{div}(\\mathrm{rot}\\,\\mathbf F)=0$）。使用 Stokes 公式时边界方向必须与曲面法向满足右手法则。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Gauss 与 Stokes 公式",
+        "brief": "用 Stokes 公式将旋度的曲面积分化为边界曲线积分"
+      },
+      {
+        "name": "曲线积分计算",
+        "brief": "沿上半球面边界圆周计算第二型曲线积分"
+      }
+    ],
+    "difficulty": 3
+  }
+}
