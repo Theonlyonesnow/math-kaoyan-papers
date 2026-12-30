@@ -697,25 +697,31 @@ function drawRandomQuestion() {
 async function loadSolutionForQuestion(q: Question) {
   const packName = getPackName(q)
   const key = `${q.year}/${packName}`
-  if (solutionPackCache.has(key)) return
+  if (solutionPackCache.has(key) || loadingSolutionFor.value[q.id]) return
   loadingSolutionFor.value[q.id] = true
   solutionLoadError.value[q.id] = ''
   try {
     await ensureSolutionPack(q.year, packName)
   } catch (err) {
-    solutionLoadError.value[q.id] =
-      err instanceof Error ? err.message : '加载解答失败，请稍后重试。'
+    console.warn(`[QuestionFilter] Solution pack load failed (${key}):`, err)
+    solutionLoadError.value[q.id] = '解答加载失败，请检查网络后重试。'
   } finally {
     loadingSolutionFor.value[q.id] = false
   }
 }
 
 async function toggleSolution(q: Question) {
+  if (loadingSolutionFor.value[q.id]) return
   const next = !openSolutions.value[q.id]
   openSolutions.value[q.id] = next
   if (next) {
     await loadSolutionForQuestion(q)
   }
+}
+
+async function retrySolution(q: Question) {
+  if (loadingSolutionFor.value[q.id]) return
+  await loadSolutionForQuestion(q)
 }
 
 function getPaperUrl(q: Question): string | null {
@@ -1289,21 +1295,32 @@ function formatAiTitle(sol: AiSolution): string {
               v-if="hasSolution(q)"
               type="button"
               class="zii-btn zii-btn-sm zii-btn-secondary"
+              :disabled="loadingSolutionFor[q.id]"
               @click="toggleSolution(q)"
             >
-              {{ openSolutions[q.id] ? '收起解答' : '查看解答' }}
+              {{ loadingSolutionFor[q.id] ? '正在加载...' : openSolutions[q.id] ? '收起解答' : '查看解答' }}
             </button>
           </div>
 
           <div
             v-if="hasSolution(q) && openSolutions[q.id]"
             class="zii-solution-wrap"
+            :aria-busy="loadingSolutionFor[q.id] ? 'true' : 'false'"
           >
-            <div v-if="loadingSolutionFor[q.id]" class="zii-sol-loading">
-              正在按需加载解答分包...
+            <div v-if="loadingSolutionFor[q.id]" class="zii-sol-loading" role="status" aria-live="polite">
+              <span class="zii-sol-spinner" aria-hidden="true"></span>
+              正在加载解答，请稍候...
             </div>
-            <div v-else-if="solutionLoadError[q.id]" class="zii-sol-error">
-              {{ solutionLoadError[q.id] }}
+            <div v-else-if="solutionLoadError[q.id]" class="zii-sol-error" role="status" aria-live="polite">
+              <span>{{ solutionLoadError[q.id] }}</span>
+              <button
+                type="button"
+                class="zii-sol-retry"
+                :disabled="loadingSolutionFor[q.id]"
+                @click.stop="retrySolution(q)"
+              >
+                重试
+              </button>
             </div>
             <template v-else-if="getCachedSolution(q)">
               <!-- Human solutions FIRST -->
@@ -1965,6 +1982,9 @@ function formatAiTitle(sol: AiSolution): string {
 }
 
 .zii-sol-loading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--vp-c-bg-soft);
@@ -1973,13 +1993,48 @@ function formatAiTitle(sol: AiSolution): string {
   color: var(--vp-c-text-2);
 }
 
+.zii-sol-spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 2px solid var(--vp-c-divider);
+  border-top-color: var(--vp-c-brand-1);
+  border-radius: 50%;
+  animation: zii-sol-spin 0.8s linear infinite;
+}
+
+@keyframes zii-sol-spin {
+  to { transform: rotate(360deg); }
+}
+
 .zii-sol-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   padding: 12px 14px;
   border-radius: 10px;
   background: var(--vp-c-danger-soft);
   border: 1px solid var(--vp-c-danger-2);
   font-size: 0.86rem;
   color: var(--vp-c-danger-1);
+}
+
+.zii-sol-retry {
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zii-sol-retry:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .zii-solution-box {
@@ -2021,15 +2076,58 @@ function formatAiTitle(sol: AiSolution): string {
   overflow-x: auto;
 }
 
+.zii-solution-body :deep(p) {
+  margin: 0.35rem 0;
+}
+
+.zii-solution-body :deep(h3),
+.zii-solution-body :deep(h4),
 .zii-solution-body :deep(.zii-sol-heading) {
-  margin: 12px 0 6px;
+  margin: 0.55rem 0 0.3rem;
   font-size: 0.94rem;
   font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
+.zii-solution-body :deep(h3:first-child),
+.zii-solution-body :deep(h4:first-child),
 .zii-solution-body :deep(.zii-sol-heading:first-child) {
-  margin-top: 2px;
+  margin-top: 0;
+}
+
+.zii-solution-body :deep(.zii-math-display) {
+  margin: 0.2rem 0;
+  padding: 0.3rem 0.15rem;
+}
+
+.zii-solution-body :deep(.zii-math-display .katex-display) {
+  margin: 0.15rem 0;
+}
+
+@media (max-width: 640px) {
+  .zii-solution-box {
+    padding: 12px;
+  }
+
+  .zii-solution-body {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .zii-solution-body :deep(p) {
+    margin: 0.25rem 0;
+  }
+
+  .zii-solution-body :deep(h3),
+  .zii-solution-body :deep(h4),
+  .zii-solution-body :deep(.zii-sol-heading) {
+    margin: 0.45rem 0 0.25rem;
+  }
+
+  .zii-solution-body :deep(.zii-math-display) {
+    margin: 0.15rem 0;
+    padding: 0.2rem 0.1rem;
+  }
 }
 
 /* Knowledge point backlinks */

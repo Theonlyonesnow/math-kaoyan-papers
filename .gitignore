@@ -42,3 +42,7 @@ node_modules/
 public/data/
 
 _ai_proofread/
+
+# Local handoff notes and archived scripts
+_info_and_todo/
+scripts/_legacy/
