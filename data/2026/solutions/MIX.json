@@ -248,6 +248,52 @@
     ],
     "difficulty": 3
   },
+  "2026-AD-FDU-14": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T10:25:55+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n先说明条件：按 Lebesgue 积分理解，为使乘积 $f(x)g(nx)$ 可积，通常需补充假设，例如 $f$ 是 $[0,1]$ 上的有界可测函数而 $g\\in L[0,1]$；以下在此标准假设下证明。并设 $[a,b]\\subset[0,1]$，$n$ 取正整数。\n\n令\n\n$$\nc_k=\\int_0^1g(t)e^{-2\\pi ikt}\\,\\mathrm dt,\\qquad k\\in\\mathbb Z,\n$$\n\n并记\n\n$$\nS_m(t)=\\sum_{k=-m}^{m}c_ke^{2\\pi ikt}.\n$$\n\n由三角多项式在 $L^1(0,1)$ 中的稠密性，存在三角多项式 $S_m$，使得\n\n$$\n\\|g-S_m\\|_{L^1(0,1)}\\to 0\\qquad(m\\to\\infty).\n$$\n\n对任意以 $1$ 为周期的 $h\\in L^1(0,1)$，有估计\n\n$$\n\\int_a^b|h(nx)|\\,\\mathrm dx\\le (b-a+1)\\|h\\|_{L^1(0,1)}.\n$$\n\n因为 $h(nx)$ 的周期为 $1/n$。于是\n\n$$\n\\begin{aligned}\n&\\left|\\int_a^b f(x)g(nx)\\,\\mathrm dx\n-\\int_a^b f(x)S_m(nx)\\,\\mathrm dx\\right|\\\\\n&\\qquad\\le\n\\|f\\|_{\\infty}\\int_a^b|g(nx)-S_m(nx)|\\,\\mathrm dx\\\\\n&\\qquad\\le\n\\|f\\|_{\\infty}(b-a+1)\\|g-S_m\\|_{L^1(0,1)}.\n\\end{aligned}\n$$\n\n先固定 $m$，再令 $n\\to\\infty$。对有限三角多项式 $S_m$，有\n\n$$\n\\int_a^b f(x)S_m(nx)\\,\\mathrm dx\n=c_0\\int_a^b f(x)\\,\\mathrm dx\n+\\sum_{0<|k|\\le m}c_k\\int_a^b f(x)e^{2\\pi iknx}\\,\\mathrm dx.\n$$\n\n由黎曼–勒贝格引理，\n\n$$\n\\int_a^b f(x)e^{2\\pi iknx}\\,\\mathrm dx\\longrightarrow 0\n\\qquad(n\\to\\infty,\\ k\\ne0).\n$$\n\n注意\n\n$$\nc_0=\\int_0^1g(t)\\,\\mathrm dt,\n$$\n\n故\n\n$$\n\\lim_{n\\to\\infty}\\int_a^b f(x)S_m(nx)\\,\\mathrm dx\n=\\left(\\int_0^1g(t)\\,\\mathrm dt\\right)\\int_a^b f(x)\\,\\mathrm dx.\n$$\n\n最后先令 $n\\to\\infty$，再令 $m\\to\\infty$，由前述 $L^1$ 逼近估计可得\n\n$$\n\\lim_{n\\to\\infty}\\int_a^b f(x)g(nx)\\,\\mathrm dx\n=\\int_a^b f(x)\\,\\mathrm dx\\int_0^1g(t)\\,\\mathrm dt.\n$$\n\n即所证结论成立。\n\n#### 拓展与思考\n\n本题本质是 $g(nx)$ 在有界区间上“平均化”并弱收敛于常数 $\\int_0^1g$。若题面只给 $f$ 可测而不保证乘积可积，则积分本身可能不存在；合适的标准条件是 $f$ 有界可测且 $g\\in L^1$，或 $f\\in L^1$ 且 $g\\in L^\\infty$。同理可证：对任意周期可积函数 $g$，都有\n$$\ng(nx)\\rightharpoonup \\int_0^1g(t)\\,\\mathrm dt\n$$\n在相应的弱拓扑意义下成立。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "周期函数的积分平均（弱收敛）",
+        "brief": "用三角多项式在 L^1 中逼近周期函数，并配合黎曼–勒贝格引理证明高频周期因子的平均化。"
+      },
+      {
+        "name": "逐项求导与逐项积分",
+        "brief": "对有限三角多项式逐项积分，再令三角逼近阶数固定而频率趋于无穷。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-15": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T10:25:55+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n约定\n\n$$\nd_{ii}=0,\\qquad d_{ji}=-d_{ij}\\quad(i<j),\n$$\n\n则题设等式对所有互不相同的有序四元组都成立。结论是：存在这样的两行向量。\n\n若所有 $d_{ij}=0$，取矩阵两行全为零即可。否则存在非零元。经指标重排，不妨设 $d_{12}\\ne0$。\n\n记第 $i$ 列为\n\n$$\nv_i=\\begin{pmatrix}a_{1i}\\\\ a_{2i}\\end{pmatrix},\n$$\n\n要求\n\n$$\n\\det(v_i,v_j)=d_{ij}\\qquad(i<j).\n$$\n\n取\n\n$$\nv_1=\\begin{pmatrix}1\\\\0\\end{pmatrix},\n\\qquad\nv_2=\\begin{pmatrix}0\\\\d_{12}\\end{pmatrix}.\n$$\n\n则\n\n$$\n\\det(v_1,v_2)=d_{12}.\n$$\n\n对 $j\\ge3$，令\n\n$$\nv_j=\\begin{pmatrix}-\\dfrac{d_{2j}}{d_{12}}\\\\[4pt] d_{1j}\\end{pmatrix}.\n$$\n\n于是\n\n$$\n\\det(v_1,v_j)=d_{1j},\\qquad\n\\det(v_2,v_j)=d_{2j}.\n$$\n\n下面验证 $3\\le j<k\\le n$。直接计算得\n\n$$\n\\det(v_j,v_k)\n=\\left(-\\frac{d_{2j}}{d_{12}}\\right)d_{1k}\n-\\left(-\\frac{d_{2k}}{d_{12}}\\right)d_{1j}\n=\\frac{d_{2k}d_{1j}-d_{2j}d_{1k}}{d_{12}}.\n$$\n\n在题设等式中取四个指标为 $1,2,j,k$，得\n\n$$\nd_{12}d_{jk}-d_{1j}d_{2k}+d_{1k}d_{2j}=0,\n$$\n\n即\n\n$$\nd_{12}d_{jk}=d_{1j}d_{2k}-d_{1k}d_{2j}.\n$$\n\n故\n\n$$\n\\det(v_j,v_k)=d_{jk}.\n$$\n\n因此，取\n\n$$\na_{1i}=(v_i)_1,\\qquad a_{2i}=(v_i)_2\n$$\n\n即可得到题中要求的两行向量。若最初的非零元不是 $d_{12}$，只需先对列作相应置换；由反对称约定，置换后的构造完全同样有效。故这样的两个向量一定存在。\n\n#### 拓展与思考\n\n题设条件正是斜对称矩阵 $(d_{ij})$ 的秩不超过 $2$ 的 Grassmann–Plücker 关系。它等价于二次外形式\n$$\n\\omega=\\sum_{i<j}d_{ij}e_i\\wedge e_j\n$$\n可分解为 $\\alpha\\wedge\\beta$，其中 $2\\times n$ 矩阵的两行就是 $\\alpha,\\beta$ 的坐标。考试中遇到“所有二阶子式”问题，通常先取一个非零主子式标准化，再用 Plücker 关系验证其余子式。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Grassmann-Plücker 关系",
+        "brief": "题设等式正是二阶子式应满足的 Plücker 关系，是构造两行向量的充要条件。"
+      },
+      {
+        "name": "矩阵的二阶子式分解",
+        "brief": "把 $d_{ij}$ 视为 $2\times n$ 矩阵第 $i,j$ 列的行列式，取非零 $d_{12}$ 后显式构造各列。"
+      }
+    ],
+    "difficulty": 4
+  },
   "2026-AD-FDU-16": {
     "human_solutions": [],
     "ai_solutions": [
@@ -770,6 +816,198 @@
       {
         "name": "二次型与惯性定理",
         "brief": "由标准形的正项系数判定二次曲面类型。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AG-JLU-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:08:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设多项式 $f(x)$ 的全部互异非零根构成的集合为 $R$。由\n$$f(x^2)\\mid f(x^4)$$\n可知存在多项式 $q(x)$，使得\n$$f(x^4)=f(x^2)q(x).$$\n\n任取 $\\alpha\\in R$，即 $f(\\alpha)=0$，且 $\\alpha\\neq 0$。取 $\\beta\\in\\mathbb{C}$ 使 $\\beta^2=\\alpha$。于是\n$$f(\\beta^2)=f(\\alpha)=0.$$\n又由上面的整除关系，\n$$f(\\beta^4)=f(\\beta^2)q(\\beta)=0.$$\n而 $\\beta^4=(\\beta^2)^2=\\alpha^2$，故\n$$f(\\alpha^2)=0.$$\n这说明：若 $\\alpha$ 是 $f$ 的非零根，则 $\\alpha^2$ 也是 $f$ 的非零根。\n\n反复应用可得\n$$\\alpha,\\alpha^2,\\alpha^4,\\dots,\\alpha^{2^k},\\dots$$\n都是 $f$ 的根。由于 $\\deg f>0$，$f$ 只有有限个根，因此存在整数 $0\\le r<s$，使得\n$$\\alpha^{2^r}=\\alpha^{2^s}.$$\n因 $\\alpha\\neq 0$，两边除以 $\\alpha^{2^r}$，得\n$$\\alpha^{2^r(2^{s-r}-1)}=1.$$\n取模可得\n$$|\\alpha|^{\\,2^r(2^{s-r}-1)}=1.$$\n指数 $2^r(2^{s-r}-1)$ 是正整数，故必有\n$$|\\alpha|=1.$$\n\n因此，$f(x)$ 的任意非零根都落在复平面的单位圆上。\n\n#### 拓展与思考\n\n核心是把多项式的整除关系转化为根的迭代封闭性：由 $f(x^2)\\mid f(x^4)$ 得到“根平方后仍是根”。一般地，若有限根集在某个映射下封闭，则可借助有限性推出周期性；本题中周期性直接给出 $|\\alpha|=1$。注意若 $f(x)=x$，非零根集为空，结论也自然成立。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "多项式整除与最大公因式",
+        "brief": "由整除关系推出根集在平方映射下封闭，再结合有限根得到模长条件"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AG-JLU-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:08:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n以下按校对说明，将题中的 $\\#(A)$ 理解为 $\\mathrm{rank}(A)$。\n\n把 $A$ 看作线性空间 $V=\\mathbb{C}^n$ 上的线性变换。证明\n$$V=\\mathrm{Im}\\,A\\oplus \\ker A.$$\n\n一方面，对任意 $x\\in V$，有\n$$x=Ax+(x-Ax).$$\n由 $Ax\\in\\mathrm{Im}\\,A$，且\n$$A(x-Ax)=Ax-A^2x=Ax-Ax=0,$$\n可知 $x-Ax\\in\\ker A$，故\n$$V=\\mathrm{Im}\\,A+\\ker A.$$\n\n另一方面，若 $y\\in\\mathrm{Im}\\,A\\cap\\ker A$，则存在 $x\\in V$ 使 $y=Ax$，同时 $Ay=0$。于是\n$$y=Ax=A^2x=A(Ax)=Ay=0.$$\n故\n$$\\mathrm{Im}\\,A\\cap\\ker A=\\{0\\}.$$\n因此确有直和分解\n$$V=\\mathrm{Im}\\,A\\oplus\\ker A.$$\n\n令\n$$r=\\dim\\mathrm{Im}\\,A=\\mathrm{rank}(A),\\qquad s=\\dim\\ker A.$$\n在 $\\mathrm{Im}\\,A$ 中任取一组基 $e_1,\\dots,e_r$，在 $\\ker A$ 中任取一组基 $e_{r+1},\\dots,e_n$，合并为 $V$ 的一组基。由于对 $y\\in\\mathrm{Im}\\,A$ 有\n$$y=Ax\\quad\\Longrightarrow\\quad Ay=A^2x=Ax=y,$$\n故 $A$ 在 $\\mathrm{Im}\\,A$ 上是恒等变换；而 $A$ 在 $\\ker A$ 上是零变换。因此在该基下，$A$ 的矩阵为\n$$\n\\begin{pmatrix}\nI_r&0\\\\\n0&0\n\\end{pmatrix}.\n$$\n于是 $A$ 可对角化，且\n$$\\mathrm{tr}(A)=\\mathrm{tr}\\begin{pmatrix}I_r&0\\\\0&0\\end{pmatrix}=r=\\mathrm{rank}(A).$$\n\n这就证明了\n\n(1) $A$ 可对角化；\n\n(2) $\\mathrm{tr}(A)=\\mathrm{rank}(A)$。\n\n#### 拓展与思考\n\n更简洁地说，$A^2=A$ 说明 $A$ 的极小多项式整除\n$$x^2-x=x(x-1),$$\n该多项式无重根，故 $A$ 必可对角化。幂等矩阵的特征值只能是 $0,1$，特征值 $1$ 的重数正是 $\\mathrm{rank}(A)$，从而迹等于秩。更一般地，满足 $A^2=I$ 的对合矩阵也可用同一思路对角化。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "利用空间直和分解得到幂等矩阵相似于对角矩阵并计算迹"
+      },
+      {
+        "name": "最小多项式",
+        "brief": "幂等矩阵的极小多项式整除无重根的 x^2-x，故可对角化"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "证明 Im A 与 Ker A 直和，并由此确定秩与迹"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AG-JLU-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:08:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n由于 $\\sigma$ 是内积空间 $V$ 的等距变换，它保持内积。又 $u_1,u_2,\\dots,u_n$ 是规范正交基，故\n$$\\sigma(u_1),\\sigma(u_2),\\dots,\\sigma(u_n)$$\n仍是一组规范正交向量。空间 $V$ 的维数为 $n$，这 $n$ 个向量线性无关，因此它们也是一组规范正交基。\n\n记 $U=[v_1,v_2]$。题设给出\n$$[\\sigma(u_1),\\sigma(u_2)]=[v_1,v_2]=U.$$\n\n因为 $\\{\\sigma(u_i)\\}_{i=1}^n$ 是规范正交基，所以 $U$ 的正交补恰好由其余 $n-2$ 个基向量张成：\n$$U^\\perp=[\\sigma(u_3),\\sigma(u_4),\\dots,\\sigma(u_n)].$$\n\n另一方面，由 $v_1,v_2,\\dots,v_n$ 也是规范正交基，并且 $U=[v_1,v_2]$，同理有\n$$U^\\perp=[v_3,v_4,\\dots,v_n].$$\n\n因此\n$$[\\sigma(u_3),\\sigma(u_4),\\dots,\\sigma(u_n)]\n=U^\\perp\n=[v_3,v_4,\\dots,v_n].$$\n\n命题得证。\n\n#### 拓展与思考\n\n本题的实质是：在一个规范正交基中，前 $k$ 个向量张成的子空间的正交补，正好由其余 $n-k$ 个向量张成。若两个子空间相等，则它们的正交补也相等。该结论可推广为：等距变换若将前 $k$ 个基向量的张成空间映到某个坐标子空间，则其余基向量也随之对应。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "正交变换与酉变换",
+        "brief": "等距变换保持内积，从而把规范正交基变为规范正交基"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "利用正交补相等把前两个基向量张成的子空间条件传递到其余向量"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-AG-JLU-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:08:53+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n$$N=A-I.$$\n由题中矩阵可知，$A$ 是对角线全为 $1$ 的上三角矩阵；当 $i<j$ 时，$A_{ij}=j-i+1$。因此 $N$ 是严格上三角矩阵，并且\n$$N_{i,i+1}=2\\qquad (i=1,2,\\dots,n-1).$$\n特别地，$N$ 的第一条上对角线元素全为 $2$，非零。\n\n由于 $N$ 是严格上三角矩阵，故\n$$N^n=0.$$\n\n下面计算 $N^{n-1}$ 的 $(1,n)$ 元。展开\n$$\n(N^{n-1})_{1,n}\n=\\sum N_{1,i_1}N_{i_1,i_2}\\cdots N_{i_{n-2},n}.\n$$\n因为 $N$ 严格上三角，每一步的指标都必须严格增大。从 $1$ 到 $n$ 一共需要 $n-1$ 步，而每一步至少增加 $1$，总增量只能是 $n-1$，所以唯一可能的路径为\n$$1\\to 2\\to 3\\to\\cdots\\to n.$$\n于是\n$$(N^{n-1})_{1,n}=\\prod_{k=1}^{n-1}N_{k,k+1}=2^{\\,n-1}\\neq 0.$$\n故\n$$N^{n-1}\\neq 0,\\qquad N^n=0.$$\n所以 $N$ 的幂零指数为 $n$，其极小多项式为\n$$m_N(x)=x^n.$$\n\n由于 $A=N+I$，故 $A$ 的极小多项式为\n$$m_A(x)=m_N(x-1)=(x-1)^n.$$\n\n这说明 $A$ 只有一个特征值 $1$，且最大 Jordan 块的大小为 $n$。矩阵总阶数为 $n$，因此 $A$ 的 Jordan 标准形只能是一个 $n$ 阶 Jordan 块：\n$$\nJ_n(1)=\n\\begin{pmatrix}\n1&1&&\\\\\n&1&\\ddots&\\\\\n&&\\ddots&1\\\\\n&&&1\n\\end{pmatrix}.\n$$\n\n所以：\n\n(1) $A$ 的极小多项式为\n$$m_A(x)=(x-1)^n,$$\nJordan 标准形为 $J_n(1)$。\n\n(2) 记\n$$K=\\{B\\in M_n(\\mathbb{C})\\mid (A-I)B=O\\}\n=\\{B\\in M_n(\\mathbb{C})\\mid NB=O\\}.$$\n这是线性映射\n$$\\varphi:M_n(\\mathbb{C})\\to M_n(\\mathbb{C}),\\qquad \\varphi(B)=NB$$\n的核，因此 $K$ 是 $M_n(\\mathbb{C})$ 的子空间。\n\n将 $B$ 按列写为\n$$B=(b_1,b_2,\\dots,b_n),$$\n则\n$$NB=O\\iff Nb_j=0\\quad (j=1,2,\\dots,n).$$\n所以 $B$ 的每一列都属于 $\\ker N$。\n\n求 $\\ker N$。由于 $N$ 的第一列为零，而由第 $2$ 至第 $n$ 列与前 $n-1$ 行组成的子矩阵是上三角矩阵，且对角元均为 $2$，故其可逆。于是\n$$Nx=0\\quad\\Longrightarrow\\quad x_2=x_3=\\cdots=x_n=0,$$\n而 $x_1$ 任意。因此\n$$\\ker N=\\mathrm{span}\\{e_1\\},$$\n其中 $e_1=(1,0,\\dots,0)^T$，从而\n$$\\dim\\ker N=1.$$\n\n每列 $b_j$ 都有 $1$ 个自由度，共有 $n$ 列，因此\n$$\\dim_{\\mathbb{C}}K=n\\cdot \\dim\\ker N=n.$$\n\n事实上，$K$ 正是所有“只有第一行可能非零”的 $n$ 阶矩阵构成的子空间：\n$$\nK=\n\\left\\{\n\\begin{pmatrix}\nc_1&c_2&\\cdots&c_n\\\\\n0&0&\\cdots&0\\\\\n\\vdots&\\vdots&&\\vdots\\\\\n0&0&\\cdots&0\n\\end{pmatrix}\n:c_1,\\dots,c_n\\in\\mathbb{C}\n\\right\\}.\n$$\n\n#### 拓展与思考\n\n对严格上三角矩阵 $N$，幂零指数等于“从第一行到最后一列最长非零链”的长度。本题相邻上对角线全非零，故幂零指数达到最大可能值 $n$，于是 $A$ 只有一个 Jordan 块。求右零空间 $\\{B:NB=O\\}$ 时，应逐列考察，其维数等于\n$$n\\dim\\ker N=n(n-\\mathrm{rank}\\,N).$$\n本题 $\\mathrm{rank}\\,N=n-1$，故维数为 $n$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "最小多项式",
+        "brief": "通过计算 N=A-I 的幂零指数确定 A 的极小多项式"
+      },
+      {
+        "name": "Jordan 标准型",
+        "brief": "由幂零指数为 n 确定 A 只有一个 n 阶 Jordan 块"
+      },
+      {
+        "name": "线性变换的核与像",
+        "brief": "将 B 的每一列限制在 N 的核中，从而求子空间维数"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AG-JLU-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:10:49+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n因为 $A$ 为实对称矩阵，所以存在正交矩阵 $Q$，使得\n\n$$\nQ^{T}AQ=\\mathrm{diag}(\\lambda_1,\\lambda_2,\\dots,\\lambda_n),\n$$\n\n其中 $\\lambda_i$ 为 $A$ 的全部实特征值。于是\n\n$$\nQ^{T}(A+I)Q=\\mathrm{diag}(\\lambda_1+1,\\dots,\\lambda_n+1),\n$$\n\n$$\nQ^{T}(A-I)Q=\\mathrm{diag}(\\lambda_1-1,\\dots,\\lambda_n-1),\n$$\n\n且\n\n$$\nA^2-I=Q\\mathrm{diag}(\\lambda_1^2-1,\\dots,\\lambda_n^2-1)Q^{T}.\n$$\n\n因此 $A^2-I$ 正定当且仅当对每个 $i$ 都有 $\\lambda_i^2-1>0$，即\n\n$$\n|\\lambda_i|>1,\\qquad i=1,2,\\dots,n. \\tag{1}\n$$\n\n下面证明 $A+I$ 与 $A-I$ 合同也等价于条件 (1)。\n\n记各区间内的特征值个数为\n\n$$\na=\\#\\{\\lambda_i>1\\},\\quad b=\\#\\{\\lambda_i=1\\},\\quad c=\\#\\{-1<\\lambda_i<1\\},\\quad d=\\#\\{\\lambda_i=-1\\},\\quad e=\\#\\{\\lambda_i<-1\\}.\n$$\n\n对 $A-I$，其正惯性指数为 $a$，负惯性指数为 $c+d+e$；对 $A+I$，其正惯性指数为 $a+b+c$，负惯性指数为 $e$。\n\n若 $A+I$ 与 $A-I$ 合同，则由实对称矩阵合同的惯性定理，它们的正、负惯性指数分别相等，故\n\n$$\na=a+b+c,\\qquad e=c+d+e.\n$$\n\n于是 $b+c=0$、$c+d=0$。由于这些数均非负，得到\n\n$$\nb=c=d=0.\n$$\n\n这说明不存在特征值位于 $[-1,1]$ 中，即所有特征值都满足 $|\\lambda_i|>1$。因此 $A^2-I$ 正定。\n\n反之，若 $A^2-I$ 正定，则 $|\\lambda_i|>1$。此时每个特征值只可能满足 $\\lambda_i>1$ 或 $\\lambda_i<-1$。对于 $\\lambda_i>1$，有 $\\lambda_i+1>0$、$\\lambda_i-1>0$；对于 $\\lambda_i<-1$，有 $\\lambda_i+1<0$、$\\lambda_i-1<0$。因此 $A+I$ 与 $A-I$ 的正、负惯性指数分别相等。由实对称矩阵合同的惯性定理，二者合同。\n\n综上，$A+I$ 与 $A-I$ 合同当且仅当 $A^2-I$ 正定。\n\n#### 拓展与思考\n\n实对称矩阵合同的核心判据是正、负惯性指数分别相同，而不是特征值相同。本题的关键是把 $A+I$、$A-I$ 的特征值分别写成 $\\lambda_i+1$、$\\lambda_i-1$，再比较它们在各区间中的个数。若去掉“实对称”条件，结论一般不成立。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "实对称矩阵合同由正、负惯性指数决定，用于判定 A+I 与 A-I 合同"
+      },
+      {
+        "name": "正定矩阵与半正定矩阵",
+        "brief": "利用 A^2-I 的全部特征值大于零刻画其正定性"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "实对称矩阵可正交对角化，从而用特征值所在区间比较惯性指数"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AG-JLU-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:10:49+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n直线 $L$ 由两个平面\n\n$$\nx+2y-2=0,\\qquad x+z-1=0\n$$\n\n相交得到。取 $y=t$，则\n\n$$\nx=2-2t,\\qquad z=1-x=-1+2t.\n$$\n\n故直线 $L$ 的参数方程为\n\n$$\n(x,y,z)=(2,0,-1)+t(-2,1,2),\n$$\n\n其一个方向向量为\n\n$$\n\\boldsymbol v=(-2,1,2).\n$$\n\n求 $L$ 与平面 $\\Pi:x+y+z=2$ 的交点。将参数式代入：\n\n$$\n(2-2t)+t+(-1+2t)=2,\n$$\n\n即\n\n$$\n1+t=2,\n$$\n\n所以 $t=1$。交点为\n\n$$\nP(0,1,1).\n$$\n\n平面 $\\Pi$ 的法向量为\n\n$$\n\\boldsymbol n=(1,1,1).\n$$\n\n所求直线在平面 $\\Pi$ 内，因此其方向向量 $\\boldsymbol d$ 应满足 $\\boldsymbol d\\cdot \\boldsymbol n=0$；又所求直线与 $L$ 垂直，故 $\\boldsymbol d\\cdot \\boldsymbol v=0$。于是可取\n\n$$\n\\boldsymbol d=\\boldsymbol v\\times \\boldsymbol n\n=(-2,1,2)\\times(1,1,1)=(1,-4,3).\n$$\n\n检验：\n\n$$\n(1,-4,3)\\cdot(1,1,1)=0,\n\\qquad\n(1,-4,3)\\cdot(-2,1,2)=0.\n$$\n\n因此所求直线经过点 $P(0,1,1)$，方向向量为 $\\boldsymbol d=(1,-4,3)$，且位于平面 $\\Pi$ 内。\n\n它可由平面 $\\Pi$ 与过点 $P$ 且包含方向 $\\boldsymbol d$ 的另一个平面联立表示。取该平面的法向量为\n\n$$\n\\boldsymbol n_2=\\boldsymbol d\\times \\boldsymbol n\n=(1,-4,3)\\times(1,1,1)=(-7,2,5),\n$$\n\n则过点 $P(0,1,1)$ 的平面方程为\n\n$$\n-7x+2(y-1)+5(z-1)=0,\n$$\n\n即\n\n$$\n7x-2y-5z+7=0.\n$$\n\n所以所求直线的一般方程为\n\n```math\n\\begin{cases}\nx+y+z-2=0,\\\\\n7x-2y-5z+7=0.\n\\end{cases}\n```\n\n它经过交点 $P(0,1,1)$，方向向量为 $(1,-4,3)$，满足题设条件。\n\n#### 拓展与思考\n\n空间直线的一般方程本质上是两个平面方程联立，因此答案不唯一；选定一个包含所求直线且便于计算的平面即可。求“平面内且与已知直线垂直相交的直线”时，先确定交点，再取同时垂直于平面法向量和已知直线方向向量的方向向量。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性方程组解的结构",
+        "brief": "将空间直线看作两个平面方程联立所得的交线"
+      },
+      {
+        "name": "空间直线与平面的位置关系",
+        "brief": "利用方向向量与平面法向量求平面内且与已知直线垂直的直线"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AG-JLU-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:10:49+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n将两球面方程展开：\n\n$$\nS_1:\\ x^2+y^2+z^2-12x-16y+75=0,\n$$\n\n$$\nS_2:\\ x^2+y^2+z^2-20x-10y+75=0.\n$$\n\n两式相减得\n\n$$\n-8x+6y=0,\n$$\n\n即\n\n$$\n4x-3y=0.\n$$\n\n因此交线 $S_1\\cap S_2$ 位于平面\n\n$$\n4x-3y=0\n$$\n\n内。球面 $S_1$ 的球心为 $(6,8,0)$，而\n\n$$\n4\\cdot 6-3\\cdot 8=0,\n$$\n\n所以该平面经过球面 $S_1$ 的球心。于是 $S_1\\cap S_2$ 是球面 $S_1$ 被过球心平面截得的大圆，圆心为 $(6,8,0)$，半径为 $5$。\n\n注意到平面 $4x-3y=0$ 经过 $z$ 轴。圆心 $(6,8,0)$ 到 $z$ 轴的距离为\n\n$$\n\\sqrt{6^2+8^2}=10.\n$$\n\n在该平面内，以到 $z$ 轴的水平距离为横坐标、$z$ 为纵坐标，则交线圆的方程为\n\n$$\n(s-10)^2+z^2=25.\n$$\n\n该圆上 $s\\in[5,15]$，故 $s>0$。绕 $z$ 轴旋转后，点到 $z$ 轴的水平距离为\n\n$$\n\\rho=\\sqrt{x^2+y^2}=s.\n$$\n\n于是旋转曲面的方程为\n\n$$\n(\\sqrt{x^2+y^2}-10)^2+z^2=25.\n$$\n\n展开得\n\n$$\nx^2+y^2+z^2+75=20\\sqrt{x^2+y^2}.\n$$\n\n两边平方，得到等价的代数方程\n\n$$\n(x^2+y^2+z^2+75)^2=400(x^2+y^2).\n$$\n\n故所求旋转曲面方程为\n\n$$\n(\\sqrt{x^2+y^2}-10)^2+z^2=25,\n$$\n\n或写成\n\n$$\n(x^2+y^2+z^2+75)^2=400(x^2+y^2).\n$$\n\n这是一个圆环面。\n\n#### 拓展与思考\n\n两球面交线一般是一个圆，其所在平面称为根轴平面，可由两球面方程相减得到。求旋转曲面时，关键是判断原曲线上点到旋转轴的距离与轴向坐标之间的关系；本题交线圆所在平面通过旋转轴，故旋转后直接得到圆环面方程。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "空间球面与根轴平面",
+        "brief": "两球面方程相减得到交线所在平面，并结合球面确定交线圆"
+      },
+      {
+        "name": "旋转曲面的消元",
+        "brief": "用原曲线上点到 z 轴的距离与 z 坐标的关系消去旋转角参数"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-AG-JLU-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T11:10:49+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n曲面 $S$ 的方程为\n\n$$\nx^2-4y^2=2z,\n$$\n\n即\n\n$$\n(x+2y)(x-2y)=2z. \\tag{1}\n$$\n\n**(1) 证明任意一点有两条直母线经过。**\n\n构造两族直线：\n\n第一族对任意实数 $\\lambda$，定义\n\n```math\n\\mathcal L_\\lambda:\n\\begin{cases}\nx+2y=\\lambda,\\\\\n\\lambda(x-2y)-2z=0.\n\\end{cases}\n```\n\n这表示两个平面的交线。由第二个方程得 $\\lambda(x-2y)=2z$，与 $x+2y=\\lambda$ 相乘可得\n\n$$\n(x+2y)(x-2y)=2z,\n$$\n\n故 $\\mathcal L_\\lambda\\subset S$。同理，第二族对任意实数 $\\mu$，定义\n\n```math\n\\mathcal M_\\mu:\n\\begin{cases}\nx-2y=\\mu,\\\\\n\\mu(x+2y)-2z=0.\n\\end{cases}\n```\n\n则 $\\mathcal M_\\mu\\subset S$。\n\n任取 $S$ 上一点 $P(x_0,y_0,z_0)$，令\n\n$$\n\\lambda_0=x_0+2y_0,\\qquad \\mu_0=x_0-2y_0.\n$$\n\n由 $P\\in S$ 得\n\n$$\n\\lambda_0\\mu_0=(x_0+2y_0)(x_0-2y_0)=2z_0.\n$$\n\n于是\n\n$$\n\\lambda_0(x_0-2y_0)-2z_0=\\lambda_0\\mu_0-2z_0=0,\n$$\n\n故 $P\\in\\mathcal L_{\\lambda_0}$；同理\n\n$$\n\\mu_0(x_0+2y_0)-2z_0=\\mu_0\\lambda_0-2z_0=0,\n$$\n\n故 $P\\in\\mathcal M_{\\mu_0}$。\n\n因此每一点 $P\\in S$ 至少有一条第一族直母线和一条第二族直母线经过。两族直线的方向向量分别为\n\n$$\n\\boldsymbol d_1=(2,-1,2\\lambda),\\qquad\n\\boldsymbol d_2=(2,1,2\\mu),\n$$\n\n二者显然不平行，故经过 $P$ 的两条直母线不同。于是 $S$ 中任意一点都有两条直母线经过。\n\n**(2) 求所有垂直相交的直母线交点的轨迹。**\n\n同一族中不同参数的两条直线分别满足\n\n$$\nx+2y=\\lambda,\\qquad x+2y=\\lambda',\n$$\n\n若 $\\lambda\\ne\\lambda'$，二者无公共点；故同族不同直母线不相交。因此两条不同直母线若相交，必分别属于两族，即一条为 $\\mathcal L_\\lambda$，另一条为 $\\mathcal M_\\mu$。\n\n联立\n\n$$\nx+2y=\\lambda,\\qquad x-2y=\\mu,\n$$\n\n得交点为\n\n$$\nx=\\frac{\\lambda+\\mu}{2},\\qquad\ny=\\frac{\\lambda-\\mu}{4},\\qquad\nz=\\frac{\\lambda\\mu}{2}. \\tag{2}\n$$\n\n两直线垂直当且仅当其方向向量点积为零：\n\n$$\n\\boldsymbol d_1\\cdot\\boldsymbol d_2\n=(2,-1,2\\lambda)\\cdot(2,1,2\\mu)\n=4-1+4\\lambda\\mu\n=3+4\\lambda\\mu.\n$$\n\n因此垂直条件为\n\n$$\n3+4\\lambda\\mu=0,\n$$\n\n即\n\n$$\n\\lambda\\mu=-\\frac34.\n$$\n\n由 (2) 得\n\n$$\nz=\\frac{\\lambda\\mu}{2}=-\\frac38.\n$$\n\n反过来，$S$ 上任意满足 $z=-\\dfrac38$ 的点，都有\n\n$$\n\\lambda\\mu=2z=-\\frac34,\n$$\n\n故经过该点的两条直母线方向向量的点积为\n\n$$\n3+4\\lambda\\mu=3+4\\left(-\\frac34\\right)=0,\n$$\n\n从而这两条直母线垂直相交。\n\n所以所求轨迹为曲面 $S$ 与平面 $z=-\\dfrac38$ 的交线，即\n\n```math\n\\begin{cases}\nx^2-4y^2=2z,\\\\\nz=-\\dfrac38,\n\\end{cases}\n```\n\n也就是平面 $z=-\\dfrac38$ 内的双曲线\n\n```math\n\\begin{cases}\nx^2-4y^2=-\\dfrac34,\\\\\nz=-\\dfrac38,\n\\end{cases}\n```\n\n或写成\n\n```math\n\\begin{cases}\n4y^2-x^2=\\dfrac34,\\\\\nz=-\\dfrac38.\n\\end{cases}\n```\n\n#### 拓展与思考\n\n双曲抛物面是典型的直纹面，其直母线分为两族：同族不同直线不相交，异族直线通常相交。判断直母线是否垂直，只需比较两族直线方向向量的点积。本题因异族交点的两个参数乘积 $\\lambda\\mu$ 恰等于 $2z$，垂直条件立刻化为一水平平面，从而轨迹是平面截得的双曲线。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "双曲抛物面的直母线",
+        "brief": "将曲面方程因式分解，得到两族直母线的线性方程表示"
+      },
+      {
+        "name": "轨迹方程",
+        "brief": "用两族直母线的参数表示交点，并由垂直条件消去参数"
       }
     ],
     "difficulty": 4
