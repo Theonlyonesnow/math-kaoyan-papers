@@ -1657,6 +1657,297 @@
     ],
     "difficulty": 3
   },
+  "2026-LG-USTC-01": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:18:34+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n两平面的法向量分别为\n$$\n\n\\boldsymbol n_1=(6,-2,3),\\qquad \\boldsymbol n_2=(3,-3,1).\n\n$$\n\n直线的方向向量为\n$$\n\n\\boldsymbol s=\\boldsymbol n_1\\times\\boldsymbol n_2\n=(7,3,-12).\n$$\n\n在直线上取一点，令 $z=0$，则\n$$\n\n\\begin{cases}\n6x-2y=9,\\\\\n3x-3y=6.\n\\end{cases}\n\n$$\n\n解得\n$$\n\nx=\\frac54,\\qquad y=-\\frac34,\n$$\n\n故可取\n$$\n\nP\\left(\\frac54,-\\frac34,0\\right).\n$$\n\n原点 $O$ 到该直线的距离为\n$$\n\nd=\\frac{|\\overrightarrow{OP}\\times \\boldsymbol s|}{|\\boldsymbol s|}.\n$$\n\n计算\n$$\n\n\\overrightarrow{OP}\\times \\boldsymbol s\n=\n\\left(\\frac54,-\\frac34,0\\right)\\times(7,3,-12)\n=(9,15,9),\n$$\n\n所以\n$$\n\n|\\overrightarrow{OP}\\times \\boldsymbol s|\n=\\sqrt{9^2+15^2+9^2}\n=\\sqrt{387}=3\\sqrt{43},\n$$\n\n$$\n\n|\\boldsymbol s|\n=\\sqrt{7^2+3^2+(-12)^2}\n=\\sqrt{202}.\n$$\n\n因此\n$$\n\nd=\\frac{3\\sqrt{43}}{\\sqrt{202}}\n=\\sqrt{\\frac{387}{202}}.\n$$\n\n#### 解法二（参数与投影法）\n\n直线可参数化为\n$$\n\nX(t)=P+t\\boldsymbol s\n=\\left(\\frac54,-\\frac34,0\\right)+t(7,3,-12).\n$$\n\n原点到直线上点的距离平方为 $|X(t)|^2$。其极小值点为\n$$\n\nt=-\\frac{\\overrightarrow{OP}\\cdot \\boldsymbol s}{|\\boldsymbol s|^2}\n=-\\frac{13/2}{202}=-\\frac{13}{404}.\n$$\n\n代回得\n$$\n\nd^2=|\\overrightarrow{OP}|^2\n-\\frac{(\\overrightarrow{OP}\\cdot \\boldsymbol s)^2}{|\\boldsymbol s|^2}\n=\\frac{17}{8}-\\frac{(13/2)^2}{202}\n=\\frac{387}{202},\n$$\n\n故\n$$\n\nd=\\sqrt{\\frac{387}{202}}.\n$$\n\n#### 拓展与思考\n\n点到直线的距离本质是向量在直线法向分量上的长度：$d=|OP|\\sin\\theta$。也可先求垂足，再计算两点间距离；平面束法、参数投影法本质一致。计算时方向向量与已知两点都应满足两平面方程，可用于复核。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "空间直线及其参数方程",
+        "brief": "由两平面的法向量叉积求直线方向向量并求直线上一点"
+      },
+      {
+        "name": "点到直线的距离",
+        "brief": "使用向量叉积公式计算原点到直线的距离"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-LG-USTC-01-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:18:34+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令\n$$\n\n\\boldsymbol u=(1,2,\\ldots,n)^T,\\qquad\n\\boldsymbol e=(1,1,\\ldots,1)^T,\n$$\n\n则原矩阵可写成秩一扰动形式\n$$\n\nA=aI+\\boldsymbol u\\boldsymbol e^T.\n$$\n\n记\n$$\n\nS=\\boldsymbol e^T\\boldsymbol u=1+2+\\cdots+n\n=\\frac{n(n+1)}2.\n$$\n\n当 $a\\ne0$ 时，由矩阵行列式引理\n$$\n\n\\det A\n=a^n\\left(1+\\frac{\\boldsymbol e^T\\boldsymbol u}{a}\\right)\n=a^{n-1}(a+S).\n$$\n\n该式关于 $a$ 为多项式恒等式，故对 $a=0$ 也成立。因此\n$$\n\n\\det A=a^{n-1}\\left(a+\\frac{n(n+1)}2\\right).\n$$\n\n齐次方程 $AX=0$ 有非零解等价于 $\\det A=0$。按题意 $n\\ge2$，故\n$$\n\na=0\n\\quad\\text{或}\\quad\na=-\\frac{n(n+1)}2.\n$$\n\n下面分别求非零解。\n\n**情形一：$a=0$。**\n\n此时\n$$\n\nA=\\boldsymbol u\\boldsymbol e^T.\n$$\n\n方程 $AX=0$ 等价于\n$$\n\n\\boldsymbol e^TX=0,\n$$\n\n即\n$$\n\nx_1+x_2+\\cdots+x_n=0.\n$$\n\n其基础解系可取\n$$\n\n\\boldsymbol\\xi_i=\\boldsymbol e_i-\\boldsymbol e_n,\n\\qquad i=1,2,\\ldots,n-1.\n$$\n\n因此全部非零解为\n$$\n\nX=c_1\\boldsymbol\\xi_1+\\cdots+c_{n-1}\\boldsymbol\\xi_{n-1}\\ne0.\n$$\n\n**情形二：$a=-\\dfrac{n(n+1)}2=-S$。**\n\n此时\n$$\n\nA=-S I+\\boldsymbol u\\boldsymbol e^T.\n$$\n\n由\n$$\n\nA\\boldsymbol u\n=-S\\boldsymbol u+\\boldsymbol u(\\boldsymbol e^T\\boldsymbol u)\n=(-S+S)\\boldsymbol u=0\n$$\n\n知 $\\boldsymbol u$ 是一个非零解。事实上，若 $AX=0$，则\n$$\n\n-SX+\\boldsymbol u(\\boldsymbol e^TX)=0,\n$$\n\n故 $X$ 必与 $\\boldsymbol u$ 共线。因此全部非零解为\n$$\n\nX=c(1,2,\\ldots,n)^T,\\qquad c\\ne0.\n$$\n\n特别地，可取一个非零解为\n$$\n\nX=(1,2,\\ldots,n)^T.\n$$\n\n#### 拓展与思考\n\n本题的关键是把矩阵识别为“数量矩阵加秩一矩阵”。秩一矩阵 $\\boldsymbol u\\boldsymbol e^T$ 的特征值为 $S,0,\\ldots,0$，故 $A$ 的特征值为 $a+S$ 与 $n-1$ 重特征值 $a$，由此也可直接得到行列式。注意 $a=0$ 时解空间为 $n-1$ 维，而 $a=-S$ 时解空间为一维，不能混为一谈。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "矩阵行列式引理",
+        "brief": "将 A 写成 aI 与秩一矩阵之和求行列式"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "由行列式为零确定参数，并分别求出齐次方程组的非零解"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-LG-USTC-02": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:18:34+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n联立两平面方程：\n$$\n\n\\begin{cases}\n2x+y-z=2,\\\\\n3x-y+z=3.\n\\end{cases}\n\n$$\n\n由第一式得\n$$\n\nz=2x+y-2,\n$$\n\n由第二式得\n$$\n\nz=3-3x+y.\n$$\n\n两式相等得\n$$\n\n2x+y-2=3-3x+y,\n$$\n\n故\n$$\n\nx=1.\n$$\n\n代回得\n$$\n\nz=y.\n$$\n\n因此该直线可参数化为\n$$\n\n(x,y,z)=(1,t,t),\\qquad t\\in\\mathbb R.\n$$\n\n直线上点为 $(1,t,t)$，它到 $y$ 轴的距离平方为\n$$\n\nr_0^2=1^2+t^2=1+t^2.\n$$\n\n绕 $y$ 轴旋转时，点的 $y$ 坐标保持不变，且到 $y$ 轴的距离保持不变。设旋转曲面上任意一点为 $(x,y,z)$，则存在参数 $t$ 使得\n$$\n\ny=t,\\qquad x^2+z^2=1+t^2.\n$$\n\n消去 $t$，得旋转曲面方程\n$$\n\nx^2+z^2=1+y^2,\n$$\n\n即\n$$\n\nx^2-y^2+z^2=1.\n$$\n\n这是一个以 $y$ 轴为旋转轴的单叶双曲面。\n\n#### 拓展与思考\n\n求旋转曲面时，应抓住旋转轴对应的坐标不变，以及到旋转轴的距离不变这两个不变量。若母线为参数式 $(x(t),y(t),z(t))$，绕 $y$ 轴旋转后有\n$$\n\ny=y(t),\\qquad x^2+z^2=x(t)^2+z(t)^2.\n$$\n\n消去参数即可。本题得到的二次曲面在垂直于 $y$ 轴的截面均为圆，这也是识别其为旋转曲面的重要特征。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "空间直线及其参数方程",
+        "brief": "联立两平面方程求出交线的参数方程"
+      },
+      {
+        "name": "旋转曲面方程",
+        "brief": "绕 y 轴旋转时保持 y 坐标与到 y 轴的距离不变"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-02-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:20:00+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n计算特征多项式：\n\n$$\n\\begin{aligned}\n\\det(\\lambda I-A)\n&=\\begin{vmatrix}\n\\lambda-1 & -2 & 3\\\\\n1 & \\lambda-4 & 3\\\\\n-1 & -a & \\lambda-5\n\\end{vmatrix}\\\\\n&=(\\lambda-2)\\bigl[\\lambda^2-8\\lambda+18+3a\\bigr].\n\\end{aligned}\n$$\n\n二重特征值有两种可能。\n\n**情形一：$\\lambda=2$ 是二次因子的根。**\n\n$$\n4-16+18+3a=0\\Longrightarrow a=-2.\n$$\n\n此时特征值为 $2,2,6$。又\n\n```math\nA-2I=\n\\begin{pmatrix}\n-1&2&-3\\\\\n-1&2&-3\\\\\n1&-2&3\n\\end{pmatrix},\n```\n\n其秩为 $1$，故 $\\dim\\ker(A-2I)=3-1=2$，等于特征值 $2$ 的代数重数。因此 $A$ 可对角化。\n\n解 $(A-2I)x=0$，可取特征向量\n\n$$\nv_1=(2,1,0)^T,\\qquad v_2=(-3,0,1)^T.\n$$\n\n对特征值 $6$，解 $(A-6I)x=0$，可取\n\n$$\nv_3=(-1,-1,1)^T.\n$$\n\n于是\n\n```math\nP=\n\\begin{pmatrix}\n2&-3&-1\\\\\n1&0&-1\\\\\n0&1&1\n\\end{pmatrix},\n\\qquad\nP^{-1}AP=\n\\begin{pmatrix}\n2&0&0\\\\\n0&2&0\\\\\n0&0&6\n\\end{pmatrix}.\n```\n\n**情形二：二次因子自身有二重根。**\n\n令判别式为零：\n\n$$\n64-4(18+3a)=0\\Longrightarrow a=-\\frac23.\n$$\n\n此时特征值为 $2,4,4$。但\n\n```math\nA-4I=\n\\begin{pmatrix}\n-3&2&-3\\\\\n-1&0&-3\\\\\n1&-\\frac23&1\n\\end{pmatrix},\n```\n\n其秩为 $2$，所以\n\n$$\n\\dim\\ker(A-4I)=3-2=1<2,\n$$\n\n特征值 $4$ 的几何重数小于代数重数，故 $A$ 不可对角化。\n\n综上，只有\n\n$$\na=-2\n$$\n\n时 $A$ 可对角化，并可取上面的 $P$。\n\n#### 拓展与思考\n\n判断可对角化的关键不是只看“有二重特征值”，而是逐一检查每个重特征值的几何重数是否等于代数重数。对三阶矩阵，也可等价地检查最小多项式是否有重根。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由特征多项式确定二重特征值，并用几何重数判断是否可对角化"
+      },
+      {
+        "name": "线性方程组解的结构",
+        "brief": "通过求解齐次方程 $(A-\\lambda I)x=0$ 得到特征向量并构造可逆矩阵 $P$"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-04-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:21:20+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n令\n\\[\nB=A-I.\n\\]\n由 $\\mathrm{tr}(A)=n$ 得 $\\mathrm{tr}(B)=0$。下面证明：任意迹为零的 $n$ 阶实矩阵都相似于主对角元全为零的矩阵。\n\n对阶数 $n$ 作归纳。$n=1$ 时由迹为零知 $B=0$，结论显然。\n\n若 $B$ 是数量矩阵 $cI$，则\n\\[\n0=\\mathrm{tr}(B)=nc,\n\\]\n故 $c=0$，即 $B=0$，结论显然。\n\n若 $B$ 不是数量矩阵，则存在非零向量 $u$，使得 $u$ 与 $Bu$ 线性无关。否则对任意 $x$ 都有 $Bx$ 与 $x$ 线性相关；取线性无关的 $x,y$，设\n\\[\nBx=\\lambda x,\\quad By=\\mu y,\\quad B(x+y)=\\nu(x+y),\n\\]\n则 $(\\lambda-\\nu)x+(\\mu-\\nu)y=0$，从而 $\\lambda=\\mu=\\nu$，可推出 $B$ 为数量矩阵，矛盾。\n\n于是可取实线性泛函 $\\varphi$，满足\n\\[\n\\varphi(u)=1,\\qquad \\varphi(Bu)=0.\n\\]\n在 $\\ker\\varphi$ 中取一组基，其中含有 $Bu$，再与 $u$ 合并为全空间的一组基。由于在第一基向量 $u$ 下，$Bu$ 的第一坐标为 $0$，故 $B$ 在该基下的矩阵形如\n\\[\n\\begin{pmatrix}\n0 & \\alpha\\\\\n\\beta & C\n\\end{pmatrix},\n\\]\n其中 $C$ 为 $n-1$ 阶矩阵。由 $\\mathrm{tr}(B)=0$ 得 $\\mathrm{tr}(C)=0$。\n\n若 $C$ 是数量矩阵，则其迹为零推出 $C=0$，此时结论已成立；否则由归纳假设，存在可逆矩阵 $Q$，使 $Q^{-1}CQ$ 的主对角元全为零。取相应的基变换矩阵并令右下块作 $Q^{-1}CQ$ 的相似变换，即可使整个矩阵的主对角元全为零。\n\n因此存在可逆实矩阵 $P$，使\n\\[\nP^{-1}BP\n\\]\n的主对角元全为零。于是\n\\[\nP^{-1}AP=P^{-1}(I+B)P=I+P^{-1}BP,\n\\]\n其主对角元全为 $1$。证毕。\n\n#### 拓展与思考\n\n本题实质是“迹零矩阵可零对角化”定理的直接应用。条件中的可逆性并非必要，只要 $\\mathrm{tr}(A)=n$ 即可；数量矩阵情形会自动化为 $I$。该结论在复矩阵情形同样成立，并可用于研究主对角线配置问题。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "化归为迹零矩阵可相似于零对角矩阵，再平移得到主对角全为 1。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-LG-USTC-05": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:21:20+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设所求坐标为 $(a,b,c,d)$，即\n\\[\n1+x+x^2+x^3\n=2a+b(1+x)+c(-x+2x^2)+d(x+x^3).\n\\]\n比较两端各次幂的系数，得\n```math\n\\begin{cases}\n2a+b=1,\\\\\nb-c+d=1,\\\\\n2c=1,\\\\\nd=1.\n\\end{cases}\n```\n由 $2c=1$ 得 $c=\\dfrac12$，由 $d=1$ 得 $d=1$。代入第二式：\n\\[\nb-\\frac12+1=1\\quad\\Longrightarrow\\quad b=\\frac12.\n\\]\n再代入第一式：\n\\[\n2a+\\frac12=1\\quad\\Longrightarrow\\quad a=\\frac14.\n\\]\n故所求坐标为\n\\[\n\\left(\\frac14,\\frac12,\\frac12,1\\right).\n\\]\n直接验证：\n\\[\n\\frac14\\cdot 2+\\frac12(1+x)+\\frac12(-x+2x^2)+(x+x^3)\n=1+x+x^2+x^3.\n\\]\n\n#### 拓展与思考\n\n有限维线性空间中，任意向量在给定基下的坐标唯一；本题本质是解一个以基向量为列向量的线性方程组。验算时可把求得的坐标回代，检查各次幂系数是否吻合即可。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "线性方程组解的结构",
+        "brief": "按基展开并比较各次幂系数，解线性方程组得到坐标。"
+      }
+    ],
+    "difficulty": 1
+  },
+  "2026-LG-USTC-05-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:21:20+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n按题意，分块为\n\\[\nA=\n\\begin{pmatrix}\nA_{11} & A_{12}\\\\\nA_{21} & A_{22}\n\\end{pmatrix},\n\\]\n其中 $A_{11}$ 为 $m\\times(n-m)$ 型矩阵，故行分块大小依次为 $m,n-m$，列分块大小依次为 $n-m,m$。因此 $A_{21}$ 位于后 $n-m$ 行、前 $n-m$ 列，是 $(n-m)\\times(n-m)$ 型矩阵。\n\n设 $A_{ij}$ 的第 $(i,j)$ 个元素对应的代数余子式为 $C_{ij}$。题设说明：当 $i$ 属于后 $n-m$ 行、$j$ 属于前 $n-m$ 列时，\n\\[\nC_{ij}=0.\n\\]\n由伴随矩阵的定义\n\\[\n(A^*)_{ji}=C_{ij},\n\\]\n可知在伴随矩阵 $A^*$ 中，与上述位置相对应的一个 $(n-m)\\times(n-m)$ 子块全为零。又因 $A$ 可逆，\n\\[\nA^*=|A|A^{-1}\n\\]\n也可逆。\n\n记 $M=A^*$。$M$ 可逆，所以它的所有列向量线性无关。设 $M$ 中上述零块占据 $n-m$ 列；这 $n-m$ 列在相应的 $n-m$ 个坐标位置上全为零，因此它们全部位于其余\n\\[\nn-(n-m)=m\n\\]\n个坐标张成的 $m$ 维子空间中。\n\n这 $n-m$ 列线性无关，故其个数不能超过所在子空间的维数：\n\\[\nn-m\\le m.\n\\]\n于是\n\\[\nn\\le 2m.\n\\]\n证毕。\n\n#### 拓展与思考\n\n一般地，若 $n$ 阶可逆矩阵中有一个 $r$ 行、$s$ 列交叉处全为零的子块，则这 $s$ 列位于 $n-r$ 维子空间中，从而必有 $r+s\\le n$。本题取 $r=s=n-m$ 即得结论；该结论也可看作可逆矩阵零子块的维数障碍。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随矩阵与矩阵方程",
+        "brief": "代数余子式全为零说明伴随矩阵的相应块为零，且伴随矩阵可逆。"
+      },
+      {
+        "name": "矩阵的秩与 Sylvester 不等式",
+        "brief": "利用可逆矩阵列向量线性无关及零块所占坐标维数得到秩与维数估计。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-06": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:21:20+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n二次型对应的实对称矩阵为\n\\[\nA=\n\\begin{pmatrix}\n2&-1&-1\\\\\n-1&2&-1\\\\\n-1&-1&2\n\\end{pmatrix}\n=3I-J,\n\\]\n其中 $J$ 为全 $1$ 矩阵。$J$ 的特征值为 $3,0,0$，故 $A$ 的特征值为\n\\[\n0,\\quad 3,\\quad 3.\n\\]\n因此二次型的正惯性指数为 $2$，负惯性指数为 $0$，秩为 $2$。由惯性定理，其规范型为\n\\[\ny_1^2+y_2^2.\n\\]\n（若写满三个变量，则为 $y_1^2+y_2^2+0\\cdot y_3^2$。）\n\n#### 解法二（配方法）\n\n直接配方：\n\\[\n\\begin{aligned}\nf\n&=2x_1^2+2x_2^2+2x_3^2-2x_1x_2-2x_1x_3-2x_2x_3\\\\\n&=2\\left(x_1-\\frac{x_2+x_3}{2}\\right)^2\n+\\frac32(x_2-x_3)^2.\n\\end{aligned}\n\\]\n令\n\\[\nu_1=x_1-\\frac{x_2+x_3}{2},\\qquad\nu_2=x_2-x_3,\n\\]\n再补充一个独立线性变量使变换非退化，则\n\\[\nf=2u_1^2+\\frac32u_2^2.\n\\]\n正惯性指数为 $2$，负惯性指数为 $0$，故规范型为\n\\[\ny_1^2+y_2^2.\n\\]\n\n#### 拓展与思考\n\n$f$ 是半正定二次型，其核为 $\\mathrm{span}\\{(1,1,1)^T\\}$。判断二次型规范型只需确定正、负惯性指数，常用方法有特征值法与配方法；两者结论应一致。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "确定正、负惯性指数并写出规范型。"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由二次型矩阵的特征值 3,3,0 得到标准形。"
+      }
+    ],
+    "difficulty": 2
+  },
+  "2026-LG-USTC-06-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:22:28+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n设 \\(A=(a_{ij})_{n\\times n}\\)，记\n$$f(x)=xAx^{\\mathrm T}=\\sum_{i,j=1}^n a_{ij}x_ix_j,\\qquad x=(x_1,\\dots,x_n).$$\n\n(1) 任取非零行向量 \\(z=(z_1,\\dots,z_n)\\)，其中 \\(z_i\\ge 0\\) 为实数。对每个正整数 \\(k\\)，令\n$$m_i^{(k)}=\\lfloor kz_i\\rfloor\\quad (i=1,\\dots,n),$$\n并记 \\(m^{(k)}=(m_1^{(k)},\\dots,m_n^{(k)})\\)。则 \\(m^{(k)}\\) 为非负整数向量，且\n$$\\frac{m^{(k)}}{k}\\longrightarrow z\\qquad (k\\to\\infty).$$\n由于 \\(z\\neq 0\\) 且各分量非负，故当 \\(k\\) 充分大时 \\(m^{(k)}\\neq 0\\)。由题设，\n$$m^{(k)}A\\bigl(m^{(k)}\\bigr)^{\\mathrm T}\\ge 0.$$\n两边除以 \\(k^2\\)，得\n$$\\left(\\frac{m^{(k)}}{k}\\right)A\\left(\\frac{m^{(k)}}{k}\\right)^{\\mathrm T}\\ge 0.$$\n令 \\(k\\to\\infty\\)，由二次型的连续性可得\n$$zAz^{\\mathrm T}\\ge 0.$$\n\n(2) 题设条件不能保证这样的非零非负整数向量一定存在。\n\n反例：取 \\(A=I_n\\)。显然 \\(A\\) 为整数对称矩阵，且对任意非零非负整数向量 \\(z\\)，\n$$zAz^{\\mathrm T}=z_1^2+\\cdots+z_n^2>0.$$\n此时不存在使 \\(zAz^{\\mathrm T}=0\\) 的非零非负整数向量。\n\n而条件也不能推出“一定不存在”：取二阶矩阵\n$$\nA=\\begin{pmatrix}\n1&-1\\\\\n-1&1\n\\end{pmatrix},\n$$\n则对任意非负向量 \\(z=(x,y)\\)，\n$$zAz^{\\mathrm T}=(x-y)^2\\ge 0.$$\n题设条件成立，但取 \\(z=(1,1)\\)，便有 \\(zAz^{\\mathrm T}=0\\)。\n\n因此，在题设条件下，满足 \\(zAz^{\\mathrm T}=0\\) 的非零非负整数向量是否存在取决于 \\(A\\)，不能一概而论。\n\n#### 拓展与思考\n题设中的矩阵即“余正矩阵”的一类整数特例。由(1)可见，只需在非负整数点上验证非负性，便可由连续性与有理逼近延拓到整个非负闭凸锥。第(2)问说明正定矩阵不会出现非平凡零点，而半正定但带边界零方向时可能出现零点，整数性本身并不能保证零点的存在。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "二次型与惯性定理",
+        "brief": "利用二次型的连续性与非负锥上的极限延拓判断符号"
+      },
+      {
+        "name": "实数完备性基本定理",
+        "brief": "用非负整数向量逼近非负实向量，并利用极限保号性"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-LG-USTC-07": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:22:28+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n记\n$$\nA=\\begin{pmatrix}\n13&16&16\\\\\n-5&-7&-6\\\\\n-6&-8&-7\n\\end{pmatrix}.\n$$\n计算特征多项式：\n$$\n\\det(\\lambda I-A)=(\\lambda-1)^2(\\lambda+3).\n$$\n故特征值为 \\(\\lambda_1=1\\)（代数重数 \\(2\\)）和 \\(\\lambda_2=-3\\)（代数重数 \\(1\\)）。\n\n考察 \\(\\lambda=1\\) 的几何重数。计算\n$$\nA-I=\n\\begin{pmatrix}\n12&16&16\\\\\n-5&-8&-6\\\\\n-6&-8&-8\n\\end{pmatrix}.\n$$\n其行列式为零，且二阶子式\n$$\n\\begin{vmatrix}\n12&16\\\\\n-5&-8\n\\end{vmatrix}\n=12\\cdot(-8)-16\\cdot(-5)=-16\\neq 0,\n$$\n所以\n$$\\dim\\ker(A-\\lambda I)\\big|_{\\lambda=1}=3-r(A-I)=3-2=1.$$\n因此对应于 \\(\\lambda=1\\) 只有一个线性无关特征向量；代数重数为 \\(2\\)、几何重数为 \\(1\\)，故对应一个二阶若尔当块\n$$\nJ_2(1)=\\begin{pmatrix}\n1&1\\\\\n0&1\n\\end{pmatrix}.\n$$\n而 \\(\\lambda=-3\\) 为单特征值，对应一阶块 \\(J_1(-3)\\)。\n\n因此矩阵的若尔当标准型为\n```math\nJ=\\begin{pmatrix}\n1&1&0\\\\\n0&1&0\\\\\n0&0&-3\n\\end{pmatrix}.\n```\n（交换若尔当块的次序所得矩阵也与之相似。）\n\n#### 拓展与思考\n求若尔当标准型的关键是同时计算特征值的代数重数和几何重数；若某些重特征值还可能有多个相同阶数的块，则需要进一步考察 \\((A-\\lambda I)^k\\) 的秩。本题只含一个二重特征值且几何重数为 \\(1\\)，所以直接确定为一个二阶块。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Jordan 标准型",
+        "brief": "由特征值及几何重数确定若尔当块的阶数"
+      },
+      {
+        "name": "特征值与相似对角化",
+        "brief": "计算特征多项式、特征值代数重数并判断是否可对角化"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-08": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:22:28+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n这里把线性变换理解为 \\(M_2(\\mathbb R)\\) 上的左乘变换\n$$\\mathcal A(X)=MX,\\qquad X\\in M_2(\\mathbb R),$$\n其中\n$$M=\\begin{pmatrix}1&0\\\\1&-1\\end{pmatrix}.$$\n先求 \\(M\\) 的特征多项式：\n$$\n\\det(\\lambda I-M)\n=\n\\begin{vmatrix}\n\\lambda-1&0\\\\\n-1&\\lambda+1\n\\end{vmatrix}\n=(\\lambda-1)(\\lambda+1).\n$$\n故 \\(M\\) 的特征值为 \\(1,-1\\)，且各为单重。\n\n把二阶矩阵 \\(X\\) 按列写成 \\(X=(x_1,x_2)\\)，则\n$$MX=(Mx_1,Mx_2).$$\n也就是说，矩阵空间 \\(M_2(\\mathbb R)\\) 可看成两个列空间 \\(\\mathbb R^2\\) 的直和，而变换 \\(\\mathcal A\\) 在两个直和分量上都等同于左乘 \\(M\\)。因此 \\(\\mathcal A\\) 的特征多项式为\n$$\n\\det(\\lambda I-\\mathcal A)\n=\n\\bigl[\\det(\\lambda I-M)\\bigr]^2\n=(\\lambda-1)^2(\\lambda+1)^2.\n$$\n所以线性变换 \\(\\mathcal A\\) 的特征值为 \\(1\\) 和 \\(-1\\)，代数重数均为 \\(2\\)。（由于 \\(M\\) 有两个不同的特征值，几何重数也分别为 \\(2\\)。）\n\n#### 拓展与思考\n左乘变换 \\(\\mathcal A(X)=MX\\) 的谱与 \\(M\\) 相同，但每个特征值的重数要乘以矩阵空间的列数。一般地，在 \\(n\\) 阶矩阵空间上，左乘 \\(M\\) 所得线性变换的每个特征值的重数等于 \\(M\\) 中该特征值重数的 \\(n\\) 倍。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "由矩阵左乘变换确定线性变换的特征值及其重数"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "把二阶矩阵空间按列分解为两个二维列空间的直和"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-09": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:22:28+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n记\n$$\nA=\\begin{pmatrix}\n2026&2&-2\\\\\n2&2029&-4\\\\\n-2&-4&2029\n\\end{pmatrix}.\n$$\n为便于计算，令\n$$\nB=A-2029I=\n\\begin{pmatrix}\n-3&2&-2\\\\\n2&0&-4\\\\\n-2&-4&0\n\\end{pmatrix}.\n$$\n计算 \\(B\\) 的特征多项式：\n$$\n\\det(\\lambda I-B)\n=\\lambda^3+3\\lambda^2-24\\lambda-80\n=(\\lambda-5)(\\lambda+4)^2.\n$$\n故 \\(B\\) 的特征值为 \\(5,-4,-4\\)，从而 \\(A\\) 的特征值为\n$$\n2034,\\quad 2025,\\quad 2025.\n$$\n其中 \\(2025\\) 的代数重数为 \\(2\\)，\\(2034\\) 的代数重数为 \\(1\\)。\n\n由于 \\(A\\) 是实对称矩阵，必可正交对角化；且不同特征值互不相同，所以\n$$\\dim V_{2025}=2,\\qquad \\dim V_{2034}=1.$$\n在某个正交基下，\n$$\nA\\sim \\operatorname{diag}(2025,2025,2034).\n$$\n设 \\(B_0\\) 为与 \\(A\\) 可交换的矩阵。按上述特征子空间分解成 \\(2+1\\) 分块。若\n$A=\\operatorname{diag}(2025I_2,2034)$，\\(B_0=(B_{ij})\\)，则由 \\(AB_0=B_0A\\) 得\n$$(\\lambda_i-\\lambda_j)B_{ij}=0.$$\n由于 \\(2025\\neq 2034\\)，非对角分块 \\(B_{12},B_{21}\\) 必须为零；而同一特征值对应的对角分块可取任意矩阵。于是\n$$\n\\dim M=2^2+1^2=5.\n$$\n\n#### 拓展与思考\n一般地，若实对称矩阵 \\(A\\) 的不同特征值为 \\(\\lambda_1,\\dots,\\lambda_s\\)，对应特征子空间维数为 \\(m_1,\\dots,m_s\\)，则其中心化子（即与 \\(A\\) 可交换的矩阵全体）的维数为\n$$\\sum_{i=1}^s m_i^2.$$\n若 \\(A\\) 不可对角化，则需在若尔当块层面计算中心化子维数，此时每个若尔当块都会产生影响。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "特征值与相似对角化",
+        "brief": "实对称矩阵可正交对角化，并据此确定中心化子维数"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "按不同特征子空间分块研究可交换矩阵的结构"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-LG-USTC-10": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-v4.1-flash-1214",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T17:23:05+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n在标准欧氏内积下，\n\\[\nd_1\\cdot d_2=1\\cdot2+1\\cdot0+1\\cdot(-2)+(-1)\\cdot0=0,\n\\]\n故 $d_1,d_2$ 互相正交，且\n\\[\n\\|d_1\\|^2=1^2+1^2+1^2+(-1)^2=4,\\qquad\n\\|d_2\\|^2=2^2+0^2+(-2)^2+0^2=8.\n\\]\n又\n\\[\n\\beta\\cdot d_1=1\\cdot1+(-1)\\cdot1+1\\cdot1+0\\cdot(-1)=1,\n\\]\n\\[\n\\beta\\cdot d_2=1\\cdot2+(-1)\\cdot0+1\\cdot(-2)+0\\cdot0=0.\n\\]\n因此 $\\beta$ 在正交基 $d_1,d_2$ 下的投影为\n\\[\n\\mathrm{proj}_V\\beta\n=\\frac{\\beta\\cdot d_1}{\\|d_1\\|^2}d_1\n+\\frac{\\beta\\cdot d_2}{\\|d_2\\|^2}d_2\n=\\frac14d_1.\n\\]\n于是所求投影向量为\n\\[\n\\boxed{\\left(\\frac14,\\frac14,\\frac14,-\\frac14\\right)}.\n\\]\n\n#### 拓展与思考\n\n若 $d_1,d_2$ 不正交，应设投影为 $c_1d_1+c_2d_2$，由 $\\beta-\\mathrm{proj}_V\\beta\\perp V$ 解 Gram 方程 $Gc=b$。本题因两基向量正交，投影即沿各正交方向分别取内积分量，是最简情形。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Gram-Schmidt 正交化",
+        "brief": "验证并利用给出的两个向量已经正交，从而直接作正交投影。"
+      },
+      {
+        "name": "子空间与直和分解",
+        "brief": "将向量分解为在子空间 $V$ 上的投影与 $V^{\\perp}$ 中的分量。"
+      }
+    ],
+    "difficulty": 2
+  },
   "2026-LO-SDU-01": {
     "human_solutions": [],
     "ai_solutions": [

@@ -6,9 +6,9 @@
       "total": 1573,
       "complete": 1522,
       "incomplete": 51,
-      "solved": 1089,
+      "solved": 1399,
       "human_solved": 0,
-      "ai_solved": 1089,
+      "ai_solved": 1399,
       "packs": [
         "MA",
         "HA",
@@ -20,9 +20,9 @@
     "total": 1573,
     "complete": 1522,
     "incomplete": 51,
-    "solved": 1089,
+    "solved": 1399,
     "human_solved": 0,
-    "ai_solved": 1089
+    "ai_solved": 1399
   },
   "subjects": {
     "分析与代数": {
@@ -37,9 +37,9 @@
       "total": 818,
       "complete": 795,
       "incomplete": 23,
-      "solved": 561,
+      "solved": 742,
       "human_solved": 0,
-      "ai_solved": 561
+      "ai_solved": 742
     },
     "数学分析与高等代数": {
       "total": 9,
@@ -61,9 +61,9 @@
       "total": 16,
       "complete": 16,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 13,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 13
     },
     "解析几何与高等代数": {
       "total": 10,
@@ -77,9 +77,9 @@
       "total": 643,
       "complete": 617,
       "incomplete": 26,
-      "solved": 436,
+      "solved": 552,
       "human_solved": 0,
-      "ai_solved": 436
+      "ai_solved": 552
     },
     "高等代数与概率论": {
       "total": 10,
@@ -815,9 +815,9 @@
       "total": 14,
       "complete": 14,
       "incomplete": 0,
-      "solved": 8,
+      "solved": 14,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 14
     },
     {
       "year": 2026,
@@ -830,9 +830,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 7,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 7
     },
     {
       "year": 2026,
@@ -845,9 +845,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 4,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 4
     },
     {
       "year": 2026,
@@ -860,9 +860,9 @@
       "total": 10,
       "complete": 10,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 9,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 9
     },
     {
       "year": 2026,
@@ -875,9 +875,9 @@
       "total": 9,
       "complete": 9,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 7,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 7
     },
     {
       "year": 2026,
@@ -890,9 +890,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 8,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 8
     },
     {
       "year": 2026,
@@ -905,9 +905,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 8,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 8
     },
     {
       "year": 2026,
@@ -920,9 +920,9 @@
       "total": 14,
       "complete": 13,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 5,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 5
     },
     {
       "year": 2026,
@@ -935,9 +935,9 @@
       "total": 9,
       "complete": 9,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 9,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 9
     },
     {
       "year": 2026,
@@ -950,9 +950,9 @@
       "total": 10,
       "complete": 9,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 9,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 9
     },
     {
       "year": 2026,
@@ -965,9 +965,9 @@
       "total": 9,
       "complete": 9,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 9,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 9
     },
     {
       "year": 2026,
@@ -980,9 +980,9 @@
       "total": 11,
       "complete": 10,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 10,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 10
     },
     {
       "year": 2026,
@@ -995,9 +995,9 @@
       "total": 11,
       "complete": 8,
       "incomplete": 3,
-      "solved": 0,
+      "solved": 8,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 8
     },
     {
       "year": 2026,
@@ -1010,9 +1010,9 @@
       "total": 17,
       "complete": 17,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 17,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 17
     },
     {
       "year": 2026,
@@ -1085,9 +1085,9 @@
       "total": 16,
       "complete": 16,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 13,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 13
     },
     {
       "year": 2026,
@@ -1850,9 +1850,9 @@
       "total": 12,
       "complete": 12,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -1865,9 +1865,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 8,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 8
     },
     {
       "year": 2026,
@@ -1880,9 +1880,9 @@
       "total": 13,
       "complete": 12,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -1895,9 +1895,9 @@
       "total": 18,
       "complete": 18,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 16,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 16
     },
     {
       "year": 2026,
@@ -1910,9 +1910,9 @@
       "total": 10,
       "complete": 9,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 9,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 9
     },
     {
       "year": 2026,
@@ -1925,9 +1925,9 @@
       "total": 11,
       "complete": 11,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 11,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 11
     },
     {
       "year": 2026,
@@ -1940,9 +1940,9 @@
       "total": 12,
       "complete": 12,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -1955,9 +1955,9 @@
       "total": 10,
       "complete": 9,
       "incomplete": 1,
-      "solved": 0,
+      "solved": 5,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 5
     },
     {
       "year": 2026,
@@ -1970,9 +1970,9 @@
       "total": 15,
       "complete": 15,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 15,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 15
     },
     {
       "year": 2026,
@@ -1985,9 +1985,9 @@
       "total": 12,
       "complete": 12,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 11,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 11
     },
     {
       "year": 2026,
@@ -2000,9 +2000,9 @@
       "total": 12,
       "complete": 12,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -2015,9 +2015,9 @@
       "total": 10,
       "complete": 10,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 10,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 10
     },
     {
       "year": 2026,
@@ -2030,9 +2030,9 @@
       "total": 12,
       "complete": 12,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -2045,9 +2045,9 @@
       "total": 17,
       "complete": 17,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 17,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 17
     },
     {
       "year": 2026,
@@ -2060,9 +2060,9 @@
       "total": 11,
       "complete": 11,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 11,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 11
     },
     {
       "year": 2026,
@@ -2075,9 +2075,9 @@
       "total": 8,
       "complete": 8,
       "incomplete": 0,
-      "solved": 0,
+      "solved": 8,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 8
     },
     {
       "year": 2026,
