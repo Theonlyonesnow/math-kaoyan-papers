@@ -248,6 +248,56 @@
     ],
     "difficulty": 3
   },
+  "2026-AD-FDU-12": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "gemini-manual-verified",
+        "author": "Gemini（人工核验）",
+        "solved_at": "2026-12-30T19:38:27+08:00",
+        "verified": true,
+        "content": "#### 解法一（构造辅助函数 + 圆周最大模原理）\n\n任取 $z_0 = x_0 + i y_0 \\in \\mathbb{C}$，取任意半径 $R > |x_0|$，构造整函数\n\n$$\nF(z) = f(z)\\bigl((z - i y_0)^2 + R^2\\bigr).\n$$\n\n考虑闭圆盘 $D_R = \\lbrace z \\in \\mathbb{C} \\mid |z - i y_0| \\leq R \\rbrace$，其边界圆周可参数化为 $z = i y_0 + R e^{i\\theta}$（$\\theta \\in [0, 2\\pi)$），此时 $\\Re z = R \\cos\\theta$，且\n\n$$\n\\bigl|(z - i y_0)^2 + R^2\\bigr| = R^2 \\bigl|e^{2i\\theta} + 1\\bigr| = R^2 \\bigl|e^{i\\theta}(e^{i\\theta} + e^{-i\\theta})\\bigr| = 2R^2 |\\cos\\theta| = 2R |\\Re z|.\n$$\n\n- 当 $\\Re z \\neq 0$ 时，由题设 $|f(z)| < \\frac{1}{|\\Re z|}$，得\n\n$$\n|F(z)| = |f(z)| \\cdot 2R |\\Re z| < \\frac{1}{|\\Re z|} \\cdot 2R |\\Re z| = 2R;\n$$\n\n- 当 $\\Re z = 0$（即 $z = i y_0 \\pm iR$）时，$(z - i y_0)^2 + R^2 = 0$，故 $F(z) = 0 < 2R$。\n\n因此 $\\partial D_R$ 上恒有 $|F(z)| \\leq 2R$。由于 $z_0$ 在 $D_R$ 内部且 $F$ 全纯，由最大模原理得\n\n$$\n|f(z_0)|(x_0^2 + R^2) = |F(z_0)| \\leq \\max_{z \\in \\partial D_R} |F(z)| \\leq 2R,\n$$\n\n即\n\n$$\n|f(z_0)| \\leq \\frac{2R}{x_0^2 + R^2} \\leq \\frac{2}{R}.\n$$\n\n令 $R \\to +\\infty$，得 $f(z_0) = 0$。因 $z_0 \\in \\mathbb{C}$ 任意，故 $f \\equiv 0$。\n\n#### 解法二（正方形边界 + 最大模原理）\n\n同样取 $F(z) = f(z)\\bigl((z - i y_0)^2 + R^2\\bigr)$，记 $w = z - i y_0 = x + it$，考察正方形 $Q_R = \\lbrace x + iy \\mid |x| \\leq R,\\; |y - y_0| \\leq R \\rbrace$（$R > |x_0|$）：\n\n- 在左右竖边 $x = \\pm R,\\; |t| \\leq R$ 上：$|w^2 + R^2| \\leq |w|^2 + R^2 \\leq 3R^2$，$|f(z)| < \\frac{1}{R}$，故 $|F(z)| < 3R$；\n- 在上下横边 $t = \\pm R,\\; |x| \\leq R$ 上：$w^2 + R^2 = x(x \\pm 2iR)$，故 $|w^2 + R^2| = |x|\\sqrt{x^2 + 4R^2} \\leq \\sqrt{5} R |x|$。当 $x \\neq 0$ 时 $|F(z)| < \\sqrt{5} R < 3R$；当 $x = 0$ 时 $F(z) = 0 < 3R$。\n\n由最大模原理得 $|f(z_0)|(x_0^2 + R^2) \\leq 3R$，令 $R \\to +\\infty$ 即得 $f(z_0) = 0$。\n\n#### 拓展与思考\n\n本题的灵魂是乘上因子 $(z - i y_0)^2 + R^2$，它在边界与奇异线 $\\Re z = 0$ 的两个交点 $i y_0 \\pm iR$ 处恰好取零，从而抵消 $\\frac{1}{|\\Re z|}$ 的发散。同一技巧可直接推广：若整函数 $f$ 在 $\\Re z \\neq 0$ 上满足 $|f(z)| \\leq \\frac{C}{|\\Re z|^\\alpha}$（任意 $\\alpha > 0$），取正整数 $m \\geq \\alpha$ 并考虑 $f(z)\\bigl((z-iy_0)^2+R^2\\bigr)^m$，可得 $|f(z_0)| = O(R^{-\\alpha}) \\to 0$，仍必有 $f \\equiv 0$。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "最大模原理",
+        "brief": "在以 iy_0 为心、R 为半径的圆周上控制辅助函数 F(z) 的模长"
+      },
+      {
+        "name": "Liouville 定理",
+        "brief": "全纯函数无界/增长估计导致恒为零的同类核心工具"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-AD-FDU-13": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T19:12:00+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n先说明一个事实：若 $h$ 是 $\\mathbb R$ 上的 Lebesgue 可测函数，则存在 Borel 可测函数 $\\tilde h$，使得 $h=\\tilde h$ 几乎处处成立。又若 $M\\subset\\mathbb R$ 为零测集，则 $M\\times\\mathbb R$ 与 $\\mathbb R\\times M$ 均为 $\\mathbb R^2$ 中的零测集，因为可分别写成可数个零测矩形之并；而线性变换\n$$(x,y)\\mapsto (x,x+y)$$\n是行列式为 $1$ 的可逆线性变换，故保持零测集。\n\n取 $f,g$ 的 Borel 可测代表 $\\tilde f,\\tilde g$。记\n$$\nN=\\{x:f(x)\\ne \\tilde f(x)\\},\\qquad M=\\{u:g(u)\\ne \\tilde g(u)\\},\n$$\n则 $N,M$ 均为一维零测集。于是集合\n$$\nE=\\bigl(N\\times\\mathbb R\\bigr)\\cup\\{(x,y):x+y\\in M\\}\n$$\n是 $\\mathbb R^2$ 中的零测集：第一项为零测集；第二项是零测集 $\\mathbb R\\times M$ 在线性变换 $(x,y)\\mapsto(x,x+y)$ 下的逆像，故仍为零测集。\n\n在 $E$ 的补集上，\n$$\nF(x,y)=\\tilde f(x)\\tilde g(x+y).\n$$\n其中 $\\tilde f(x)$ 是 Borel 可测函数与连续投影的复合，因而 Borel 可测；$\\tilde g(x+y)$ 是 Borel 可测函数与连续函数 $(x,y)\\mapsto x+y$ 的复合，也 Borel 可测。故其乘积 Borel 可测。由于 $F$ 与一个 Borel 可测函数几乎处处相等，而 Lebesgue 测度是完备测度，所以 $F$ 在 $\\mathbb R^2$ 上 Lebesgue 可测。\n\n再证可积性。由上面的可测性，$|F|$ 非负且可测。对非负可测函数使用 Tonelli 定理：\n```math\n\\begin{aligned}\n\\iint_{\\mathbb R^2}|F(x,y)|\\,dx\\,dy\n&=\\int_{\\mathbb R}|f(x)|\\left(\\int_{\\mathbb R}|g(x+y)|\\,dy\\right)dx\\\\\n&=\\int_{\\mathbb R}|f(x)|\\left(\\int_{\\mathbb R}|g(u)|\\,du\\right)dx\\\\\n&=\\|g\\|_1\\int_{\\mathbb R}|f(x)|\\,dx\n=\\|f\\|_1\\|g\\|_1<\\infty.\n\\end{aligned}\n```\n这里对内层积分作了平移变量替换 $u=x+y$，利用了 Lebesgue 测度的平移不变性。因此\n$$\n\\|F\\|_{L^1(\\mathbb R^2)}=\\|f\\|_{L^1(\\mathbb R)}\\|g\\|_{L^1(\\mathbb R)}<\\infty,\n$$\n故 $F\\in L^1(\\mathbb R^2)$。\n\n#### 拓展与思考\n\n本题的核心是“可测性用 Borel 代表处理，可积性用 Tonelli 定理加平移不变性”。线性变换 $(x,y)\\mapsto(x,x+y)$ 的行列式为 $1$，既保持零测集，也保证变量替换时体积元不变。若仅假设 $f,g$ 可测而不假设可积，则 $F$ 未必属于 $L^1(\\mathbb R^2)$；条件 $f,g\\in L^1$ 正好保证二重积分有限。该计算也是卷积与相关函数可积性论证的原型。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Lebesgue 可测函数",
+        "brief": "将可测函数换成几乎处处相等的 Borel 可测代表，利用零测集在线性变换下的性质判定二元复合可测。"
+      },
+      {
+        "name": "Fubini-Tonelli 定理",
+        "brief": "对非负可测函数交换积分次序，从而证明乘积型二元函数的绝对可积性。"
+      },
+      {
+        "name": "平移不变性与线性变量替换",
+        "brief": "内层积分通过变量替换化为 g 的 L1 范数，得到积分等于两函数 L1 范数之积。"
+      }
+    ],
+    "difficulty": 3
+  },
   "2026-AD-FDU-14": {
     "human_solutions": [],
     "ai_solutions": [
@@ -1748,6 +1798,67 @@
       }
     ],
     "difficulty": 3
+  },
+  "2026-LG-USTC-03": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T18:52:15+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记原矩阵为 $M_0$。因为 $A_{4j}$ 只与删去第 $4$ 行第 $j$ 列后的子式有关，与第 $4$ 行元素无关，所以将 $M_0$ 的第 $4$ 行换成 $(1,1,1,1)$ 所得行列式 $M$ 满足\n\n$$\n|M|=\\sum_{j=1}^{4}1\\cdot A_{4j}=A_{41}+A_{42}+A_{43}+A_{44}.\n$$\n\n于是\n\n```math\n|M|=\\begin{vmatrix}\n1&2&1&-7\\\\\n2&7&2&4\\\\\n1&1&0&-2\\\\\n1&1&1&1\n\\end{vmatrix}.\n```\n\n作行变换：$r_2-2r_1,\\ r_3-r_1,\\ r_4-r_1$，得\n\n```math\n|M|=\\begin{vmatrix}\n1&2&1&-7\\\\\n0&3&0&18\\\\\n0&-1&-1&5\\\\\n0&-1&0&8\n\\end{vmatrix}\n=\\begin{vmatrix}\n3&0&18\\\\\n-1&-1&5\\\\\n-1&0&8\n\\end{vmatrix}.\n```\n\n按第二列展开：\n\n$$\n|M|=(-1)\\cdot(-1)^{2+2}\n\\begin{vmatrix}\n3&18\\\\\n-1&8\n\\end{vmatrix}\n=-\\bigl(3\\cdot 8-18\\cdot(-1)\\bigr)=-42.\n$$\n\n故\n\n$$\n\\boxed{A_{41}+A_{42}+A_{43}+A_{44}=-42}.\n$$\n\n#### 拓展与思考\n\n“某一行的代数余子式之和”均可化为将该行换成全 $1$ 后的行列式；“某一列的代数余子式之和”则换成全 $1$ 的列。注意替换的是对应行或列，而代数余子式的符号仍由位置 $(i,j)$ 决定。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Laplace 展开定理",
+        "brief": "将第四行代数余子式之和转化为把原行列式第四行换成全 1 后的行列式，并按第四行展开。"
+      }
+    ],
+    "difficulty": 3
+  },
+  "2026-LG-USTC-03-2": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T18:52:15+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n设 $A$ 的三个行向量分别为\n\n$$\n\\alpha_1=(1,0,0),\\qquad\n\\alpha_2=(2,2,0),\\qquad\n\\alpha_3=(3,3,3).\n$$\n\n要求 $A=BQ$，其中 $B$ 为上三角矩阵、$Q$ 为正交矩阵。记 $Q$ 的行向量为 $\\beta_1,\\beta_2,\\beta_3$，则 $B$ 的上三角性意味着 $\\alpha_i$ 只能由 $\\beta_i,\\beta_{i+1},\\dots,\\beta_3$ 线性表示。因此应从最后一行开始作 Gram-Schmidt 正交化。\n\n由\n\n$$\n\\alpha_3=3\\beta_3,\\qquad \\|\\alpha_3\\|=\\sqrt{27}=3\\sqrt3,\n$$\n\n取\n\n$$\n\\beta_3=\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right),\\qquad b_{33}=3\\sqrt3.\n$$\n\n再令\n\n$$\n\\alpha_2=b_{22}\\beta_2+b_{23}\\beta_3,\\qquad b_{23}=\\alpha_2\\cdot\\beta_3.\n$$\n\n计算\n\n$$\nb_{23}=(2,2,0)\\cdot\\left(\\frac1{\\sqrt3},\\frac1{\\sqrt3},\\frac1{\\sqrt3}\\right)=\\frac4{\\sqrt3},\n$$\n\n$$\n\\alpha_2-b_{23}\\beta_3\n=\\left(\\frac23,\\frac23,-\\frac43\\right),\n$$\n\n其长度为 $\\frac{2\\sqrt6}{3}$，故取\n\n$$\nb_{22}=\\frac{2\\sqrt6}{3},\\qquad\n\\beta_2=\\left(\\frac1{\\sqrt6},\\frac1{\\sqrt6},-\\frac2{\\sqrt6}\\right).\n$$\n\n最后，\n\n$$\n\\alpha_1=b_{11}\\beta_1+b_{12}\\beta_2+b_{13}\\beta_3,\n$$\n\n其中\n\n$$\nb_{12}=\\alpha_1\\cdot\\beta_2=\\frac1{\\sqrt6},\\qquad\nb_{13}=\\alpha_1\\cdot\\beta_3=\\frac1{\\sqrt3}.\n$$\n\n剩余分量为\n\n$$\n\\alpha_1-b_{12}\\beta_2-b_{13}\\beta_3\n=\\left(\\frac12,-\\frac12,0\\right),\n$$\n\n其长度为 $\\frac1{\\sqrt2}$，故取\n\n$$\nb_{11}=\\frac1{\\sqrt2},\\qquad\n\\beta_1=\\left(\\frac1{\\sqrt2},-\\frac1{\\sqrt2},0\\right).\n$$\n\n于是可取\n\n```math\nB=\\begin{pmatrix}\n\\dfrac1{\\sqrt2}&\\dfrac1{\\sqrt6}&\\dfrac1{\\sqrt3}\\\\[2mm]\n0&\\dfrac{2\\sqrt6}{3}&\\dfrac4{\\sqrt3}\\\\[2mm]\n0&0&3\\sqrt3\n\\end{pmatrix},\n\\qquad\nQ=\\begin{pmatrix}\n\\dfrac1{\\sqrt2}&-\\dfrac1{\\sqrt2}&0\\\\[2mm]\n\\dfrac1{\\sqrt6}&\\dfrac1{\\sqrt6}&-\\dfrac2{\\sqrt6}\\\\[2mm]\n\\dfrac1{\\sqrt3}&\\dfrac1{\\sqrt3}&\\dfrac1{\\sqrt3}\n\\end{pmatrix}.\n```\n\n直接相乘可验证 $BQ=A$，且 $Q$ 的行向量两两正交且均为单位向量，故 $Q$ 为正交矩阵。\n\n下面判断唯一性。若 $A=BQ$，由于 $A$ 可逆，$B,Q$ 均可逆，且\n\n$$\nAA^T=BQQ^TB^T=BB^T.\n$$\n\n设另有一组解 $A=B'Q'$，其中 $B'$ 上三角、$Q'$ 正交，同样有\n\n$$\nAA^T=B'B'^T.\n$$\n\n令 $D=B^{-1}B'$，则 $D$ 仍为上三角矩阵，并且\n\n$$\nBDD^TB^T=BB^T\\Longrightarrow DD^T=I.\n$$\n\n故 $D$ 是上三角正交矩阵。上三角正交矩阵的非对角元素必为 $0$，且对角元素为 $\\pm1$，因此\n\n$$\nD=\\operatorname{diag}(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3),\n\\qquad \\varepsilon_i\\in\\{1,-1\\}.\n$$\n\n于是所有解恰为\n\n$$\nB'=BD,\\qquad Q'=DQ,\n$$\n\n其中 $D$ 为对角元素任取 $\\pm1$ 的对角矩阵。由于三个对角位置各有 $2$ 种选择，共有\n\n$$\n2^3=8\n$$\n\n对不同的 $(B,Q)$。故 $B,Q$ 不唯一，恰有 $\\boxed{8}$ 对。\n\n#### 拓展与思考\n\n此类分解可看成对 $A$ 的行向量作“从后往前”的 Gram-Schmidt 正交化，本质是正定矩阵 $AA^T$ 的反向 Cholesky 分解。若不限定 $B$ 的对角元素为正，则每个对角位置可独立改变符号，共产生 $2^n$ 对；若规定 $B$ 的对角元素全为正，则分解唯一。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "Gram-Schmidt 正交化",
+        "brief": "对 $A$ 的行向量从后往前作 Gram-Schmidt 正交化，构造正交矩阵 $Q$ 及上三角矩阵 $B$。"
+      },
+      {
+        "name": "正交变换与酉变换",
+        "brief": "利用正交矩阵行向量标准正交，以及上三角正交矩阵只能是对角元素为 $\\pm1$ 的对角矩阵，判断分解的对数。"
+      }
+    ],
+    "difficulty": 4
+  },
+  "2026-LG-USTC-04": {
+    "human_solutions": [],
+    "ai_solutions": [
+      {
+        "model": "deepseek-flash",
+        "author": "DeepSeek V4.1 Flash",
+        "solved_at": "2026-12-30T18:52:15+08:00",
+        "verified": false,
+        "content": "#### 解法一（常规方法）\n\n记\n\n```math\nC=A^*=\\begin{pmatrix}\n1&1&1\\\\\n1&2&1\\\\\n1&3&3\n\\end{pmatrix}.\n```\n\n先求 $|C|$：\n\n$$\n|C|=\n\\begin{vmatrix}\n1&1&1\\\\\n1&2&1\\\\\n1&3&3\n\\end{vmatrix}\n=\n\\begin{vmatrix}\n1&1&1\\\\\n0&1&0\\\\\n0&2&2\n\\end{vmatrix}\n=2.\n$$\n\n对三阶矩阵有\n\n$$\n|A^*|=|A|^2,\n$$\n\n故\n\n$$\n|A|^2=2,\\qquad |A|=\\pm\\sqrt2.\n$$\n\n又由\n\n$$\nAA^*=|A|I\n$$\n\n可得\n\n$$\nA=|A|\\,(A^*)^{-1}=|A|\\,C^{-1}.\n$$\n\n计算 $C$ 的伴随矩阵。先求各代数余子式组成的矩阵：\n\n```math\n\\operatorname{cof}(C)=\n\\begin{pmatrix}\n3&-2&1\\\\\n0&2&-2\\\\\n-1&0&1\n\\end{pmatrix}.\n```\n\n转置得\n\n```math\nC^*=\n\\begin{pmatrix}\n3&0&-1\\\\\n-2&2&0\\\\\n1&-2&1\n\\end{pmatrix}.\n```\n\n由于 $C^{-1}=\\dfrac{C^*}{|C|}=\\dfrac12 C^*$，所以\n\n$$\nA=|A|\\cdot \\frac12 C^*\n=\\frac{\\pm\\sqrt2}{2}C^*\n=\\pm\\frac1{\\sqrt2}\n\\begin{pmatrix}\n3&0&-1\\\\\n-2&2&0\\\\\n1&-2&1\n\\end{pmatrix}.\n$$\n\n即\n\n```math\nA=\\pm\\frac1{\\sqrt2}\n\\begin{pmatrix}\n3&0&-1\\\\\n-2&2&0\\\\\n1&-2&1\n\\end{pmatrix}.\n```\n\n也就是原矩阵有两个可能值，互为相反矩阵：\n\n$$\n\\boxed{\nA=\\pm\n\\begin{pmatrix}\n\\dfrac3{\\sqrt2}&0&-\\dfrac1{\\sqrt2}\\\\[2mm]\n-\\sqrt2&\\sqrt2&0\\\\[2mm]\n\\dfrac1{\\sqrt2}&-\\sqrt2&\\dfrac1{\\sqrt2}\n\\end{pmatrix}\n}.\n$$\n\n#### 拓展与思考\n\n当 $n$ 为奇数时，$(-A)^*=(-1)^{n-1}A^*=A^*$，所以伴随矩阵不能唯一确定原矩阵，至少会有 $\\pm A$ 两个解；当 $n$ 为偶数时，$(-A)^*=-A^*$，符号可由伴随矩阵区分。本题中 $|A^*|=2$ 给出 $|A|=\\pm\\sqrt2$，正对应这两个解。"
+      }
+    ],
+    "knowledge_points": [
+      {
+        "name": "伴随矩阵与矩阵方程",
+        "brief": "利用 $AA^*=|A|I$、$|A^*|=|A|^{n-1}$ 及 $A=|A|(A^*)^{-1}$ 反求原矩阵，并注意三阶情形 $A$ 与 $-A$ 的伴随矩阵相同。"
+      }
+    ],
+    "difficulty": 4
   },
   "2026-LG-USTC-04-2": {
     "human_solutions": [],
