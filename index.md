@@ -52,7 +52,7 @@ features:
   <div class="zii-stat-item"><strong>137</strong><span>份高校整卷</span></div>
   <div class="zii-stat-item"><strong>1,573</strong><span>道单题</span></div>
   <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
-  <div class="zii-stat-item"><strong>100%</strong><span>AI 初校</span></div>
+  <div class="zii-stat-item"><strong>100%</strong><span>全覆盖?1,522 / 1,522?</span></div>
 </div>
 
 ## 快速直达 · 考点索引

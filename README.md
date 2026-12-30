@@ -1,8 +1,8 @@
 # ZiiMath — 公益开源数学考研真题库
 
 [![在线阅读](https://img.shields.io/badge/在线阅读-VitePress_Site-3eaf7c?style=for-the-badge)](https://theonlyonesnow.github.io/math-kaoyan-papers/)
-[![2026 试卷](https://img.shields.io/badge/2026_真题-137_份-3b82f6?style=for-the-badge)](./papers/2026/README.md)
-[![AI 初校](https://img.shields.io/badge/校对状态-AI初校待人工复核-f59e0b?style=for-the-badge)](./ISSUES_INDEX.md)
+[![2026 真题解答覆盖](https://img.shields.io/badge/2026_AI_参考解答-100.0%25_(1%2C522%2F1%2C522)-3b82f6?style=for-the-badge)](./papers/2026/README.md)
+[![AI 多解法参考解答](https://img.shields.io/badge/AI_多解法参考解答-100.0%25覆盖-f59e0b?style=for-the-badge)](./ISSUES_INDEX.md)
 
 **在线网站入口：[https://theonlyonesnow.github.io/math-kaoyan-papers/](https://theonlyonesnow.github.io/math-kaoyan-papers/)**
 
@@ -20,6 +20,7 @@
 | 入口 | 说明 | 数量 / 状态 |
 | :--- | :--- | :--- |
 | [按考点刷题总览](./topics/README.md) | 数学分析 12 类 · 高等代数 9 类 · 拓展科目 7 类（解析几何/常微分方程/近世代数/概率论/复变/实变/微分几何） | **1573** 题（100% 已标注） |
+| 2026 AI 多解法参考解答 | 1,522 道完整真题已达成 100.0% 覆盖；全库共 1,573 题，51 题回忆不全已标注 | **1,522 / 1,522** |
 | [知识点讲解 Wiki](./wiki/README.md) | 预置核心定理与技巧骨架，随解答生成自动关联真题 | 建设中（随解答联动） |
 | [2026 年真题索引](./papers/2026/README.md) | 数学分析 71 份 · 高等代数 66 份（含合并卷） | **137** 份（v2 AI 初校） |
 | [待核验问题总表](./ISSUES_INDEX.md) | 集中汇总全库 `[回忆不全]`、`[疑似有误]`、`[题目缺失]` 题目 | 欢迎认领勘误 / 补题 |
@@ -47,7 +48,7 @@ ZiiMath/
 - [x] **考点题库与全量重标**：拆分单题并完成全量 AI 语义校准，清除假题/注记行，`待分类` 与 `其他` 均已清零
 - [x] **免费在线站点**：GitHub Pages + VitePress 自动构建部署，首页直达全部 28 个考点
 - [ ] **2010–2025 历年真题补充**：持续收集纯试题入库
-- [ ] **参考解答补充**：后续逐步为单题补充折叠式 AI 参考解答与人工复核
+- [x] **参考解答补充**：1,522 / 1,522（100.0%，AI 初稿待人工复核）
 
 ## 参与贡献
 

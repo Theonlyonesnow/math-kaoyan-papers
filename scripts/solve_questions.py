@@ -5,13 +5,11 @@ Reads/writes:
   data/<year>/solutions/{MA,HA,MIX}.json
   data/manifest.json
   data/knowledge.json
+  _parsed/solve_fail_counts.json  (per-provider poison-pill skip tracker)
 
-Never modifies or removes `human_solutions`. Only skips `incomplete` questions
-or questions that already have an AI solution (unless `--overwrite`).
-
-Example:
-  python scripts/solve_questions.py --stats
-  python scripts/solve_questions.py --topic 一致连续 --limit 4 --batch-size 4
+Never modifies or removes `human_solutions`. Only skips `incomplete` questions,
+questions that already have an AI solution (unless `--overwrite`), or poison-pill
+questions that failed >= `--max-fails` times on the same provider (unless `--include-skipped`).
 """
 
 from __future__ import annotations
@@ -33,15 +31,25 @@ import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT
 MODELSCOPE_BASE_URL = "https://api-inference.modelscope.cn/v1"
+FAIL_TRACKER_PATH = ROOT / "_parsed" / "solve_fail_counts.json"
 
 JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.I)
 BLOCK_RE = re.compile(r"===QID:\s*([^\r\n=]+?)\s*===\s*(.*?)===END===", re.DOTALL)
-SECTION_RE = re.compile(r"===(DIFFICULTY|KNOWLEDGE_JSON|SOLUTION)===\s*")
+# 同时兼容 ===DIFFICULTY=== 换行写值，以及 ===DIFFICULTY: 3=== 同行写值
+SECTION_RE = re.compile(
+    r"===\s*(DIFFICULTY|KNOWLEDGE_JSON|SOLUTION)(?:\s*[:：]\s*([^\r\n=]*?))?\s*===\s*"
+)
+UNESCAPED_LATEX_RE = re.compile(r'(?<!\\)\\(?![\\"\/])')
 
 MODEL_AUTHOR_MAP: dict[str, str] = {
     "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto": "DeepSeek V4.1 Flash",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214": "DeepSeek V4.1 Flash",
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash Lite",
     "gemini-3.8-flash": "Gemini 3.8 Flash",
+    "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+    "gemini-helium": "Gemini Helium",
+    "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash",
+    "deepseek-flash": "DeepSeek V4.1 Flash",
 }
 
 SYSTEM_PROMPT = """你是数学系考研解题专家。请按顺序对每道题目给出严谨、完整、步骤清晰的参考解答，并提取每道题涉及的核心知识点（1～4 个）。
@@ -75,14 +83,18 @@ SYSTEM_PROMPT = """你是数学系考研解题专家。请按顺序对每道题�
 ===END===
 
 要求：
-1. `QID` 必须与输入中给出的 `id` 完全一致；
-2. `DIFFICULTY` 为 1~5 的整数；
+1. `QID` 必须与输入中给出的 `id` 完全一致，不要增删或臆造；
+2. `DIFFICULTY` 单独一行只写 1~5 的整数；
 3. `KNOWLEDGE_JSON` 必须是合法的 JSON 数组（注意 LaTeX 反斜杠需双写 `\\\\`）；
-4. `SOLUTION` 直接输出 Markdown + LaTeX，无需 JSON 转义。"""
+4. `SOLUTION` 直接输出 Markdown + LaTeX，无需 JSON 转义；
+5. 推导务必精炼直击要点，避免冗长重复的废话。"""
+
+
+class MagicubesExhaustedError(RuntimeError):
+    """Raised when ModelScope daily Magicubes are exhausted (HTTP 409)."""
 
 
 def friendly_model_name(model_id: str) -> str:
-    """Map full raw model ID to a concise, user-facing author name."""
     if model_id in MODEL_AUTHOR_MAP:
         return MODEL_AUTHOR_MAP[model_id]
     short = model_id.split("/")[-1].split(":")[0]
@@ -90,8 +102,24 @@ def friendly_model_name(model_id: str) -> str:
     return short.replace("-", " ").strip() or model_id
 
 
+def load_fail_counts() -> dict[str, dict[str, int]]:
+    if not FAIL_TRACKER_PATH.exists():
+        return {}
+    try:
+        data = json.loads(FAIL_TRACKER_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_fail_counts(data: dict[str, dict[str, int]]) -> None:
+    FAIL_TRACKER_PATH.parent.mkdir(parents=True, exist_ok=True)
+    FAIL_TRACKER_PATH.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def print_stats() -> None:
-    """Print solution coverage statistics from v3 shards & manifest without calling any API."""
     manifest = ds.rebuild_manifest()
     grand = manifest["totals"]
     comp = grand["complete"]
@@ -208,7 +236,12 @@ def parse_json_array(text: str) -> list[dict]:
         t = m.group(1).strip()
     if not t:
         return []
-    data = json.loads(t, strict=False)
+    try:
+        data = json.loads(t, strict=False)
+    except json.JSONDecodeError:
+        # 自动修复未双转义的 LaTeX 反斜杠（如 \lim, \to, \alpha, \frac）
+        fixed = UNESCAPED_LATEX_RE.sub(r"\\\\", t)
+        data = json.loads(fixed, strict=False)
     return data if isinstance(data, list) else []
 
 
@@ -220,13 +253,19 @@ def parse_difficulty(text: str) -> int | None:
 def parse_batch_output(raw: str) -> list[dict]:
     results: list[dict] = []
     for match in BLOCK_RE.finditer(raw):
-        qid = match.group(1).strip()
+        qid = match.group(1).strip().strip("`\"' ")
         body = match.group(2)
 
         parts = SECTION_RE.split(body)
         sections: dict[str, str] = {}
-        for i in range(1, len(parts) - 1, 2):
-            sections[parts[i].strip()] = parts[i + 1].strip()
+        # SECTION_RE 有 2 个捕获组，split 后每段步长为 3: (sec_name, inline_val, sec_body)
+        for i in range(1, len(parts) - 2, 3):
+            sec_name = parts[i].strip()
+            inline_val = (parts[i + 1] or "").strip()
+            sec_body = (parts[i + 2] or "").strip()
+            sections[sec_name] = (
+                f"{inline_val}\n{sec_body}".strip() if inline_val else sec_body
+            )
 
         sol = sections.get("SOLUTION", "").strip()
         if not sol:
@@ -253,10 +292,12 @@ def parse_batch_output(raw: str) -> list[dict]:
     return results
 
 
-def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 4) -> tuple[str, str]:
+def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 8) -> tuple[str, str]:
     from openai import OpenAI
 
-    client = OpenAI(base_url=MODELSCOPE_BASE_URL, api_key=api_key, timeout=240.0)
+    base_url = os.getenv("CUSTOM_BASE_URL", "").strip() or MODELSCOPE_BASE_URL
+    client = OpenAI(base_url=base_url, api_key=api_key, timeout=240.0)
+    backoff = [15, 25, 40, 60, 60, 60, 60]
     for attempt in range(1, max_retries + 1):
         try:
             resp = client.chat.completions.create(
@@ -266,21 +307,24 @@ def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 4)
                     {"role": "user", "content": prompt},
                 ],
                 temperature=0.2,
-                max_tokens=16384,
+                max_tokens=32768,
             )
             choice = resp.choices[0]
             return choice.message.content or "", choice.finish_reason or ""
         except Exception as e:
             msg = str(e)
+            if any(k in msg for k in ("409", "Magicubes are unavailable", "FreeTierOnly", "AllocationQuota", "Free quota exhausted", "insufficient_quota", "Arrearage")):
+                raise MagicubesExhaustedError("免费额度已用完，已安全停机。") from e
             if attempt == max_retries:
                 raise
-            wait = 12 if ("429" in msg or "503" in msg or "Too many requests" in msg) else 5
+            is_rate = "429" in msg or "503" in msg or "Too many requests" in msg
+            wait = backoff[min(attempt - 1, len(backoff) - 1)] if is_rate else 8
             print(f"  [ModelScope 重试 {attempt}/{max_retries}] {msg[:80]}，等待 {wait}s...")
             time.sleep(wait)
     raise RuntimeError("Unreachable")
 
 
-def call_gemini(api_key: str, model: str, prompt: str, max_retries: int = 4) -> tuple[str, str]:
+def call_gemini(api_key: str, model: str, prompt: str, max_retries: int = 6) -> tuple[str, str]:
     from google import genai
     from google.genai import types
 
@@ -290,6 +334,7 @@ def call_gemini(api_key: str, model: str, prompt: str, max_retries: int = 4) -> 
         temperature=0.2,
         max_output_tokens=16384,
     )
+    backoff = [15, 25, 40, 60, 60]
     for attempt in range(1, max_retries + 1):
         try:
             resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
@@ -304,7 +349,8 @@ def call_gemini(api_key: str, model: str, prompt: str, max_retries: int = 4) -> 
             msg = str(e)
             if attempt == max_retries:
                 raise
-            wait = 20 * attempt if ("429" in msg or "503" in msg or "RESOURCE_EXHAUSTED" in msg) else 6
+            is_rate = "429" in msg or "503" in msg or "RESOURCE_EXHAUSTED" in msg
+            wait = backoff[min(attempt - 1, len(backoff) - 1)] if is_rate else 8
             print(f"  [Gemini 重试 {attempt}/{max_retries}] {msg[:80]}，等待 {wait}s...")
             time.sleep(wait)
     raise RuntimeError("Unreachable")
@@ -350,8 +396,11 @@ def main() -> None:
     parser.add_argument("--school", default="", help="仅处理指定学校（支持中文名或英文代码）")
     parser.add_argument("--year", type=int, default=0, help="仅处理指定年份")
     parser.add_argument("--limit", type=int, default=4, help="本次最多处理题数（默认 4，0 表示不限）")
-    parser.add_argument("--batch-size", type=int, default=4, help="单次请求打包题数（默认 4，防多解法截断）")
-    parser.add_argument("--sleep", type=float, default=3.0, help="批次间等待秒数")
+    parser.add_argument("--batch-size", type=int, default=4, help="单次请求打包题数（默认 4）")
+    parser.add_argument("--sleep", type=float, default=4.0, help="批次间等待秒数")
+    parser.add_argument("--max-fails", type=int, default=2, help="同 provider 连续失败达此次数后自动跳过（默认 2）")
+    parser.add_argument("--include-skipped", action="store_true", help="忽略失败跳过表，强制重试毒丸题")
+    parser.add_argument("--reset-fails", action="store_true", help="清空当前 provider 的失败记录")
     parser.add_argument("--overwrite", action="store_true", help="覆盖同模型 AI 解答（绝不修改人工解答）")
     parser.add_argument("--stats", action="store_true", help="仅打印解答进度统计（不调用 API）")
     args = parser.parse_args()
@@ -363,15 +412,22 @@ def main() -> None:
     batch_size = max(1, args.batch_size)
 
     if args.provider == "modelscope":
-        api_key = os.getenv("MODELSCOPE_API_KEY", "").strip()
+        api_key = (os.getenv("CUSTOM_API_KEY") or os.getenv("MODELSCOPE_API_KEY") or "").strip()
         if not api_key or "粘贴" in api_key:
-            raise SystemExit("未检测到有效的 MODELSCOPE_API_KEY，请检查 .env。")
+            raise SystemExit("未检测到有效的 CUSTOM_API_KEY / MODELSCOPE_API_KEY，请检查 .env。")
         model = args.model or "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto"
     else:
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key or "粘贴" in api_key:
             raise SystemExit("未检测到有效的 GEMINI_API_KEY，请检查 .env。")
-        model = args.model or "gemini-3.5-flash-lite"
+        model = args.model or "gemini-3.8-flash"
+
+    fail_all = load_fail_counts()
+    if args.reset_fails:
+        fail_all[args.provider] = {}
+        save_fail_counts(fail_all)
+        print(f"已清空 {args.provider} 的失败跳过记录。")
+    prov_fails: dict[str, int] = fail_all.setdefault(args.provider, {})
 
     knowledge = json.loads(ds.KNOWLEDGE_PATH.read_text(encoding="utf-8"))
     alias_to_canon, _ = build_alias_map(knowledge)
@@ -382,6 +438,7 @@ def main() -> None:
     year_questions: dict[int, list[dict]] = {}
     year_packs: dict[int, dict[str, dict[str, dict]]] = {}
     candidates: list[dict] = []
+    skipped_poison = 0
 
     school_filter = args.school.strip().lower()
     for y in years:
@@ -403,13 +460,13 @@ def main() -> None:
             pack = q.get("solution_pack") or ds.get_solution_pack(q.get("subject", ""))
             entry = packs.get(pack, {}).get(q["id"])
             ai_list = (entry or {}).get("ai_solutions") or []
-            # Never skip questions solely because they have human_solutions!
-            # Only skip when ai_solutions already has an entry (same model when --overwrite is off)
             if ai_list and not args.overwrite:
+                continue
+            if not args.include_skipped and prov_fails.get(q["id"], 0) >= args.max_fails:
+                skipped_poison += 1
                 continue
             candidates.append(q)
 
-    # Sort: year desc -> school_code -> subject_code -> qnum
     candidates.sort(key=_qnum_sort_key)
 
     if args.limit > 0:
@@ -418,28 +475,38 @@ def main() -> None:
     batches = [candidates[i : i + batch_size] for i in range(0, len(candidates), batch_size)]
     print(
         f"后端：{args.provider} | 模型：{model} | 待解答：{len(candidates)} 题 | "
-        f"批大小：{batch_size} | 共 {len(batches)} 批（跳过 incomplete 与已有 AI 初稿，保留人工解答）"
+        f"批大小：{batch_size} | 共 {len(batches)} 批"
+        + (f"（已自动绕过 {skipped_poison} 道 {args.provider} 屡次截断的毒丸题）" if skipped_poison else "")
     )
     if not candidates:
         return
 
     author = friendly_model_name(model)
     total_saved = 0
+    stop_reason = ""
 
     for b_idx, batch in enumerate(batches, 1):
         batch_map = {q["id"]: q for q in batch}
         print(f"\n[批次 {b_idx}/{len(batches)}] 打包 {len(batch)} 题：{', '.join(batch_map.keys())}")
         prompt = build_batch_prompt(canon_list, batch)
 
-        raw, finish_reason = (
-            call_modelscope(api_key, model, prompt)
-            if args.provider == "modelscope"
-            else call_gemini(api_key, model, prompt)
-        )
+        try:
+            raw, finish_reason = (
+                call_modelscope(api_key, model, prompt)
+                if args.provider == "modelscope"
+                else call_gemini(api_key, model, prompt)
+            )
+        except MagicubesExhaustedError:
+            stop_reason = "魔粒已用完，已安全停机"
+            break
+        except Exception as exc:
+            stop_reason = f"接口持续异常（{str(exc)[:100]}），已安全停机"
+            break
+
         if finish_reason == "length":
             print(
                 "  [警告] 触发 finish_reason=length（输出被截断），"
-                "将尽量保存已完成 ===END=== 的题目，其余留待下次重试！"
+                "将尽量保存已完成 ===END=== 的题目，其余记录失败次数以便自动绕过！"
             )
 
         parsed = parse_batch_output(raw)
@@ -470,7 +537,6 @@ def main() -> None:
                 "knowledge_points": [],
                 "difficulty": None,
             }
-            # Preserve human_solutions untouched!
             human_sols = existing.get("human_solutions") or []
             ai_sols = list(existing.get("ai_solutions") or [])
             new_ai_obj = {
@@ -499,13 +565,13 @@ def main() -> None:
                 existing["difficulty"] = item["difficulty"]
             pack_map[qid] = existing
 
-            # Sync lightweight flags on question metadata
             q["has_human_solution"] = bool(human_sols)
             q["has_ai_solution"] = bool(ai_sols)
             q["has_solution"] = bool(human_sols or ai_sols)
             q["verified"] = ds.entry_is_verified(existing)
             q["difficulty"] = existing.get("difficulty")
 
+            prov_fails.pop(qid, None)
             touched_years.add(y)
             saved_ids.append(qid)
             print(f"  ✓ {qid} | 难度 {item['difficulty']} | 知识点：{[k['name'] for k in kps]}")
@@ -522,13 +588,19 @@ def main() -> None:
 
         missing_ids = [qid for qid in batch_map if qid not in saved_ids]
         if missing_ids:
-            print(f"  [提示] 本批有 {len(missing_ids)} 题未完成，下次运行会自动重试：{missing_ids}")
+            for mid in missing_ids:
+                prov_fails[mid] = prov_fails.get(mid, 0) + 1
+            save_fail_counts(fail_all)
+            print(f"  [提示] 本批未完成 {len(missing_ids)} 题（已记失败次数）：{missing_ids}")
+        elif saved_ids:
+            save_fail_counts(fail_all)
 
         if b_idx < len(batches):
             time.sleep(args.sleep)
 
+    prefix = f"{stop_reason}！" if stop_reason else "处理完毕！"
     print(
-        f"\n处理完毕！本次共保存 {total_saved}/{len(candidates)} 题。"
+        f"\n{prefix}本次共保存 {total_saved}/{len(candidates)} 题。"
         "请接着运行：.\\.venv\\Scripts\\python.exe scripts/build_pages.py"
     )
 
