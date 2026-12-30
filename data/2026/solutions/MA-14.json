@@ -450,7 +450,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "分别对 sin(nx)、n sin x 以及指数对数展开到所需阶数"
       }
     ],

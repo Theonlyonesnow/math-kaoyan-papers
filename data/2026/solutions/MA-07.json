@@ -419,7 +419,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "展开 $e^{1/x}$ 与 $\\sqrt{x^6+1}$ 判断无穷远处的主项。"
       },
       {
@@ -446,7 +446,7 @@
         "brief": "把积分条件转化为某点 $\\eta$ 满足 $\\eta f(\\eta)=f(1)$。"
       },
       {
-        "name": "Rolle定理",
+        "name": "Rolle 定理",
         "brief": "对辅助函数 $g(x)=xf(x)$ 在 $[\\eta,1]$ 上应用 Rolle 定理。"
       }
     ],

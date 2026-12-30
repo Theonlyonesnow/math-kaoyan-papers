@@ -352,7 +352,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "利用正弦、余弦函数的 Maclaurin 展开在 $x=1$ 处计算交错级数之和。"
       },
       {

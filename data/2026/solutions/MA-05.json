@@ -238,7 +238,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "在 0 处分别对 f(x) 和 f'(x) 作带 Peano 余项的 Taylor 展开"
       },
       {
@@ -265,7 +265,7 @@
         "brief": "由 f''>0 得严格凸性，从而得到中点值与弦上界估计"
       },
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "在区间中点处作 Taylor 展开并积分，证明左半不等式"
       },
       {

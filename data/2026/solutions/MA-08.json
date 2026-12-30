@@ -588,7 +588,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "将 sin 与 tan 在零点展开到三阶余项，判断分子主部"
       },
       {
@@ -642,7 +642,7 @@
         "brief": "通过两次分部积分得到梯形公式的积分型余项"
       },
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "梯形误差公式本质上是线性插值余项的积分表达"
       }
     ],

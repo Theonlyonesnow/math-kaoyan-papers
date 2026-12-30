@@ -568,7 +568,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "计算二元函数在 $(1,1)$ 处的一、二阶偏导并写出二阶泰勒展开"
       }
     ],
@@ -629,7 +629,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Green公式",
+        "name": "Green 公式",
         "brief": "挖去原点奇点后用 Green 公式将积分化为小椭圆上的正向曲线积分"
       }
     ],
@@ -706,7 +706,7 @@
         "brief": "用隐函数求导得到驻点，再用二阶偏导的 Hessian 判别极值性质。"
       },
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "在驻点附近展开隐函数，判断二阶项是否变号。"
       }
     ],
@@ -725,7 +725,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "在 $x=0$ 处作带拉格朗日余项的一阶展开，由端点值得到 $f''$ 在两侧分别取 $2$ 与 $-2$。"
       },
       {

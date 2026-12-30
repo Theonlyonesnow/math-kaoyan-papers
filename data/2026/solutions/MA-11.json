@@ -435,7 +435,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "将 e^x 与 sin x 展开到三阶以消去低阶项并求极限"
       }
     ],
@@ -898,7 +898,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "利用对数函数的一阶 Taylor 展开处理幂指型极限。"
       }
     ],
@@ -940,7 +940,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Lagrange中值定理",
+        "name": "Lagrange 中值定理",
         "brief": "由导数的有界性控制函数的增量，从而导出函数有界性。"
       }
     ],

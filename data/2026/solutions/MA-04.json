@@ -483,7 +483,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "利用 ln(1+x) 的幂级数得到 ln2 的交错级数表示。"
       },
       {

@@ -1030,7 +1030,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Green公式",
+        "name": "Green 公式",
         "brief": "由任意绕原点闭曲线积分恒定得到无旋条件，建立 phi 的微分方程"
       },
       {

@@ -281,7 +281,7 @@
           "pack": "MA",
           "path": "solutions/MA-01.json",
           "count": 52,
-          "bytes": 118519,
+          "bytes": 118522,
           "schools": [
             "NENU",
             "NEU",
@@ -323,7 +323,7 @@
           "pack": "MA",
           "path": "solutions/MA-03.json",
           "count": 51,
-          "bytes": 116016,
+          "bytes": 116017,
           "schools": [
             "CUMT",
             "CUMTB",
@@ -342,7 +342,7 @@
           "pack": "MA",
           "path": "solutions/MA-04.json",
           "count": 49,
-          "bytes": 121282,
+          "bytes": 121283,
           "schools": [
             "BJTU",
             "BJUT",
@@ -361,7 +361,7 @@
           "pack": "MA",
           "path": "solutions/MA-05.json",
           "count": 49,
-          "bytes": 121088,
+          "bytes": 121090,
           "schools": [
             "BUPT",
             "ECNU",
@@ -380,7 +380,7 @@
           "pack": "MA",
           "path": "solutions/MA-06.json",
           "count": 45,
-          "bytes": 122401,
+          "bytes": 122405,
           "schools": [
             "CCNU",
             "HUST",
@@ -399,7 +399,7 @@
           "pack": "MA",
           "path": "solutions/MA-07.json",
           "count": 46,
-          "bytes": 117660,
+          "bytes": 117662,
           "schools": [
             "NJUST",
             "NKU",
@@ -420,7 +420,7 @@
           "pack": "MA",
           "path": "solutions/MA-08.json",
           "count": 35,
-          "bytes": 93721,
+          "bytes": 93723,
           "schools": [
             "HFUT",
             "JLU",
@@ -475,7 +475,7 @@
           "pack": "MA",
           "path": "solutions/MA-11.json",
           "count": 52,
-          "bytes": 106936,
+          "bytes": 106939,
           "schools": [
             "JNU",
             "QFNU",
@@ -532,7 +532,7 @@
           "pack": "MA",
           "path": "solutions/MA-14.json",
           "count": 41,
-          "bytes": 105625,
+          "bytes": 105626,
           "schools": [
             "FJNU",
             "FZU",
@@ -551,7 +551,7 @@
           "pack": "MA",
           "path": "solutions/MA-15.json",
           "count": 50,
-          "bytes": 117307,
+          "bytes": 117308,
           "schools": [
             "NWPU",
             "NWU",
@@ -572,7 +572,7 @@
           "pack": "MA",
           "path": "solutions/MA-16.json",
           "count": 54,
-          "bytes": 124646,
+          "bytes": 124647,
           "schools": [
             "CHD",
             "CQTK",

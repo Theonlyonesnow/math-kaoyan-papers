@@ -35,7 +35,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Green公式",
+        "name": "Green 公式",
         "brief": "在挖去原点奇点后的复连通区域上用 Green 公式把大曲线积分化为沿小椭圆的积分"
       }
     ],
@@ -748,7 +748,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "将 $\\cos x$、$\\cos 2x$ 与广义二项式展开到二阶项以确定分子主部"
       },
       {
@@ -821,7 +821,7 @@
     ],
     "knowledge_points": [
       {
-        "name": "Taylor公式",
+        "name": "Taylor 公式",
         "brief": "在 $0$ 处展开 $f(x)$，得到 $f(x)-x$ 的二阶主项"
       },
       {
