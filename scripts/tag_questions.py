@@ -1,7 +1,18 @@
-"""AI semantic tagging for data/questions.json (supports Gemini and ModelScope).
+"""AI semantic tagging for ZiiMath v3 sharded data (single responsibility: topics only).
 
-Strictly validates labels against data/taxonomy.json, supports --only-missing and
-checkpoint resume, and writes change diffs to _parsed/retag_changes.md.
+Reads/writes:
+  data/<year>/questions.json   (via scripts/data_store.py)
+  data/manifest.json           (rebuilt only after actual question writes)
+  data/taxonomy.json           (strict label whitelist)
+
+Safety rules:
+- `--year` is required and every read/write is scoped to data/<year>/.
+- Only the `topics` field of each question is ever modified; every other v3 field
+  (solution_shard, solution_pack, difficulty, legacy_id, incomplete, ...) is kept as-is.
+- Non-placeholder existing `topics` are strictly protected unless `--overwrite-existing`
+  is explicitly passed (and not restricted by `--only-missing`).
+- `--dry-run` is local-only: no API calls and zero disk writes.
+- Checkpoint and change log are isolated per year under _parsed/.
 """
 
 from __future__ import annotations
@@ -10,16 +21,24 @@ import argparse
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # keep unit tests / CI runnable without python-dotenv installed
+
+    def load_dotenv(*args, **kwargs):  # type: ignore[misc]
+        return False
+
 
 ROOT = Path(__file__).resolve().parent.parent
-TAX_PATH = ROOT / "data" / "taxonomy.json"
-Q_PATH = ROOT / "data" / "questions.json"
-DONE_PATH = ROOT / "_parsed" / "retag_done.json"
-CHANGES_PATH = ROOT / "_parsed" / "retag_changes.md"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store as ds  # noqa: E402
+
+PARSED_DIR = ROOT / "_parsed"
+PLACEHOLDER_TOPICS = ("待分类", "其他")
 
 MODELSCOPE_BASE_URL = "https://api-inference.modelscope.cn/v1"
 JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.I)
@@ -114,17 +133,100 @@ def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 4)
     raise RuntimeError("Unreachable")
 
 
-def main() -> None:
-    load_dotenv(ROOT / ".env")
-    parser = argparse.ArgumentParser(description="ZiiMath 语义考点打标 / 全量重标")
+def done_path(year: int) -> Path:
+    return PARSED_DIR / f"retag_done_{year}.json"
+
+
+def changes_path(year: int) -> Path:
+    return PARSED_DIR / f"retag_changes_{year}.md"
+
+
+def is_placeholder_topics(topics) -> bool:
+    """True when topics is empty or consists solely of placeholder labels."""
+    if not topics or not isinstance(topics, list):
+        return True
+    return all(isinstance(t, str) and t in PLACEHOLDER_TOPICS for t in topics)
+
+
+def filter_tags(raw, valid_tags: set[str]) -> list[str]:
+    """Keep only whitelisted, non-placeholder, de-duplicated tags."""
+    if not isinstance(raw, list):
+        return []
+    result: list[str] = []
+    for tag in raw:
+        if (
+            isinstance(tag, str)
+            and tag in valid_tags
+            and tag not in PLACEHOLDER_TOPICS
+            and tag not in result
+        ):
+            result.append(tag)
+    return result
+
+
+def select_pending(
+    questions: list[dict],
+    done: set[str],
+    *,
+    only_missing: bool,
+    overwrite_existing: bool,
+) -> tuple[list[dict], dict[str, int]]:
+    pending: list[dict] = []
+    stats = {
+        "total": len(questions),
+        "done_skipped": 0,
+        "protected": 0,
+        "pending_empty": 0,
+        "pending_placeholder": 0,
+        "pending_overwrite": 0,
+    }
+    for q in questions:
+        qid = str(q.get("id", ""))
+        if qid in done:
+            stats["done_skipped"] += 1
+            continue
+        current = q.get("topics")
+        placeholder = is_placeholder_topics(current)
+        if placeholder:
+            pending.append(q)
+            if current:
+                stats["pending_placeholder"] += 1
+            else:
+                stats["pending_empty"] += 1
+            continue
+        if not only_missing and overwrite_existing:
+            pending.append(q)
+            stats["pending_overwrite"] += 1
+        else:
+            stats["protected"] += 1
+    return pending, stats
+
+
+def can_update_topics(question: dict, *, only_missing: bool, overwrite_existing: bool) -> bool:
+    if is_placeholder_topics(question.get("topics")):
+        return True
+    return overwrite_existing and not only_missing
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="ZiiMath v3 语义考点打标（仅处理 topics）")
+    parser.add_argument("--year", type=int, required=True, help="指定年份目录，如 2026 / 2027")
     parser.add_argument("--provider", choices=["gemini", "modelscope"], default="gemini")
     parser.add_argument("--model", default="", help="覆盖默认模型")
-    parser.add_argument("--only-missing", action="store_true", help="仅标注缺失/待分类/其他的题目")
+    parser.add_argument("--only-missing", action="store_true", help="仅标注空或占位标签题目")
+    parser.add_argument(
+        "--overwrite-existing",
+        action="store_true",
+        help="显式允许覆盖已有非占位 topics（与 --only-missing 同用时仍只补缺失）",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="纯本地预演：不调 API、不写盘")
     parser.add_argument("--batch-size", type=int, default=25)
     parser.add_argument("--sleep", type=float, default=5.0)
-    parser.add_argument("--reset", action="store_true", help="清空断点从头重标")
-    args = parser.parse_args()
+    parser.add_argument("--reset", action="store_true", help="清空该年份断点与改动表")
+    return parser
 
+
+def resolve_provider(args: argparse.Namespace) -> tuple[str, str]:
     if args.provider == "gemini":
         api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key or "粘贴" in api_key:
@@ -135,62 +237,81 @@ def main() -> None:
         if not api_key or "粘贴" in api_key:
             raise SystemExit("未检测到有效的 MODELSCOPE_API_KEY，请检查 .env。")
         model = args.model or "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto"
+    return api_key, model
 
-    tax = json.loads(TAX_PATH.read_text(encoding="utf-8"))
+
+def main(argv: list[str] | None = None) -> None:
+    load_dotenv(ROOT / ".env")
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    year = args.year
+    questions_path = ds.DATA_DIR / str(year) / "questions.json"
+    if year not in ds.list_data_years() or not questions_path.exists():
+        available = ", ".join(str(y) for y in ds.list_data_years()) or "无"
+        raise SystemExit(f"未找到年份数据 data/{year}/questions.json（现有年份：{available}）")
+
+    tax = json.loads(ds.TAXONOMY_PATH.read_text(encoding="utf-8"))
     valid_tags = flatten_taxonomy(tax)
-    qs = json.loads(Q_PATH.read_text(encoding="utf-8"))
+    questions = ds.load_year_questions(year)
 
-    # Sync [回忆不全] / [题目缺失] / [疑似有误] to incomplete flag
-    inc_synced = 0
-    for q in qs:
-        stem = q.get("stem", "")
-        if any(tag in stem for tag in ("[回忆不全]", "[题目缺失]", "[疑似有误]")):
-            if not q.get("incomplete"):
-                q["incomplete"] = True
-                inc_synced += 1
-    if inc_synced:
-        print(f"已从 v2 标记同步 {inc_synced} 道 incomplete=true 题目。")
-
-    DONE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if args.reset and DONE_PATH.exists():
-        DONE_PATH.unlink()
-    if args.reset and CHANGES_PATH.exists():
-        CHANGES_PATH.unlink()
+    d_path = done_path(year)
+    c_path = changes_path(year)
+    if args.reset and not args.dry_run:
+        if d_path.exists():
+            d_path.unlink()
+        if c_path.exists():
+            c_path.unlink()
 
     done: set[str] = set()
-    if DONE_PATH.exists() and not args.only_missing:
-        done = set(json.loads(DONE_PATH.read_text(encoding="utf-8")))
+    if d_path.exists():
+        done = {str(x) for x in json.loads(d_path.read_text(encoding="utf-8"))}
 
-    if args.only_missing:
-        pending = [
-            q for q in qs
-            if not q.get("topics") or any(t in ("待分类", "其他") for t in q.get("topics", []))
-        ]
-    else:
-        pending = [q for q in qs if q["id"] not in done]
-
-    print(
-        f"后端：{args.provider} | 模型：{model} | 总题数：{len(qs)} | "
-        f"待精标：{len(pending)}" + ("（仅缺失/待分类）" if args.only_missing else "")
+    pending, stats = select_pending(
+        questions,
+        done,
+        only_missing=args.only_missing,
+        overwrite_existing=args.overwrite_existing,
     )
-    if not pending:
-        print("全部已完成！")
+
+    mode_desc = "仅补缺失/占位" if args.only_missing else (
+        "全量重标（含覆盖已有）" if args.overwrite_existing else "仅补缺失/占位（已有标签受保护）"
+    )
+    print(
+        f"年份：{year} | 总题数：{stats['total']} | 待处理：{len(pending)} | "
+        f"受保护已有标签：{stats['protected']} | 断点已完成：{stats['done_skipped']} | 模式：{mode_desc}"
+    )
+
+    if args.dry_run:
+        print(
+            f"[dry-run] 待处理构成：空列表 {stats['pending_empty']}，占位标签 {stats['pending_placeholder']}，"
+            f"显式覆盖 {stats['pending_overwrite']}；未调用模型、未写入任何文件。"
+        )
+        if args.reset:
+            print("[dry-run] 已忽略 --reset。")
+        if pending:
+            sample = ", ".join(str(q.get("id", "")) for q in pending[:10])
+            suffix = " ..." if len(pending) > 10 else ""
+            print(f"[dry-run] 待处理示例：{sample}{suffix}")
         return
 
-    if not CHANGES_PATH.exists():
-        CHANGES_PATH.write_text(
-            "# 全量考点重标改动对照表\n\n"
-            "| 题目 ID | 试卷科目 | 旧标签 | 新标签 | 题干摘要 |\n"
-            "| :--- | :--- | :--- | :--- | :--- |\n",
-            encoding="utf-8",
-        )
+    if not pending:
+        print("无待处理题目，未调用模型、未写入任何文件。")
+        return
 
-    id_to_q = {q["id"]: q for q in qs}
+    api_key, model = resolve_provider(args)
+    tagger = call_gemini if args.provider == "gemini" else call_modelscope
+
+    id_to_q = {str(q.get("id", "")): q for q in questions}
     tax_str = json.dumps(tax, ensure_ascii=False, indent=2)
     batches = [pending[i : i + args.batch_size] for i in range(0, len(pending), args.batch_size)]
     changed_total = 0
+    protected_at_apply = 0
+
+    print(f"后端：{args.provider} | 模型：{model} | 待精标：{len(pending)} 题 | 批次数：{len(batches)}")
 
     for idx, batch in enumerate(batches, 1):
+        batch_ids = {str(q.get("id", "")) for q in batch}
         items = [
             {
                 "id": q["id"],
@@ -202,56 +323,90 @@ def main() -> None:
         ]
         prompt = f"标准考点表：\n{tax_str}\n\n待分类题目列表：\n{json.dumps(items, ensure_ascii=False)}"
         print(f"[{idx}/{len(batches)}] 精标 {len(batch)} 题...")
-        raw = (
-            call_gemini(api_key, model, prompt)
-            if args.provider == "gemini"
-            else call_modelscope(api_key, model, prompt)
-        )
+        raw = tagger(api_key, model, prompt)
         try:
             parsed = parse_json_array(raw)
+            if not isinstance(parsed, list):
+                raise ValueError("响应不是 JSON 数组")
         except Exception as e:
-            print(f"  [警告] JSON 解析失败（跳过本批，稍后重跑可补）: {e}")
+            print(f"  [警告] JSON 解析失败（跳过本批，不记断点）: {e}")
+            if idx < len(batches):
+                time.sleep(args.sleep)
             continue
 
-        change_lines = []
+        change_lines: list[str] = []
         batch_ok = 0
+        batch_changed = 0
+        done_changed = False
+        seen_in_batch: set[str] = set()
+
         for row in parsed:
             if not isinstance(row, dict):
                 continue
-            qid = row.get("id")
-            if qid not in id_to_q:
+            qid = str(row.get("id", ""))
+            if qid not in batch_ids or qid in seen_in_batch:
                 continue
-            new_tags = []
-            for t in row.get("topics", []):
-                if t in valid_tags and t not in ("待分类", "其他") and t not in new_tags:
-                    new_tags.append(t)
+            q = id_to_q.get(qid)
+            if q is None:
+                continue
+            new_tags = filter_tags(row.get("topics"), valid_tags)
             if not new_tags:
                 continue
-            q = id_to_q[qid]
-            old_tags = q.get("topics", [])
+            seen_in_batch.add(qid)
+            if not can_update_topics(
+                q, only_missing=args.only_missing, overwrite_existing=args.overwrite_existing
+            ):
+                protected_at_apply += 1
+                continue
+            old_tags = list(q.get("topics") or [])
             if set(old_tags) != set(new_tags):
-                changed_total += 1
-                snip = q.get("stem", "").replace("\n", " ").replace("|", "\\|")[:45]
+                snip = str(q.get("stem", "")).replace("\n", " ").replace("|", "\\|")[:45]
                 change_lines.append(
-                    f"| `{qid}` | {q.get('subject','')} | {'、'.join(old_tags)} | {'、'.join(new_tags)} | {snip} |"
+                    f"| `{qid}` | {q.get('subject', '')} | {'、'.join(old_tags)} | "
+                    f"{'、'.join(new_tags)} | {snip} |"
                 )
-            q["topics"] = new_tags
-            done.add(qid)
+                q["topics"] = new_tags
+                changed_total += 1
+                batch_changed += 1
+            if qid not in done:
+                done.add(qid)
+                done_changed = True
             batch_ok += 1
 
+        if batch_changed:
+            # Writes only this year's questions.json via data_store; other fields stay intact.
+            ds.save_year_questions(year, questions)
+            ds.rebuild_manifest()
+
         if change_lines:
-            with CHANGES_PATH.open("a", encoding="utf-8") as f:
+            PARSED_DIR.mkdir(parents=True, exist_ok=True)
+            if not c_path.exists():
+                c_path.write_text(
+                    f"# {year} 年考点重标改动对照表\n\n"
+                    "| 题目 ID | 试卷科目 | 旧标签 | 新标签 | 题干摘要 |\n"
+                    "| :--- | :--- | :--- | :--- | :--- |\n",
+                    encoding="utf-8",
+                )
+            with c_path.open("a", encoding="utf-8") as f:
                 f.write("\n".join(change_lines) + "\n")
 
-        Q_PATH.write_text(json.dumps(qs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        DONE_PATH.write_text(json.dumps(sorted(done), ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"  完成 {batch_ok}/{len(batch)} 题 | 本批改动 {len(change_lines)} 题（累计改动 {changed_total}）")
+        if done_changed:
+            PARSED_DIR.mkdir(parents=True, exist_ok=True)
+            d_path.write_text(
+                json.dumps(sorted(done), ensure_ascii=False, indent=2), encoding="utf-8"
+            )
 
+        print(
+            f"  完成 {batch_ok}/{len(batch)} 题 | 本批改动 {batch_changed} 题"
+            f"（累计改动 {changed_total}）"
+        )
         if idx < len(batches):
             time.sleep(args.sleep)
 
+    if protected_at_apply:
+        print(f"写回阶段额外拦截受保护已有标签 {protected_at_apply} 题。")
     print(f"\n全部完成！累计修正 {changed_total} 道题的标签。")
-    print(f"改动对照表：{CHANGES_PATH}")
+    print(f"改动对照表：{c_path}")
     print("请接着运行：.\\.venv\\Scripts\\python.exe scripts/build_pages.py")
 
 

@@ -51,7 +51,7 @@ python scripts/lint_papers.py --check-questions   # 校验试卷和 v3 分片引
 python scripts/build_pages.py                     # 刷新 topics/、wiki/ 与年度索引
 ```
 
-题目数据采用 v3 结构：`data/<year>/questions.json` 存题干与元数据；每题的 `solution_shard` 指向 `data/<year>/solutions/<shard>.json`。`tag_questions.py` 尚未适配 v3；不要用旧版脚本直接写入新年份数据。新增年份请先确认脚本适配状态，并避免与后台数据写入任务并行。
+题目数据采用 v3 结构：`data/<year>/questions.json` 存题干与元数据；每题的 `solution_shard` 指向 `data/<year>/solutions/<shard>.json`。`tag_questions.py` 已适配 v3：按 `--year <年份>` 通过 `data_store.py` 只更新 `topics`，先 `--dry-run --only-missing` 预演再真正执行；已有非占位标签默认受保护，写入后自动重建 `manifest.json`。**注意：`scripts/extract_questions.py` 仍写旧 `data/questions.json`，尚未适配 v3，新年份自动提取仍需等下一轮单独适配**；新增年份请先确认脚本适配状态，并避免与后台数据写入任务并行。
 
 ## 3. 给 `wiki/` 补充定理或反例
 

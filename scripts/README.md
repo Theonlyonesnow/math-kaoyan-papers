@@ -40,10 +40,14 @@ data/
    │
    ▼ 5. data_store.py            (v3 分片读写与 manifest.json 汇总公共模块)
    │
+   ▼ 5b. tag_questions.py        (按年份补标 topics：只读/写 data/<year>/，支持 --dry-run/--only-missing)
+   │
    ▼ 6. build_pages.py           (生成轻量化 topics/、wiki/ 与 papers/<year>/README.md)
    │
    └─► solve_questions.py        (可选：批量生成多解法 AI 参考解答，人工解答永不覆盖)
 ```
+
+> 注意：`scripts/extract_questions.py` 目前仍写旧单体路径 `data/questions.json`，尚未适配 v3；新年份从整卷到 `data/<year>/` 的自动提取闭环需等该脚本下一轮单独适配后才算完整打通。
 
 ## 常用命令
 
@@ -55,6 +59,8 @@ data/
 | 3 | `.\.venv\Scripts\python.exe scripts/ai_standardize_papers.py --provider modelscope` | AI 精校并输出到 `_ai_proofread/`（绝不直接覆盖 `papers/`） |
 | 4 | `.\.venv\Scripts\python.exe scripts/lint_papers.py --check-questions` | 对 `papers/` 与 `data/<year>/` 分片执行统一体检（PR 自动运行） |
 | 5 | `.\.venv\Scripts\python.exe scripts/solve_questions.py --stats` | 基于分片与 `manifest.json` 统计进度（含人工/AI 解答数） |
+| 5b | `.\.venv\Scripts\python.exe scripts/tag_questions.py --year <年份> --only-missing --dry-run` | 纯本地预演：仅统计空/占位 `topics`（`[]`、`["待分类"]`、`["其他"]`），不调 API、零写入；去掉 `--dry-run` 才真正打标 |
+| 5c | `.\.venv\Scripts\python.exe scripts/tag_questions.py --year <年份> --only-missing` | 通过 `data_store.py` 按年补标 `topics`，已有非占位标签默认严格保护（仅显式 `--overwrite-existing` 才覆盖）；断点按年存于 `_parsed/retag_done_<year>.json`，写入后自动 `rebuild_manifest()` |
 | 6 | `.\.venv\Scripts\python.exe scripts/build_pages.py` | 自动刷新轻量化 `topics/`、`wiki/` 与 `papers/<year>/README.md` |
 | 7（可选） | `.\.venv\Scripts\python.exe scripts/solve_questions.py --topic 一致连续 --limit 4 --batch-size 4` | 生成多解法 AI 参考解答与知识点（自动跳过 `incomplete` 与已有 AI 初稿，绝不改动 `human_solutions`） |
 
@@ -65,3 +71,4 @@ data/
 - `.env`、`_raw_pdfs/`、`_parsed/`、`_ai_proofread/` 与 `public/data/` 均已加入 `.gitignore`。
 - VitePress 构建前会自动通过 `syncPublicData()` 将 `data/` 分片同步到 `public/data/`。
 - `topics/` 考点页不再重复内嵌长解答正文，改为轻量化卡片并一键跳转 `/filter?id=<new_id>`，防止未来扩充多年题库时 SSR OOM。
+- `scripts/tests/` 存放离线单元测试（`python -m unittest discover -s scripts/tests`），只使用临时目录合成数据并 mock 外部 API，不读写真实 `data/2026/`。

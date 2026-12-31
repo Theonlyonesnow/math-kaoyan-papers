@@ -1,22 +1,31 @@
-name: Lint papers and data shards
+name: PR lint and site build
 
 on:
   pull_request:
     paths:
       - 'papers/**'
       - 'data/**'
-      - 'scripts/lint_papers.py'
-      - 'scripts/data_store.py'
+      - 'scripts/**'
+      - '.vitepress/**'
+      - 'wiki/**'
+      - 'topics/**'
+      - 'public/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'index.md'
+      - 'filter.md'
+      - '.github/workflows/**'
   push:
     branches: [main]
     paths:
       - 'papers/**'
       - 'data/**'
-      - 'scripts/lint_papers.py'
-      - 'scripts/data_store.py'
+      - 'scripts/**'
+      - '.github/workflows/**'
 
 jobs:
   lint:
+    name: Python lint and script tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,5 +36,31 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run script unit tests
+        run: python -m unittest discover -s scripts/tests -v
+
       - name: Run lint_papers.py --check-questions
         run: python scripts/lint_papers.py --check-questions
+
+  build:
+    name: VitePress build check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with VitePress
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npm run docs:build
