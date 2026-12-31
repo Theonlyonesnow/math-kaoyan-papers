@@ -1,15 +1,24 @@
-"""Extract single questions from papers/ into data/questions.json (v2 clean rules).
+"""Extract single questions from papers/<year>/ into v3 sharded data/<year>/questions.json.
 
-Upgrades:
-- Skips `> 注：` blockquote lines
-- Skips pure section headers and pure `[题目缺失]` stubs
-- Syncs `[回忆不全]` / `[疑似有误]` to `incomplete: true` and keeps `> **[AI 校对说明]**`
-  attached right after the question stem
-- Never splits `(1)` / `(2)` sub-questions under a big question
+Design highlights:
+- Writes through scripts/data_store.py, scoped by required `--year`.
+- New questions use v3 fields: id / legacy_id / subject_code / school_code /
+  solution_pack / has_solution flags; never writes legacy `ai_solution` or
+  `knowledge_points` fields and never pre-creates solution shards.
+- Existing questions are merged incrementally and are strictly protected:
+  topics, difficulty, solution_shard, solution_pack, legacy_id, has_* flags,
+  verified and `incomplete` are never overwritten. Only content fields
+  (`stem`, `score`, `qnum`) may be updated; substantive stem changes on a
+  question with existing solutions are blocked unless `--update-solved-stems`.
+- Papers with identity conflicts (year/subject/school vs existing data) or
+  two-way qnum split conflicts are skipped as a whole and reported.
+- Unknown subjects/schools are blocking errors (no silent OT fallback);
+  `--dry-run` reports them as warnings with zero disk writes.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -17,11 +26,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAPERS_DIR = ROOT / "papers"
-TAXONOMY_PATH = ROOT / "data" / "taxonomy.json"
-OUT_PATH = ROOT / "data" / "questions.json"
-
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data_store as ds  # noqa: E402
 from lint_papers import PURE_SECTION_HEADER_RE, RECALL_NOTE_RE, STUB_MISSING_RE  # noqa: E402
 
 SECTION_TYPE_RE = re.compile(
@@ -327,66 +333,431 @@ def classify_question(
     return selected
 
 
-def main() -> None:
-    taxonomy: dict[str, list[str]] = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
-    valid_topics = {k: set(v) for k, v in taxonomy.items()}
+def compute_incomplete(stem: str) -> bool:
+    """Canonical incomplete rule for NEW questions only.
 
-    files = sorted(p for p in PAPERS_DIR.rglob("*.md") if p.name.lower() != "readme.md")
-    all_questions: list[dict] = []
+    Aligns with lint_papers/data_store semantics: recall-incomplete markers and
+    recall-note/stub patterns count as incomplete; `[疑似有误]` alone does NOT.
+    """
+    return bool(
+        "[回忆不全]" in stem
+        or "[题目缺失]" in stem
+        or RECALL_NOTE_RE.search(stem)
+        or STUB_MISSING_RE.match(stem.strip())
+    )
+
+
+def normalize_text(text: str) -> str:
+    """Whitespace/newline normalization for substantive stem comparison."""
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def normalize_school_key(text: str) -> str:
+    return re.sub(r"\s+", "", str(text or "")).casefold()
+
+
+def build_school_lookup(schools: list[dict]) -> tuple[dict[str, str], dict[str, list[str]]]:
+    """Expand name + aliases into normalized key -> code.
+
+    Returns (unique_mapping, conflicts) where conflicts maps an ambiguous
+    normalized alias to all codes it points to. Ambiguous aliases are only
+    blocking when a paper actually resolves to them.
+    """
+    owners: dict[str, list[str]] = defaultdict(list)
+    for entry in schools:
+        code = str(entry.get("code") or "").strip()
+        if not code:
+            continue
+        names = [entry.get("name")] + list(entry.get("aliases") or [])
+        for raw in names:
+            if not isinstance(raw, str):
+                continue
+            key = normalize_school_key(raw)
+            if not key:
+                continue
+            if code not in owners[key]:
+                owners[key].append(code)
+    conflicts = {key: codes for key, codes in sorted(owners.items()) if len(codes) > 1}
+    mapping = {key: codes[0] for key, codes in owners.items() if len(codes) == 1}
+    return mapping, conflicts
+
+
+def is_qnum_prefix(short: str, long: str) -> bool:
+    """True when `short` is a strict qnum prefix of `long` (e.g. 一-1 vs 一-1-(1))."""
+    a, b = str(short or "").strip(), str(long or "").strip()
+    if not a or len(b) <= len(a) or not b.startswith(a):
+        return False
+    return b[len(a)] in "-（(_"
+
+
+def pretty_issue_list(items: list[str], limit: int = 30) -> str:
+    if len(items) <= limit:
+        return "\n".join(f"  - {x}" for x in items)
+    return "\n".join(f"  - {x}" for x in items[:limit]) + f"\n  ... 另有 {len(items) - limit} 项"
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="按年份从 papers/<year>/ 提取题目到 v3 data/<year>/questions.json")
+    parser.add_argument("--year", type=int, required=True, help="年份目录，如 2026 / 2027 / 2023")
+    parser.add_argument("--dry-run", action="store_true", help="纯本地预演：不写任何文件（未知映射列为阻断警告）")
+    parser.add_argument(
+        "--update-solved-stems",
+        action="store_true",
+        help="显式允许覆盖已有解答题目的题干（默认保留旧题干）",
+    )
+    args = parser.parse_args(argv)
+    year = args.year
+    root = Path(ds.ROOT)
+    papers_dir = root / "papers" / str(year)
+    if not papers_dir.is_dir():
+        raise SystemExit(f"未找到试卷目录 papers/{year}/，无法提取。")
+
+    taxonomy = json.loads(ds.TAXONOMY_PATH.read_text(encoding="utf-8"))
+    valid_topics = {k: set(v) for k, v in taxonomy.items()}
+    schools = ds.load_schools()
+    if not schools:
+        raise SystemExit("未加载到 data/schools.json 映射表，无法解析学校代码。")
+    alias_map, alias_conflicts = build_school_lookup(schools)
+    if alias_conflicts:
+        detail = "；".join(f"{key!r} -> {codes}" for key, codes in alias_conflicts.items())
+        print(f"提示：data/schools.json 存在歧义别名（仅在试卷命中时立即报错）：{detail}")
+
+    files = sorted(p for p in papers_dir.rglob("*.md") if p.name.lower() != "readme.md")
+
+    unknown_schools: list[str] = []
+    unknown_subjects: list[str] = []
+    papers: list[dict] = []
 
     for f in files:
         raw = f.read_text(encoding="utf-8", errors="replace")
         meta, body_lines = parse_frontmatter(raw)
-        year = str(meta.get("year") or f.parent.parent.name)
-        subject = meta.get("subject") or f.parent.name
-        school = meta.get("school") or f.stem
-        rel_path = f.relative_to(ROOT).as_posix()
+        rel_path = f.relative_to(root).as_posix()
+        meta_year = str(meta.get("year") or year).strip()
+        subject = str(meta.get("subject") or f.parent.name).strip()
+        school = str(meta.get("school") or f.stem.split("_", 1)[0]).strip()
 
-        chunks = split_paper_into_questions(body_lines, subject)
-        for idx, ch in enumerate(chunks, 1):
-            stem = ch["stem"]
-            score = extract_score(stem, ch["section_score"])
-            topics = classify_question(stem, subject, ch["section_subject"], valid_topics)
-            incomplete = bool(
-                any(tag in stem for tag in ("[回忆不全]", "[疑似有误]", "[题目缺失]"))
-                or RECALL_NOTE_RE.search(stem)
-            )
-            qid = f"{year}-{subject}-{school}-{idx:02d}"
-            all_questions.append(
+        paper_blocked = False
+        if meta_year != str(year):
+            papers.append(
                 {
-                    "id": qid,
-                    "year": int(year) if year.isdigit() else year,
-                    "subject": subject,
-                    "school": school,
-                    "source_type": "整卷",
-                    "source_path": rel_path,
-                    "qnum": ch["qnum"],
-                    "score": score,
-                    "topics": topics,
-                    "stem": stem,
-                    "incomplete": incomplete,
-                    "ai_solution": None,
-                    "knowledge_points": [],
-                    "difficulty": None,
-                    "verified": False,
+                    "rel_path": rel_path,
+                    "identity_conflict": f"frontmatter year={meta_year} 与 --year {year} 不一致",
                 }
             )
+            continue
 
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(all_questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        subject_code = ds.SUBJECT_CODES.get(subject)
+        if not subject_code:
+            unknown_subjects.append(f"{rel_path}（subject={subject!r}）")
+            paper_blocked = True
+        school_key = normalize_school_key(school)
+        if school_key in alias_conflicts:
+            raise SystemExit(
+                f"学校别名冲突：{rel_path} 的 school={school!r} 同时指向多个学校 "
+                f"{alias_conflicts[school_key]}，请先消除 data/schools.json 歧义后再运行。"
+            )
+        school_code = alias_map.get(school_key)
+        if not school_code:
+            unknown_schools.append(f"{rel_path}（school={school!r}）")
+            paper_blocked = True
+        if paper_blocked:
+            continue
 
-    total = len(all_questions)
-    unclassified = sum(1 for q in all_questions if q["topics"] == ["待分类"])
-    incomplete_cnt = sum(1 for q in all_questions if q["incomplete"])
-    by_subj: Counter[str] = defaultdict(int)
-    for q in all_questions:
-        by_subj[q["subject"]] += 1
+        chunks = split_paper_into_questions(body_lines, subject)
+        normalized_chunks = []
+        for ch in chunks:
+            stem = ch["stem"]
+            normalized_chunks.append(
+                {
+                    "qnum": ch["qnum"],
+                    "stem": stem,
+                    "score": extract_score(stem, ch["section_score"]),
+                    "topics": classify_question(stem, subject, ch["section_subject"], valid_topics),
+                    "incomplete": compute_incomplete(stem),
+                }
+            )
+        papers.append(
+            {
+                "rel_path": rel_path,
+                "year": year,
+                "subject": subject,
+                "subject_code": subject_code,
+                "school": school,
+                "school_code": school_code,
+                "chunks": normalized_chunks,
+            }
+        )
 
-    print(f"扫描试卷数：{len(files)}")
-    print(f"提取总题数：{total}（待分类={unclassified}，incomplete={incomplete_cnt}）")
-    print(f"已保存到：{OUT_PATH}")
-    print("提示：初提取仅使用关键词规则，请接着运行 scripts/tag_questions.py --only-missing 精标！")
+    def print_blocking_mappings() -> None:
+        if unknown_schools:
+            print(f"未知学校警告（{len(unknown_schools)}）：")
+            print(pretty_issue_list(unknown_schools))
+        if unknown_subjects:
+            print(f"未知科目警告（{len(unknown_subjects)}）：")
+            print(pretty_issue_list(unknown_subjects))
+
+    if unknown_schools or unknown_subjects:
+        print_blocking_mappings()
+        if not args.dry_run:
+            raise SystemExit(
+                "存在未识别学校或科目，已中止且零写入。请先补充 data/schools.json 或 "
+                "scripts/data_store.py 的 SUBJECT_CODES 后重跑。"
+            )
+
+    # ---- load existing year data (read-only) ----
+    existing_questions = ds.load_year_questions(year) if (ds.DATA_DIR / str(year) / "questions.json").exists() else []
+    packs = ds.load_year_solutions(year)
+    solution_qids = {str(qid) for shard in packs.values() for qid in shard}
+    existing_by_path: dict[str, list[dict]] = defaultdict(list)
+    for q in existing_questions:
+        sp = str(q.get("source_path") or "").replace("\\", "/")
+        existing_by_path[sp].append(q)
+
+    id_map_path = ds.ID_MAP_PATH
+    id_map: dict[str, str] = {}
+    if id_map_path.exists():
+        loaded = json.loads(id_map_path.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            id_map = {str(k): str(v) for k, v in loaded.items()}
+
+    occupied_ids = {str(q.get("id", "")) for q in existing_questions}
+    occupied_legacy = set(id_map.keys()) | {
+        str(q.get("legacy_id")) for q in existing_questions if q.get("legacy_id")
+    }
+    new_id_map: dict[str, str] = {}
+
+    def allocate_new_identity(
+        subject: str, subject_code: str, school: str, school_code: str
+    ) -> tuple[str, str]:
+        prefix = f"{year}-{subject_code}-{school_code}-"
+        n = 1
+        while True:
+            suffix = f"{n:02d}"
+            qid = f"{prefix}{suffix}"
+            legacy = f"{year}-{subject}-{school}-{suffix}"
+            if qid not in occupied_ids and legacy not in occupied_legacy:
+                occupied_ids.add(qid)
+                occupied_legacy.add(legacy)
+                return qid, legacy
+            n += 1
+
+    existing_written_paths = set(existing_by_path.keys())
+    seen_rels: set[str] = set()
+    new_questions: list[dict] = []
+
+    updated_count = 0
+    added_count = 0
+    matched_unchanged = 0
+    skipped_papers: list[str] = []
+    protected_stems: list[str] = []
+    preserved_unmatched: list[str] = []
+    updated_details: list[str] = []
+
+    for paper in papers:
+        rel_path = paper["rel_path"]
+        seen_rels.add(rel_path)
+        if paper.get("identity_conflict"):
+            skipped_papers.append(f"{rel_path}：{paper['identity_conflict']}")
+            continue
+
+        old_list = existing_by_path.get(rel_path, [])
+        # Identity consistency against existing records of the same source_path.
+        identity_diff = None
+        for old in old_list:
+            old_sc = str(old.get("subject_code") or ds.get_subject_code(str(old.get("subject", ""))))
+            old_cc = str(old.get("school_code") or "")
+            if old_sc != paper["subject_code"] or old_cc != paper["school_code"]:
+                identity_diff = (
+                    f"既有记录 subject_code/school_code={old_sc}/{old_cc} "
+                    f"与新抽取 {paper['subject_code']}/{paper['school_code']} 不一致"
+                )
+                break
+        if identity_diff:
+            skipped_papers.append(f"{rel_path}：{identity_diff}")
+            continue
+
+        chunks = paper["chunks"]
+
+        # ---- matching phase (no mutation) ----
+        old_by_qnum: dict[str, list[dict]] = defaultdict(list)
+        for old in old_list:
+            old_by_qnum[str(old.get("qnum", ""))].append(old)
+
+        matched_old_ids: set[str] = set()
+        matches: list[tuple[dict, dict]] = []
+        unmatched_new: list[dict] = []
+
+        for ch in chunks:
+            candidates = [q for q in old_by_qnum.get(str(ch["qnum"]), []) if q["id"] not in matched_old_ids]
+            raw_candidates = old_by_qnum.get(str(ch["qnum"]), [])
+            if len(raw_candidates) == 1 and len(candidates) == 1:
+                matched_old_ids.add(str(candidates[0]["id"]))
+                matches.append((candidates[0], ch))
+            else:
+                unmatched_new.append(ch)
+
+        still_unmatched_new: list[dict] = []
+        for ch in unmatched_new:
+            norm_stem = normalize_text(ch["stem"])
+            stem_candidates = [
+                q
+                for q in old_list
+                if str(q["id"]) not in matched_old_ids and normalize_text(q.get("stem", "")) == norm_stem
+            ]
+            if len(stem_candidates) == 1:
+                matched_old_ids.add(str(stem_candidates[0]["id"]))
+                matches.append((stem_candidates[0], ch))
+            else:
+                still_unmatched_new.append(ch)
+        unmatched_new = still_unmatched_new
+
+        old_unmatched = [q for q in old_list if str(q["id"]) not in matched_old_ids]
+
+        # Two-way split-granularity / qnum collision conflict check.
+        split_conflict = False
+        old_qnum_set = {str(q.get("qnum", "")) for q in old_list}
+        for ch in unmatched_new:
+            nq = str(ch["qnum"])
+            if nq in old_qnum_set:
+                split_conflict = True
+                break
+            for old in old_unmatched:
+                oq = str(old.get("qnum", ""))
+                if is_qnum_prefix(nq, oq) or is_qnum_prefix(oq, nq):
+                    split_conflict = True
+                    break
+            if split_conflict:
+                break
+
+        if split_conflict:
+            skipped_papers.append(f"{rel_path}：题号拆分粒度/编号冲突（新旧题目未一一对应）")
+            continue
+
+        # ---- apply phase ----
+        for old, ch in matches:
+            changed_fields: list[str] = []
+            new_stem = ch["stem"]
+            old_stem = str(old.get("stem", ""))
+            if normalize_text(old_stem) != normalize_text(new_stem):
+                solved = (
+                    bool(old.get("has_solution"))
+                    or bool(old.get("has_human_solution"))
+                    or bool(old.get("has_ai_solution"))
+                    or str(old["id"]) in solution_qids
+                )
+                if solved and not args.update_solved_stems:
+                    protected_stems.append(
+                        f"{old['id']}（{rel_path}）：已有关联解答，题干实质变化默认保留旧题干，"
+                        "如需覆盖请显式传 --update-solved-stems"
+                    )
+                else:
+                    old["stem"] = new_stem
+                    changed_fields.append("stem")
+            # Whitespace-only differences are intentionally ignored (keep old text).
+
+            if old.get("score") != ch["score"]:
+                old["score"] = ch["score"]
+                changed_fields.append("score")
+            if str(old.get("qnum", "")) != str(ch["qnum"]):
+                old["qnum"] = ch["qnum"]
+                changed_fields.append("qnum")
+            # incomplete / topics / difficulty / solution_shard / ... are never touched.
+
+            if changed_fields:
+                updated_count += 1
+                updated_details.append(f"{old['id']}（{','.join(changed_fields)}）")
+            else:
+                matched_unchanged += 1
+
+        for ch in unmatched_new:
+            qid, legacy_id = allocate_new_identity(
+                paper["subject"], paper["subject_code"], paper["school"], paper["school_code"]
+            )
+            new_q = {
+                "id": qid,
+                "legacy_id": legacy_id,
+                "year": year,
+                "subject": paper["subject"],
+                "subject_code": paper["subject_code"],
+                "solution_pack": ds.get_solution_pack(paper["subject_code"]),
+                "school": paper["school"],
+                "school_code": paper["school_code"],
+                "source_type": "整卷",
+                "source_path": rel_path,
+                "qnum": ch["qnum"],
+                "score": ch["score"],
+                "topics": ch["topics"],
+                "stem": ch["stem"],
+                "incomplete": ch["incomplete"],
+                "has_solution": False,
+                "has_human_solution": False,
+                "has_ai_solution": False,
+                "verified": False,
+                "difficulty": None,
+            }
+            new_questions.append(new_q)
+            new_id_map[legacy_id] = qid
+            added_count += 1
+
+        for old in old_unmatched:
+            preserved_unmatched.append(f"{old['id']}（{rel_path}，qnum={old.get('qnum')}）")
+
+    # Existing questions whose source files are no longer present: preserved untouched.
+    for sp in sorted(existing_written_paths - seen_rels):
+        for old in existing_by_path.get(sp, []):
+            preserved_unmatched.append(f"{old['id']}（{sp}，源文件不存在，qnum={old.get('qnum')}）")
+
+    merged_questions = list(existing_questions) + new_questions
+
+    print(
+        f"年份：{year} | 扫描试卷：{len(files)} | 可处理试卷：{len(seen_rels)} | "
+        f"新增题数：{added_count} | 更新题数：{updated_count} | 未变化：{matched_unchanged}"
+    )
+    if updated_details:
+        print(f"更新明细（{len(updated_details)}）：")
+        print(pretty_issue_list(updated_details))
+    if protected_stems:
+        print(f"已解题目题干保护冲突（{len(protected_stems)}）：")
+        print(pretty_issue_list(protected_stems))
+    if skipped_papers:
+        print(f"整卷跳过冲突（{len(skipped_papers)}）：")
+        print(pretty_issue_list(skipped_papers))
+    if preserved_unmatched:
+        print(f"未复现既有题保留告警（{len(preserved_unmatched)}）：")
+        print(pretty_issue_list(preserved_unmatched))
+    if unknown_schools or unknown_subjects:
+        print("（dry-run）以上未知学校/科目为阻断警告；正式运行会中止且零写入。")
+
+    if args.dry_run:
+        print("[dry-run] 未写入任何文件。")
+        return 0
+
+    did_write = False
+    if added_count or updated_count:
+        ds.save_year_questions(year, merged_questions)
+        if new_id_map:
+            merged_map = dict(id_map)
+            for legacy_key, qid in new_id_map.items():
+                if legacy_key in merged_map:
+                    if merged_map[legacy_key] != qid:
+                        raise SystemExit(f"id_map 键冲突：{legacy_key} 已映射到 {merged_map[legacy_key]}")
+                    continue
+                merged_map[legacy_key] = qid
+            id_map_path.write_text(
+                json.dumps(merged_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+        ds.rebuild_manifest()
+        did_write = True
+
+    if did_write:
+        print(f"已写入 data/{year}/questions.json，并重建 data/manifest.json。")
+    else:
+        print("无新增/更新题目，未写入任何文件。")
+
+    if skipped_papers or protected_stems:
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

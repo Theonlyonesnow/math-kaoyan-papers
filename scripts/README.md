@@ -40,6 +40,8 @@ data/
    │
    ▼ 5. data_store.py            (v3 分片读写与 manifest.json 汇总公共模块)
    │
+   ▼ 5a. extract_questions.py    (按 --year 从 papers/<year>/ 提取到 data/<year>/，增量合并且保真 v3 字段)
+   │
    ▼ 5b. tag_questions.py        (按年份补标 topics：只读/写 data/<year>/，支持 --dry-run/--only-missing)
    │
    ▼ 6. build_pages.py           (生成轻量化 topics/、wiki/ 与 papers/<year>/README.md)
@@ -47,7 +49,7 @@ data/
    └─► solve_questions.py        (可选：批量生成多解法 AI 参考解答，人工解答永不覆盖)
 ```
 
-> 注意：`scripts/extract_questions.py` 目前仍写旧单体路径 `data/questions.json`，尚未适配 v3；新年份从整卷到 `data/<year>/` 的自动提取闭环需等该脚本下一轮单独适配后才算完整打通。
+> `scripts/extract_questions.py` 已适配 v3：按 `--year <年份>` 通过 `data_store.py` 写入 `data/<year>/questions.json`，支持 `--dry-run` 预演、增量合并与 v3 字段保真；未知学校/科目会阻断并要求先补映射表。新年份标准流程：先 `extract_questions.py --year <年份> --dry-run` 预检 → 正式抽取 → `tag_questions.py --year <年份> --only-missing --dry-run` 预检 → 正式补标。
 
 ## 常用命令
 
@@ -58,6 +60,8 @@ data/
 | 2 | `.\.venv\Scripts\python.exe scripts/split_papers.py` | 拆分为单校 `.md`，同步清洗规则与 `papers/<year>/README.md` |
 | 3 | `.\.venv\Scripts\python.exe scripts/ai_standardize_papers.py --provider modelscope` | AI 精校并输出到 `_ai_proofread/`（绝不直接覆盖 `papers/`） |
 | 4 | `.\.venv\Scripts\python.exe scripts/lint_papers.py --check-questions` | 对 `papers/` 与 `data/<year>/` 分片执行统一体检（PR 自动运行） |
+| 4b | `.\.venv\Scripts\python.exe scripts/extract_questions.py --year <年份> --dry-run` | 纯本地预演：输出待提取试卷数、新增/更新/未变化题数；未知学校/科目列为阻断警告，零写入 |
+| 4c | `.\.venv\Scripts\python.exe scripts/extract_questions.py --year <年份>` | 通过 `data_store.py` 按年提取并增量合并到 `data/<year>/questions.json`，自动重建 manifest 并增量补 `id_map.json`；已有题的 `topics`/`difficulty`/`solution_shard`/`incomplete` 等严格保留，已解题目题干默认不覆盖（需显式 `--update-solved-stems`） |
 | 5 | `.\.venv\Scripts\python.exe scripts/solve_questions.py --stats` | 基于分片与 `manifest.json` 统计进度（含人工/AI 解答数） |
 | 5b | `.\.venv\Scripts\python.exe scripts/tag_questions.py --year <年份> --only-missing --dry-run` | 纯本地预演：仅统计空/占位 `topics`（`[]`、`["待分类"]`、`["其他"]`），不调 API、零写入；去掉 `--dry-run` 才真正打标 |
 | 5c | `.\.venv\Scripts\python.exe scripts/tag_questions.py --year <年份> --only-missing` | 通过 `data_store.py` 按年补标 `topics`，已有非占位标签默认严格保护（仅显式 `--overwrite-existing` 才覆盖）；断点按年存于 `_parsed/retag_done_<year>.json`，写入后自动 `rebuild_manifest()` |
