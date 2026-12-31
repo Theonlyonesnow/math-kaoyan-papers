@@ -121,7 +121,24 @@
         "content": "#### 参考解答\n\n记 \\(B\\) 的全体特征值为 \\(\\mu_1,\\mu_2,\\dots,\\mu_n\\)（计代数重数）。\n\n**(1)** 取可逆矩阵 \\(P\\)，使\n\\[\nP^{-1}BP=T\n\\]\n为上三角矩阵，且 \\(T\\) 的对角元为 \\(\\mu_1,\\mu_2,\\dots,\\mu_n\\)。于是\n\\[\nP^{-1}f_A(B)P=f_A(T).\n\\]\n由于多项式作用于上三角矩阵后仍为上三角矩阵，且其对角元为 \\(f_A(\\mu_1),\\dots,f_A(\\mu_n)\\)，故\n\\[\n\\det f_A(B)=\\prod_{i=1}^{n}f_A(\\mu_i).\n\\]\n因此 \\(f_A(B)\\) 可逆当且仅当对每个 \\(i\\)，都有 \\(f_A(\\mu_i)\\ne0\\)。\n\n而 \\(f_A(\\mu_i)=0\\) 当且仅当 \\(\\mu_i\\) 是 \\(A\\) 的特征值。因此 \\(f_A(B)\\) 可逆当且仅当 \\(A,B\\) 没有公共特征值。\n\n在复数域上，\\(f_A(\\lambda),f_B(\\lambda)\\) 均分裂为一次因式之积，所以\n\\[\n(f_A(\\lambda),f_B(\\lambda))=1\n\\]\n当且仅当二者没有公共复根，即 \\(A,B\\) 没有公共特征值。故\n\\[\nf_A(B)\\text{ 可逆}\\iff (f_A(\\lambda),f_B(\\lambda))=1.\n\\]\n\n**(2)** 先证若 \\((f_A(\\lambda),f_B(\\lambda))=1\\)，则方程 \\(AX-XB=O\\) 只有零解。\n\n设 \\(AX=XB\\)。由归纳可得对任意正整数 \\(k\\)，\n\\[\nA^kX=XB^k.\n\\]\n于是对任意多项式 \\(g(\\lambda)\\)，有\n\\[\ng(A)X=Xg(B).\n\\]\n取 \\(g=f_A\\)，并利用 Cayley-Hamilton 定理 \\(f_A(A)=O\\)，得到\n\\[\nXf_A(B)=f_A(A)X=O.\n\\]\n由 (1) 知 \\(f_A(B)\\) 可逆，故右乘 \\(f_A(B)^{-1}\\) 得 \\(X=O\\)。因此当 \\((f_A,f_B)=1\\) 时，方程没有非零解。\n\n反之，若 \\((f_A(\\lambda),f_B(\\lambda))\\ne1\\)，则 \\(A,B\\) 有公共特征值 \\(\\lambda\\)。取非零列向量 \\(x\\) 使\n\\[\nAx=\\lambda x,\n\\]\n取非零行向量 \\(y^{T}\\) 使\n\\[\ny^{T}B=\\lambda y^{T}.\n\\]\n令\n\\[\nX=xy^{T}.\n\\]\n由于 \\(x,y\\) 均非零，故 \\(X\\ne O\\)，并且\n\\[\nAX-XB=Ax\\,y^{T}-x\\,y^{T}B\n=\\lambda xy^{T}-x\\lambda y^{T}=O.\n\\]\n所以方程有非零解。\n\n综上，矩阵方程 \\(AX-XB=O\\) 有非零解的充分必要条件为\n\\[\n(f_A(\\lambda),f_B(\\lambda))\\ne1.\n\\]\n\n#### 拓展与思考\n\n本题实质上是 Sylvester 方程 \\(AX-XB=O\\) 的谱判别：齐次方程有非零解当且仅当 \\(\\sigma(A)\\cap\\sigma(B)\\ne\\varnothing\\)。也可用 Kronecker 积写成 \\((I\\otimes A-B^{T}\\otimes I)\\mathrm{vec}(X)=0\\)，从线性算子奇异性角度理解。注意复矩阵的 Cayley-Hamilton 定理与特征多项式互素判别是连接两小问的关键。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "特征多项式",
+        "brief": "通过上三角化计算 det f_A(B)，把可逆性转化为 A、B 无公共特征值"
+      },
+      {
+        "name": "Cayley-Hamilton定理",
+        "brief": "利用 f_A(A)=O 推出 Xf_A(B)=O，从而证明齐次方程只有零解"
+      },
+      {
+        "name": "矩阵方程",
+        "brief": "研究 Sylvester 方程 AX-XB=O 的非零解与公共特征值的关系"
+      },
+      {
+        "name": "公共特征值与多项式互素",
+        "brief": "在复数域上特征多项式互素当且仅当 A、B 没有公共特征值"
+      }
+    ],
     "difficulty": 4
   },
   "2026-HA-CSU-07": {
@@ -135,7 +152,24 @@
         "content": "#### 参考解答\n\n由题意 \\(f_1,f_2\\) 均为非零线性函数，且不存在常数 \\(c\\) 使 \\(f_1=cf_2\\)，故 \\(f_1,f_2\\) 线性无关。\n\n先证明限制映射 \\(f_1|_{\\mathrm{Ker}f_2}\\) 不恒为零。否则有\n\\[\n\\mathrm{Ker}f_2\\subseteq \\mathrm{Ker}f_1.\n\\]\n由于非零线性函数 \\(f_1,f_2\\) 的核空间均为 \\(n-1\\) 维，故\n\\[\n\\mathrm{Ker}f_1=\\mathrm{Ker}f_2.\n\\]\n于是存在常数 \\(c\\)，使得 \\(f_1=cf_2\\)，与题设矛盾。因此存在 \\(u\\in\\mathrm{Ker}f_2\\)，使得\n\\[\nf_1(u)\\ne0.\n\\]\n\n任取 \\(\\alpha\\in V\\)，取\n\\[\n\\alpha_2=\\frac{f_1(\\alpha)}{f_1(u)}u,\\qquad\n\\alpha_1=\\alpha-\\alpha_2.\n\\]\n由于 \\(u\\in\\mathrm{Ker}f_2\\)，故 \\(\\alpha_2\\in\\mathrm{Ker}f_2\\)，于是\n\\[\nf_2(\\alpha_2)=0.\n\\]\n同时\n\\[\nf_1(\\alpha_2)=\\frac{f_1(\\alpha)}{f_1(u)}f_1(u)=f_1(\\alpha).\n\\]\n又因为\n\\[\n\\alpha_1=\\alpha-\\alpha_2,\n\\]\n所以\n\\[\nf_1(\\alpha_1)=f_1(\\alpha)-f_1(\\alpha_2)=0,\n\\]\n即 \\(\\alpha_1\\in\\mathrm{Ker}f_1\\)。从而\n\\[\nf_2(\\alpha_1)=f_2(\\alpha-\\alpha_2)=f_2(\\alpha)-f_2(\\alpha_2)=f_2(\\alpha).\n\\]\n并且显然\n\\[\n\\alpha=\\alpha_1+\\alpha_2.\n\\]\n所以对任意 \\(\\alpha\\in V\\)，都存在所需的分解，满足\n\\[\nf_1(\\alpha)=f_1(\\alpha_2),\\qquad f_2(\\alpha)=f_2(\\alpha_1).\n\\]\n\n#### 拓展与思考\n\n本题实质上是证明\n\\[\nV=\\mathrm{Ker}f_1+\\mathrm{Ker}f_2.\n\\]\n当 \\(f_1,f_2\\) 线性无关时，两个核的交空间维数为 \\(n-2\\)，进一步有\n\\[\nV=\\mathrm{Ker}f_1\\oplus\\mathrm{Ker}f_2\n\\]\n中的“直和”并不成立；准确地说，\\(\\mathrm{Ker}f_1+\\mathrm{Ker}f_2=V\\)，但交空间未必为零。题中条件 \\(f_1\\ne cf_2\\) 正是保证限制映射 \\(f_1|_{\\mathrm{Ker}f_2}\\) 非零的关键。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "线性函数",
+        "brief": "利用非零线性函数的核空间及限制映射构造所需分解"
+      },
+      {
+        "name": "线性函数的核",
+        "brief": "证明 Ker f1+Ker f2=V，并据此表示任意向量"
+      },
+      {
+        "name": "线性无关",
+        "brief": "由 f1 与 f2 不成比例推出二者线性无关，从而核空间不同"
+      },
+      {
+        "name": "子空间分解",
+        "brief": "将任意 α 分解为分别属于 Ker f1 与 Ker f2 的两部分之和"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-CSU-08": {
@@ -149,7 +183,24 @@
         "content": "#### 参考解答\n\n**(1)** 对任意 \\(\\alpha\\in V\\)，有\n\\[\n\\sigma(\\alpha-\\sigma(\\alpha))=\\sigma(\\alpha)-\\sigma^2(\\alpha)=\\sigma(\\alpha)-\\sigma(\\alpha)=0,\n\\]\n故\n\\[\n\\alpha-\\sigma(\\alpha)\\in\\mathrm{Ker}\\sigma.\n\\]\n因此\n\\[\n\\{\\alpha-\\sigma(\\alpha)\\mid \\alpha\\in V\\}\\subseteq\\mathrm{Ker}\\sigma.\n\\]\n\n反之，任取 \\(\\beta\\in\\mathrm{Ker}\\sigma\\)，则 \\(\\sigma(\\beta)=0\\)，于是\n\\[\n\\beta=\\beta-\\sigma(\\beta).\n\\]\n故 \\(\\beta\\) 可表示成 \\(\\alpha-\\sigma(\\alpha)\\) 的形式。因此\n\\[\n\\mathrm{Ker}\\sigma=\\{\\alpha-\\sigma(\\alpha)\\mid \\alpha\\in V\\}.\n\\]\n\n**(2)** 可以。下面证明\n\\[\nV=\\mathrm{Ker}\\sigma\\oplus\\mathrm{Im}\\sigma.\n\\]\n\n对任意 \\(\\alpha\\in V\\)，有分解\n\\[\n\\alpha=\\bigl(\\alpha-\\sigma(\\alpha)\\bigr)+\\sigma(\\alpha).\n\\]\n由 \\(\\sigma(\\alpha-\\sigma(\\alpha))=0\\)，得\n\\[\n\\alpha-\\sigma(\\alpha)\\in\\mathrm{Ker}\\sigma;\n\\]\n而显然\n\\[\n\\sigma(\\alpha)\\in\\mathrm{Im}\\sigma.\n\\]\n故\n\\[\nV=\\mathrm{Ker}\\sigma+\\mathrm{Im}\\sigma.\n\\]\n\n再证交空间为零。设\n\\[\n\\beta\\in\\mathrm{Ker}\\sigma\\cap\\mathrm{Im}\\sigma.\n\\]\n由 \\(\\beta\\in\\mathrm{Im}\\sigma\\)，存在 \\(\\alpha\\in V\\) 使 \\(\\beta=\\sigma(\\alpha)\\)；又由 \\(\\beta\\in\\mathrm{Ker}\\sigma\\)，有 \\(\\sigma(\\beta)=0\\)。于是\n\\[\n0=\\sigma(\\beta)=\\sigma^2(\\alpha)=\\sigma(\\alpha)=\\beta.\n\\]\n故\n\\[\n\\mathrm{Ker}\\sigma\\cap\\mathrm{Im}\\sigma=\\{0\\}.\n\\]\n因此\n\\[\nV=\\mathrm{Ker}\\sigma\\oplus\\mathrm{Im}\\sigma.\n\\]\n\n**(3)** 所求充分必要条件为\n\\[\n\\sigma\\tau=\\tau\\sigma.\n\\]\n\n先证充分性。若 \\(\\sigma\\tau=\\tau\\sigma\\)，任取 \\(\\beta\\in\\mathrm{Ker}\\sigma\\)，则\n\\[\n\\sigma(\\tau(\\beta))=\\tau(\\sigma(\\beta))=0,\n\\]\n故 \\(\\tau(\\beta)\\in\\mathrm{Ker}\\sigma\\)，即 \\(\\mathrm{Ker}\\sigma\\) 是 \\(\\tau\\)-子空间。\n\n任取 \\(\\gamma\\in\\mathrm{Im}\\sigma\\)，设 \\(\\gamma=\\sigma(\\alpha)\\)，则\n\\[\n\\tau(\\gamma)=\\tau(\\sigma(\\alpha))=\\sigma(\\tau(\\alpha))\\in\\mathrm{Im}\\sigma,\n\\]\n故 \\(\\mathrm{Im}\\sigma\\) 也是 \\(\\tau\\)-子空间。\n\n再证必要性。设 \\(\\mathrm{Ker}\\sigma\\) 与 \\(\\mathrm{Im}\\sigma\\) 均为 \\(\\tau\\)-子空间。任取 \\(\\alpha\\in V\\)，由 (2) 可唯一分解为\n\\[\n\\alpha=u+v,\\qquad u\\in\\mathrm{Ker}\\sigma,\\quad v\\in\\mathrm{Im}\\sigma.\n\\]\n由于 \\(v\\in\\mathrm{Im}\\sigma\\)，且 \\(\\sigma^2=\\sigma\\)，故 \\(\\sigma(v)=v\\)。又因 \\(\\mathrm{Ker}\\sigma\\) 与 \\(\\mathrm{Im}\\sigma\\) 均为 \\(\\tau\\)-子空间，所以\n\\[\n\\tau(u)\\in\\mathrm{Ker}\\sigma,\\qquad \\tau(v)\\in\\mathrm{Im}\\sigma.\n\\]\n于是\n\\[\n\\sigma\\tau(\\alpha)\n=\\sigma(\\tau(u)+\\tau(v))\n=\\sigma(\\tau(u))+\\sigma(\\tau(v))\n=0+\\tau(v)\n=\\tau(v),\n\\]\n而\n\\[\n\\tau\\sigma(\\alpha)=\\tau(\\sigma(u+v))=\\tau(v).\n\\]\n故对任意 \\(\\alpha\\in V\\)，都有\n\\[\n\\sigma\\tau(\\alpha)=\\tau\\sigma(\\alpha),\n\\]\n即\n\\[\n\\sigma\\tau=\\tau\\sigma.\n\\]\n\n综上，\\(\\mathrm{Ker}\\sigma\\) 与 \\(\\mathrm{Im}\\sigma\\) 均为 \\(\\tau\\)-子空间的充分必要条件为 \\(\\sigma\\tau=\\tau\\sigma\\)。\n\n#### 拓展与思考\n\n幂等变换对应空间的直和投影分解：\\(\\sigma\\) 在 \\(\\mathrm{Im}\\sigma\\) 上为恒等变换，在 \\(\\mathrm{Ker}\\sigma\\) 上为零变换。一个线性变换保持该投影的两个分量不变，当且仅当它与该投影可交换。类似结论可推广到一般投影算子及其不变子空间。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "幂等变换",
+        "brief": "利用 σ^2=σ 得到 σ 在像空间上为恒等变换、在核上为零变换"
+      },
+      {
+        "name": "核与像",
+        "brief": "证明 Ker σ={α-σ(α)}，并证明 Ker σ 与 Im σ 交为零"
+      },
+      {
+        "name": "直和分解",
+        "brief": "由 α=(α-σ(α))+σ(α) 得到 V=Ker σ⊕Im σ"
+      },
+      {
+        "name": "不变子空间",
+        "brief": "将 Ker σ 与 Im σ 为 τ-子空间的条件等价转化为 σ 与 τ 可交换"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-CSU-09": {
@@ -163,7 +214,20 @@
         "content": "#### 参考解答\n\n设 \\(A\\) 为 \\(n\\) 阶实对称正定矩阵。由实对称矩阵正定性，存在正交矩阵 \\(Q\\)，使得\n\\[\nA=Q\\Lambda Q^{T},\n\\]\n其中\n\\[\n\\Lambda=\\mathrm{diag}(\\lambda_1,\\lambda_2,\\dots,\\lambda_n),\\qquad \\lambda_i>0.\n\\]\n\n**存在性。** 令\n\\[\nD=\\mathrm{diag}\\bigl(\\sqrt{\\lambda_1},\\sqrt{\\lambda_2},\\dots,\\sqrt{\\lambda_n}\\bigr),\n\\]\n并定义\n\\[\nC=QDQ^{T}.\n\\]\n因为 \\(D\\) 为实对称矩阵，且其特征值 \\(\\sqrt{\\lambda_i}>0\\)，故 \\(QDQ^{T}\\) 为实对称正定矩阵，即 \\(C\\) 正定。并且\n\\[\nC^{2}=(QDQ^{T})(QDQ^{T})=QD^{2}Q^{T}=Q\\Lambda Q^{T}=A.\n\\]\n故存在正定矩阵 \\(C\\)，满足 \\(A=C^{2}\\)。\n\n**唯一性。** 设 \\(C_1,C_2\\) 都是正定矩阵，且\n\\[\nC_1^{2}=C_2^{2}=A.\n\\]\n因为 \\(C_i\\) 与 \\(C_i^{2}=A\\) 可交换，故 \\(C_i\\) 与 \\(A\\) 可交换。正定矩阵 \\(C_i\\) 可正交对角化，且由于 \\(C_i\\) 与 \\(A\\) 可交换，二者可同时正交对角化。\n\n于是存在正交矩阵 \\(Q\\) 和正数 \\(\\mu_i,\\lambda_i\\)，使得\n\\[\nQ^{T}C_iQ=\\mathrm{diag}(\\mu_1,\\dots,\\mu_n),\n\\qquad\nQ^{T}AQ=\\mathrm{diag}(\\lambda_1,\\dots,\\lambda_n).\n\\]\n由 \\(C_i^{2}=A\\)，得到\n\\[\n\\mu_j^{2}=\\lambda_j,\\qquad j=1,\\dots,n.\n\\]\n由于 \\(\\mu_j>0\\)，故\n\\[\n\\mu_j=\\sqrt{\\lambda_j}.\n\\]\n因此 \\(C_i\\) 在 \\(A\\) 的每一特征子空间上的作用都是唯一的：对应特征值 \\(\\lambda\\) 的特征子空间上，\\(C_i\\) 等于数量矩阵 \\(\\sqrt{\\lambda}I\\)。所以\n\\[\nC_1=C_2=Q\\,\\mathrm{diag}\\bigl(\\sqrt{\\lambda_1},\\dots,\\sqrt{\\lambda_n}\\bigr)Q^{T}.\n\\]\n唯一性得证。\n\n因此，对任意 \\(n\\) 阶正定矩阵 \\(A\\)，存在唯一的正定矩阵 \\(C\\)，满足\n\\[\nA=C^{2}.\n\\]\n\n#### 拓展与思考\n\n正定矩阵的谱分解保证了唯一正定平方根的存在性；更一般地，对正定矩阵 \\(A\\) 可定义正定矩阵函数 \\(A^{t}\\)（\\(t\\in\\mathbb{R}\\)）。若去掉“正定平方根”中“正定”的要求，则平方根一般不唯一，例如正定矩阵的不同正交对角元可取正负两个平方根。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "正定矩阵",
+        "brief": "利用正定矩阵的特征值均为正，并构造正定平方根。"
+      },
+      {
+        "name": "实对称矩阵正交对角化",
+        "brief": "对正定矩阵作正交相似对角化以得到谱分解。"
+      },
+      {
+        "name": "可交换矩阵同时对角化",
+        "brief": "由平方根与 A 可交换证明正定平方根的唯一性。"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-CUMT-01": {
@@ -512,7 +576,7 @@
         "brief": "最小多项式整除无重根多项式，故最小多项式无重根从而可对角化"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CUMTB-02-2": {
     "human_solutions": [],
@@ -535,7 +599,7 @@
         "brief": "相邻两行相减不改变行列式，把原矩阵化为便于展开的形式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CUMTB-03": {
     "human_solutions": [],
@@ -558,7 +622,7 @@
         "brief": "通过构造含两行相同的 $n$ 阶行列式并按最后一行展开，验证余子式向量为解。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CUMTB-04": {
     "human_solutions": [],
@@ -581,7 +645,7 @@
         "brief": "乘积为零等价于一个因子的像包含在另一个因子的核中，这是秩不等式结论的几何解释。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CUMTB-05": {
     "human_solutions": [],
@@ -600,7 +664,7 @@
         "brief": "全 $1$ 向量 $e$ 满足 $Ae=\\mu e$，即 $e$ 是 $A$ 的特征向量，特征值为 $\\mu$。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CUMTB-06": {
     "human_solutions": [],

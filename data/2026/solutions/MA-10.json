@@ -16,7 +16,7 @@
         "brief": "证明递推数列单调递增且有上界，从而收敛并求极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-AHU-02-01": {
     "human_solutions": [],
@@ -35,7 +35,7 @@
         "brief": "将分子分母在零点展开到二阶，确定最低阶非零项后求极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-AHU-02-02": {
     "human_solutions": [],
@@ -58,7 +58,7 @@
         "brief": "利用半角换元计算含三角函数的定积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-AHU-03": {
     "human_solutions": [],
@@ -81,7 +81,7 @@
         "brief": "利用广义积分收敛的 Cauchy 准则，与函数在小区间上的固定增量产生矛盾"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-AHU-04": {
     "human_solutions": [],
@@ -104,7 +104,7 @@
         "brief": "利用周期函数平移后一个周期积分不变证明第(2)问"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-AHU-05": {
     "human_solutions": [],
@@ -127,7 +127,7 @@
         "brief": "将通项与 2^{1/n}-1 比较并借助调和级数判别发散"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-AHU-06": {
     "human_solutions": [],
@@ -150,7 +150,7 @@
         "brief": "第(2)中也可由通项的统一界直接得到一致收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-AHU-07": {
     "human_solutions": [],
@@ -173,7 +173,7 @@
         "brief": "估计内层复合变量的阶为 O(x^2+y^2)"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-AHU-08": {
     "human_solutions": [],
@@ -364,7 +364,7 @@
         "brief": "利用积分估计与周期函数平均，得到正弦绝对值积分的主项。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SDU-06": {
     "human_solutions": [],
@@ -391,7 +391,7 @@
         "brief": "用交错级数判别导数级数在负端点的收敛性，并由 Abel 定理确定端点单侧导数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SDU-07": {
     "human_solutions": [],
@@ -410,7 +410,7 @@
         "brief": "对指数函数作无穷远渐近展开，比较三次项、一次项与常数项以确定参数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SDU-08": {
     "human_solutions": [],
@@ -437,7 +437,7 @@
         "brief": "用积分因子法结合初值条件求解函数表达式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SDU-09": {
     "human_solutions": [],

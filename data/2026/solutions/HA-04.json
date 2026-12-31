@@ -169,7 +169,7 @@
         "brief": "用实对称矩阵的谱性质证明特征值为实数且不同特征值的特征向量正交。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CCNU-09": {
     "human_solutions": [],
@@ -196,7 +196,7 @@
         "brief": "利用幂零矩阵的幂零性计算 ad_A 的高次幂，证明其为幂零变换。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CCNU-10": {
     "human_solutions": [],
@@ -219,7 +219,7 @@
         "brief": "把二阶行列式看作四维空间上的非退化二次型，用全迷向子空间维数作替代证明。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CCNU-11": {
     "human_solutions": [],
@@ -242,7 +242,7 @@
         "brief": "正交矩阵的列是标准正交特征向量组，据此讨论正交对角化的个数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CCNU-12": {
     "human_solutions": [],
@@ -311,7 +311,7 @@
         "brief": "多项式有重根等价于其与导数有公共根，可用最大公因式或代入消元确定重根。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-ECNU-02": {
     "human_solutions": [],
@@ -330,7 +330,7 @@
         "brief": "利用特征值平方和等于矩阵平方的迹来计算。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-ECNU-03": {
     "human_solutions": [],
@@ -357,7 +357,7 @@
         "brief": "由特征多项式的因子指数得到各特征值的代数重数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-ECNU-04": {
     "human_solutions": [],
@@ -982,7 +982,7 @@
         "brief": "利用 A=(A+A^T)/2+(A-A^T)/2 证明全空间分解为对称矩阵空间与反对称矩阵空间的直和。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-USTB-06": {
     "human_solutions": [],
@@ -1005,7 +1005,7 @@
         "brief": "在 W 中求正交投影时，可用正交化构造 W 的标准正交基，也可直接解正交条件方程。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-USTB-07": {
     "human_solutions": [],
@@ -1028,7 +1028,7 @@
         "brief": "由实对称矩阵的核非零可取其零特征向量，从而检验给定正定条件。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-USTB-08": {
     "human_solutions": [],
@@ -1051,7 +1051,7 @@
         "brief": "n 个互异单位根处取值为零的多项式次数不超过 n-1，其系数必全为零，本质是 Vandermonde 型线性无关。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-USTB-09": {
     "human_solutions": [],

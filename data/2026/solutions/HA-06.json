@@ -236,7 +236,20 @@
         "content": "#### 参考解答\n\n必要性：设 $A$ 为正定矩阵，则 $A$ 是实对称矩阵，存在正交矩阵 $Q$ 使\n\n$$\nA=Q\\Lambda Q^T,\n\\qquad\n\\Lambda=\\mathrm{diag}(\\lambda_1,\\lambda_2,\\cdots,\\lambda_n),\n$$\n\n其中 $\\lambda_i>0$。令\n\n$$\nD=\\mathrm{diag}(\\sqrt{\\lambda_1},\\sqrt{\\lambda_2},\\cdots,\\sqrt{\\lambda_n}),\n\\qquad\nB=QDQ^T.\n$$\n\n则 $B$ 是实对称矩阵，且其特征值为 $\\sqrt{\\lambda_i}>0$，所以 $B$ 正定。并且\n\n$$\nB^2=QDQ^TQDQ^T=QD^2Q^T\n=Q\\Lambda Q^T=A.\n$$\n\n故存在正定矩阵 $B$，使得 $A=B^2$。\n\n充分性：设存在 $n$ 阶正定矩阵 $B$，使 $A=B^2$。由于 $B$ 正定，故 $B$ 是对称矩阵，于是\n\n$$\nA^T=(B^2)^T=(B^T)^2=B^2=A,\n$$\n\n所以 $A$ 为实对称矩阵。对任意非零实向量 $x$，因为 $B$ 正定，故 $Bx\\ne 0$，从而\n\n$$\nx^TAx=x^TB^2x=(Bx)^T(Bx)>0.\n$$\n\n因此 $A$ 正定。\n\n综上，$A$ 是正定矩阵的充分必要条件是存在 $n$ 阶正定矩阵 $B$，使得 $A=B^2$。\n\n#### 拓展与思考\n\n本题本质上是正定矩阵的“正平方根”存在唯一性。取 $B=Q\\Lambda^{1/2}Q^T$ 时，$B$ 实际上就是 $A$ 的唯一正定平方根。更一般地，实对称半正定矩阵也存在唯一的半正定平方根；而一般矩阵的平方根未必存在且不唯一。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "正定矩阵",
+        "brief": "利用正定矩阵的对称性与二次型正定性完成等价证明。"
+      },
+      {
+        "name": "实对称矩阵正交对角化",
+        "brief": "将正定矩阵谱分解并构造其正定平方根。"
+      },
+      {
+        "name": "矩阵平方根",
+        "brief": "证明存在正定矩阵 B 使 A=B^2 当且仅当 A 正定。"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-HIT-01": {
@@ -965,7 +978,7 @@
         "brief": "用局部展开确定二阶导数在重根处的零点重数"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-HA-XMU-15": {
     "human_solutions": [],
@@ -992,7 +1005,7 @@
         "brief": "用互素多项式的线性组合构造恒等变换作用"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XMU-16": {
     "human_solutions": [],
@@ -1019,7 +1032,7 @@
         "brief": "按特征值 $0$ 与非零分解 Jordan 块给出另一视角"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XMU-17": {
     "human_solutions": [],
@@ -1042,6 +1055,6 @@
         "brief": "下移矩阵的幂零结构对应单个最大幂零 Jordan 块，可用矩阵函数构造 $X$"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   }
 }

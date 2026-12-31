@@ -128,7 +128,7 @@
         "brief": "F_n 是步长为 1/n 的差商，逐点极限为 f'，并据此讨论一致收敛。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-NJUST-06": {
     "human_solutions": [],
@@ -147,7 +147,7 @@
         "brief": "被积表达式可凑成全微分，积分只由起点和终点决定。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NJUST-07": {
     "human_solutions": [],
@@ -170,7 +170,7 @@
         "brief": "保证含参积分在参数趋于端点时一致收敛，从而可交换极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NJUST-08": {
     "human_solutions": [],
@@ -193,7 +193,7 @@
         "brief": "用小球挖去原点，并利用球面通量确定外部曲面的通量。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NJUST-09": {
     "human_solutions": [],
@@ -657,7 +657,7 @@
         "brief": "将封闭曲面的第二型曲面积分化为所围立体的三重积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SUSTECH-01": {
     "human_solutions": [],
@@ -722,7 +722,7 @@
         "brief": "利用球体关于坐标面的对称性消去奇函数项并计算 z^2 的积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SUSTECH-04": {
     "human_solutions": [],
@@ -745,7 +745,7 @@
         "brief": "把 f''-f 看成 (D-1)(D+1)f，通过 e^x、e^{-x} 加权构造辅助函数"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SUSTECH-05": {
     "human_solutions": [],
@@ -768,7 +768,7 @@
         "brief": "利用区间对称性化简积分，并通过 cos x 换元求值"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SUSTECH-06": {
     "human_solutions": [],
@@ -791,7 +791,7 @@
         "brief": "调和数列部分和 a_n 趋于正无穷且相邻步长 1/(n+1) 趋于零"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SUSTECH-07": {
     "human_solutions": [],
@@ -906,7 +906,7 @@
         "brief": "由正项级数发散得部分和趋于无穷，并据此构造倍增子列"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XMU-02": {
     "human_solutions": [],
@@ -929,7 +929,7 @@
         "brief": "用定积分比较估计调和和的上界"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-XMU-03": {
     "human_solutions": [],
@@ -952,7 +952,7 @@
         "brief": "利用积分绝对值不等式及 e^{-x}\\le 1 得到所需下界"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XMU-04": {
     "human_solutions": [],
@@ -975,7 +975,7 @@
         "brief": "通过中心差分消去低阶项，得到 f'、f'' 的一致界"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-XMU-05": {
     "human_solutions": [],

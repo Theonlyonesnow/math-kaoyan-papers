@@ -97,7 +97,7 @@
         "brief": "通过正交线性变换将距离平方与约束化为平方和，直接配方求最小值"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-FJNU-05": {
     "human_solutions": [],
@@ -116,7 +116,7 @@
         "brief": "通过补上顶盘构成封闭曲面，应用高斯公式把第二型曲面积分化为体积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-FJNU-06": {
     "human_solutions": [],
@@ -143,7 +143,7 @@
         "brief": "由相邻倒数差趋于常数推出 n x_n 的极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-FJNU-07": {
     "human_solutions": [],
@@ -166,7 +166,7 @@
         "brief": "通过辅助函数求导及单调性证明函数不等式"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-FJNU-08": {
     "human_solutions": [],
@@ -297,7 +297,7 @@
         "brief": "用 Cauchy-Schwarz 不等式得到平方型估计并判定取等情形"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-FZU-01": {
     "human_solutions": [],
@@ -719,7 +719,7 @@
         "brief": "由偏导数求二元函数在指定点的全微分。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-UESTC-05": {
     "human_solutions": [],
@@ -738,7 +738,7 @@
         "brief": "用系数比值的极限确定幂级数的收敛半径。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-UESTC-06": {
     "human_solutions": [],
@@ -761,7 +761,7 @@
         "brief": "用于保证形如正弦除以一次式的广义积分收敛。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-UESTC-07": {
     "human_solutions": [],
@@ -784,7 +784,7 @@
         "brief": "通过分段估计积分平均与极限 A 的差。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-UESTC-08": {
     "human_solutions": [],

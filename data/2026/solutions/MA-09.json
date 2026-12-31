@@ -431,7 +431,7 @@
         "brief": "该命题混淆了固定步长差趋于零与 Cauchy 准则要求的一致步长控制。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-HIT-01-01": {
     "human_solutions": [],
@@ -634,7 +634,7 @@
         "brief": "在零点集开性的反证法中，用积分形式的中值估计控制函数增量"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-HIT-06": {
     "human_solutions": [],
@@ -661,7 +661,7 @@
         "brief": "绝对收敛与条件收敛的判断最终归结为 $p$-级数的敛散性"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HIT-07": {
     "human_solutions": [],
@@ -688,7 +688,7 @@
         "brief": "通过 $x\\to1^+$ 时函数值的发散速度否定一致连续性"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HIT-08": {
     "human_solutions": [],
@@ -711,7 +711,7 @@
         "brief": "正方形区域单调扩张并覆盖全平面，可用非负性取极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-HIT-09": {
     "human_solutions": [],
@@ -1044,7 +1044,7 @@
         "brief": "方向导数逐方向存在只控制各射线极限，不能保证二维一致余项，因而不能推出可微。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-TIJU-02": {
     "human_solutions": [],

@@ -16,7 +16,7 @@
         "brief": "写出 x→-∞ 时极限定义的否定形式并判断量词顺序"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-CUMT-02": {
     "human_solutions": [],
@@ -35,7 +35,7 @@
         "brief": "分别计算 x=0 处的左右极限并与函数值比较"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-CUMT-03": {
     "human_solutions": [],
@@ -54,7 +54,7 @@
         "brief": "先由变上限积分求导，再用分部积分计算原积分或高阶导数"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-CUMT-04": {
     "human_solutions": [],
@@ -245,7 +245,7 @@
         "brief": "说明二阶混合偏导数不一定相等，检验混合偏导数连续这一条件。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CUMT-13": {
     "human_solutions": [],
@@ -268,7 +268,7 @@
         "brief": "可导函数的导数具有介值性，跳跃间断不能成为某函数的导数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CUMT-14": {
     "human_solutions": [],
@@ -291,7 +291,7 @@
         "brief": "利用连续性和闭区间保证极限点仍属于定义区间，从而得到最大值。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CUMT-15": {
     "human_solutions": [],
@@ -314,7 +314,7 @@
         "brief": "对以 x 为变量的指数函数求极值，确定最大值的阶。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CUMTB-01-01": {
     "human_solutions": [],
@@ -396,7 +396,20 @@
         "content": "#### 参考解答\n\n先化简函数表达式。由于\n\n$$\n\\frac1{x-\\frac1x}\n=\\frac{x}{x^2-1},\n$$\n\n所以\n\n$$\nf(x)=\\frac1{x^2}\\arctan\\frac{x}{x^2-1}.\n$$\n\n原式中分母 $x$ 与 $x^2-1$ 均不能为零，故定义域为\n\n$$\nx\\neq0,\\qquad x\\neq\\pm1.\n$$\n\n因此可能间断点为 $x=0,\\ 1,\\ -1$。\n\n（1）考察 $x=0$。当 $x\\to0$ 时，\n\n$$\n\\frac{x}{x^2-1}\\sim -x,\n\\qquad\n\\arctan\\frac{x}{x^2-1}\\sim -x,\n$$\n\n故\n\n$$\nf(x)\\sim \\frac{-x}{x^2}=-\\frac1x.\n$$\n\n于是\n\n$$\n\\lim_{x\\to0^+}f(x)=-\\infty,\\qquad\n\\lim_{x\\to0^-}f(x)=+\\infty,\n$$\n\n左右极限均非有限值，所以 $x=0$ 不是第一类间断点。\n\n（2）考察 $x=1$。当 $x\\to1^+$ 时，\n\n$$\n\\frac{x}{x^2-1}\\to+\\infty,\n\\qquad\nf(x)\\to\\frac{\\pi}{2};\n$$\n\n当 $x\\to1^-$ 时，\n\n$$\n\\frac{x}{x^2-1}\\to-\\infty,\n\\qquad\nf(x)\\to-\\frac{\\pi}{2}.\n$$\n\n左右极限存在且有限但不相等，故 $x=1$ 为跳跃间断点，属于第一类间断点。\n\n（3）考察 $x=-1$。在 $x=-1$ 附近，\n\n$$\nx^2-1\\sim -2(x+1),\n\\qquad\n\\frac{x}{x^2-1}\\sim\\frac1{2(x+1)}.\n$$\n\n因此\n\n$$\n\\lim_{x\\to(-1)^+}f(x)=\\frac{\\pi}{2},\n\\qquad\n\\lim_{x\\to(-1)^-}f(x)=-\\frac{\\pi}{2}.\n$$\n\n左右极限存在且有限但不相等，故 $x=-1$ 也是跳跃间断点，属于第一类间断点。\n\n综上，第一类间断点为\n\n$$\n\\boxed{x=-1\\ \\text{与}\\ x=1},\n$$\n\n且二者均为跳跃间断点。\n\n#### 拓展与思考\n\n判断分段或复合函数的间断点，应先确定定义域，再逐个检查无定义点处的左右极限。凡左右极限均存在且有限的点属于第一类间断点：相等为可去间断点，不等为跳跃间断点。涉及 $\\arctan$ 时，要特别注意自变量趋于正、负无穷时的不同极限。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "间断点分类",
+        "brief": "根据左右极限是否存在且有限判断第一类间断点"
+      },
+      {
+        "name": "左右极限计算",
+        "brief": "分别在 x=0, ±1 处计算左右极限"
+      },
+      {
+        "name": "反三角函数极限",
+        "brief": "利用 arctan y 在 y→±∞ 时的极限判断跳跃间断"
+      }
+    ],
     "difficulty": 2
   },
   "2026-MA-CUMTB-01-06": {
@@ -527,7 +540,7 @@
         "brief": "补上平面圆盘后用高斯公式把曲面积分化为体积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CUMTB-05": {
     "human_solutions": [],
@@ -550,7 +563,7 @@
         "brief": "连续函数在异号端点之间存在零点，本题用有限覆盖定理证明该结论"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-CUMTB-06": {
     "human_solutions": [],
@@ -569,7 +582,7 @@
         "brief": "通过求函数列在区间上的最大值判断其是否一致收敛于极限函数"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-CUMTB-07": {
     "human_solutions": [],
@@ -592,7 +605,7 @@
         "brief": "估计通项并利用误差的指数衰减证明级数收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-CUMTB-08": {
     "human_solutions": [],
@@ -933,7 +946,7 @@
         "brief": "对恒等式两边连续求导以求出 $f'(0)$ 与 $f''(0)$。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-USTC-05": {
     "human_solutions": [],
@@ -956,7 +969,7 @@
         "brief": "将双纽线型区域化为极坐标下的累次积分并利用对称性。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-USTC-06": {
     "human_solutions": [],
@@ -979,7 +992,7 @@
         "brief": "先求偏导数，再用全增量与 $\\sqrt{x^2+y^2}$ 的比值判断可微。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-USTC-07": {
     "human_solutions": [],
@@ -1002,7 +1015,7 @@
         "brief": "利用尾部绝对可积控制大 $t$ 部分、有限区间上一致 Lipschitz 控制小增量。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-USTC-08": {
     "human_solutions": [],
@@ -1121,6 +1134,6 @@
         "brief": "严格压缩条件保证不动点唯一，并可用迭代法构造收敛序列"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   }
 }

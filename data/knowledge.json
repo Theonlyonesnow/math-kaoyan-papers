@@ -4774,6 +4774,288 @@
       "subject": "分析与代数",
       "first_seen_in": "2026-AD-FDU-12",
       "brief": "全纯函数无界/增长估计导致恒为零的同类核心工具"
+    },
+    {
+      "name": "函数单调性与导数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-02",
+      "brief": "通过因式分解判断导数符号，得到截断多项式的单调性"
+    },
+    {
+      "name": "方程实根个数讨论",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-02",
+      "brief": "结合单调性、极值与零点定理确定实根个数"
+    },
+    {
+      "name": "连续函数零点定理",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-02",
+      "brief": "利用无穷远处函数值异号说明奇数次情形实根存在"
+    },
+    {
+      "name": "三角不等式与等价无穷小",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-04-02",
+      "brief": "利用 sin x<x 对通项进行上界估计"
+    },
+    {
+      "name": "等比级数敛散性",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUG-04-02",
+      "brief": "以公比 2/3 的等比级数作为比较对象"
+    },
+    {
+      "name": "间断点分类",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-05",
+      "brief": "根据左右极限是否存在且有限判断第一类间断点"
+    },
+    {
+      "name": "左右极限计算",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-05",
+      "brief": "分别在 x=0, ±1 处计算左右极限"
+    },
+    {
+      "name": "反三角函数极限",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CUMTB-01-05",
+      "brief": "利用 arctan y 在 y→±∞ 时的极限判断跳跃间断"
+    },
+    {
+      "name": "麦克劳林展开系数与高阶导数",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-JNU-07",
+      "brief": "通过展开式中 x^n 的系数等于 f^{(n)}(0)/n! 求高阶导数"
+    },
+    {
+      "name": "对数函数的幂级数展开",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-JNU-07",
+      "brief": "利用 ln(1+x) 的麦克劳林级数并乘以 x^2 比较系数"
+    },
+    {
+      "name": "不定积分",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-JNU-14",
+      "brief": "通过观察商的导数结构直接求原函数。"
+    },
+    {
+      "name": "函数极值判定",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CHD-02",
+      "brief": "利用驻点处二阶导数符号判断极小值并说明无极大值"
+    },
+    {
+      "name": "曲线积分与曲面积分定向",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CHD-05",
+      "brief": "根据曲线方向确定曲面法向量并保持右手法则"
+    },
+    {
+      "name": "曲面积分投影法",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CHD-05",
+      "brief": "将平面区域上的曲面积分投影到 \\(xy\\) 平面计算"
+    },
+    {
+      "name": "椭圆面积",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CHD-05",
+      "brief": "由球面与平面交线投影得到椭圆并利用半轴求面积"
+    },
+    {
+      "name": "连续函数积分为零",
+      "subject": "数学分析",
+      "first_seen_in": "2026-MA-CNU-05",
+      "brief": "由连续非负函数 f^2 的积分为零推出 f 恒为零"
+    },
+    {
+      "name": "特征多项式",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-06",
+      "brief": "通过上三角化计算 det f_A(B)，把可逆性转化为 A、B 无公共特征值"
+    },
+    {
+      "name": "Cayley-Hamilton定理",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-06",
+      "brief": "利用 f_A(A)=O 推出 Xf_A(B)=O，从而证明齐次方程只有零解"
+    },
+    {
+      "name": "公共特征值与多项式互素",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-06",
+      "brief": "在复数域上特征多项式互素当且仅当 A、B 没有公共特征值"
+    },
+    {
+      "name": "线性函数",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-07",
+      "brief": "利用非零线性函数的核空间及限制映射构造所需分解"
+    },
+    {
+      "name": "线性函数的核",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-07",
+      "brief": "证明 Ker f1+Ker f2=V，并据此表示任意向量"
+    },
+    {
+      "name": "线性无关",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-07",
+      "brief": "由 f1 与 f2 不成比例推出二者线性无关，从而核空间不同"
+    },
+    {
+      "name": "子空间分解",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-07",
+      "brief": "将任意 α 分解为分别属于 Ker f1 与 Ker f2 的两部分之和"
+    },
+    {
+      "name": "幂等变换",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-08",
+      "brief": "利用 σ^2=σ 得到 σ 在像空间上为恒等变换、在核上为零变换"
+    },
+    {
+      "name": "核与像",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-08",
+      "brief": "证明 Ker σ={α-σ(α)}，并证明 Ker σ 与 Im σ 交为零"
+    },
+    {
+      "name": "直和分解",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-08",
+      "brief": "由 α=(α-σ(α))+σ(α) 得到 V=Ker σ⊕Im σ"
+    },
+    {
+      "name": "正定矩阵",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-09",
+      "brief": "利用正定矩阵的特征值均为正，并构造正定平方根。"
+    },
+    {
+      "name": "实对称矩阵正交对角化",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-09",
+      "brief": "对正定矩阵作正交相似对角化以得到谱分解。"
+    },
+    {
+      "name": "可交换矩阵同时对角化",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-CSU-09",
+      "brief": "由平方根与 A 可交换证明正定平方根的唯一性。"
+    },
+    {
+      "name": "矩阵平方根",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-HFUT-11",
+      "brief": "证明存在正定矩阵 B 使 A=B^2 当且仅当 A 正定。"
+    },
+    {
+      "name": "高等代数",
+      "subject": "线性代数与常微分方程",
+      "first_seen_in": "2026-LO-SDU-01",
+      "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
+    },
+    {
+      "name": "常微分方程",
+      "subject": "线性代数与常微分方程",
+      "first_seen_in": "2026-LO-SDU-08",
+      "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
+    },
+    {
+      "name": "满秩分解",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-HHU-14",
+      "brief": "通过 $A=PQ$、$B=UV$ 将可解性与唯一性问题化归为满秩矩阵的映射性质。"
+    },
+    {
+      "name": "Eisenstein判别法",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-HUNNU-10",
+      "brief": "对平移后的多项式取素数 $p=7$ 验证不可约条件。"
+    },
+    {
+      "name": "多项式平移",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-HUNNU-10",
+      "brief": "作代换 $x=y-1$，把原多项式化为便于应用判别法的形式。"
+    },
+    {
+      "name": "有理数域上不可约多项式",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-HUNNU-10",
+      "brief": "利用变量平移保持可约性的性质，证明原多项式在有理数域上不可约。"
+    },
+    {
+      "name": "反对称矩阵",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-FZU-01",
+      "brief": "由反对称性得到 $A^{\\mathrm T}=-A$，进而推出 $A^2=-I$。"
+    },
+    {
+      "name": "点到子空间的距离",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-FZU-03",
+      "brief": "将距离转化为向量到其正交补的范数计算。"
+    },
+    {
+      "name": "正交补",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-FZU-03",
+      "brief": "识别出 $W$ 是向量 $\\alpha$ 的正交补。"
+    },
+    {
+      "name": "正交投影",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-FZU-03",
+      "brief": "$\\alpha$ 在 $W$ 上的正交投影为零，从而距离等于 $\\|\\alpha\\|$。"
+    },
+    {
+      "name": "正交变换",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-09",
+      "brief": "证明正交变换保持内积，并构造满足指定对应关系的正交变换"
+    },
+    {
+      "name": "Gram矩阵",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-09",
+      "brief": "将条件转化为两个向量组具有相同Gram矩阵"
+    },
+    {
+      "name": "标准正交基扩充",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-09",
+      "brief": "把子空间上的等距映射延拓为全空间的正交变换"
+    },
+    {
+      "name": "行列式的公理化刻画",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-10",
+      "brief": "由列多线性、齐次性、交换变号性和规范性推出行列式"
+    },
+    {
+      "name": "列多线性与交错性",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-10",
+      "brief": "对矩阵各列逐次展开，并说明有两列相同时函数值为零"
+    },
+    {
+      "name": "全排列与逆序数",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-10",
+      "brief": "将非零项对应到排列，并用排列符号确定交换次数后的符号"
+    },
+    {
+      "name": "行列式展开公式",
+      "subject": "高等代数",
+      "first_seen_in": "2026-HA-NWPU-10",
+      "brief": "最终得到行列式按列的全排列完全展开式"
     }
   ]
 }

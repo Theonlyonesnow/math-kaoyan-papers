@@ -265,7 +265,7 @@
         "brief": "由 $t\\varphi'(t)=\\alpha\\varphi(t)$ 推出 $\\varphi(t)=Ct^{\\alpha}$。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HHU-13": {
     "human_solutions": [],
@@ -292,7 +292,7 @@
         "brief": "场在原点有奇性，原点位于补底面内部，需挖去小球面。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-HHU-14": {
     "human_solutions": [],
@@ -319,7 +319,7 @@
         "brief": "构造 $W=fg'-f'g$，由 $W(a)=W(b)=0$ 找驻点。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HHU-15": {
     "human_solutions": [],
@@ -346,7 +346,7 @@
         "brief": "由导数积分内闭一致收敛，得到 $I'(y)$ 的积分表达式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HHU-16": {
     "human_solutions": [],
@@ -653,7 +653,7 @@
         "brief": "对一阶隐式导数再次求导并代入化简"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-JSNU-12": {
     "human_solutions": [],
@@ -676,7 +676,7 @@
         "brief": "利用球面参数计算面积元 dS"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-JSNU-13": {
     "human_solutions": [],
@@ -703,7 +703,7 @@
         "brief": "将上半球区域化为球坐标下的累次积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-JSNU-14": {
     "human_solutions": [],
@@ -726,7 +726,7 @@
         "brief": "通过相邻项比值极限判断级数收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-JSNU-15": {
     "human_solutions": [],
@@ -891,7 +891,7 @@
         "brief": "仅相邻项差趋于零不足以保证整个数列满足 Cauchy 条件"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-07": {
     "human_solutions": [],
@@ -914,7 +914,7 @@
         "brief": "一致收敛函数列乘以有界函数仍一致收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-JXNU-08": {
     "human_solutions": [],
@@ -937,7 +937,7 @@
         "brief": "利用相邻项差分望远镜求和给出部分和上界，判定级数收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-09": {
     "human_solutions": [],
@@ -956,7 +956,7 @@
         "brief": "用阶乘衰减的统一上界证明函数项级数一致收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-10": {
     "human_solutions": [],
@@ -979,7 +979,7 @@
         "brief": "考察 r^{2a}\\ln(1/r^2) 在 r\\to0^+ 时的阶来确定参数范围"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-11": {
     "human_solutions": [],
@@ -1002,7 +1002,7 @@
         "brief": "利用积分区域对称性消去关于坐标变量的奇函数项"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-12": {
     "human_solutions": [],
@@ -1029,7 +1029,7 @@
         "brief": "按一致收敛的 Cauchy 准则构造反例证明不一致收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-JXNU-13": {
     "human_solutions": [],
@@ -1056,6 +1056,6 @@
         "brief": "由有界无限点集存在聚点推出有界数列存在收敛子列"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   }
 }

@@ -358,7 +358,7 @@
         "brief": "该矩阵可写成 (a-b)I+bJ，利用 J 的特征值得到行列式"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SWUFE-02": {
     "human_solutions": [],
@@ -619,7 +619,7 @@
         "brief": "用最小多项式无重根刻画可对角化条件"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XDU-06": {
     "human_solutions": [],
@@ -642,7 +642,7 @@
         "brief": "在标准坐标下构造满足二次型恒为零的线性子空间"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XDU-07": {
     "human_solutions": [],
@@ -665,7 +665,7 @@
         "brief": "通过实对称矩阵的特征值研究广义特征多项式与行列式大小"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XDU-08": {
     "human_solutions": [],
@@ -692,7 +692,7 @@
         "brief": "由秩一伴随矩阵确定其像空间与核空间，并判断两核空间是否直和"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-XDU-09": {
     "human_solutions": [],

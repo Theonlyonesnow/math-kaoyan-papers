@@ -388,7 +388,7 @@
         "brief": "对任意截断段 $\\sum_{k=m}^n a_kb_k$ 作一致估计，从而证明部分和列满足 Cauchy 准则。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HUST-09": {
     "human_solutions": [],
@@ -411,7 +411,7 @@
         "brief": "由 $f''(0)$ 存在及 $f'(0)=0$ 得 $f'(t)=f''(0)t+o(t)$，本质是 $f'$ 在 $0$ 处的一阶 Peano 展开。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HUST-10": {
     "human_solutions": [],
@@ -434,7 +434,7 @@
         "brief": "连续函数在闭区间上达到最小值，从而可选取最值点附近的局部小邻域作积分下界估计。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HUST-11": {
     "human_solutions": [],
@@ -457,7 +457,7 @@
         "brief": "证明任意截断段 $\\sum_{k=m}^n\\frac{\\sin kx}{k}\\arctan x$ 对一切 $x\\in[0,1]$ 可一致控制，从而得一致收敛。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NNU-01": {
     "human_solutions": [],
@@ -480,7 +480,7 @@
         "brief": "用定积分比较估计 H_{2n}-H_n 的上界并判断极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NNU-02": {
     "human_solutions": [],
@@ -503,7 +503,7 @@
         "brief": "通过 u=cos x 化为反正切型积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NNU-03": {
     "human_solutions": [],
@@ -526,7 +526,7 @@
         "brief": "在每一子区域上代入对应的函数表达式"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NNU-04": {
     "human_solutions": [],
@@ -553,7 +553,7 @@
         "brief": "体积等于顶面 z=xy 在投影区域上的二重积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NNU-05": {
     "human_solutions": [],
@@ -783,7 +783,7 @@
         "brief": "证明迭代数列单调递减且有下界，从而收敛再取极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SCUT-01-2": {
     "human_solutions": [],

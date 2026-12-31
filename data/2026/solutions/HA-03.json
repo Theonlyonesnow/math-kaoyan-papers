@@ -20,7 +20,7 @@
         "brief": "利用全 1 矩阵 $J$ 的特征值计算 $I+3J$ 的行列式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-HA-BIT-02": {
     "human_solutions": [],
@@ -43,7 +43,7 @@
         "brief": "讨论 $|A|=0$ 时按秩分类，排除秩为 $2$ 的非零解。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-BIT-03": {
     "human_solutions": [],
@@ -62,7 +62,7 @@
         "brief": "实对称矩阵的合同类由正、负惯性指数唯一确定。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-BIT-04": {
     "human_solutions": [],
@@ -85,7 +85,7 @@
         "brief": "由标准形判断二次曲面的类型。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-BIT-05": {
     "human_solutions": [],
@@ -296,7 +296,7 @@
         "brief": "循环向量存在当且仅当最小多项式等于特征多项式，其充要条件是每个特征值只有一个 Jordan 块。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-HA-BJUT-01": {
     "human_solutions": [],
@@ -503,7 +503,7 @@
         "brief": "通过第三行与第二行相减分析系数矩阵的秩，进而讨论参数 a,b。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SYSU-03": {
     "human_solutions": [],
@@ -622,7 +622,7 @@
         "brief": "利用结合律与逆矩阵消去得到 A^4=B^4=I"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-HA-SYSU-08": {
     "human_solutions": [],
@@ -645,7 +645,7 @@
         "brief": "计算二阶对称矩阵的特征值并与对角元比较"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SYSU-09": {
     "human_solutions": [],
@@ -668,7 +668,7 @@
         "brief": "奇数阶实矩阵的特征多项式为奇数次，必有实根，从而构造奇异矩阵"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SYSU-10": {
     "human_solutions": [],
@@ -691,7 +691,7 @@
         "brief": "将求和结果化为 A 的对角元之和，即 φ 的迹"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-UCAS-01": {
     "human_solutions": [],

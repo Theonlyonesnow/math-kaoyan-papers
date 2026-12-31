@@ -2,7 +2,7 @@
 
 感谢参与完善 **ZiiMath** 公益开源数学考研真题库！无论是一个公式的修正、一条定理反例，还是一份往年真题线索，都能帮到更多数学系考研同学。
 
-> 仅收录**公开回忆版纯试题**，请勿提交盗版扫描件、商业机构版权解析或包含水印的资料。
+> 本项目收录考研数学真题及 AI/人工参考解答。AI 解答均为初稿，除非明确标记已人工核验。请勿提交未授权扫描件、商业机构版权解析、个人信息或本地私密资料。
 
 ---
 
@@ -14,11 +14,11 @@
 - **不想改文件**：提交 [真题勘误 Issue](./.github/ISSUE_TEMPLATE/errata.md)，附上年份、学校、科目、题号及正确内容；
 - **认领已知问题**：欢迎直接查看 [ISSUES_INDEX.md](./ISSUES_INDEX.md) 中的 `[回忆不全]`、`[疑似有误]`、`[题目缺失]` 条目。
 
-## 2. 补充缺失年份或 2027 新真题（ZiiMath v2 格式）
+## 2. 补充缺失年份或新年份真题
 
 如果你手上只有照片、PDF 或网盘链接，不想自己排版，直接提交 [新真题投稿 Issue](./.github/ISSUE_TEMPLATE/add_paper.md) 即可。
 
-如果你愿意直接提交 Markdown PR，请按以下 **v2 格式** 放到对应目录：
+如果你愿意直接提交 Markdown PR，请按当前试卷规范放到对应目录：
 
 ```text
 papers/<年份>/<科目>/<学校>.md
@@ -44,13 +44,14 @@ status: 人工初校
 2. （若题干残缺或不确定，保留原文并显式打标：`[回忆不全]`、`[题目缺失]` 或 `[疑似有误]`，切勿自行编造。）
 ```
 
-常用流水线脚本（适合批量录入，详情见 [scripts/README.md](./scripts/README.md)）：
+在本地完成新年份整理后，常用校验与生成命令（详情见 [scripts/README.md](./scripts/README.md)）：
 
 ```bash
-python scripts/lint_papers.py --check-questions   # 体检格式与 LaTeX 语法
-python scripts/extract_questions.py               # 更新 data/questions.json
-python scripts/build_pages.py                     # 刷新 topics/、wiki/ 与 papers/<year>/README.md
+python scripts/lint_papers.py --check-questions   # 校验试卷和 v3 分片引用
+python scripts/build_pages.py                     # 刷新 topics/、wiki/ 与年度索引
 ```
+
+题目数据采用 v3 结构：`data/<year>/questions.json` 存题干与元数据；每题的 `solution_shard` 指向 `data/<year>/solutions/<shard>.json`。`tag_questions.py` 尚未适配 v3；不要用旧版脚本直接写入新年份数据。新增年份请先确认脚本适配状态，并避免与后台数据写入任务并行。
 
 ## 3. 给 `wiki/` 补充定理或反例
 
@@ -71,10 +72,24 @@ python scripts/build_pages.py                     # 刷新 topics/、wiki/ 与 p
 
 我们欢迎补充经过人工验证的严谨解答：
 
-1. **单题参考解答**：在 `data/questions.json` 中找到对应 `id` 的题目，完善 `ai_solution` 字段（或新增校对说明），然后在 PR 中注明「已人工校对」及验证思路；
-2. **整卷状态更新**：如整份试卷题干已逐题核对无误，可将 YAML Frontmatter 中的 `status` 更新为 `已人工核验`；
-3. **同步生成页面**：运行 `python scripts/build_pages.py` 刷新对应站点页面与索引。
+1. 在 `data/<year>/questions.json` 按题目 `id` 找到记录，并读取其 `solution_shard`；对应解答条目位于 `data/<year>/solutions/<solution_shard>.json`，对象键为该题 ID。
+2. 在该条目的 `human_solutions` 数组中新增人工解答对象，至少包含清楚的 Markdown/LaTeX 解答正文 `content`；可附作者署名和 ISO 8601 完成时间。不要覆盖 `ai_solutions`，不要仅因补入 AI 初稿就标记人工核验。
+3. PR 描述中注明校验方法、关键推导依据，以及是否对照过原题；若原题有歧义，保留原文并使用 `[疑似有误]` 等标记，不要擅自改题。
+4. 数据结构变更需确认 `solution_shard` 与 manifest 一致，并运行下方 lint 命令。
 
-## 5. 提交 PR 前
+## 5. Markdown 与 LaTeX 红线
 
-请对照 [PR 自检模板](./.github/PULL_REQUEST_TEMPLATE.md) 做简单检查。小改动直接网页编辑提交即可，无需完整本地环境。
+- 行内公式使用 `$...$`，独立公式使用 `$$...$$`；不要使用 `\(...\)` 或 `\[...\]` 定界符。
+- 禁止新增 `\operatorname`、`\rank`、`\displaylimits`、`\oiint` 等项目不兼容宏；多行公式、矩阵和分段函数使用现有支持的 fenced math 格式，并检查环境闭合。
+- 不要将公式放进普通代码围栏，不要为了“修正”自行补造回忆不全条件。
+- 不要手改 `public/data/` 或生成的 topics/Wiki 自动反链区块。
+
+## 6. 提交 PR 前
+
+请运行并确认通过：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/lint_papers.py --check-questions
+```
+
+同时对照 [PR 自检模板](./.github/PULL_REQUEST_TEMPLATE.md) 检查 diff，确认没有临时文件、私密资料或未经核验的版权内容。小型文字勘误也可通过网页编辑提交。

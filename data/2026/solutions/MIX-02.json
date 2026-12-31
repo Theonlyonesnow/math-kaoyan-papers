@@ -173,7 +173,7 @@
         "brief": "通过叉积和混合积确定异面直线距离"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-BNU-07-03": {
     "human_solutions": [],
@@ -196,7 +196,7 @@
         "brief": "由二元方程所确定的曲线切线斜率公式"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-BNU-07-04": {
     "human_solutions": [],
@@ -219,7 +219,7 @@
         "brief": "母线方向是相应齐次线性方程组的非零解"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-BNU-08": {
     "human_solutions": [],
@@ -246,7 +246,7 @@
         "brief": "消去两直线交点参数与动直线参数得到曲面方程"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-AG-BNU-09": {
     "human_solutions": [],
@@ -388,7 +388,7 @@
         "brief": "利用齐次方程解空间维数 dim ker(AB)=s-rank(AB)、dim ker B=s-rank(B) 完成计算。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AP-BUPT-05": {
     "human_solutions": [],
@@ -415,7 +415,7 @@
         "brief": "先证两子空间交为零，再由维数公式得到整个空间的直和分解。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-AP-BUPT-06": {
     "human_solutions": [],
@@ -442,7 +442,7 @@
         "brief": "利用独立几何分布之和求 $x_k$ 的期望和方差。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AP-BUPT-07": {
     "human_solutions": [],
@@ -465,7 +465,7 @@
         "brief": "利用 $\\mathrm{cov}(X,Y)=E(XY)-E(X)E(Y)$ 计算协方差。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AP-BUPT-08": {
     "human_solutions": [],
@@ -492,7 +492,7 @@
         "brief": "利用独立随机变量和的卷积公式求 $Z=U+V$ 的密度。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AP-BUPT-09": {
     "human_solutions": [],
@@ -523,7 +523,7 @@
         "brief": "计算 $E(Y)$ 与 $D(Y)$，为切比雪夫不等式和中心极限定理作准备。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-AP-BUPT-10": {
     "human_solutions": [],
@@ -554,7 +554,7 @@
         "brief": "通过分布函数求导得到 $M=\\max\\{X,Y\\}$ 的概率密度。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-GA-CUG-01": {
     "human_solutions": [],

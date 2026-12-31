@@ -24,7 +24,7 @@
         "brief": "由二项式展开或 Bernoulli 不等式估计 $a^{1/n}-1$"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NWPU-02": {
     "human_solutions": [],
@@ -51,7 +51,7 @@
         "brief": "求收敛半径、判断端点敛散性并给出和函数"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NWPU-03": {
     "human_solutions": [],
@@ -74,7 +74,7 @@
         "brief": "证明有界无限点集必有聚点"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NWPU-04": {
     "human_solutions": [],
@@ -97,7 +97,7 @@
         "brief": "证明可积函数与高频余弦乘积的积分趋于零"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-NWPU-05": {
     "human_solutions": [],
@@ -254,7 +254,7 @@
         "brief": "第 (3) 问利用 n! 的指数下界夹逼求 n 次根极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NWU-02": {
     "human_solutions": [],
@@ -281,7 +281,7 @@
         "brief": "使用 e^{3t}-1 与 3t 等价化简极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NWU-03": {
     "human_solutions": [],
@@ -308,7 +308,7 @@
         "brief": "通过倒数的差分趋于 1 得到 x_n 与 1/n 同阶。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NWU-04": {
     "human_solutions": [],
@@ -335,7 +335,7 @@
         "brief": "使用 x-ln(1+x)∼x²/2 及中间点与 x 同阶。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NWU-05": {
     "human_solutions": [],
@@ -754,7 +754,7 @@
         "brief": "尾部同号且绝对值有正下界时广义积分必发散，用于反证"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SWJTU-12": {
     "human_solutions": [],
@@ -777,7 +777,7 @@
         "brief": "将曲面积分转化为圆柱侧面的有向面积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SWUFE-01": {
     "human_solutions": [],

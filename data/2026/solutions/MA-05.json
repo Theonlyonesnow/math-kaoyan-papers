@@ -20,7 +20,7 @@
         "brief": "利用 $2^x$ 在闭区间连续必可积，从而黎曼和极限等于定积分。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BUPT-02": {
     "human_solutions": [],
@@ -223,7 +223,7 @@
         "brief": "由 f(x)=f(x^2) 反复迭代，并利用自变量分别趋于 0 与正无穷时的函数极限等于 f(1)"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BUPT-11": {
     "human_solutions": [],
@@ -246,7 +246,7 @@
         "brief": "题设中的存在 theta 来自微分中值定理，再结合展开式求极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BUPT-12": {
     "human_solutions": [],
@@ -273,7 +273,7 @@
         "brief": "通过对连续函数积分得到函数平均值与端点值、中点值的关系"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BUPT-14": {
     "human_solutions": [],
@@ -296,7 +296,7 @@
         "brief": "利用 t e^{-t} 在 t=1 处取得最大值来确定上确界"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BUPT-15": {
     "human_solutions": [],
@@ -422,7 +422,7 @@
         "brief": "将幂级数拆成两项并逐项积分求其和函数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ECNU-06": {
     "human_solutions": [],
@@ -441,7 +441,7 @@
         "brief": "补上两个平面圆盘后用 Gauss 公式把第二型曲面积分化为三重积分。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ECNU-07": {
     "human_solutions": [],
@@ -460,7 +460,7 @@
         "brief": "利用分段光滑周期函数的 Fourier 级数在连续点收敛于函数本身来匹配系数并求和。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-ECNU-08": {
     "human_solutions": [],
@@ -483,7 +483,7 @@
         "brief": "证明根数列单调递增且有上界，从而收敛并求出极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-ECNU-09": {
     "human_solutions": [],
@@ -606,7 +606,7 @@
         "brief": "保证在 P0 的邻域内有关偏导数存在且二阶混合差商趋于 f_xy(P0)"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-ECNU-13": {
     "human_solutions": [],
@@ -633,7 +633,7 @@
         "brief": "当 P0 位于区域内部时挖去小球并令半径趋于零"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-ECUST-01": {
     "human_solutions": [],

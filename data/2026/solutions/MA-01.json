@@ -311,7 +311,7 @@
         "brief": "在边界约束可解出参数时，将二元问题化为一元问题。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-NENU-12": {
     "human_solutions": [],
@@ -342,7 +342,7 @@
         "brief": "讨论极限运算与积分、求导交换所需的一致收敛条件。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-NEU-01": {
     "human_solutions": [],
@@ -906,7 +906,7 @@
         "brief": "平移极限在紧区间上一致收敛，从而可与定积分交换次序"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-SUFE-01-01": {
     "human_solutions": [],
@@ -925,7 +925,7 @@
         "brief": "收敛数列必有界，有界数列之差仍有界，从而用反证法推出 b_n 无界"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-SUFE-01-02": {
     "human_solutions": [],
@@ -944,7 +944,7 @@
         "brief": "由 x≤a_n 对所有 n 成立，令 n→∞ 得 x≤a，从而说明 a 是上界"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-SUFE-02": {
     "human_solutions": [],

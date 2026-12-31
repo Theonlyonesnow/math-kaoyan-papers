@@ -430,7 +430,7 @@
         "brief": "通过分解、互素判别和 Bézout 等式将任意多项式表为 g,h 的组合"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SCU-02-2": {
     "human_solutions": [],
@@ -453,7 +453,7 @@
         "brief": "把未知系数看成向量，并说明对应齐次方程只有零解"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SCU-02-3": {
     "human_solutions": [],
@@ -476,7 +476,7 @@
         "brief": "把 -1 不是 CA 的特征值转化为证明 I+CA 可逆"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SCU-02-4": {
     "human_solutions": [],
@@ -499,7 +499,7 @@
         "brief": "正交变换的特征根均在单位圆上且可在复化空间对角化，保证极小多项式无重根"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SCU-02-5": {
     "human_solutions": [],
@@ -683,7 +683,7 @@
         "brief": "将乘积型交错多项式与范德蒙德行列式联系起来判断符号变化。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-TIJU-02": {
     "human_solutions": [],
@@ -702,7 +702,7 @@
         "brief": "用分块初等变换或 Hadamard 型分块矩阵同时化简块矩阵的行列式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-TIJU-03": {
     "human_solutions": [],
@@ -725,7 +725,7 @@
         "brief": "多项式 x^2-2 在有理数域上不可约，保证非零的 aI+bA 不会退化。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-TIJU-04": {
     "human_solutions": [],
@@ -744,7 +744,7 @@
         "brief": "由 e_1,e_2,...,e_n 张成 V，比较张成子空间维数与 V 的维数可得线性无关性。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-TIJU-05": {
     "human_solutions": [],
@@ -771,7 +771,7 @@
         "brief": "全 1 矩阵 J 的特征值为 n 与 0，从而 nI-J 的特征值为 0 与 n。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-TIJU-06": {
     "human_solutions": [],
@@ -798,7 +798,7 @@
         "brief": "条件 l_i(v)=0 构成齐次线性方程组，其解空间维数为 n-r。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-TIJU-07": {
     "human_solutions": [],
@@ -829,7 +829,7 @@
         "brief": "换基矩阵给出的相似关系迫使 A 与所有可逆矩阵交换，故为标量矩阵，结合特征值只能为 0、±1。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-TIJU-08": {
     "human_solutions": [],
@@ -852,7 +852,7 @@
         "brief": "互异特征值使极小多项式无重根，可用特征基同时分析交换矩阵。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-TIJU-09": {
     "human_solutions": [],
@@ -879,7 +879,7 @@
         "brief": "利用 im T 与 ker T 的正交直和分解证明 T 是正交投影，即自伴。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-TYUT-01": {
     "human_solutions": [],

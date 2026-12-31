@@ -668,7 +668,7 @@
         "brief": "利用全 1 矩阵的零空间维数确定特征子空间的维数，从而判断重数"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-NNU-06": {
     "human_solutions": [],
@@ -880,7 +880,7 @@
         "brief": "由特征多项式将 A^{-1} 表示为 A 的次数小于 n 的多项式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-NUAA-07": {
     "human_solutions": [],
@@ -1056,7 +1056,7 @@
         "brief": "利用正交补及子空间交的维数估计证明非零交向量的存在性。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SCUT-07": {
     "human_solutions": [],
@@ -1083,7 +1083,7 @@
         "brief": "最小多项式整除无重根多项式t平方减1，故可对角化。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SCUT-08": {
     "human_solutions": [],
@@ -1110,6 +1110,6 @@
         "brief": "计算幂零变换各次幂的核，得到子空间V_i。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   }
 }

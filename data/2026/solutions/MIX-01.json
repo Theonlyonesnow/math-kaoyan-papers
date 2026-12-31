@@ -588,7 +588,7 @@
         "brief": "由 A 对称且平方为 4E 计算高次幂"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-NENU-02": {
     "human_solutions": [],
@@ -611,7 +611,7 @@
         "brief": "在模 7 与模 15 下求逆完成消元"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-NENU-03": {
     "human_solutions": [],
@@ -634,7 +634,7 @@
         "brief": "本题结论是 Sylvester 行列式恒等式的分块形式"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-AG-NENU-04": {
     "human_solutions": [],
@@ -657,7 +657,7 @@
         "brief": "利用标准正交基将向量按基向量作唯一坐标分解"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-AG-NENU-07": {
     "human_solutions": [],
@@ -745,7 +745,7 @@
         "brief": "利用有理数与无理数的稠密性考察极限与连续点"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MH-NUDT-02": {
     "human_solutions": [],
@@ -764,7 +764,7 @@
         "brief": "利用矩阵多项式关系构造逆矩阵"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MH-NUDT-03": {
     "human_solutions": [],
@@ -787,7 +787,7 @@
         "brief": "由基向量的像在基下的坐标写出线性变换矩阵"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MH-NUDT-05": {
     "human_solutions": [],

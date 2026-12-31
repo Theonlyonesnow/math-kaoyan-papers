@@ -29,7 +29,20 @@
         "content": "#### 参考解答\n\n令\n\n$$\nF(x,y)=y^3+xy^2+x^2y+6.\n$$\n\n首先说明该方程确实在全体实数上确定唯一的隐函数。对 \\(y\\) 求偏导：\n\n$$\nF_y=3y^2+2xy+x^2=(x+y)^2+2y^2.\n$$\n\n由于 \\(F(0,0)=6\\ne 0\\)，在方程 \\(F(x,y)=0\\) 上不可能有 \\(F_y=0\\)，故在函数图像上恒有 \\(F_y>0\\)。又对固定 \\(x\\)，\\(F(x,y)\\) 关于 \\(y\\) 严格递增，且\n\n$$\n\\lim_{y\\to-\\infty}F(x,y)=-\\infty,\\qquad\n\\lim_{y\\to+\\infty}F(x,y)=+\\infty.\n$$\n\n由介值定理，对任意 \\(x\\in\\mathbb R\\)，存在唯一实根 \\(y=f(x)\\)，并且由隐函数定理，\\(f\\) 可导。\n\n对 \\(F(x,y)=0\\) 关于 \\(x\\) 求导：\n\n$$\nF_x+F_y y'=0.\n$$\n\n其中\n\n$$\nF_x=y^2+2xy=y(y+2x),\\qquad\nF_y=x^2+2xy+3y^2>0.\n$$\n\n因此\n\n$$\ny'=-\\frac{y(y+2x)}{x^2+2xy+3y^2}.\n$$\n\n极值可疑点满足 \\(y'=0\\)。因为 \\(y=0\\) 代入原方程会得到 \\(6=0\\)，矛盾，故 \\(y\\ne0\\)，于是\n\n$$\ny+2x=0.\n$$\n\n令 \\(y=-2x\\)，代入原方程：\n\n$$\n(-2x)^3+x(-2x)^2+x^2(-2x)+6=0,\n$$\n\n即\n\n$$\n-6x^3+6=0,\n$$\n\n解得 \\(x=1\\)，从而 \\(y=-2\\)。\n\n在驻点 \\((1,-2)\\) 处，由 \\(F_x+F_y y'=0\\) 再求导：\n\n$$\nF_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_y y''=0.\n$$\n\n由于该点 \\(y'=0\\)，有\n\n$$\ny''=-\\frac{F_{xx}}{F_y}.\n$$\n\n计算得\n\n$$\nF_{xx}=2y=-4,\\qquad\nF_y(1,-2)=x^2+2xy+3y^2=1-4+12=9.\n$$\n\n故\n\n$$\ny''(1)=\\frac{4}{9}>0.\n$$\n\n所以 \\(x=1\\) 处取得极小值，极小值为\n\n$$\nf(1)=-2.\n$$\n\n此外，方程中\n\n$$\ny(y^2+xy+x^2)+6=0,\n$$\n\n而 \\(y^2+xy+x^2>0\\) 对非零实数成立，故始终有 \\(y<0\\)。结合唯一驻点及两端 \\(f(x)\\to 0^-\\)，可知该极小值为全局极小值，函数无极大值。\n\n#### 拓展与思考\n\n隐函数极值问题通常先求 \\(y'=0\\)，但必须检查隐函数存在条件 \\(F_y\\ne0\\)。本题中 \\(F_y\\) 为正定二次型加常数结构，保证全局唯一分支；若在某点 \\(F_y=0\\)，则该点可能是分支点或尖点，不能直接使用上述二阶判据。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "隐函数存在定理",
+        "brief": "判断方程确定的隐函数存在且可导，并保证 \\(F_y\\ne 0\\)"
+      },
+      {
+        "name": "隐函数求导法",
+        "brief": "对 \\(F(x,y)=0\\) 两边求导得到 \\(y'\\) 并寻找驻点"
+      },
+      {
+        "name": "函数极值判定",
+        "brief": "利用驻点处二阶导数符号判断极小值并说明无极大值"
+      }
+    ],
     "difficulty": 4
   },
   "2026-MA-CHD-03": {
@@ -43,7 +56,16 @@
         "content": "#### 参考解答\n\n将被积函数拆开：\n\n$$\nJ=\\int_0^1\\ln\\frac{1+x}{1+x^2}\\,\\mathrm dx\n=\\int_0^1\\ln(1+x)\\,\\mathrm dx\n-\\int_0^1\\ln(1+x^2)\\,\\mathrm dx.\n$$\n\n先计算第一部分：\n\n$$\n\\int_0^1\\ln(1+x)\\,\\mathrm dx\n=\\left[(1+x)\\ln(1+x)-(1+x)\\right]_0^1\n=2\\ln2-1.\n$$\n\n再计算第二部分，使用分部积分：\n\n$$\n\\int_0^1\\ln(1+x^2)\\,\\mathrm dx\n=\\left.x\\ln(1+x^2)\\right|_0^1\n-\\int_0^1\\frac{2x^2}{1+x^2}\\,\\mathrm dx.\n$$\n\n而\n\n$$\n\\int_0^1\\frac{2x^2}{1+x^2}\\,\\mathrm dx\n=2\\int_0^1\\left(1-\\frac1{1+x^2}\\right)\\,\\mathrm dx\n=2\\left(1-\\frac{\\pi}{4}\\right)\n=2-\\frac{\\pi}{2}.\n$$\n\n所以\n\n$$\n\\int_0^1\\ln(1+x^2)\\,\\mathrm dx\n=\\ln2-\\left(2-\\frac{\\pi}{2}\\right)\n=\\ln2-2+\\frac{\\pi}{2}.\n$$\n\n于是\n\n$$\nJ=(2\\ln2-1)-\\left(\\ln2-2+\\frac{\\pi}{2}\\right)\n=\\ln2+1-\\frac{\\pi}{2}.\n$$\n\n因此\n\n$$\nJ=\\ln2+1-\\frac{\\pi}{2}.\n$$\n\n#### 拓展与思考\n\n形如 \\(\\int\\ln(1+x^2)\\,\\mathrm dx\\) 的积分常通过分部积分把对数化为有理函数积分。还可引入参数\n\\[\nF(a)=\\int_0^1\\ln(1+a x^2)\\,\\mathrm dx,\n\\]\n对 \\(a\\) 求导得到有理积分，再积分还原，这是处理含参对数积分的常用思路。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "定积分计算",
+        "brief": "将对数分式拆分为两个定积分分别计算"
+      },
+      {
+        "name": "分部积分法",
+        "brief": "计算 \\(\\int_0^1 \\ln(1+x^2)\\,dx\\) 时把对数化为有理函数积分"
+      }
+    ],
     "difficulty": 3
   },
   "2026-MA-CHD-04": {
@@ -57,7 +79,20 @@
         "content": "#### 参考解答\n\n作变量代换\n\n$$\nu=x+y,\\qquad v=x-y.\n$$\n\n则区域 \\(D\\) 化为\n\n$$\n0\\le u\\le \\frac{\\pi}{2},\\qquad\n0\\le v\\le \\frac{\\pi}{2}.\n$$\n\n反解为\n\n$$\nx=\\frac{u+v}{2},\\qquad y=\\frac{u-v}{2}.\n$$\n\n雅可比行列式为\n\n$$\n\\frac{\\partial(x,y)}{\\partial(u,v)}\n=\n\\begin{vmatrix}\n\\frac12 & \\frac12\\\\\n\\frac12 & -\\frac12\n\\end{vmatrix}\n=-\\frac12,\n$$\n\n故其绝对值为 \\(\\frac12\\)。\n\n原积分化为\n\n$$\n\\iint_D y\\sin(x+y)\\,\\mathrm dx\\,\\mathrm dy\n=\\int_0^{\\frac{\\pi}{2}}\\int_0^{\\frac{\\pi}{2}}\n\\frac{u-v}{2}\\sin u\\cdot\\frac12\\,\\mathrm dv\\,\\mathrm du.\n$$\n\n整理得\n\n$$\nI=\\frac14\\int_0^{\\frac{\\pi}{2}}\\sin u\n\\left(\\int_0^{\\frac{\\pi}{2}}(u-v)\\,\\mathrm dv\\right)\\mathrm du.\n$$\n\n计算内层积分：\n\n$$\n\\int_0^{\\frac{\\pi}{2}}(u-v)\\,\\mathrm dv\n=\\frac{\\pi}{2}u-\\frac{\\pi^2}{8}.\n$$\n\n于是\n\n$$\nI=\\frac14\\int_0^{\\frac{\\pi}{2}}\n\\sin u\\left(\\frac{\\pi}{2}u-\\frac{\\pi^2}{8}\\right)\\mathrm du.\n$$\n\n利用\n\n$$\n\\int_0^{\\frac{\\pi}{2}}\\sin u\\,\\mathrm du=1,\\qquad\n\\int_0^{\\frac{\\pi}{2}}u\\sin u\\,\\mathrm du\n=\\left[-u\\cos u+\\sin u\\right]_0^{\\frac{\\pi}{2}}=1,\n$$\n\n得到\n\n$$\nI=\\frac14\\left(\\frac{\\pi}{2}-\\frac{\\pi^2}{8}\\right)\n=\\frac{4\\pi-\\pi^2}{32}\n=\\frac{\\pi(4-\\pi)}{32}.\n$$\n\n因此\n\n$$\n\\iint_D y\\sin(x+y)\\,\\mathrm dx\\,\\mathrm dy\n=\\frac{\\pi(4-\\pi)}{32}.\n$$\n\n#### 拓展与思考\n\n当积分区域由 \\(x+y\\) 与 \\(x-y\\) 的范围给出时，优先考虑令 \\(u=x+y,\\ v=x-y\\)，可把菱形区域化为矩形区域。变量代换时不要漏掉雅可比因子，并且被积函数中的 \\(x,y\\) 必须全部用 \\(u,v\\) 表示。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "二重积分变量代换",
+        "brief": "令 \\(u=x+y,\\ v=x-y\\) 将菱形区域化为矩形区域"
+      },
+      {
+        "name": "雅可比行列式",
+        "brief": "计算变量代换的雅可比绝对值 \\(\\frac12\\)"
+      },
+      {
+        "name": "二重积分计算",
+        "brief": "在矩形区域上分离变量并计算内层积分"
+      }
+    ],
     "difficulty": 3
   },
   "2026-MA-CHD-05": {
@@ -71,7 +106,24 @@
         "content": "#### 参考解答\n\n记向量场\n\n$$\n\\mathbf F=(P,Q,R)=\\left(6xyz-yz^2,\\ 2x^2z,\\ xyz\\right).\n$$\n\n曲线 \\(L\\) 是球面与平面 \\(2x-z-1=0\\) 的交线，故它是平面上的闭曲线。取该曲线围成的平面区域为曲面 \\(\\Sigma\\)，其平面方程为\n\n$$\nz=2x-1.\n$$\n\n从 \\(z\\) 轴正向往负向看，曲线为逆时针方向，因此应取与曲线方向构成右手系的法向量。取朝上的法向量，即 \\(z\\) 分量为正的法向量：\n\n$$\n(-z_x,-z_y,1)=(-2,0,1).\n$$\n\n于是由 Stokes 公式，\n\n$$\n\\oint_L P\\,\\mathrm dx+Q\\,\\mathrm dy+R\\,\\mathrm dz\n=\\iint_\\Sigma\n\\left(\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z},\n\\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x},\n\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\n\\cdot \\mathbf n\\,\\mathrm dS.\n$$\n\n计算旋度：\n\n$$\n\\frac{\\partial R}{\\partial y}-\\frac{\\partial Q}{\\partial z}\n=xz-2x^2,\n$$\n\n$$\n\\frac{\\partial P}{\\partial z}-\\frac{\\partial R}{\\partial x}\n=(6xy-2yz)-yz=6xy-3yz,\n$$\n\n$$\n\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\n=4xz-(6xz-z^2)=z^2-2xz.\n$$\n\n故旋度为\n\n$$\n(xz-2x^2,\\ 6xy-3yz,\\ z^2-2xz).\n$$\n\n将曲面积分投影到 \\(xy\\) 平面，面积向量为\n\n$$\n\\mathbf n\\,\\mathrm dS=(-2,0,1)\\,\\mathrm dx\\,\\mathrm dy.\n$$\n\n因此被积函数化为\n\n$$\n\\begin{aligned}\n&(-2)(xz-2x^2)+(z^2-2xz)\\\\\n&=z^2-4xz+4x^2\\\\\n&=(z-2x)^2.\n\\end{aligned}\n$$\n\n在平面 \\(z=2x-1\\) 上，有 \\(z-2x=-1\\)，所以\n\n$$\n(z-2x)^2=1.\n$$\n\n设该平面区域在 \\(xy\\) 平面上的投影为 \\(D\\)，则原曲线积分等于\n\n$$\n\\iint_D 1\\,\\mathrm dx\\,\\mathrm dy.\n$$\n\n下面求 \\(D\\)。将 \\(z=2x-1\\) 代入球面方程\n\n$$\nx^2+y^2+z^2=2x,\n$$\n\n得\n\n$$\nx^2+y^2+(2x-1)^2=2x,\n$$\n\n整理为\n\n$$\n5x^2+y^2-6x+1=0.\n$$\n\n配方得\n\n$$\n5\\left(x-\\frac35\\right)^2+y^2=\\frac45.\n$$\n\n即\n\n$$\n\\frac{\\left(x-\\frac35\\right)^2}{\\frac4{25}}\n+\\frac{y^2}{\\frac45}=1.\n$$\n\n这是半轴分别为\n\n$$\na=\\frac25,\\qquad b=\\frac2{\\sqrt5}\n$$\n\n的椭圆，其面积为\n\n$$\n|D|=\\pi ab\n=\\pi\\cdot\\frac25\\cdot\\frac2{\\sqrt5}\n=\\frac{4\\pi}{5\\sqrt5}\n=\\frac{4\\sqrt5\\pi}{25}.\n$$\n\n因此原积分为\n\n$$\n\\oint_L (6xyz-yz^2)\\,\\mathrm dx+2x^2z\\,\\mathrm dy+xyz\\,\\mathrm dz\n=\\frac{4\\sqrt5\\pi}{25}.\n$$\n\n#### 拓展与思考\n\n使用 Stokes 公式时，曲线的定向与曲面的法向必须满足右手法则；若曲线方向相反，积分值整体变号。本题的关键是消去 \\(z\\) 后，旋度与面积向量的点积化为常数 \\(1\\)，从而只需计算投影椭圆面积。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "Gauss 与 Stokes 公式",
+        "brief": "将空间闭曲线积分转化为平面区域上的旋度曲面积分"
+      },
+      {
+        "name": "曲线积分与曲面积分定向",
+        "brief": "根据曲线方向确定曲面法向量并保持右手法则"
+      },
+      {
+        "name": "曲面积分投影法",
+        "brief": "将平面区域上的曲面积分投影到 \\(xy\\) 平面计算"
+      },
+      {
+        "name": "椭圆面积",
+        "brief": "由球面与平面交线投影得到椭圆并利用半轴求面积"
+      }
+    ],
     "difficulty": 4
   },
   "2026-MA-CHD-06": {
@@ -589,7 +641,7 @@
         "brief": "对振荡型积分作分部积分，得到高阶小量估计"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XDU-03": {
     "human_solutions": [],
@@ -612,7 +664,7 @@
         "brief": "利用极坐标计算圆盘及偏移小圆上的二重积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-XDU-04": {
     "human_solutions": [],
@@ -635,7 +687,7 @@
         "brief": "处理上半球面下侧与补面法向之间的符号关系"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XDU-05": {
     "human_solutions": [],
@@ -658,7 +710,7 @@
         "brief": "利用对数级数公式对通项级数求和"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-XDU-06": {
     "human_solutions": [],
@@ -769,7 +821,7 @@
         "brief": "零次齐次函数在射线上为常数；是否常值取决于定义域是否包含原点或为星形区域。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XDU-10": {
     "human_solutions": [],
@@ -792,7 +844,7 @@
         "brief": "用振荡函数 sin(1/x) 构造在每个区间上具有介值性但在原点不连续的函数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-XDU-11": {
     "human_solutions": [],
@@ -815,7 +867,7 @@
         "brief": "在 $|x|\\ge1$ 的无穷区间上用导数有界推出 Lipschitz 连续性。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XDU-12": {
     "human_solutions": [],
@@ -842,7 +894,7 @@
         "brief": "当两端极限为无穷大时，用 $x+1/x$ 说明结论失效。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-XDU-13": {
     "human_solutions": [],
@@ -865,7 +917,7 @@
         "brief": "用正交旋转使向量 (a,b,c) 的方向与 z 轴重合，球面及面积元保持不变。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-XDU-14": {
     "human_solutions": [],
@@ -888,7 +940,7 @@
         "brief": "按 a_k 与 e^{-k^α} 的大小分类，将因子 a_k^{1-k^{-α}} 与 a_k 或绝对收敛的指数级数比较。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-XDU-15": {
     "human_solutions": [],
@@ -915,7 +967,7 @@
         "brief": "利用一致收敛逐项求导、逐项积分，并将积分值化为交错级数估计。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-XDU-16": {
     "human_solutions": [],
@@ -942,7 +994,7 @@
         "brief": "利用 cos 的麦克劳林展开计算积分表达式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-01": {
     "human_solutions": [],
@@ -965,7 +1017,7 @@
         "brief": "令 t=-ln x 将 x 趋于 0+ 化为 t 趋于正无穷的极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-ZZU-02": {
     "human_solutions": [],
@@ -988,7 +1040,7 @@
         "brief": "令 t=u^2 后用 sin/(sin+cos) 的对称性求积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-03": {
     "human_solutions": [],
@@ -1015,7 +1067,7 @@
         "brief": "由幂级数在收敛区间内的连续性处理端点并代值求数项级数"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-04": {
     "human_solutions": [],
@@ -1042,7 +1094,7 @@
         "brief": "解 x phi'=2 phi 并用 phi(1)=1 定解"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-05": {
     "human_solutions": [],
@@ -1065,7 +1117,7 @@
         "brief": "对 F(x^2+y^2+z^2) 使用链式法则求偏导"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-ZZU-06": {
     "human_solutions": [],
@@ -1088,7 +1140,7 @@
         "brief": "由二阶导数的连续性，用介值性把两个余项点的二阶导数合成为同一点"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-07": {
     "human_solutions": [],
@@ -1115,7 +1167,7 @@
         "brief": "估计 3-x_n 的几何衰减速度，从而判断绝对收敛"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-08": {
     "human_solutions": [],
@@ -1138,7 +1190,7 @@
         "brief": "一致收敛保持连续性，从而极限函数 $f$ 在 $[a,b]$ 上连续，再令 $x_n\\to x_0$"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-ZZU-09": {
     "human_solutions": [],
@@ -1165,7 +1217,7 @@
         "brief": "比较两段割线斜率，反证二阶导数必须有正负"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-ZZU-10": {
     "human_solutions": [],
@@ -1192,7 +1244,7 @@
         "brief": "由导数级数内闭一致收敛推出和函数可导且导数连续"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-ZZU-11": {
     "human_solutions": [],
@@ -1219,6 +1271,6 @@
         "brief": "利用零点和无穷远极限控制截断积分余项"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   }
 }

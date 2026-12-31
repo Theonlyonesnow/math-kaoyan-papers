@@ -16,7 +16,7 @@
         "brief": "证明两个数列分别单调且有界，从而极限存在，再由递推关系推出极限相等。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BJTU-02": {
     "human_solutions": [],
@@ -35,7 +35,7 @@
         "brief": "利用严格凸函数定义中的严格不等式证明局部极小点必为全局最小点，并推出极小点唯一。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BJTU-03": {
     "human_solutions": [],
@@ -58,7 +58,7 @@
         "brief": "连续周期函数在闭区间上有界，从而余项积分除以 x 后趋于 0。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BJTU-04": {
     "human_solutions": [],
@@ -81,7 +81,7 @@
         "brief": "将一次分子拆成对数导数项与反正切标准型积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-BJTU-05": {
     "human_solutions": [],
@@ -104,7 +104,7 @@
         "brief": "用 $f(h,k)/\\sqrt{h^2+k^2}\\to0$ 判断原点处可微"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJTU-07": {
     "human_solutions": [],
@@ -127,7 +127,7 @@
         "brief": "将投影区域化为极坐标并用标准三角积分计算面积"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJTU-08": {
     "human_solutions": [],
@@ -150,7 +150,7 @@
         "brief": "将原曲面积分识别为向量场 $\\mathbf r/\\|\\mathbf r\\|^3$ 通过 $S$ 的通量"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJTU-09": {
     "human_solutions": [],
@@ -276,7 +276,7 @@
         "brief": "利用二阶导数严格单调推出一阶导数严格凸，再用切线不等式导出积分矛盾。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-BJUT-03": {
     "human_solutions": [],
@@ -299,7 +299,7 @@
         "brief": "由闭集对收敛点列的极限封闭，判断极限点仍属于相应闭集。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJUT-04": {
     "human_solutions": [],
@@ -322,7 +322,7 @@
         "brief": "先由根值判别法求收敛半径，再讨论端点并求出和函数表达式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJUT-05": {
     "human_solutions": [],
@@ -345,7 +345,7 @@
         "brief": "说明二阶混合偏导数存在时次序仍可能不可交换，需分别按定义计算。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BJUT-06": {
     "human_solutions": [],
@@ -633,7 +633,7 @@
         "brief": "在原点处由定义直接计算两个偏导数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-BNU-08": {
     "human_solutions": [],
@@ -660,7 +660,7 @@
         "brief": "求解由积分方程转化得到的常微分方程初值问题。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BNU-09": {
     "human_solutions": [],
@@ -687,7 +687,7 @@
         "brief": "将圆周参数化，直接化为一元定积分计算。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-BNU-10": {
     "human_solutions": [],
@@ -714,7 +714,7 @@
         "brief": "用可逆线性变换把方程化为只含两个坐标的形式，从而识别柱面。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SYSU-01": {
     "human_solutions": [],
@@ -733,7 +733,7 @@
         "brief": "对对数函数与正弦函数作 Taylor 展开，求出指数部分的极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SYSU-02": {
     "human_solutions": [],
@@ -756,7 +756,7 @@
         "brief": "对等式两边关于 x 求导并代入点 (1,1)。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-SYSU-03": {
     "human_solutions": [],
@@ -779,7 +779,7 @@
         "brief": "把含 sin x 的被积函数转化为二次分母的反正切积分。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-SYSU-04": {
     "human_solutions": [],
@@ -802,7 +802,7 @@
         "brief": "利用参数方程曲率公式计算曲线在指定点的曲率。"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-MA-SYSU-05": {
     "human_solutions": [],
@@ -1070,7 +1070,7 @@
         "brief": "利用区间紧性与有限覆盖把逐点控制化为一致控制。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SYSU-17": {
     "human_solutions": [],
@@ -1120,6 +1120,6 @@
         "brief": "闭球上连续函数有界，从而得到 Lipschitz 常数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   }
 }

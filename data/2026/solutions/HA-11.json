@@ -10,8 +10,17 @@
         "content": "#### 参考解答\n\n因为 \\(A\\) 是正交矩阵，所以\n\\[\nA^{\\mathrm T}A=I.\n\\]\n又因为 \\(A\\) 是反对称矩阵，所以\n\\[\nA^{\\mathrm T}=-A.\n\\]\n将其代入正交条件，得\n\\[\n(-A)A=I,\n\\]\n即\n\\[\n-A^2=I.\n\\]\n因此\n\\[\nA^2=-I.\n\\]\n故应填\n\\[\n\\boxed{-I_n}.\n\\]\n\n#### 拓展与思考\n\n正交且反对称的实矩阵必为偶数阶矩阵。事实上由 \\(\\det(A^{\\mathrm T})=\\det(-A)\\) 可得 \\(\\det A=(-1)^n\\det A\\)，若 \\(\\det A\\neq0\\)，则 \\(n\\) 必须为偶数。此类矩阵满足 \\(A^2=-I\\)，其复特征值为 \\(\\pm i\\)。"
       }
     ],
-    "knowledge_points": [],
-    "difficulty": null
+    "knowledge_points": [
+      {
+        "name": "正交变换与酉变换",
+        "brief": "由正交性得到 $A^{\\mathrm T}A=I$。"
+      },
+      {
+        "name": "反对称矩阵",
+        "brief": "由反对称性得到 $A^{\\mathrm T}=-A$，进而推出 $A^2=-I$。"
+      }
+    ],
+    "difficulty": 1
   },
   "2026-HA-FZU-02": {
     "human_solutions": [],
@@ -30,7 +39,7 @@
         "brief": "分别计算两个基向量的像，并将其表示为该基下的坐标列"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-FZU-03": {
     "human_solutions": [],
@@ -43,8 +52,21 @@
         "content": "#### 参考解答\n\n令\n\\[\n\\alpha=(1,1,1,1)^{\\mathrm T}.\n\\]\n子空间\n\\[\nW=\\{(x_1,x_2,x_3,x_4)^{\\mathrm T}\\mid x_1+x_2+x_3+x_4=0\\}\n\\]\n恰好是 \\(\\alpha\\) 的正交补：\n\\[\nW=\\{x\\in\\mathbb{R}^4\\mid \\langle \\alpha,x\\rangle=0\\}=\\alpha^\\perp.\n\\]\n由于 \\(\\alpha\\perp W\\)，点 \\(\\alpha\\) 在 \\(W\\) 上的正交投影为 \\(0\\)。因此 \\(\\alpha\\) 到 \\(W\\) 的距离为\n\\[\nd(\\alpha,W)=\\|\\alpha-0\\|=\\|\\alpha\\|.\n\\]\n计算得\n\\[\nd(\\alpha,W)=\\|\\alpha\\|\n=\\sqrt{1^2+1^2+1^2+1^2}\n=\\sqrt4=2.\n\\]\n故应填\n\\[\n\\boxed{2}.\n\\]\n\n#### 拓展与思考\n\n一般地，设 \\(W=\\{x\\mid \\langle n,x\\rangle=0\\}\\)，则点 \\(u\\) 到 \\(W\\) 的距离为\n\\[\n\\frac{|\\langle u,n\\rangle|}{\\|n\\|}.\n\\]\n本题中 \\(n=\\alpha\\)，故直接得到 \\(d=\\frac{\\|\\alpha\\|^2}{\\|\\alpha\\|}=\\|\\alpha\\|=2\\)。求距离本质上是求正交投影。"
       }
     ],
-    "knowledge_points": [],
-    "difficulty": null
+    "knowledge_points": [
+      {
+        "name": "点到子空间的距离",
+        "brief": "将距离转化为向量到其正交补的范数计算。"
+      },
+      {
+        "name": "正交补",
+        "brief": "识别出 $W$ 是向量 $\\alpha$ 的正交补。"
+      },
+      {
+        "name": "正交投影",
+        "brief": "$\\alpha$ 在 $W$ 上的正交投影为零，从而距离等于 $\\|\\alpha\\|$。"
+      }
+    ],
+    "difficulty": 2
   },
   "2026-HA-FZU-04": {
     "human_solutions": [],
@@ -552,7 +574,24 @@
         "content": "#### 参考解答\n\n记 Gram 矩阵分别为\n$$\nG_x=\\bigl((x_i,x_j)\\bigr)_{k\\times k},\\qquad\nG_y=\\bigl((y_i,y_j)\\bigr)_{k\\times k}.\n$$\n\n必要性：若正交变换 $\\varphi$ 满足 $\\varphi(x_i)=y_i$，则\n$$\n(y_i,y_j)=(\\varphi(x_i),\\varphi(x_j))=(x_i,x_j),\n$$\n故条件成立。\n\n充分性：设 $(x_i,x_j)=(y_i,y_j)$ 对所有 $i,j$ 成立。令\n$$\nU=\\operatorname{span}\\{x_1,\\dots,x_k\\},\\qquad\nW=\\operatorname{span}\\{y_1,\\dots,y_k\\}.\n$$\n因两组向量均线性无关，二者维数均为 $k$。定义线性映射 $T:U\\to W$：\n$$\nT\\left(\\sum_{i=1}^k\\alpha_i x_i\\right)=\\sum_{i=1}^k\\alpha_i y_i.\n$$\n定义合理：若 $\\sum\\alpha_i x_i=0$，由 $x_i$ 线性无关得所有 $\\alpha_i=0$，于是右端为 $0$。\n\n对任意 $u=\\sum\\alpha_i x_i$、$v=\\sum\\beta_j x_j$，有\n$$\n(Tu,Tv)=\\sum_{i,j}\\alpha_i\\beta_j(y_i,y_j)\n=\\sum_{i,j}\\alpha_i\\beta_j(x_i,x_j)\n=(u,v).\n$$\n故 $T$ 保持内积，从而是 $U$ 到 $W$ 的等距同构。\n\n取 $U$ 的一组标准正交基 $u_1,\\dots,u_k$，则 $v_i=T(u_i)$ 为 $W$ 的标准正交基。将 $u_1,\\dots,u_k$ 扩充为 $V$ 的标准正交基\n$$\nu_1,\\dots,u_k,u_{k+1},\\dots,u_n,\n$$\n将 $v_1,\\dots,v_k$ 扩充为 $V$ 的标准正交基\n$$\nv_1,\\dots,v_k,v_{k+1},\\dots,v_n.\n$$\n定义线性变换 $\\varphi$ 使得\n$$\n\\varphi(u_i)=v_i,\\qquad i=1,\\dots,n.\n$$\n由于 $\\varphi$ 把标准正交基映为标准正交基，故 $\\varphi$ 是正交变换。又 $T(x_i)=y_i$，而 $\\varphi$ 在 $U$ 上与 $T$ 一致，因此\n$$\n\\varphi(x_i)=y_i,\\qquad i=1,\\dots,k.\n$$\n充分性得证。\n\n#### 拓展与思考\n\n题设条件恰说明两个向量组具有相同的 Gram 矩阵，即对应线性组合的内积完全一致。其本质是有限维欧氏空间中的等距映射可延拓为正交变换；若去掉“线性无关”，需先取极大线性无关组，问题会转化为线性关系相容性的讨论。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "欧氏空间与内积",
+        "brief": "利用内积结构刻画向量组之间的等距关系"
+      },
+      {
+        "name": "正交变换",
+        "brief": "证明正交变换保持内积，并构造满足指定对应关系的正交变换"
+      },
+      {
+        "name": "Gram矩阵",
+        "brief": "将条件转化为两个向量组具有相同Gram矩阵"
+      },
+      {
+        "name": "标准正交基扩充",
+        "brief": "把子空间上的等距映射延拓为全空间的正交变换"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-NWPU-10": {
@@ -566,7 +605,24 @@
         "content": "#### 参考解答\n\n记 $A$ 的第 $j$ 列为 $\\alpha_j$，并把 $f(A)$ 看成列的 $n$ 元函数：\n$$\nf(A)=f(\\alpha_1,\\alpha_2,\\dots,\\alpha_n).\n$$\n设 $\\alpha_j=\\sum_{i=1}^n a_{ij}e_i$，其中 $e_i$ 为第 $i$ 个单位列向量。\n\n反复利用条件 (1)、(2) 对各列逐次线性展开，得\n$$\nf(A)=\\sum_{i_1,\\dots,i_n=1}^n\na_{i_11}a_{i_22}\\cdots a_{i_nn}\\,\nf(e_{i_1},e_{i_2},\\dots,e_{i_n}).\n\\tag{1}\n$$\n\n若某个排列组 $(i_1,\\dots,i_n)$ 中有两个下标相同，例如 $i_p=i_q$，则矩阵 $(e_{i_1},\\dots,e_{i_n})$ 的第 $p,q$ 列相同。交换这两列后矩阵不变，由条件 (3)\n$$\nf(e_{i_1},\\dots,e_{i_n})=-f(e_{i_1},\\dots,e_{i_n}),\n$$\n故该值为 $0$。\n\n因此 (1) 中只有 $i_1,\\dots,i_n$ 两两不同、即 $(i_1,\\dots,i_n)$ 为 $1,2,\\dots,n$ 的一个排列时，对应项可能非零。于是\n$$\nf(A)=\\sum_{(i_1i_2\\cdots i_n)\\in S_n}\na_{i_11}a_{i_22}\\cdots a_{i_nn}\\,\nf(e_{i_1},e_{i_2},\\dots,e_{i_n}).\n$$\n(1) 得证。\n\n对排列 $\\sigma=(i_1,i_2,\\dots,i_n)$，矩阵 $(e_{i_1},\\dots,e_{i_n})$ 可由单位矩阵 $E_n$ 经若干次列交换得到。每次交换两列，函数值变号；由条件 (4)，$f(E_n)=1$。若该排列的逆序数为 $\\tau(i_1,\\dots,i_n)$，则\n$$\nf(e_{i_1},e_{i_2},\\dots,e_{i_n})\n=(-1)^{\\tau(i_1,\\dots,i_n)}.\n$$\n代入上式得\n$$\nf(A)=\\sum_{(i_1,\\dots,i_n)\\in S_n}\n(-1)^{\\tau(i_1,\\dots,i_n)}\na_{i_11}a_{i_22}\\cdots a_{i_nn}.\n$$\n右端正是行列式按列排列的完全展开式，故\n$$\nf(A)=|A|.\n$$\n(2) 得证。\n\n#### 拓展与思考\n\n四条性质本质上给出了行列式的公理化刻画：列多线性、列齐次性、交错性与规范性。若去掉 $f(E_n)=1$，结论变为 $f(A)=cf(E_n)|A|$；交错性保证了两列相同或线性相关时取值为零。类似地可改用行来建立同一唯一性定理。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "行列式的公理化刻画",
+        "brief": "由列多线性、齐次性、交换变号性和规范性推出行列式"
+      },
+      {
+        "name": "列多线性与交错性",
+        "brief": "对矩阵各列逐次展开，并说明有两列相同时函数值为零"
+      },
+      {
+        "name": "全排列与逆序数",
+        "brief": "将非零项对应到排列，并用排列符号确定交换次数后的符号"
+      },
+      {
+        "name": "行列式展开公式",
+        "brief": "最终得到行列式按列的全排列完全展开式"
+      }
+    ],
     "difficulty": 3
   },
   "2026-HA-NWU-01": {
@@ -1001,7 +1057,7 @@
         "brief": "用 Eisenstein 判别法证明 $x^{2026}-2026$ 在有理数域上不可约，从而其根不是有理数"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-USTS-02": {
     "human_solutions": [],
@@ -1020,7 +1076,7 @@
         "brief": "将原行列式识别为幂次为 $0,1,2,3,5$ 的广义 Vandermonde 行列式并计算"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-USTS-03": {
     "human_solutions": [],
@@ -1043,7 +1099,7 @@
         "brief": "用矩阵秩的比较判定方程组相容性"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-USTS-04": {
     "human_solutions": [],

@@ -202,7 +202,12 @@
         "content": "#### 参考解答\n\n本题题干仅给出“一、高等代数部分”的章节标题，没有提供具体题目内容，因此无法确定所求问题并给出参考解答。请补充完整题干后再作答。\n\n#### 拓展与思考\n\n无具体题目，暂无法讨论解题方法与拓展内容。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "高等代数",
+        "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
+      }
+    ],
     "difficulty": 1
   },
   "2026-LO-SDU-01-2": {
@@ -345,7 +350,7 @@
         "brief": "以变上限积分构造有界解并作绝对值估计"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-LO-SDU-04": {
     "human_solutions": [],
@@ -372,7 +377,7 @@
         "brief": "计算特征多项式并分析相应的特征子空间维数"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-LO-SDU-04-2": {
     "human_solutions": [],
@@ -395,7 +400,7 @@
         "brief": "利用周期平移仍为解，再证明两个有界解之差只能为零"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-LO-SDU-05": {
     "human_solutions": [],
@@ -418,7 +423,7 @@
         "brief": "由内积的正负号条件反证向量组线性相关"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-LO-SDU-05-2": {
     "human_solutions": [],
@@ -477,7 +482,12 @@
         "content": "#### 参考解答\n\n本题题干仅给出“二、常微分方程部分”的章节标题，没有提供具体题目内容，因此无法确定所求问题并给出参考解答。请补充完整题干后再作答。\n\n#### 拓展与思考\n\n无具体题目，暂无法讨论解题方法与拓展内容。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "常微分方程",
+        "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
+      }
+    ],
     "difficulty": 1
   }
 }

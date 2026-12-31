@@ -216,7 +216,7 @@
         "brief": "通过列变换把行列式化为分块下三角形式后降阶计算。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-NEU-02": {
     "human_solutions": [],
@@ -239,7 +239,7 @@
         "brief": "通过系数矩阵的秩讨论参数分情况下的自由未知量个数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-NEU-03": {
     "human_solutions": [],
@@ -925,7 +925,7 @@
         "brief": "I+AB 不可逆等价于 -1 为 AB 的特征值"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SUFE-05": {
     "human_solutions": [],
@@ -948,7 +948,7 @@
         "brief": "构造取第一列的线性映射，由核为零得到子空间维数不超过 n"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SUFE-07": {
     "human_solutions": [],
@@ -975,7 +975,7 @@
         "brief": "由特征值只能为 1 或 -1 求行列式，并由最小多项式无重根判定可对角化"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SUFE-08": {
     "human_solutions": [],
@@ -998,7 +998,7 @@
         "brief": "由迹内积的正定性证明内积公理"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SUFE-09": {
     "human_solutions": [],
@@ -1025,7 +1025,7 @@
         "brief": "先求特征值全为 1，再通过相似变换化为 Jordan 形"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SUFE-10": {
     "human_solutions": [],
@@ -1052,6 +1052,6 @@
         "brief": "循环向量的存在使极小多项式次数等于空间维数，并与特征多项式一致"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   }
 }

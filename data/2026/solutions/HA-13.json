@@ -16,7 +16,7 @@
         "brief": "利用二次因式整除及重根条件，得到多项式在相应点的函数值与导数值约束。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CHD-02": {
     "human_solutions": [],
@@ -35,7 +35,7 @@
         "brief": "实二次型的合同规范形由正、负惯性指数及秩唯一确定。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CHD-03": {
     "human_solutions": [],
@@ -54,7 +54,7 @@
         "brief": "利用 $AA^*=|A|E$ 把伴随矩阵表示为逆矩阵，再化简所求行列式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CHD-04": {
     "human_solutions": [],
@@ -77,7 +77,7 @@
         "brief": "由特征多项式为三次实系数多项式知至少有一个实特征值。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CHD-05": {
     "human_solutions": [],
@@ -188,7 +188,7 @@
         "brief": "利用矩阵的秩等于线性映射像空间维数，判断对任意右端项均有解时系数矩阵的秩。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CHD-10": {
     "human_solutions": [],
@@ -215,7 +215,7 @@
         "brief": "利用严格上三角幂零矩阵的二项式展开求逆。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CHD-11": {
     "human_solutions": [],
@@ -238,7 +238,7 @@
         "brief": "计算特征值判断矩阵不可对角化，并利用幂零矩阵的二项式展开求高次幂。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-CHD-12": {
     "human_solutions": [],
@@ -261,7 +261,7 @@
         "brief": "置换矩阵满足 $AA^{\\prime}=E$，可逆；利用幂序列的有限性推出某次幂为单位矩阵。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CHD-13": {
     "human_solutions": [],
@@ -584,7 +584,7 @@
         "brief": "利用带余除法把两个多项式的公共根限制到余式的根，从而求出最大公因式"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-CQTK-02": {
     "human_solutions": [],
@@ -891,7 +891,7 @@
         "brief": "用辗转相除法求最大公因式，并回代得到贝祖等式中的多项式系数"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SNNU-02": {
     "human_solutions": [],
@@ -933,7 +933,7 @@
         "brief": "通过按行展开含重复行的行列式验证所构造向量满足原方程组。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SNNU-04": {
     "human_solutions": [],
@@ -956,7 +956,7 @@
         "brief": "将列满秩、行满秩分别理解为单射、满射，从而判断乘积的像维数。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SNNU-05": {
     "human_solutions": [],
@@ -979,7 +979,7 @@
         "brief": "正定实对称矩阵的特征值全为正，借助迹与行列式的关系应用均值不等式。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SNNU-06": {
     "human_solutions": [],
@@ -1002,7 +1002,7 @@
         "brief": "将两个解空间分别看作幂等矩阵对应线性变换的核空间，并利用幂等关系构造分解。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-SNNU-07": {
     "human_solutions": [],

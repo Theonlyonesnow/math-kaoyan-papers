@@ -112,7 +112,7 @@
         "brief": "利用最大值点附近的小区间给出下界，再用整体上界夹出极限。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-HFUT-06": {
     "human_solutions": [],
@@ -139,7 +139,7 @@
         "brief": "由 a_n<1/(n+1) 与 p 级数比较判断收敛。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HFUT-07": {
     "human_solutions": [],
@@ -166,7 +166,7 @@
         "brief": "对恒等式 F(x,y(x))=0 连续求导计算 y' 与 y''。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-HFUT-08": {
     "human_solutions": [],
@@ -189,7 +189,7 @@
         "brief": "将最近点问题转化为两个约束条件下的距离平方极小值问题。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-HFUT-09": {
     "human_solutions": [],
@@ -573,7 +573,7 @@
         "brief": "连续函数的任意介点黎曼和收敛到定积分，由此得到复合 Simpson 误差的极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-TJU-01": {
     "human_solutions": [],
@@ -596,7 +596,7 @@
         "brief": "利用 arcsin t 与 t 等价，确定分母主部"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-TJU-02": {
     "human_solutions": [],
@@ -619,7 +619,7 @@
         "brief": "利用导数非正推出辅助函数单调不增，从而得到 f 恒为零"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-TJU-03": {
     "human_solutions": [],
@@ -646,7 +646,7 @@
         "brief": "梯形误差公式本质上是线性插值余项的积分表达"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-MA-TJU-04": {
     "human_solutions": [],
@@ -673,7 +673,7 @@
         "brief": "由 T'≥T^{1+ε} 积分推出 T^{-ε} 在有限区间内变负的矛盾"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-TJU-05": {
     "human_solutions": [],
@@ -696,7 +696,7 @@
         "brief": "利用强三角不等式控制有限和与通项的关系"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-TJU-06": {
     "human_solutions": [],
@@ -719,7 +719,7 @@
         "brief": "Jacobi 矩阵在局部紧球上一致连续，可选足够小邻域使其接近常矩阵"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-TJU-07": {
     "human_solutions": [],
@@ -746,7 +746,7 @@
         "brief": "在球面参数化后对半径参数求导并取极限"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-TJU-08-01": {
     "human_solutions": [],
@@ -769,7 +769,7 @@
         "brief": "用极坐标把被积函数化为角向因子除以半径平方，并判断绝对可积性"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-TJU-08-02": {
     "human_solutions": [],

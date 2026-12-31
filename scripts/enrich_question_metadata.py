@@ -22,7 +22,9 @@ import solve_questions as sq  # noqa: E402
 MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto"
 CHECKPOINT = ROOT / "_parsed" / "enrich_metadata_done.json"
 BLOCK_RE = re.compile(r"===QID:\s*([^\r\n=]+?)\s*===\s*(.*?)===END===", re.DOTALL)
-SECTION_RE = re.compile(r"===\s*(DIFFICULTY|KNOWLEDGE_JSON)\s*===\s*(.*?)(?====(?:DIFFICULTY|KNOWLEDGE_JSON|END)===)", re.DOTALL)
+SECTION_MARKER_RE = re.compile(
+    r"===\s*(DIFFICULTY|KNOWLEDGE_JSON)(?:\s*[:：]\s*([^\r\n=]*?))?\s*==="
+)
 
 RUBRIC = """难度按 1 到 5 分级：
 1 = 基础概念或直接计算；
@@ -101,7 +103,16 @@ def parse_metadata(raw: str) -> list[dict]:
     rows = []
     for match in BLOCK_RE.finditer(raw):
         qid = match.group(1).strip().strip("`\"' ")
-        sections = {name: value.strip() for name, value in SECTION_RE.findall(match.group(2))}
+        body = match.group(2)
+        markers = list(SECTION_MARKER_RE.finditer(body))
+        sections: dict[str, str] = {}
+        for idx, marker in enumerate(markers):
+            end = markers[idx + 1].start() if idx + 1 < len(markers) else len(body)
+            inline_value = (marker.group(2) or "").strip()
+            section_body = body[marker.end() : end].strip()
+            sections[marker.group(1)] = "\n".join(
+                part for part in (inline_value, section_body) if part
+            )
         difficulty = sq.parse_difficulty(sections.get("DIFFICULTY", ""))
         try:
             kps = sq.parse_json_array(sections.get("KNOWLEDGE_JSON", ""))
@@ -109,6 +120,35 @@ def parse_metadata(raw: str) -> list[dict]:
             kps = []
         rows.append({"id": qid, "difficulty": difficulty, "knowledge_points": kps})
     return rows
+
+
+def apply_missing_metadata(
+    entry: dict,
+    item: dict,
+    parsed: dict,
+    alias_to_canon: dict[str, str],
+    pending_knowledge: list[dict],
+) -> bool:
+    """Fill only requested missing fields; preserve all existing solution data."""
+    changed = False
+    q = item["question"]
+    qid = str(q["id"])
+    if item["need_difficulty"] and entry.get("difficulty") is None:
+        value = parsed.get("difficulty")
+        if isinstance(value, int) and value in {1, 2, 3, 4, 5}:
+            entry["difficulty"] = value
+            changed = True
+    existing_kps = entry.get("knowledge_points")
+    if item["need_knowledge_points"] and (not isinstance(existing_kps, list) or not existing_kps):
+        raw_kps = parsed.get("knowledge_points") or []
+        normalized = sq.normalize_knowledge_points(
+            raw_kps, alias_to_canon, pending_knowledge, qid, str(q.get("subject") or "")
+        )
+        if normalized:
+            entry["knowledge_points"] = normalized
+            changed = True
+    q["difficulty"] = entry.get("difficulty")
+    return changed
 
 
 def main() -> int:
@@ -184,19 +224,7 @@ def main() -> int:
             if not row:
                 continue
             entry = item["entry"]
-            changed = False
-            if item["need_difficulty"] and row["difficulty"] in {1, 2, 3, 4, 5}:
-                entry["difficulty"] = row["difficulty"]
-                changed = True
-            if item["need_knowledge_points"] and row["knowledge_points"]:
-                normalized = sq.normalize_knowledge_points(
-                    row["knowledge_points"], alias_to_canon, pending_knowledge,
-                    qid, str(q.get("subject") or "")
-                )
-                if normalized:
-                    entry["knowledge_points"] = normalized
-                    changed = True
-            q["difficulty"] = entry.get("difficulty")
+            changed = apply_missing_metadata(entry, item, row, alias_to_canon, pending_knowledge)
             if changed:
                 updated_ids.append(qid)
                 changed_shards[args.year].add(item["shard_id"])

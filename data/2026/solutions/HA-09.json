@@ -301,7 +301,24 @@
         "content": "#### 参考解答\n\n设 $A$ 为 $m\\times n$ 矩阵，$B$ 为 $s\\times t$ 矩阵，则 $X$ 为 $n\\times s$ 矩阵。\n\n**(1)** 若存在 $X$ 使 $AXB=C$，则\n\n$$\nC=A(XB),\n$$\n\n故 $C$ 的每一列都是 $A$ 的列向量的线性组合，即 $C$ 的列空间包含于 $A$ 的列空间。因此并排矩阵 $(A,C)$ 的列空间与 $A$ 的列空间相同，从而\n\n$$\nR(A)=R(A,C).\n$$\n\n另一方面，\n\n$$\nC=(AX)B,\n$$\n\n故 $C$ 的每一行都是 $B$ 的行的线性组合，即 $C$ 的行空间包含于 $B$ 的行空间。于是上下堆叠矩阵\n\n$$\n\\begin{pmatrix}\nB\\\\\nC\n\\end{pmatrix}\n$$\n\n的行空间与 $B$ 的行空间相同，从而\n\n$$\nR(B)=R\\begin{pmatrix}\nB\\\\\nC\n\\end{pmatrix}.\n$$\n\n**(2)** 逆命题成立。下面证明。\n\n设 $r=R(A)$，$q=R(B)$。取满秩分解\n\n$$\nA=PQ,\\qquad B=UV,\n$$\n\n其中 $P$ 为 $m\\times r$ 列满秩矩阵，$Q$ 为 $r\\times n$ 行满秩矩阵；$U$ 为 $s\\times q$ 列满秩矩阵，$V$ 为 $q\\times t$ 行满秩矩阵。\n\n由 $R(A)=R(A,C)$ 知 $C$ 的列空间包含于 $A$ 的列空间，而 $A$ 的列空间等于 $P$ 的列空间。因此存在矩阵 $K$ 使 $C=PKV$。事实上，取 $P$ 的左逆 $P_L$（满足 $P_LP=I_r$）和 $V$ 的右逆 $V_R$（满足 $VV_R=I_q$），令\n\n$$\nK=P_LCV_R.\n$$\n\n由于 $C$ 的列属于 $\\operatorname{Col}P$，有 $PP_LC=C$；由于 $C$ 的行属于 $\\operatorname{Row}V$，有 $CV_RV=C$。于是\n\n$$\nPKV=PP_LCV_RV=C.\n$$\n\n再取 $Q$ 的右逆 $Q_R$（满足 $QQ_R=I_r$）与 $U$ 的左逆 $U_L$（满足 $U_LU=I_q$），令\n\n$$\nX=Q_RKU_L.\n$$\n\n则\n\n```math\nAXB\n=\n(PQ)(Q_RKU_L)(UV)\n=\nPQQ_RKU_LUV\n=\nPKV\n=\nC.\n```\n\n因此 $AXB=C$ 有解，(1) 中条件是方程有解的充分必要条件。\n\n**(3)** 方程有解时，其解唯一的充要条件是\n\n$$\nR(A)=n,\\qquad R(B)=s.\n$$\n\n证明如下。设 $X_1,X_2$ 都是解，则其差 $Y=X_1-X_2$ 满足\n\n$$\nAYB=0.\n$$\n\n因此解唯一等价于齐次方程 $AYB=0$ 只有零解。\n\n仍用上面的满秩分解 $A=PQ$、$B=UV$，则\n\n$$\nAYB=P(QYU)V.\n$$\n\n由于 $P$ 列满秩，左乘 $P$ 为单射；由于 $V$ 行满秩，右乘 $V$ 为单射，故\n\n$$\nAYB=0\\iff QYU=0.\n$$\n\n而 $Q$ 行满秩、$U$ 列满秩，映射\n\n$$\nY\\longmapsto QYU\n$$\n\n的秩为 $R(A)R(B)=rq$，其定义域 $K^{n\\times s}$ 的维数为 $ns$。故其核为零当且仅当\n\n$$\nrq=ns.\n$$\n\n又 $r\\le n$、$q\\le s$，所以 $rq=ns$ 当且仅当\n\n$$\nr=n,\\qquad q=s.\n$$\n\n即\n\n$$\nR(A)=n,\\qquad R(B)=s.\n$$\n\n此时 $A$ 列满秩，$B$ 行满秩，存在左逆 $A_L$ 与右逆 $B_R$，且若 $C=AXB$，则\n\n$$\nX=A_LCB_R,\n$$\n\n故解唯一。\n\n#### 拓展与思考\n\n方程 $AXB=C$ 实质上是线性映射 $X\\mapsto AXB$ 的像与原像问题。其可解条件可统一表述为 $C$ 的列空间含于 $A$ 的列空间且 $C$ 的行空间含于 $B$ 的行空间；其齐次核维数为 $ns-R(A)R(B)$。唯一性正是核维数为零的情形，即 $A$ 列满秩且 $B$ 行满秩。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "矩阵方程",
+        "brief": "讨论矩阵方程 $AXB=C$ 的可解性条件与解的唯一性条件。"
+      },
+      {
+        "name": "矩阵的秩",
+        "brief": "利用并排矩阵与上下堆叠矩阵的秩刻画列空间、行空间的包含关系。"
+      },
+      {
+        "name": "满秩分解",
+        "brief": "通过 $A=PQ$、$B=UV$ 将可解性与唯一性问题化归为满秩矩阵的映射性质。"
+      },
+      {
+        "name": "线性映射的核与像",
+        "brief": "将 $X\\mapsto AXB$ 看作线性映射，用核的维数判断齐次方程解的唯一性。"
+      }
+    ],
     "difficulty": 4
   },
   "2026-HA-HHU-15": {
@@ -835,7 +852,7 @@
         "brief": "构造秩为 0、1、2 的幂零矩阵，说明三种秩均可出现"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-JXNU-05": {
     "human_solutions": [],
@@ -858,7 +875,7 @@
         "brief": "W 是齐次线性方程 a11+a22+a33=0 的解空间，自由变量数为 8"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-JXNU-06": {
     "human_solutions": [],
@@ -881,7 +898,7 @@
         "brief": "由 A^2=I 推出特征值满足 λ^2=1，故只能为 ±1"
       }
     ],
-    "difficulty": null
+    "difficulty": 1
   },
   "2026-HA-JXNU-07": {
     "human_solutions": [],
@@ -908,7 +925,7 @@
         "brief": "四个一维特征子空间直和，按其子集选取得到 2^4 个不变子空间"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-JXNU-08": {
     "human_solutions": [],

@@ -521,7 +521,7 @@
         "brief": "利用一个向量能否由其余向量线性表出刻画向量组的线性相关性，并确定极大线性无关组。"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-HA-SXNU-05": {
     "human_solutions": [],
@@ -548,7 +548,7 @@
         "brief": "利用 tE-A 正定等价于 t 大于 A 的最大特征值来确定最小正整数 t。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SXNU-06": {
     "human_solutions": [],
@@ -575,7 +575,7 @@
         "brief": "通过分块初等行变换化简分块矩阵并求秩，同时构造满足条件的二阶矩阵。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-SXNU-07": {
     "human_solutions": [],
@@ -732,7 +732,7 @@
         "brief": "通过解线性方程组求向量在给定基下的坐标。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-WHUT-06": {
     "human_solutions": [],
@@ -755,7 +755,7 @@
         "brief": "利用顺序主子式或特征值判定二次型正定。"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-WHUT-07": {
     "human_solutions": [],
@@ -778,7 +778,7 @@
         "brief": "将空间分解为全 $1$ 向量张成的一维子空间与零和子空间。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-WHUT-08": {
     "human_solutions": [],
@@ -805,7 +805,7 @@
         "brief": "利用核、像的定义与幂等关系完成证明。"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-HA-WHUT-09": {
     "human_solutions": [],
@@ -847,7 +847,7 @@
         "brief": "利用重因式条件与待定系数确定三次多项式"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-XJU-02": {
     "human_solutions": [],
@@ -870,7 +870,7 @@
         "brief": "利用不可约多项式的极小性推出低次多项式不能以该根为零点"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-XJU-03": {
     "human_solutions": [],
@@ -889,7 +889,7 @@
         "brief": "把行列式对应矩阵视为数量矩阵与秩一矩阵之和，用行列式引理计算"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-XJU-04": {
     "human_solutions": [],
@@ -912,7 +912,7 @@
         "brief": "非退化线性替换不改变二次型的正惯性指数"
       }
     ],
-    "difficulty": null
+    "difficulty": 2
   },
   "2026-HA-XJU-06": {
     "human_solutions": [],

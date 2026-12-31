@@ -98,7 +98,24 @@
         "content": "#### 参考解答\n\n令\n\\[\nF(x)=\\int_0^x f(t)\\,\\mathrm dt,\\qquad x\\in[0,1].\n\\]\n则\n\\[\nF(0)=0,\\qquad F(1)=\\int_0^1 f(x)\\,\\mathrm dx=0,\n\\]\n且\n\\[\nF'(x)=f(x).\n\\]\n原方程可写成\n\\[\nf'(x)+f(x)\\sin x=F(x),\\qquad x\\in[0,1].\n\\]\n在 \\([0,1]\\) 上两边同乘 \\(F(x)\\) 并积分，得\n\\[\n\\int_0^1 f'(x)F(x)\\,\\mathrm dx\n+\\int_0^1 f(x)F(x)\\sin x\\,\\mathrm dx\n=\\int_0^1 F^2(x)\\,\\mathrm dx.\n\\]\n对第一项分部积分。由于 \\(F(0)=F(1)=0\\)，有\n\\[\n\\int_0^1 f'(x)F(x)\\,\\mathrm dx\n=\\big[f(x)F(x)\\big]_0^1-\\int_0^1 f(x)F'(x)\\,\\mathrm dx\n=-\\int_0^1 f^2(x)\\,\\mathrm dx.\n\\]\n因此\n\\[\n-\\int_0^1 f^2(x)\\,\\mathrm dx\n+\\int_0^1 f(x)F(x)\\sin x\\,\\mathrm dx\n=\\int_0^1 F^2(x)\\,\\mathrm dx,\n\\]\n即\n\\[\n\\int_0^1\\bigl(f^2(x)+F^2(x)\\bigr)\\,\\mathrm dx\n=\\int_0^1 f(x)F(x)\\sin x\\,\\mathrm dx.\n\\]\n记\n\\[\nA=\\int_0^1\\bigl(f^2(x)+F^2(x)\\bigr)\\,\\mathrm dx\\ge0.\n\\]\n因为在 \\([0,1]\\) 上有 \\(0\\le\\sin x\\le1\\)，所以\n\\[\nA\n=\\int_0^1 f(x)F(x)\\sin x\\,\\mathrm dx\n\\le \\int_0^1 |f(x)F(x)|\\sin x\\,\\mathrm dx\n\\le \\int_0^1 |f(x)F(x)|\\,\\mathrm dx.\n\\]\n又由\n\\[\n2|f(x)F(x)|\\le f^2(x)+F^2(x),\n\\]\n可得\n\\[\nA\\le \\int_0^1 |f(x)F(x)|\\,\\mathrm dx\n\\le \\frac12\\int_0^1\\bigl(f^2(x)+F^2(x)\\bigr)\\,\\mathrm dx\n=\\frac A2.\n\\]\n于是\n\\[\nA\\le \\frac A2.\n\\]\n由于 \\(A\\ge0\\)，只能有\n\\[\nA=0.\n\\]\n从而\n\\[\n\\int_0^1 f^2(x)\\,\\mathrm dx=0.\n\\]\n因为 \\(f\\) 在 \\([0,1]\\) 上连续，故 \\(f^2\\) 连续且非负；其积分为零，必有\n\\[\nf(x)\\equiv0,\\qquad x\\in[0,1].\n\\]\n证毕。\n\n#### 拓展与思考\n\n遇到含变上限积分的方程，常令 \\(F(x)=\\int_0^x f(t)\\,\\mathrm dt\\)，把问题转化为微分方程或能量恒等式。本题中条件 \\(\\int_0^1 f=0\\) 提供了边界项为零，是分部积分后消去边界项的关键；若缺少该条件，则会出现非零边界项，结论未必成立。"
       }
     ],
-    "knowledge_points": [],
+    "knowledge_points": [
+      {
+        "name": "变上限积分",
+        "brief": "令 F(x)=∫_0^x f(t)dt，将积分方程转化为微分关系并利用边界条件"
+      },
+      {
+        "name": "分部积分",
+        "brief": "对 ∫f'(x)F(x)dx 分部积分，消去边界项并产生 ∫f^2(x)dx"
+      },
+      {
+        "name": "积分不等式",
+        "brief": "利用 2|fF|≤f^2+F^2 建立能量估计，推出积分为零"
+      },
+      {
+        "name": "连续函数积分为零",
+        "brief": "由连续非负函数 f^2 的积分为零推出 f 恒为零"
+      }
+    ],
     "difficulty": 4
   },
   "2026-MA-CNU-06": {
@@ -218,7 +235,7 @@
         "brief": "利用非负性比较函数极限附近的主部积分与尾部积分"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-CNU-11": {
     "human_solutions": [],
@@ -245,7 +262,7 @@
         "brief": "在区间上以右端点函数值作为单调递减函数的下界"
       }
     ],
-    "difficulty": null
+    "difficulty": 4
   },
   "2026-MA-CNU-12": {
     "human_solutions": [],
@@ -272,7 +289,7 @@
         "brief": "解法二利用开覆盖的有限子覆盖统一各点的收敛指标"
       }
     ],
-    "difficulty": null
+    "difficulty": 3
   },
   "2026-MA-SNNU-01": {
     "human_solutions": [],
