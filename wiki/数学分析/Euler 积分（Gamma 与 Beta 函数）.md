@@ -11,7 +11,7 @@
 - 先修知识：含参变量反常积分及其一致收敛、Gamma/Beta 型反常积分的敛散性、分部积分、二重积分变量代换（极坐标）。
 - 本条目解决的问题：掌握 Gamma 函数与 Beta 函数的定义、收敛域、递推关系、相互转化公式及余元公式，并会用它们计算反常积分、三角积分与含参积分。
 
-Gamma 函数与 Beta 函数是含参变量积分的两个标准模型，也是把阶乘、反常积分、三角幂积分与概率分布统一起来的工具。考研中常见考法为：把给定积分化为 Beta 或 Gamma 积分后求值（QID 2026-AD-FDU-02：化为 Beta 积分并利用 $\Gamma(\frac14)\Gamma(\frac34)=\sqrt2\pi$ 计算）；利用 $\Gamma$ 函数计算 Gaussian 积分与 $\int_0^{+\infty}x^{s-1}e^{-ax}\,\mathrm{d}x$；利用余元公式求 $\Gamma$ 函数在对称点的值。
+Gamma 函数与 Beta 函数是含参变量积分的两个标准模型，也是把阶乘、反常积分、三角幂积分与概率分布统一起来的工具。考研中常见考法为：把给定积分化为 Beta 或 Gamma 积分后求值（QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)：化为 Beta 积分并利用 $\Gamma(\frac14)\Gamma(\frac34)=\sqrt2\pi$ 计算）；利用 $\Gamma$ 函数计算 Gaussian 积分与 $\int_0^{+\infty}x^{s-1}e^{-ax}\,\mathrm{d}x$；利用余元公式求 $\Gamma$ 函数在对称点的值。
 
 ## 核心定义与适用条件
 
@@ -167,7 +167,7 @@ I=\frac12\cdot\frac{\sqrt\pi/2}{15\sqrt\pi/8}=\frac12\cdot\frac{4}{15}=\frac{2}{
 $$
 也可直接用 $u=\cos\theta$ 验证：$\int_0^1(1-u^2)u^2\,du=\frac13-\frac15=\frac2{15}$。决策信号：被积式为 $\sin^m\theta\cos^n\theta$（$m,n>-1$）时直接套 Beta 公式；若 $m,n$ 为非负整数也可用凑微分验证，但含 $\sqrt{\sin\theta}$ 等非整数幂时只能用 Beta/Gamma。
 
-**原型 2：化为 Beta 积分并用余元公式求值（QID 2026-AD-FDU-02 型）。** 计算
+**原型 2：化为 Beta 积分并用余元公式求值（QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02) 型）。** 计算
 $$
 J=\int_0^1 x^{-3/4}(1-x)^{-1/4}\,\mathrm{d}x .
 $$
@@ -181,7 +181,7 @@ $$
 \Gamma\Bigl(\frac14\Bigr)\Gamma\Bigl(\frac34\Bigr)
 =\frac{\pi}{\sin(\pi/4)}=\sqrt2\,\pi,
 $$
-故 $J=\sqrt2\,\pi$。决策信号：积分限为 $[0,1]$ 且被积式为 $x^{a-1}(1-x)^{b-1}$ 型（含根式可先换元或直接读出 $a,b$）→ 写 $B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$；出现 $\Gamma(\frac14)\Gamma(\frac34)$、$\Gamma(\frac13)\Gamma(\frac23)$ 等互补参数乘积 → 用余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；出现倍角关系 $\Gamma(s)\Gamma(s+\frac12)$ 或 $\Gamma(2s)$ → 用 Legendre 倍元公式。同类真题思路见 QID 2026-AD-FDU-02。
+故 $J=\sqrt2\,\pi$。决策信号：积分限为 $[0,1]$ 且被积式为 $x^{a-1}(1-x)^{b-1}$ 型（含根式可先换元或直接读出 $a,b$）→ 写 $B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$；出现 $\Gamma(\frac14)\Gamma(\frac34)$、$\Gamma(\frac13)\Gamma(\frac23)$ 等互补参数乘积 → 用余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；出现倍角关系 $\Gamma(s)\Gamma(s+\frac12)$ 或 $\Gamma(2s)$ → 用 Legendre 倍元公式。同类真题思路见 QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)。
 
 **通用步骤**：看积分区间与幂次结构 → 若为 $\int_0^{+\infty}x^{s-1}e^{-x}dx$ 直接读作 $\Gamma(s)$；若为 $\int_0^1 x^{p-1}(1-x)^{q-1}dx$ 或可通过换元（$x=\frac{u}{1+u}$、$x=\sin^2\theta$、$x=t^2$ 等）化成该型的积分，整理为 $B(p,q)$ → 用 $B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ 转成 Gamma，并用 $\Gamma(s+1)=s\Gamma(s)$ 降到已知值（$1,\frac12$ 等），互补参数用余元公式 → 若被积函数含 $e^{-ax^2}$ 或 $e^{-bx}$ 的幂，先换元凑成 Gamma 型并核对 $b^{-a}$、$\frac12$ 等系数 → 最后用特殊值（如 $a=b=1$ 或 $\Gamma(\frac12)=\sqrt\pi$）做量纲与数值合理性校验。
 

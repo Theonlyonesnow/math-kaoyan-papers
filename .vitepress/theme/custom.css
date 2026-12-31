@@ -1,3 +1,49 @@
+/* ---- 左侧栏（桌面端）：加宽并微调章节分组标题，避免长标题把计数挤到下一行 ---- */
+:root {
+  --vp-sidebar-width: 292px;
+}
+
+@media (min-width: 960px) {
+  .VPSidebarItem.level-1 > .item > .text {
+    font-size: 13px;
+    line-height: 20px;
+    padding: 3px 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .VPSidebarItem.level-2 > .item > .text {
+    font-size: 13.5px;
+    line-height: 22px;
+  }
+}
+
+/* ---- Wiki「关联真题索引」表格：仅前四列不折行，「一句话用法」自然换行并可横向滚动 ---- */
+/* 同时匹配 /filter?id= 与构建后重写的 /filter.html?id= 链接 */
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) th:nth-child(1),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) td:nth-child(1),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) th:nth-child(2),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) td:nth-child(2),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) th:nth-child(3),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) td:nth-child(3),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) th:nth-child(5),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) th:nth-child(4),
+.vp-doc table:has(a[href*="/filter"][href*="?id="]) td:nth-child(4) {
+  min-width: 240px;
+  white-space: normal;
+}
+
 .katex-display {
   overflow-x: auto;
   overflow-y: hidden;

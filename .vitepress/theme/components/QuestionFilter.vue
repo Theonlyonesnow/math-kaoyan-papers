@@ -435,7 +435,7 @@ onMounted(() => {
     if (targetQuestionId.value && typeof window !== 'undefined') {
       requestAnimationFrame(() => {
         const el = document.querySelector(`[data-qid="${CSS.escape(targetQuestionId.value)}"]`)
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       })
     }
   })
@@ -1887,6 +1887,7 @@ function formatAiTitle(sol: AiSolution): string {
   background: var(--vp-c-bg);
   border: 1px solid var(--vp-c-divider);
   transition: border-color 0.16s;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 20px);
 }
 
 .zii-q-card:hover {

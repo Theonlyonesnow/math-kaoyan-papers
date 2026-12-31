@@ -293,6 +293,10 @@ export default defineConfig({
   description: '公益开源的数学系考研真题库（数学分析 / 高等代数），持续补全 2010–2026',
   lastUpdated: true,
 
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/math-kaoyan-papers/favicon.svg' }],
+  ],
+
   srcExclude: [
     '_raw_pdfs/**',
     '_parsed/**',
@@ -335,6 +339,8 @@ export default defineConfig({
   },
 
   themeConfig: {
+    logo: '/logo.svg',
+
     nav: [
       { text: '首页', link: '/' },
       { text: '按考点刷题', link: '/topics/' },

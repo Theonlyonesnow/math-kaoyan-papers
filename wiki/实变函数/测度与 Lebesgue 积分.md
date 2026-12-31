@@ -152,7 +152,7 @@ $$f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}.$$
 
 ## 高频例题与套路
 
-原型一（对应真题 QID：2026-AD-FDU-13）：已知 $f,g\in L^1(\mathbb{R})$，研究 $F(x,y)=f(x)g(x+y)$ 在 $\mathbb{R}^2$ 上的 Lebesgue 可测性与可积性。标准决策步骤为：
+原型一（对应真题 QID：[2026 复旦大学·第13题](/filter?id=2026-AD-FDU-13)）：已知 $f,g\in L^1(\mathbb{R})$，研究 $F(x,y)=f(x)g(x+y)$ 在 $\mathbb{R}^2$ 上的 Lebesgue 可测性与可积性。标准决策步骤为：
 
 1. 取 Borel 可测代表 $\tilde f=f$ a.e.、$\tilde g=g$ a.e.，写 $N_f=\{f\ne\tilde f\}$、$N_g=\{g\ne\tilde g\}$，二者为零测集。
 2. 证明代表元乘积 $\tilde F(x,y)=\tilde f(x)\tilde g(x+y)$ 为 Borel 可测；函数 $F$ 与 $\tilde F$ 的差异包含于

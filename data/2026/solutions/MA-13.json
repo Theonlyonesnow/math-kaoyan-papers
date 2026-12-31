@@ -159,7 +159,7 @@
         "author": "DeepSeek V4.1 Flash",
         "solved_at": "2026-12-30T10:51:23+08:00",
         "verified": false,
-        "content": "#### 参考解答\n\n（1）对固定的 $x\\in[0,1]$，当 $t\\in[0,x]$ 时，\n$$t^n\\sin\\pi t\\ge0\\qquad(n=0,1,2,\\cdots),$$\n因为 $0\\le t\\le1$ 时 $\\sin\\pi t\\ge0$。于是函数项级数\n$$\\sum_{n=0}^{\\infty}t^n\\sin\\pi t$$\n为非负项级数。其部分和为\n$$\\sum_{n=0}^{N}t^n\\sin\\pi t\n=\\frac{1-t^{N+1}}{1-t}\\sin\\pi t\\longrightarrow\n\\frac{\\sin\\pi t}{1-t}\\sin? \n$$\n更准确地，当 $0\\le t<1$ 时，\n$$\\sum_{n=0}^{\\infty}t^n\\sin\\pi t\n=\\frac{\\sin\\pi t}{1-t}.$$\n由非负函数项级数的逐项积分定理（单调收敛定理），对 $0\\le x\\le1$ 有\n$$\\sum_{n=0}^{\\infty}\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt\n=\\int_0^x\\sum_{n=0}^{\\infty}t^n\\sin\\pi t\\,\\mathrm dt\n=\\int_0^x\\frac{\\sin\\pi t}{1-t}\\,\\mathrm dt.$$\n当 $x=1$ 时，右端为广义积分。由于\n$$\\lim_{t\\to1^-}\\frac{\\sin\\pi t}{1-t}=\\pi,$$\n被积函数在 $t=1$ 处可连续延拓，因此该广义积分收敛。故（1）成立。\n\n（2）令\n$$u_n(x)=\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt,\\qquad 0\\le x\\le1.$$\n显然每个 $u_n(x)$ 在 $[0,1]$ 上连续，且由 $\\sin\\pi t\\ge0$ 可知 $u_n(x)\\ge0$.\n记部分和\n$$S_N(x)=\\sum_{n=0}^{N}u_n(x).$$\n则 $S_N(x)$ 连续，并且随 $N$ 单调递增。由（1），\n$$\\lim_{N\\to\\infty}S_N(x)\n=\\sum_{n=0}^{\\infty}u_n(x)\n=\\int_0^x\\frac{\\sin\\pi t}{1-t}\\,\\mathrm dt=:F(x).\n$$\n其中被积函数 $\\dfrac{\\sin\\pi t}{1-t}$ 在 $t=1$ 处补充定义为其极限 $\\pi$ 后，在 $[0,1]$ 上连续，因此 $F(x)$ 在 $[0,1]$ 上连续。\n\n于是连续函数项级数的部分和 $S_N(x)$ 在 $[0,1]$ 上单调递增且逐点收敛于连续函数 $F(x)$。由 Dini 定理，$S_N(x)$ 在 $[0,1]$ 上一致收敛于 $F(x)$，即\n$$\\sum_{n=0}^{\\infty}\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt$$\n在 $[0,1]$ 上一致收敛。\n\n#### 拓展与思考\n\n本题体现了“先逐项积分求表示式，再用 Dini 定理判一致收敛”的典型思路。注意 $\\sum t^n$ 在 $[0,1]$ 上并不一致收敛，但积分后的函数项级数部分和单调递增且极限连续，因此可以借助 Dini 定理得到一致收敛；若直接使用 Weierstrass 判别法会遇到困难。"
+        "content": "#### 参考解答\n\n（1）对固定的 $x\\in[0,1]$，当 $t\\in[0,x]$ 时，\n$$t^n\\sin\\pi t\\ge0\\qquad(n=0,1,2,\\cdots),$$\n因为 $0\\le t\\le1$ 时 $\\sin\\pi t\\ge0$。于是函数项级数\n$$\\sum_{n=0}^{\\infty}t^n\\sin\\pi t$$\n为非负项级数。其部分和为\n$$\\sum_{n=0}^{N}t^n\\sin\\pi t\n=\\frac{1-t^{N+1}}{1-t}\\sin\\pi t\n\\longrightarrow \\frac{\\sin\\pi t}{1-t}\\qquad(N\\to\\infty,\\ 0\\le t<1).$$\n由非负函数项级数的逐项积分定理（单调收敛定理），对 $0\\le x\\le1$ 有\n$$\\sum_{n=0}^{\\infty}\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt\n=\\int_0^x\\sum_{n=0}^{\\infty}t^n\\sin\\pi t\\,\\mathrm dt\n=\\int_0^x\\frac{\\sin\\pi t}{1-t}\\,\\mathrm dt.$$\n当 $x=1$ 时，右端为广义积分。由于\n$$\\lim_{t\\to1^-}\\frac{\\sin\\pi t}{1-t}=\\pi,$$\n被积函数在 $t=1$ 处可连续延拓，因此该广义积分收敛。故（1）成立。\n\n（2）令\n$$u_n(x)=\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt,\\qquad 0\\le x\\le1.$$\n显然每个 $u_n(x)$ 在 $[0,1]$ 上连续，且由 $\\sin\\pi t\\ge0$ 可知 $u_n(x)\\ge0$.\n记部分和\n$$S_N(x)=\\sum_{n=0}^{N}u_n(x).$$\n则 $S_N(x)$ 连续，并且随 $N$ 单调递增。由（1），\n$$\\lim_{N\\to\\infty}S_N(x)\n=\\sum_{n=0}^{\\infty}u_n(x)\n=\\int_0^x\\frac{\\sin\\pi t}{1-t}\\,\\mathrm dt=:F(x).\n$$\n其中被积函数 $\\dfrac{\\sin\\pi t}{1-t}$ 在 $t=1$ 处补充定义为其极限 $\\pi$ 后，在 $[0,1]$ 上连续，因此 $F(x)$ 在 $[0,1]$ 上连续。\n\n于是连续函数项级数的部分和 $S_N(x)$ 在 $[0,1]$ 上单调递增且逐点收敛于连续函数 $F(x)$。由 Dini 定理，$S_N(x)$ 在 $[0,1]$ 上一致收敛于 $F(x)$，即\n$$\\sum_{n=0}^{\\infty}\\int_0^x t^n\\sin\\pi t\\,\\mathrm dt$$\n在 $[0,1]$ 上一致收敛。\n\n#### 拓展与思考\n\n本题体现了“先逐项积分求表示式，再用 Dini 定理判一致收敛”的典型思路。注意 $\\sum t^n$ 在 $[0,1]$ 上并不一致收敛，但积分后的函数项级数部分和单调递增且极限连续，因此可以借助 Dini 定理得到一致收敛；若直接使用 Weierstrass 判别法会遇到困难。"
       }
     ],
     "knowledge_points": [
@@ -727,15 +727,15 @@
     "knowledge_points": [
       {
         "name": "含参变量积分",
-        "brief": "把 \\(p\\) 视为参数，研究瑕积分在参数区间上的一致收敛性"
+        "brief": "把 $p$ 视为参数，研究瑕积分在参数区间上的一致收敛性"
       },
       {
         "name": "Weierstrass M 判别法",
-        "brief": "用与参数无关的可积控制函数证明 \\(p\\ge p_0>0\\) 时一致收敛"
+        "brief": "用与参数无关的可积控制函数证明 $p\\ge p_0>0$ 时一致收敛"
       },
       {
         "name": "Cauchy 收敛准则",
-        "brief": "令参数趋于 \\(0^+\\) 构造尾部积分不趋于零，否定 \\(p>0\\) 上的一致收敛"
+        "brief": "令参数趋于 $0^+$ 构造尾部积分不趋于零，否定 $p>0$ 上的一致收敛"
       }
     ],
     "difficulty": 3
@@ -773,7 +773,7 @@
     "knowledge_points": [
       {
         "name": "函数列一致收敛",
-        "brief": "计算上确界范数判定 \\(S_n(x)\\) 在 \\([0,1]\\) 上的一致收敛性"
+        "brief": "计算上确界范数判定 $S_n(x)$ 在 $[0,1]$ 上的一致收敛性"
       },
       {
         "name": "逐项求导与逐项积分",
@@ -796,11 +796,11 @@
     "knowledge_points": [
       {
         "name": "Parseval 等式",
-        "brief": "配合傅里叶级数得到奇数倒数平方和 \\(\\pi^2/8\\)"
+        "brief": "配合傅里叶级数得到奇数倒数平方和 $\\pi^2/8$"
       },
       {
         "name": "Taylor 公式",
-        "brief": "通过余弦无穷乘积比较 \\(x^2\\) 项系数求零点倒数平方和"
+        "brief": "通过余弦无穷乘积比较 $x^2$ 项系数求零点倒数平方和"
       }
     ],
     "difficulty": 3

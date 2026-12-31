@@ -204,11 +204,11 @@ $$
 
 **原型一：证明矩阵秩等式与秩不等式**
 
-遇到抽象秩命题，优先把矩阵看作线性映射并用“限制—核—维数”论证：写出 $\mathrm{rank}(AB)=\mathrm{rank}(B)-\dim(\ker A\cap\mathrm{Im}B)$、$\mathrm{rank}(BC)-\mathrm{rank}(ABC)=\dim(\ker A\cap\mathrm{Im}(BC))$，再比较子空间包含关系或维数；遇到乘积为零、幂等、对合、秩一分解，则用 $AB=0\Rightarrow\mathrm{Im}B\subseteq\ker A$、$A^2=A\Rightarrow V=\mathrm{Im}A\oplus\ker A$、$A^2=0\Rightarrow\mathrm{Im}A\subseteq\ker A$ 等包含关系配合秩—零化度。需要构造满足给定秩的矩阵时用等价标准形或满秩分解；证明 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$（实）用 $\ker(A^TA)=\ker A$；证 $\mathrm{rank}(A^k)$ 稳定用降链与 Frobenius 秩差单调。2026-HA-SJTU-08（由 $AB$ 的零空间分解得到 Sylvester 秩不等式）、2026-HA-CCNU-13（Sylvester 秩不等式的像与原像维数证明）、2026-HA-XMU-04（用 Frobenius 秩不等式约束 $\mathrm{rank}(A^2)$）与 2026-HA-HNU-07（Frobenius 秩不等式的维数含义）属于此模板。
+遇到抽象秩命题，优先把矩阵看作线性映射并用“限制—核—维数”论证：写出 $\mathrm{rank}(AB)=\mathrm{rank}(B)-\dim(\ker A\cap\mathrm{Im}B)$、$\mathrm{rank}(BC)-\mathrm{rank}(ABC)=\dim(\ker A\cap\mathrm{Im}(BC))$，再比较子空间包含关系或维数；遇到乘积为零、幂等、对合、秩一分解，则用 $AB=0\Rightarrow\mathrm{Im}B\subseteq\ker A$、$A^2=A\Rightarrow V=\mathrm{Im}A\oplus\ker A$、$A^2=0\Rightarrow\mathrm{Im}A\subseteq\ker A$ 等包含关系配合秩—零化度。需要构造满足给定秩的矩阵时用等价标准形或满秩分解；证明 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$（实）用 $\ker(A^TA)=\ker A$；证 $\mathrm{rank}(A^k)$ 稳定用降链与 Frobenius 秩差单调。[2026 上海交通大学·第8题](/filter?id=2026-HA-SJTU-08)（由 $AB$ 的零空间分解得到 Sylvester 秩不等式）、[2026 华中师范大学·第13题](/filter?id=2026-HA-CCNU-13)（Sylvester 秩不等式的像与原像维数证明）、[2026 厦门大学·第4题](/filter?id=2026-HA-XMU-04)（用 Frobenius 秩不等式约束 $\mathrm{rank}(A^2)$）与 [2026 湖南大学·第7题](/filter?id=2026-HA-HNU-07)（Frobenius 秩不等式的维数含义）属于此模板。
 
 **原型二：具体矩阵求秩、满秩分解与秩一/秩标准形计算**
 
-对具体（含参数）矩阵，优先作初等行变换化为阶梯形：非零行数即行秩，主元列数即列秩；需要满秩分解时取主元列组成 $F$、行最简形非零行组成 $G$，验证 $A=FG$；含参数时先找非零子式或阶梯形主元，再对主元可能为零的参数值分别讨论（注意不要随意除以含参数表达式）。若矩阵呈现“秩一矩阵之和”“$A=\alpha\beta^T$”或低秩扰动结构，直接利用 $\mathrm{rank}(A)\le\sum\mathrm{rank}(A_i)$ 与秩一矩阵的像/核；若需证明秩下界，构造非零 $r$ 阶子式或找出 $r$ 个线性无关的列向量。2026-HA-RUC-01（秩标准形分解并构造秩 $n-1$ 的因子乘积）、2026-HA-SNNU-04（秩分解与秩估计）与 2026-HA-DHU-04（列秩、行秩与乘积矩阵的秩分析）对应此模板。
+对具体（含参数）矩阵，优先作初等行变换化为阶梯形：非零行数即行秩，主元列数即列秩；需要满秩分解时取主元列组成 $F$、行最简形非零行组成 $G$，验证 $A=FG$；含参数时先找非零子式或阶梯形主元，再对主元可能为零的参数值分别讨论（注意不要随意除以含参数表达式）。若矩阵呈现“秩一矩阵之和”“$A=\alpha\beta^T$”或低秩扰动结构，直接利用 $\mathrm{rank}(A)\le\sum\mathrm{rank}(A_i)$ 与秩一矩阵的像/核；若需证明秩下界，构造非零 $r$ 阶子式或找出 $r$ 个线性无关的列向量。[2026 中国人民大学·第1题](/filter?id=2026-HA-RUC-01)（秩标准形分解并构造秩 $n-1$ 的因子乘积）、[2026 陕西师范大学·第4题](/filter?id=2026-HA-SNNU-04)（秩分解与秩估计）与 [2026 东华大学·第4题](/filter?id=2026-HA-DHU-04)（列秩、行秩与乘积矩阵的秩分析）对应此模板。
 
 <!-- AUTO-QUESTIONS-START -->
 
@@ -277,7 +277,7 @@ $$
 | 2026 | 湖南大学 | 7 | 本题实质是 Frobenius 秩不等式，用矩阵秩的维数含义证明。 | [查看解析](/filter?id=2026-HA-HNU-07) |
 | 2026 | 湖南师范大学 | 一-3 | 矩阵秩≥2 等价于存在非零二阶子式；结合非零矩阵排除零秩。 | [查看解析](/filter?id=2026-HA-HUNNU-03) |
 | 2026 | 湖南师范大学 | 三-12 | 通过伴随矩阵的秩性质排除 $A$ 奇异的情形 | [查看解析](/filter?id=2026-HA-HUNNU-12) |
-| 2026 | 电子科技大学 | 一-3 | 用秩不等式给出 \(AC\) 的秩下界并构造取等情形 | [查看解析](/filter?id=2026-HA-UESTC-03) |
+| 2026 | 电子科技大学 | 一-3 | 用秩不等式给出 $AC$ 的秩下界并构造取等情形 | [查看解析](/filter?id=2026-HA-UESTC-03) |
 | 2026 | 电子科技大学 | 一-6 | 用维数公式 dim(U+W)=dim U+dim W-dim(U∩W) 求最大和空间维数 | [查看解析](/filter?id=2026-HA-UESTC-06) |
 | 2026 | 电子科技大学 | 二-8 | 用系数矩阵与增广矩阵同秩且秩小于未知数个数刻画非唯一表示 | [查看解析](/filter?id=2026-HA-UESTC-08) |
 | 2026 | 电子科技大学 | 三-11 | 利用核空间包含关系及矩阵乘积秩的标准估计处理极值。 | [查看解析](/filter?id=2026-HA-UESTC-11) |

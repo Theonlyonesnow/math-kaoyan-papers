@@ -128,11 +128,11 @@ $$
 
 **原型一：识别并构造双函数比值等式**
 
-待证结论出现 $\frac{f(b)-f(a)}{g(b)-g(a)}$、$\frac{f'(\xi)}{g'(\xi)}$ 或 $\frac{f'(\xi)}{\xi^k}$、$\frac{f'(\xi)}{1/\xi}$ 等结构时，先检查是否满足 $[a,b]$ 连续、$(a,b)$ 可导且 $g'\ne0$；把目标式整理成 $\frac{\Delta f}{\Delta g}=\frac{f'(\xi)}{g'(\xi)}$，据此反推出 $g$（如分母需要 $\xi$ 就取 $g=\ln x$，需要 $\xi^{k-1}$ 就取 $g=x^k/k$，需要 $e^\xi$ 就取 $g=e^x$）。若结论是 $f'(\xi)g(\xi)-f(\xi)g'(\xi)=0$ 型，则对 $f/g$ 或构造 $F=fg'-f'g$ 用 Rolle；若只有连续可导而没有 $g'\ne0$，改用乘积形式构造 $F(x)=[f(b)-f(a)]g(x)-[g(b)-g(a)]f(x)$ 后用 Rolle。2026-MA-NEU-07（对 $f(x)/x$ 与 $-1/x$ 在 $[x_1,x_2]$ 上用 Cauchy 中值定理）、2026-MA-NENU-01-8（对两个函数作差商比直接得等式）与 2026-MA-HUNNU-01-3（Cauchy 中值定理变体，用 Rolle 辅助函数证明）属于此模板。
+待证结论出现 $\frac{f(b)-f(a)}{g(b)-g(a)}$、$\frac{f'(\xi)}{g'(\xi)}$ 或 $\frac{f'(\xi)}{\xi^k}$、$\frac{f'(\xi)}{1/\xi}$ 等结构时，先检查是否满足 $[a,b]$ 连续、$(a,b)$ 可导且 $g'\ne0$；把目标式整理成 $\frac{\Delta f}{\Delta g}=\frac{f'(\xi)}{g'(\xi)}$，据此反推出 $g$（如分母需要 $\xi$ 就取 $g=\ln x$，需要 $\xi^{k-1}$ 就取 $g=x^k/k$，需要 $e^\xi$ 就取 $g=e^x$）。若结论是 $f'(\xi)g(\xi)-f(\xi)g'(\xi)=0$ 型，则对 $f/g$ 或构造 $F=fg'-f'g$ 用 Rolle；若只有连续可导而没有 $g'\ne0$，改用乘积形式构造 $F(x)=[f(b)-f(a)]g(x)-[g(b)-g(a)]f(x)$ 后用 Rolle。[2026 东北大学·第7题](/filter?id=2026-MA-NEU-07)（对 $f(x)/x$ 与 $-1/x$ 在 $[x_1,x_2]$ 上用 Cauchy 中值定理）、[2026 东北师范大学·第1题](/filter?id=2026-MA-NENU-01-8)（对两个函数作差商比直接得等式）与 [2026 湖南师范大学·第1题](/filter?id=2026-MA-HUNNU-01-3)（Cauchy 中值定理变体，用 Rolle 辅助函数证明）属于此模板。
 
 **原型二：用 Cauchy 中值定理处理 L'Hospital 未定式与增量估计**
 
-处理 $0/0$ 或 $\infty/\infty$ 未定式时，先确认类型并检查去心邻域内 $g'\ne0$；求导后若导数比极限存在即可得原极限，若导数比振荡则停止并改用 Taylor、等价无穷小或代数变形；多次使用时每次重新检查未定式类型。证明增量不等式或误差估计时，把目标化为 $\left|\frac{\Delta f}{\Delta g}\right|$ 并验证 $|f'|\le M|g'|$，由 Cauchy 中值定理得 $|\Delta f|\le M|\Delta g|$；涉及积分余项或高阶展开时可反复应用 Cauchy 中值定理压缩余项。2026-MA-CSU-02（$0/0$ 型极限求导计算）与 2026-MA-SXNU-09（带 Lagrange 余项的 Taylor 公式处理积分误差）体现该定理在极限与余项估计中的应用。
+处理 $0/0$ 或 $\infty/\infty$ 未定式时，先确认类型并检查去心邻域内 $g'\ne0$；求导后若导数比极限存在即可得原极限，若导数比振荡则停止并改用 Taylor、等价无穷小或代数变形；多次使用时每次重新检查未定式类型。证明增量不等式或误差估计时，把目标化为 $\left|\frac{\Delta f}{\Delta g}\right|$ 并验证 $|f'|\le M|g'|$，由 Cauchy 中值定理得 $|\Delta f|\le M|\Delta g|$；涉及积分余项或高阶展开时可反复应用 Cauchy 中值定理压缩余项。[2026 中南大学·第2题](/filter?id=2026-MA-CSU-02)（$0/0$ 型极限求导计算）与 [2026 山西师范大学·第9题](/filter?id=2026-MA-SXNU-09)（带 Lagrange 余项的 Taylor 公式处理积分误差）体现该定理在极限与余项估计中的应用。
 
 <!-- AUTO-QUESTIONS-START -->
 
