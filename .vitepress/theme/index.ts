@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import QuestionFilter from './components/QuestionFilter.vue'
 import PaperSolutionBar from './components/PaperSolutionBar.vue'
+import 'katex/dist/katex.min.css'
 import './custom.css'
 
 export default {

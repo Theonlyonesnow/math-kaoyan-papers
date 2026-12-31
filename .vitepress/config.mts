@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type DefaultTheme } from 'vitepress'
+import katexPlugin from './plugins/markdown-it-katex.mjs'
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const PAPERS_DIR = path.join(ROOT_DIR, 'papers')
@@ -312,9 +313,11 @@ export default defineConfig({
   },
 
   markdown: {
-    math: true,
+    math: false,
     config(md) {
-      // Support GitHub-style ```math fenced code blocks via MathJax renderer
+      md.use(katexPlugin)
+
+      // Support GitHub-style ```math fenced code blocks via KaTeX renderer
       const defaultFence = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]

@@ -171,10 +171,7 @@ function handleClickOutside(e: MouseEvent) {
 async function loadKatex() {
   if (typeof window === 'undefined' || katexLib) return
   try {
-    const [, mod] = await Promise.all([
-      import('katex/dist/katex.min.css'),
-      import('katex'),
-    ])
+    const mod = await import('katex')
     katexLib = (mod.default || mod) as unknown as KatexLike
     katexReady.value = true
   } catch (err) {
