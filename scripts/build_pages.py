@@ -574,7 +574,14 @@ def build_wiki(
                 new_text = _default_wiki_skeleton(subj, entry) + auto_block + "\n"
 
             page_status = _extract_wiki_status(new_text)
-            status_counts[page_status] += 1
+            # Wiki 2.0 labels are descriptive variants of the AI-draft status;
+            # normalize only for aggregate counts and preserve the page label.
+            count_status = (
+                "AI 初稿"
+                if page_status.startswith("AI 初稿（") and page_status.endswith("）")
+                else page_status
+            )
+            status_counts[count_status] += 1
 
             if not page_path.exists() or new_text != page_path.read_text(encoding="utf-8"):
                 page_path.write_text(new_text, encoding="utf-8")

@@ -33,10 +33,10 @@ features:
     details: 涵盖数学分析 12 类、高等代数 9 类及解析几何/微分方程/复变/实变/微分几何/抽象代数/概率论 7 大拓展科目，支持 Ctrl+K 全局搜题。
     link: /topics/
   - title: 2026 整卷真题（137 份）
-    details: 收录 71 份数学分析与 66 份高等代数高校真题，全部完成 AI 初校与统一 v2 排版，公式与矩阵清晰渲染、适配手机阅读。
+    details: 收录 71 份数学分析与 66 份高等代数高校真题；试卷采用 Markdown + LaTeX，题目元数据与解答按 v3 分片存储，公式由 KaTeX 渲染。
     link: /papers/2026/数学分析/上海交通大学
-  - title: 知识点讲解 Wiki（随解答联动）
-    details: 预置数分与高代核心定理/技巧骨架（建设中），随单题 AI 解答生成自动汇总关联真题索引。
+  - title: 知识点讲解 Wiki 2.0
+    details: 126 条正式词典中有 125 篇活跃页面，125/125 已完成 AI 初稿；正文尚待人工复核，页面关联真题自动更新。
     link: /wiki/
   - title: 透明标注 · 社区共建
     details: 对回忆不全或疑似有误的题目统一打标并保留原文，点击任意页面底部「在 GitHub 上编辑勘误」或查看问题总表即可参与补全。
@@ -52,7 +52,7 @@ features:
   <div class="zii-stat-item"><strong>137</strong><span>份高校整卷</span></div>
   <div class="zii-stat-item"><strong>1,573</strong><span>道单题</span></div>
   <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
-  <div class="zii-stat-item"><strong>100%</strong><span>全覆盖?1,522 / 1,522?</span></div>
+  <div class="zii-stat-item"><strong>100%</strong><span>AI 初稿解答覆盖率<br>1,522 / 1,522 完整题</span></div>
 </div>
 
 ## 快速直达 · 考点索引
@@ -104,7 +104,7 @@ features:
 </div>
 
 <p class="zii-disclaimer">
-  全部真题整理自公开考生回忆版，仅供免费学习交流使用；如有权益问题请联系删除。
+  AI 初稿解答覆盖率统计排除 51 道回忆不全题；AI 初稿尚未全部完成人工复核。内容仅供免费学习交流，如有权益问题请联系删除。
 </p>
 
 </div>

@@ -70,6 +70,23 @@ data/
 
 排版预览：`python scripts/polish_solutions.py --dry-run` 会遍历编号 shard；人工检查后再加 `--write`。
 
+## 知识库维护与质量工具
+
+- `generate_wiki.py`：按 skeleton / legacy / all 范围生成 Wiki 2.0 草稿；支持 dry-run、断点续跑与人工核验页保护。调用模型前先检查目标范围和 prompt。
+- `apply_knowledge_v2.py`：将审阅后的 Wiki 2.0 词典与映射应用到题库及解答 shard，先 dry-run 审阅，再显式写入。
+- `enrich_question_metadata.py`：补齐缺失难度和空知识点；预览不调用服务，正式运行会调用配置的模型服务。
+- `audit_knowledge.py`、`normalize_knowledge.py`、`classify_pending_knowledge.py`：分别用于本地知识点审计、无语义别名规范化、以及生成待审分类映射草案；模型模式需显式启用。
+- `linkify_wiki_qids.py`：将 Wiki 正文中的题目 ID 转成筛题页深链；`clean_solution_briefs.py`：清理解答知识点 brief 的公式定界符。
+- `repack_solutions.py`：按年度显式重打包解答 shard；`polish_solutions.py`：规范解答标题和短公式。
+
+离线单测共覆盖 v3 抽题与打标 **21 项**，全部用临时目录和 mock，不触碰真实 `data/`：
+
+```powershell
+python -m unittest discover -s scripts/tests -v
+```
+
+PR 门禁还运行 `python scripts/lint_papers.py --check-questions` 与 `NODE_OPTIONS=--max-old-space-size=4096 npm run docs:build`。Pages 部署工作流使用 `npm ci` 和 npm 缓存，保留 6144 MB 堆上限。
+
 ## 注意事项
 
 - `.env`、`_raw_pdfs/`、`_parsed/`、`_ai_proofread/` 与 `public/data/` 均已加入 `.gitignore`。
