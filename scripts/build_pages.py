@@ -462,20 +462,50 @@ def _extract_wiki_status(text: str) -> str:
     return raw
 
 
-def _default_wiki_skeleton(subj: str, name: str, aliases: list[str]) -> str:
-    alias_line = f"> 常见别名：{' / '.join(aliases)}\n\n" if aliases else ""
+def _default_wiki_skeleton(subj: str, entry: dict) -> str:
+    name = entry["name"].strip()
+    aliases = entry.get("aliases", [])
+    chapter = str(entry.get("chapter", "待整理"))
+    syllabus = entry.get("syllabus_points", [])
+    alias_line = f"> 常见别名：{' / '.join(aliases)}\n" if aliases else ""
+    syllabus_lines = "\n".join(f"- {point}" for point in syllabus) or "- 待补充"
     return (
         f"# {name}\n\n"
-        f"> 所属科目：{subj} · 状态：`待撰写`\n\n"
+        f"> 所属科目：{subj} · 章节：{chapter} · 状态：`大纲骨架`\n"
         + alias_line
-        + "[← 返回知识点讲解总览](/wiki/)\n\n"
-        "## 核心概念 / 定理\n\n"
-        "_待补充：核心定义、定理条件与结论。_\n\n"
-        "## 常见题型与解题套路\n\n"
-        "_待补充：典型考研考法与破题思路。_\n\n"
-        "## 易错点与反例\n\n"
-        "_待补充：常见误用条件与反例提醒。_\n\n"
+        + "\n[← 返回知识点讲解总览](/wiki/)\n\n"
+        "## 大纲定位\n\n"
+        f"- 所属章节：{chapter}\n"
+        f"- 大纲要点：\n{syllabus_lines}\n\n"
+        "## 核心定义与适用条件\n\n"
+        "_大纲骨架：待补充定义、定理条件与结论。_\n\n"
+        "## 二级结论与常用推论\n\n"
+        "_待补充。_\n\n"
+        "## 适用边界与反例\n\n"
+        "_待补充适用条件、常见误用与反例。_\n\n"
+        "## 高频例题与套路\n\n"
+        "_待补充例题与解题步骤。_\n\n"
     )
+
+
+def _update_wiki_alias_hint(text: str, aliases: list[str]) -> str:
+    lines = text.splitlines()
+    alias_prefix = "> 常见别名："
+    alias_line = f"{alias_prefix}{' / '.join(aliases)}" if aliases else ""
+    alias_index = next((i for i, line in enumerate(lines) if line.startswith(alias_prefix)), None)
+    if alias_index is not None:
+        if alias_line:
+            lines[alias_index] = alias_line
+        else:
+            lines.pop(alias_index)
+    elif alias_line:
+        meta_index = next((i for i, line in enumerate(lines) if line.startswith("> 所属科目：")), None)
+        if meta_index is not None:
+            lines.insert(meta_index + 1, alias_line)
+        else:
+            title_index = next((i for i, line in enumerate(lines) if line.startswith("# ")), None)
+            lines.insert((title_index + 1) if title_index is not None else 0, alias_line)
+    return "\n".join(lines)
 
 
 def build_wiki(
@@ -510,16 +540,17 @@ def build_wiki(
         if subj == "pending_knowledge" or not isinstance(entries, list):
             continue
         subj_dir = WIKI_DIR / subj
-        subj_dir.mkdir(parents=True, exist_ok=True)
-
-        table_lines = [
-            f"## {subj}（{len(entries)} 个核心知识点）",
-            "",
-            "| 知识点 | 常见别名 | 状态 | 真题数 |",
-            "| :--- | :--- | :---: | ---: |",
+        active_entries = [
+            entry for entry in entries
+            if kp_to_questions.get(entry["name"].strip()) or (subj_dir / f"{entry['name'].strip()}.md").exists()
         ]
+        if not active_entries:
+            continue
+        subj_dir.mkdir(parents=True, exist_ok=True)
+        active_entries.sort(key=lambda entry: (int(entry.get("order", 10**9)), entry["name"].strip()))
+        chapter_rows: dict[str, list[dict]] = {}
 
-        for entry in entries:
+        for entry in active_entries:
             name = entry["name"].strip()
             aliases = entry.get("aliases", [])
             q_rows = kp_to_questions.get(name, [])
@@ -532,6 +563,7 @@ def build_wiki(
 
             if page_path.exists():
                 existing = page_path.read_text(encoding="utf-8")
+                existing = _update_wiki_alias_hint(existing, aliases)
                 if AUTO_START in existing and AUTO_END in existing:
                     pre = existing.split(AUTO_START)[0].rstrip()
                     post = existing.split(AUTO_END, 1)[1].lstrip()
@@ -539,27 +571,43 @@ def build_wiki(
                 else:
                     new_text = existing.rstrip() + "\n\n" + auto_block + "\n"
             else:
-                new_text = _default_wiki_skeleton(subj, name, aliases) + auto_block + "\n"
+                new_text = _default_wiki_skeleton(subj, entry) + auto_block + "\n"
 
             page_status = _extract_wiki_status(new_text)
             status_counts[page_status] += 1
 
-            page_path.write_text(new_text, encoding="utf-8")
-            updated_pages += 1
+            if not page_path.exists() or new_text != page_path.read_text(encoding="utf-8"):
+                page_path.write_text(new_text, encoding="utf-8")
+                updated_pages += 1
 
             alias_str = " / ".join(aliases) if aliases else "—"
             wiki_url = encode_md_url(f"/wiki/{subj}/{name}")
             status_cell = "AI初稿" if page_status == "AI 初稿" else page_status
-            table_lines.append(
-                f"| [{name}]({wiki_url}) | {alias_str} | `{status_cell}` | {len(q_rows)} |"
+            chapter_rows.setdefault(str(entry.get("chapter", "未分章")), []).append(
+                {
+                    "order": int(entry.get("order", 10**9)),
+                    "line": f"| [{name}]({wiki_url}) | {alias_str} | `{status_cell}` | {len(q_rows)} |",
+                }
             )
 
-        summary_sections.append("\n".join(table_lines))
+        table_lines = [f"## {subj}（{len(active_entries)} 个活跃知识点）", ""]
+        chapter_order = {chapter: min(row["order"] for row in rows) for chapter, rows in chapter_rows.items()}
+        for chapter in sorted(chapter_rows, key=lambda value: (chapter_order[value], value)):
+            table_lines.extend([
+                f"### {chapter}",
+                "",
+                "| 知识点 | 常见别名 | 状态 | 真题数 |",
+                "| :--- | :--- | :---: | ---: |",
+                *[row["line"] for row in sorted(chapter_rows[chapter], key=lambda item: item["order"])],
+                "",
+            ])
+        summary_sections.append("\n".join(table_lines).rstrip())
 
     verified_count = status_counts.get("已人工核验", 0) + status_counts.get("已核验", 0)
     draft_count = status_counts.get("AI 初稿", 0) + status_counts.get("AI初稿", 0)
     pending_count = status_counts.get("待撰写", 0)
-    other_count = total_kps - verified_count - draft_count - pending_count
+    skeleton_count = status_counts.get("大纲骨架", 0)
+    other_count = total_kps - verified_count - draft_count - pending_count - skeleton_count
 
     if total_kps > 0 and verified_count == total_kps:
         status_summary = f"全部 {total_kps} 个核心知识点已人工核验；真题关联表将随解答生成持续自动填充。"
@@ -568,7 +616,7 @@ def build_wiki(
             f"全部 {total_kps} 个核心知识点已撰写 AI 初稿，未经完全人工核验；"
             "真题关联表将随解答生成持续自动填充。"
         )
-    elif total_kps > 0 and pending_count == 0 and other_count == 0:
+    elif total_kps > 0 and pending_count == 0 and other_count == 0 and skeleton_count == 0:
         status_summary = (
             f"全部 {total_kps} 个核心知识点已撰写讲解"
             f"（已人工核验 {verified_count} / AI 初稿 {draft_count}）；"
@@ -576,13 +624,13 @@ def build_wiki(
         )
     else:
         status_summary = (
-            f"已撰写 {verified_count + draft_count} / {total_kps} 个核心知识点"
-            f"（已人工核验 {verified_count} / AI 初稿 {draft_count} / 待撰写 {pending_count}）；"
+            f"当前展示 {total_kps} 个有真题关联或已有正文的知识点"
+            f"（已人工核验 {verified_count} / AI 初稿 {draft_count} / 大纲骨架 {skeleton_count} / 待撰写 {pending_count}）；"
             "真题关联表将随解答生成持续自动填充。"
         )
 
     status_bullet = (
-        f"- 撰写状态：已人工核验 **{verified_count}** 个 · AI 初稿 **{draft_count}** 个 · 待撰写 **{pending_count}** 个"
+        f"- 撰写状态：已人工核验 **{verified_count}** 个 · AI 初稿 **{draft_count}** 个 · 大纲骨架 **{skeleton_count}** 个 · 待撰写 **{pending_count}** 个"
     )
     if other_count > 0:
         status_bullet += f" · 其他 **{other_count}** 个"
@@ -592,7 +640,7 @@ def build_wiki(
         "",
         f"> **当前状态：{status_summary}**",
         ">",
-        "> 每个知识点页面分为两部分：上方为「核心定义与基本定理 / 高频题型与解题套路 / 易错点与经典反例」（人工或 AI 撰写，脚本重跑**不会覆盖**）；"
+        "> 每个知识点页面保留人工正文，新增页面先生成大纲骨架；脚本重跑**不会覆盖**手写内容，仅刷新别名提示与真题反链。"
         "下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。",
         "",
         f"- 预置核心知识点：**{total_kps}** 个",

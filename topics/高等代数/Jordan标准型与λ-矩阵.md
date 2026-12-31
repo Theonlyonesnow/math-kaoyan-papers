@@ -195,7 +195,7 @@ B = \begin{pmatrix}
 
 (2) 矩阵方程 $AX-XB=O$（$X\in\mathbb{C}^{n\times n}$）有非零解的充分必要条件为 $(f_A(\lambda),f_B(\lambda))\neq1$。
 
-**涉及知识点：** 特征多项式 · Cayley-Hamilton定理 · 矩阵方程 · 公共特征值与多项式互素
+**涉及知识点：** [特征值与相似对角化](/wiki/高等代数/特征值与相似对角化) · [Hamilton-Cayley 定理](/wiki/高等代数/Hamilton-Cayley%20定理) · [伴随矩阵与矩阵方程](/wiki/高等代数/伴随矩阵与矩阵方程)
 
 [查看解答与拓展 →](/filter?id=2026-HA-CSU-06)
 
@@ -643,7 +643,7 @@ A=\left(\begin{array}{ccccc}
 
 18. 设 $\mathcal{A}$ 是复数域 $\mathbb{C}$ 上 $n$ 维线性空间 $V$ 上的幂零线性变换，即存在正整数 $k$，使得 $\mathcal{A}^k=\mathcal{O}$，证明：存在 $V$ 上的线性变换 $B$，使得 $B^2=I+\mathcal{A}$，其中 $I$ 为恒等变换。
 
-**涉及知识点：** [最小多项式](/wiki/高等代数/最小多项式) · 线性变换的多项式与幂零性
+**涉及知识点：** [最小多项式](/wiki/高等代数/最小多项式) · [矩阵多项式计算](/wiki/高等代数/矩阵多项式计算)
 
 [查看解答与拓展 →](/filter?id=2026-HA-AHU-18)
 

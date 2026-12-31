@@ -88,12 +88,17 @@ interface SolutionEntry {
   human_solutions?: HumanSolution[]
   ai_solutions?: AiSolution[]
   knowledge_points?: KnowledgePointRef[]
+  method_tags?: KnowledgePointRef[]
+  pending_knowledge_points?: KnowledgePointRef[]
   difficulty?: number | null
 }
 
 interface KnowledgeEntry {
   name: string
   aliases?: string[]
+  chapter?: string
+  order?: number
+  syllabus_points?: string[]
 }
 
 type Taxonomy = Record<string, string[]>
@@ -260,6 +265,10 @@ async function ensureAllYearsLoaded(): Promise<void> {
   }
 }
 
+function normalizeWikiKey(name: string): string {
+  return name.trim().replace(/\s+/g, '').toLowerCase()
+}
+
 function buildWikiLookup(raw: KnowledgeJson) {
   const map: Record<string, string> = {}
   for (const [subj, entries] of Object.entries(raw)) {
@@ -270,9 +279,9 @@ function buildWikiLookup(raw: KnowledgeJson) {
       const href = withBase(
         `/wiki/${encodeURIComponent(subj)}/${encodeURIComponent(canon)}`
       )
-      map[canon.toLowerCase()] = href
+      map[normalizeWikiKey(canon)] = href
       for (const al of entry.aliases || []) {
-        if (al) map[al.trim().toLowerCase()] = href
+        if (al) map[normalizeWikiKey(al)] = href
       }
     }
   }
@@ -799,7 +808,15 @@ function goToPage(page: number) {
 
 function getWikiLink(name: string): string | null {
   if (!name) return null
-  return wikiMap.value[name.trim().toLowerCase()] || null
+  return wikiMap.value[normalizeWikiKey(name)] || null
+}
+
+function hasKnowledgeRefs(entry: SolutionEntry | null | undefined): boolean {
+  return !!(
+    entry?.knowledge_points?.length ||
+    entry?.method_tags?.length ||
+    entry?.pending_knowledge_points?.length
+  )
 }
 
 function escapeHtml(raw: string): string {
@@ -1086,10 +1103,10 @@ function formatAiTitle(sol: AiSolution): string {
 
             <!-- Related knowledge points -->
             <div
-              v-if="getCachedSolution(randomQuestion)?.knowledge_points?.length"
+              v-if="hasKnowledgeRefs(getCachedSolution(randomQuestion))"
               class="zii-kp-bar"
             >
-              <span class="zii-kp-label">涉及知识点：</span>
+              <span v-if="getCachedSolution(randomQuestion)?.knowledge_points?.length" class="zii-kp-label">涉及知识点：</span>
               <template
                 v-for="(kp, kIdx) in getCachedSolution(randomQuestion)?.knowledge_points || []"
                 :key="`rkp-${kIdx}`"
@@ -1110,6 +1127,20 @@ function formatAiTitle(sol: AiSolution): string {
                   {{ kp.name }}
                 </span>
               </template>
+              <span v-if="getCachedSolution(randomQuestion)?.method_tags?.length" class="zii-kp-label">解题方法：</span>
+              <span
+                v-for="(tag, tagIdx) in getCachedSolution(randomQuestion)?.method_tags || []"
+                :key="`r-method-${tagIdx}`"
+                class="zii-kp-plain"
+                :title="tag.brief || tag.name"
+              >{{ tag.name }}</span>
+              <span v-if="getCachedSolution(randomQuestion)?.pending_knowledge_points?.length" class="zii-kp-label">待归类：</span>
+              <span
+                v-for="(tag, tagIdx) in getCachedSolution(randomQuestion)?.pending_knowledge_points || []"
+                :key="`r-pending-${tagIdx}`"
+                class="zii-kp-plain"
+                :title="tag.brief || tag.name"
+              >{{ tag.name }}</span>
             </div>
           </template>
         </div>
@@ -1416,10 +1447,10 @@ function formatAiTitle(sol: AiSolution): string {
 
               <!-- Related knowledge points -->
               <div
-                v-if="getCachedSolution(q)?.knowledge_points?.length"
+                v-if="hasKnowledgeRefs(getCachedSolution(q))"
                 class="zii-kp-bar"
               >
-                <span class="zii-kp-label">涉及知识点：</span>
+                <span v-if="getCachedSolution(q)?.knowledge_points?.length" class="zii-kp-label">涉及知识点：</span>
                 <template
                   v-for="(kp, kIdx) in getCachedSolution(q)?.knowledge_points || []"
                   :key="`kp-${kIdx}`"
@@ -1440,6 +1471,20 @@ function formatAiTitle(sol: AiSolution): string {
                     {{ kp.name }}
                   </span>
                 </template>
+                <span v-if="getCachedSolution(q)?.method_tags?.length" class="zii-kp-label">解题方法：</span>
+                <span
+                  v-for="(tag, tagIdx) in getCachedSolution(q)?.method_tags || []"
+                  :key="`method-${tagIdx}`"
+                  class="zii-kp-plain"
+                  :title="tag.brief || tag.name"
+                >{{ tag.name }}</span>
+                <span v-if="getCachedSolution(q)?.pending_knowledge_points?.length" class="zii-kp-label">待归类：</span>
+                <span
+                  v-for="(tag, tagIdx) in getCachedSolution(q)?.pending_knowledge_points || []"
+                  :key="`pending-${tagIdx}`"
+                  class="zii-kp-plain"
+                  :title="tag.brief || tag.name"
+                >{{ tag.name }}</span>
               </div>
             </template>
           </div>
