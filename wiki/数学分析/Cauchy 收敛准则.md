@@ -1,38 +1,144 @@
 # Cauchy 收敛准则
 
-> 所属科目：数学分析 · 状态：`AI 初稿`
+> 所属科目：数学分析 · 状态：`AI 初稿（Wiki 2.0）`
 
 > 常见别名：柯西收敛准则 / 柯西准则 / Cauchy 准则
 
 [← 返回知识点讲解总览](/wiki/)
 
-## 核心定义与基本定理
+## 大纲定位
 
-Cauchy 收敛准则刻画了实数域 $\mathbb{R}$ 完备性的内在特征，无需事先知道极限值即可判定收敛性。
+Cauchy 收敛准则是实数完备性的核心等价刻画：无需预先知道极限值，只要验证数列（或函数、级数、反常积分）的“尾部任意两项/任意尾段”可以一致地任意接近，就能判定收敛。它在考研中主要用于：证明非单调递推数列或抽象数列收敛（先证差分级数收敛或压缩估计，再用 Cauchy 准则）；由一致连续/一致收敛推出单侧极限存在或函数列一致收敛；判断级数、函数项级数、含参反常积分的一致收敛性；用逻辑否定证明发散或不一致收敛；在有理数域 $\mathbb Q$ 上说明完备性的必要性。核心条件是“对任意 $\varepsilon>0$ 存在统一的 $N$（或 $M$），使得此后任意两项/任意尾段都小”，即控制必须是**一致**的而非仅固定步长；在 $\mathbb R$（或完备度量空间）中 Cauchy 列必收敛，在 $\mathbb Q$ 中不成立。
 
-1. **数列版**：数列 $\{x_n\}$ 收敛 $\iff$ $\forall \varepsilon > 0,\ \exists N \in \mathbb{N}$，当 $m, n > N$ 时，有 $|x_m - x_n| < \varepsilon$；等价写法为当 $n > N$ 时，对任意 $p \in \mathbb{N}^*$，有 $|x_{n+p} - x_n| < \varepsilon$。
-2. **函数极限版**：$\lim_{x \to x_0} f(x)$ 存在 $\iff$ $\forall \varepsilon > 0,\ \exists \delta > 0$，当 $0 < |x' - x_0| < \delta,\ 0 < |x'' - x_0| < \delta$ 时，有 $|f(x') - f(x'')| < \varepsilon$（$x \to \infty$、单侧极限同理）。
-3. **数项级数版**：$\sum_{n=1}^{\infty} a_n$ 收敛 $\iff$ $\forall \varepsilon > 0,\ \exists N$，当 $n > N$ 及 $\forall p \in \mathbb{N}^*$ 时，有 $\left|\sum_{k=n+1}^{n+p} a_k\right| < \varepsilon$。
-4. **函数项级数一致收敛版**：$\sum_{n=1}^{\infty} u_n(x)$ 在 $E$ 上一致收敛 $\iff$ $\forall \varepsilon > 0,\ \exists N$，当 $n > N$ 及 $\forall p \in \mathbb{N}^*$ 时，对一切 $x \in E$ 都有 $\left|\sum_{k=n+1}^{n+p} u_k(x)\right| < \varepsilon$。
-5. **反常积分版**：$\int_a^{+\infty} f(x)\,dx$ 收敛 $\iff$ $\forall \varepsilon > 0,\ \exists M > a$，当 $A', A'' > M$ 时，有 $\left|\int_{A'}^{A''} f(x)\,dx\right| < \varepsilon$。
+## 核心定义与适用条件
 
-## 高频题型与解题套路
+1. **数列的 Cauchy 准则**：实（或复）数列 $\{x_n\}$ 收敛 $\iff$ 对任意 $\varepsilon>0$，存在 $N\in\mathbb N$，当 $m,n>N$ 时
 
-1. **证明数列收敛（尤其是非单调递推）**：当 $|x_{n+1} - x_n| \le q|x_n - x_{n-1}|$（$0 < q < 1$）或 $|x_{n+1} - x_n| \le c_n$（$\sum c_n$ 收敛）时，用三角不等式放缩：
-   $$|x_{n+p} - x_n| \le \sum_{k=n}^{n+p-1} |x_{k+1} - x_k| \le \frac{q^n}{1-q}|x_1 - x_0| \to 0.$$
-2. **证明发散 / 不一致收敛（否定表述）**：写出逻辑否定，即 $\exists \varepsilon_0 > 0,\ \forall N,\ \exists n > N, p \in \mathbb{N}^*$ 使得 $|x_{n+p} - x_n| \ge \varepsilon_0$。常取 $p = n$，如证明调和级数发散时取 $\sum_{k=n+1}^{2n} \frac{1}{k} \ge \frac{n}{2n} = \frac{1}{2}$。
-3. **函数极限存在性（证明右极限或一致连续延拓）**：若 $f$ 在 $(a, b)$ 上一致连续，则由 Cauchy 准则可立即推出 $\lim_{x \to a^+} f(x)$ 与 $\lim_{x \to b^-} f(x)$ 均存在且有限。
-4. **反常积分收敛与发散**：处理 $\int_1^{+\infty} \frac{\sin x}{x}\,dx$ 或发散证明时，在 $[2k\pi, (2k+1)\pi]$ 等半周期区间上构造积分下界。
+$$
+|x_m-x_n|<\varepsilon.
+$$
 
-## 易错点与经典反例
+等价表述：对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时对任意 $p\in\mathbb N^*$ 有
 
-1. **将“任意 $p$”误当成“固定 $p=1$”**：$|x_{n+1} - x_n| \to 0$ 不能推出 $\{x_n\}$ 收敛。经典反例：$x_n = \sum_{k=1}^n \frac{1}{k}$ 或 $x_n = \ln n$ 或 $x_n = \sin(\ln n)$，均有 $x_{n+1} - x_n \to 0$，但数列发散。
-2. **忽略空间完备性**：在有理数集 $\mathbb{Q}$ 中 Cauchy 准则不成立。例如 $x_n = (1 + 1/n)^n$ 是 $\mathbb{Q}$ 中的 Cauchy 列，但在 $\mathbb{Q}$ 中无极限。
-3. **函数项一致收敛中 $N$ 依赖 $x$**：若把“对一切 $x \in E$”放在 $\exists N$ 之前，退化为逐点收敛准则。
+$$
+|x_{n+p}-x_n|<\varepsilon.
+$$
 
-## 状态说明
+满足该条件的数列称为 Cauchy 列（基本列）。在 $\mathbb R$ 或 $\mathbb C$ 中“收敛 $\iff$ Cauchy”；在一般度量空间（或有理数域 $\mathbb Q$）中，“收敛 $\Rightarrow$ Cauchy”总成立，但“Cauchy $\Rightarrow$ 收敛”需要完备性。
+2. **函数极限的 Cauchy 准则**：设 $f$ 在 $x_0$ 的某去心邻域内有定义，则 $\lim_{x\to x_0}f(x)$ 存在且有限 $\iff$ 对任意 $\varepsilon>0$，存在 $\delta>0$，当 $0<|x'-x_0|<\delta$、$0<|x''-x_0|<\delta$ 时
 
-> 本文由 AI（Gemini Helium）撰写初稿，未经完全人工核验，欢迎点击底部「在 GitHub 上编辑勘误」共同完善。
+$$
+|f(x')-f(x'')|<\varepsilon.
+$$
+
+$x\to x_0^+$、$x\to x_0^-$、$x\to+\infty$（把 $\delta$ 换为 $M$）有完全类似的表述。该准则要求值域所在空间完备（如 $\mathbb R$ 或 $\mathbb C$）。
+3. **数项级数的 Cauchy 准则**：$\sum_{n=1}^\infty a_n$ 收敛 $\iff$ 对任意 $\varepsilon>0$，存在 $N$，当 $n>N$ 时对任意 $p\in\mathbb N^*$ 有
+
+$$
+\left|\sum_{k=n+1}^{n+p}a_k\right|<\varepsilon.
+$$
+
+其必要条件是通项 $a_n\to0$，但 $a_n\to0$ 远非充分（如调和级数）。
+4. **函数项级数一致收敛的 Cauchy 准则**：$\sum_{n=1}^\infty u_n(x)$ 在集合 $E$ 上一致收敛 $\iff$ 对任意 $\varepsilon>0$，存在 $N$（**不依赖 $x$**），当 $n>N$ 时对任意 $p\in\mathbb N^*$ 及一切 $x\in E$ 有
+
+$$
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon.
+$$
+
+等价地，部分和函数列 $S_n(x)$ 在 $E$ 上一致 Cauchy。注意量词顺序必须是“$\exists N,\ \forall p,\ \forall x$”；若 $N$ 先依赖 $x$（即对每个 $x$ 找 $N$），只是逐点收敛的 Cauchy 表述。
+5. **反常积分的 Cauchy 准则**：设 $f$ 在任意有限区间 $[a,A]$ 上可积，则 $\int_a^{+\infty}f(x)\,dx$ 收敛 $\iff$ 对任意 $\varepsilon>0$，存在 $M>a$，当 $A',A''>M$ 时
+
+$$
+\left|\int_{A'}^{A''}f(x)\,dx\right|<\varepsilon.
+$$
+
+若 $f\ge0$，则收敛等价于变上限积分 $F(A)=\int_a^A f$ 有界。瑕积分（$f$ 在端点 $b$ 附近无界）有类似准则：对任意 $\varepsilon>0$，存在 $\delta>0$，当 $b-\delta<a'<a''<b$ 时 $|\int_{a'}^{a''}f|<\varepsilon$。
+
+## 二级结论与常用推论
+
+- **几何级数/压缩型估计**：若数列满足
+
+$$
+|x_{n+1}-x_n|\le q|x_n-x_{n-1}|\quad(0<q<1,\ n\ge2),
+$$
+
+则 $|x_{n+p}-x_n|\le\sum_{k=n}^{n+p-1}|x_{k+1}-x_k|$，而相邻差按几何级数衰减，尾部可由 $\dfrac{q^{n-1}}{1-q}|x_2-x_1|$（或同阶常数倍）控制，故 $\{x_n\}$ 为 Cauchy 列从而收敛。更一般地，若 $|x_{n+1}-x_n|\le c_n$ 且 $\sum_{n=1}^\infty c_n<\infty$，则 $\{x_n\}$ 收敛（因为 $\sum_{k=n}^{\infty}c_k\to0$ 控制任意尾段差）。这是证明压缩映射原理与不动点迭代收敛的数列版本。
+- **单调有界与 Cauchy 准则的关系**：在 $\mathbb R$ 中，单调有界定理、确界原理、区间套定理、有限覆盖定理、Cauchy 收敛准则彼此等价；证明 Cauchy 准则（Cauchy$\Rightarrow$收敛）常用 Bolzano-Weierstrass 定理（Cauchy 列有界，抽取收敛子列，再证明全列收敛到同一极限）。因此“能直接判断单调有界”时用单调有界定理更省事，“难以直接判断单调性”时优先用 Cauchy 准则。
+- **收敛数列与 Cauchy 列的基本性质**：
+  - 收敛列必为 Cauchy 列；Cauchy 列必有界；
+  - Cauchy 列若有一个收敛子列 $x_{n_k}\to L$，则全列 $x_n\to L$；
+  - 若 $\{x_n\},\{y_n\}$ 为 Cauchy 列，则 $\{x_n\pm y_n\}$、$\{\lambda x_n\}$ 也为 Cauchy 列（数乘与加减保持 Cauchy 性）；两 Cauchy 列之积的 Cauchy 性需有界（Cauchy 列本身有界，故乘积仍 Cauchy）。
+- **函数极限存在性的判定流程**：证明 $\lim_{x\to x_0^+}f(x)$ 存在，可验证 $f$ 在 $(x_0,x_0+\delta)$ 上一致连续（或有 $|f(x')-f(x'')|\le C|x'-x''|^\alpha$ 控制），则当 $x',x''$ 同时趋于 $x_0$ 时差值趋于 $0$，由函数极限的 Cauchy 准则得有限单侧极限存在。反之，若 $f$ 在 $(a,b)$ 上连续，则“$f$ 在 $(a,b)$ 上一致连续”等价于“$\lim_{x\to a^+}f(x)$ 与 $\lim_{x\to b^-}f(x)$ 均存在有限”（此时可连续延拓到闭区间 $[a,b]$，再用紧集上连续函数一致连续）。
+- **利用 Cauchy 准则证明一致收敛**：对函数项级数 $\sum u_n(x)$，若能用与 $x$ 无关的估计
+
+$$
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|\le \varepsilon_n\to0\quad(\forall p\ge1,\ \forall x\in E),
+$$
+
+则一致收敛。常见技巧是对尾段作分部求和（Abel 变换）、利用三角部分和一致有界、或用 Weierstrass M 判别法把 $\varepsilon_n$ 取为 $\sum_{k=n+1}^\infty M_k$。证明不一致收敛时，写出否定：
+
+$$
+\exists\varepsilon_0>0,\ \forall N,\ \exists n>N,\ \exists p\in\mathbb N^*,\ \exists x\in E:/ 
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|\ge\varepsilon_0,
+$$
+
+常取 $p=n$ 或使尾块落在 $nx$ 等有固定贡献的区间上。
+- **利用 Cauchy 准则处理反常积分**：若 $\int_a^A f$ 有界且 $g$ 单调趋于 $0$，则由第二积分中值定理（或 Abel 变换）可对任意 $A'<A''$ 估计 $|\int_{A'}^{A''}fg|\le C\sup_{x\ge A'}g(x)\to0$，从而由 Cauchy 准则得收敛（这就是 Dirichlet 判别法的本质）。类似地，对含参反常积分要得一致收敛，需要上述尾部估计与参数无关。证明发散时可取特定 $A'=2k\pi$、$A''=(2k+1)\pi$ 等子区间（或针对 $|\sin x|/x$ 取整周期块）使积分有固定正下界，违反 Cauchy 准则。
+- **数列发散与差分级数**：若 $x_n=x_1+\sum_{k=1}^{n-1}(x_{k+1}-x_k)$，则 $\{x_n\}$ 收敛 $\iff$ 级数 $\sum (x_{k+1}-x_k)$ 收敛；因此判断部分和型数列或待定级数时，两种表述可互相转化。例如 $H_n=\sum_{k=1}^n1/k$ 发散，因为尾段 $\sum_{k=n+1}^{2n}\frac1k\ge\frac12$；而 $\sum_{n=1}^\infty\frac1{n^2}$ 收敛，因为尾段 $\sum_{k=n+1}^{n+p}\frac1{k^2}\le\sum_{k=n+1}^\infty\frac1{k(k-1)}=\frac1n\to0$。
+- **压缩映射/不动点视角**：在完备空间 $X$ 中，若映射 $T:X\to X$ 满足 $d(Tx,Ty)\le q d(x,y)$（$0<q<1$），则迭代列 $x_{n+1}=Tx_n$ 满足几何差分估计，从而是 Cauchy 列并在完备空间中收敛到唯一不动点。该结论在 $\mathbb R$ 上就是 Cauchy 准则的直接应用。
+- **一致连续/一致收敛中的“一致”量词**：连续只保证对每个点有 $\delta$；一致连续要求 $\delta$ 只依赖 $\varepsilon$ 而不依赖点；逐点 Cauchy 要求 $N$ 可依赖 $x$，一致 Cauchy 要求 $N$ 与 $x$ 无关。交换量词（$\exists N$ 与 $\forall x$ 的先后）会导致命题强弱变化，是本章最常见的逻辑错误。
+
+## 适用边界与反例
+
+1. **相邻两项差趋于 $0$ 不能推出收敛（最小反例）**：取 $x_n=\ln n$（或调和部分和 $H_n=\sum_{k=1}^n1/k$）。则
+
+$$
+x_{n+1}-x_n=\ln\left(1+\frac1n\right)\to0,
+$$
+
+但 $\{x_n\}$ 发散到 $+\infty$，不是 Cauchy 列：取 $p=n$，
+
+$$
+|x_{2n}-x_n|=\ln2\ge\varepsilon_0=\tfrac12.
+$$
+
+这说明必须控制任意 $p$ 的尾段差，仅控制固定步长 $p=1$ 不足；用调和级数时同样有 $H_{2n}-H_n\ge\frac12$。
+
+2. **Cauchy 准则在有理数域 $\mathbb Q$ 中不成立（最小反例）**：在 $\mathbb Q$ 中取 $x_n=\sum_{k=1}^n\frac1{k!}$（或 $(1+1/n)^n$，或 $\sqrt2$ 的十进制截断 $x_n=\frac{\lfloor10^n\sqrt2\rfloor}{10^n}$）。这些数列都是有理数，且满足 Cauchy 条件（尾段可由几何级数/压缩估计控制），但其极限 $e$（或 $\sqrt2$）是无理数，不属于 $\mathbb Q$，故在 $\mathbb Q$ 中不收敛。这表明“Cauchy $\Rightarrow$ 收敛”依赖实数域完备性，不能仅凭距离差小就断言在指定空间中存在极限。
+
+3. **把“对任意 $p$”误当成固定步长（最小反例）**：仍取 $x_n=H_n$。有 $|x_{n+1}-x_n|=\frac1{n+1}\to0$，但取 $p=n$ 时 $x_{2n}-x_n\ge\frac12$，不满足对任意 $p$ 的 Cauchy 条件，从而发散。与之对照，$\sum1/n^2$ 的尾段满足
+
+$$
+\sum_{k=n+1}^{n+p}\frac1{k^2}\le\sum_{k=n+1}^{\infty}\frac1{k(k-1)}=\frac1n,
+$$
+
+由 $p$ 无关的尾段估计和 Cauchy 准则得收敛。两例的差别正在于“任意 $p$ 的一致尾控制”。
+
+4. **函数列一致收敛中 $N$ 依赖 $x$ 导致只逐点收敛（最小反例）**：取 $f_n(x)=x^n$ 在 $E=[0,1]$ 上。对每个固定 $x\in[0,1)$，$f_n(x)\to0$，$x=1$ 时 $f_n(1)=1$；极限函数在 $x=1$ 不连续，且
+
+$$
+\sup_{x\in[0,1)}|f_n(x)-f(x)|=1\nrightarrow0,
+$$
+
+不一致收敛。用 Cauchy 准则看：取 $x_n$ 接近 $1$（例如 $x_n=(1/2)^{1/n}$），则 $|f_{2n}(x_n)-f_n(x_n)|=|x_n^{2n}-x_n^n|=|1/4-1/2|=1/4$，对任意 $N$ 都能找到 $n>N$ 和 $x_n$ 使差超过固定 $\varepsilon_0$，故不存在与 $x$ 无关的 $N$。这说明一致收敛的 Cauchy 准则中 $N$ 必须在 $\forall x$ 之前。
+
+5. **只证通项趋于 $0$ 不能判定级数收敛（最小反例）**：$\sum_{n=1}^\infty\frac1n$ 的通项 $a_n=\frac1n\to0$，但取 $n$ 与 $p=n$，尾段 $\sum_{k=n+1}^{2n}\frac1k\ge n\cdot\frac1{2n}=\frac12$，不满足 Cauchy 准则，故发散。通项趋于 $0$ 只是收敛的必要条件，不是充分条件。
+
+6. **反常积分的“被积函数趋于 $0$”也不足以保证收敛（最小反例）**：$\int_1^{+\infty}\frac{dx}{x}$ 的被积函数 $\frac1x\to0$，但取 $A'=n,A''=2n$ 得 $\int_n^{2n}\frac{dx}{x}=\ln2$，不趋于 $0$，由 Cauchy 准则不收敛；而 $\int_1^{+\infty}\frac{\sin x}{x}\,dx$ 收敛，虽然其被积函数变号且不绝对收敛（$\int_1^{+\infty}\frac{|\sin x|}{x}dx$ 发散，因每段 $[k\pi,(k+1)\pi]$ 的积分约 $\frac{2}{k\pi}$ 构成调和型下界）。这说明收敛性必须看尾段积分是否一致小，而非只看某点函数值或通项。
+
+7. **函数极限的 Cauchy 准则要求两变量同时进入去心邻域（边界反例）**：若只控制“$x'$ 与某个固定序列 $x_n$ 之间的函数差”，或只令 $x''$ 取趋近于 $x_0$ 的特定一点，可能得到错误的充分判定。例如 $f(x)=1/x$ 在 $x_0=0$ 附近，虽然对固定 $x$ 与趋近于 $0$ 的点某些差可小，但取 $x'=\varepsilon,x''=2\varepsilon$ 得 $|f(x')-f(x'')|=1/(2\varepsilon)\to\infty$，不满足 Cauchy 条件，故 $\lim_{x\to0}f(x)$ 不存在且无界。正确做法是让 $x',x''$ 独立地在同一 $\delta$-邻域内取任意值。
+
+8. **一致连续是单侧极限存在的充分条件之一，不能只验证连续**：$f(x)=\sin(1/x)$ 在 $(0,1)$ 上连续且有界，但在 $(0,1)$ 上不一致连续（取 $x_n=\frac1{2n\pi+\pi/2}$、$x'_n=\frac1{2n\pi}$，两者距离趋于 $0$ 而函数差为 $1$），$\lim_{x\to0^+}f(x)$ 不存在；$f(x)=1/x$ 在 $(0,1)$ 上连续且 $\lim_{x\to0^+}f=+\infty$ 不是有限极限。仅有连续性不能套用“一致连续推出有限单侧极限”，必须先验证一致连续（或有界导数等加强条件）。
+
+## 高频例题与套路
+
+**原型一：证明数列收敛（压缩/差分尾和/非单调递推）**
+
+先估计相邻差 $|x_{n+1}-x_n|$：若满足几何压缩 $|x_{n+1}-x_n|\le q|x_n-x_{n-1}|$（$0<q<1$），或 $|x_{n+1}-x_n|\le c_n$ 且 $\sum c_n$ 收敛，则用三角不等式把任意尾段差 $|x_{n+p}-x_n|$ 控制为几何级数尾部或 $\sum_{k=n}^{\infty}c_k$，令 $n\to\infty$ 得 Cauchy 条件，从而结论收敛。非单调递推数列（如 $x_{n+1}=f(x_n)$ 无单调性）优先采用此法；若同时能用单调有界也可用单调有界定理。抽象级数/部分和可写 $x_n=x_1+\sum(x_{k+1}-x_k)$ 转化为级数 Cauchy 准则。2026-MA-SHU-05（差分绝对值之和收敛推出数列收敛）、2026-MA-BJUT-01（部分和差分尾项估计验证 Cauchy 准则）与 2026-MA-HHU-01（任意 $m>n$ 差可任意小得 Cauchy 列）属于此模板。
+
+**原型二：一致收敛、单侧极限存在与发散/不一致的否定证明**
+
+证明函数项级数一致收敛：写出尾段和 $R_{n,p}(x)=\sum_{k=n+1}^{n+p}u_k(x)$，用与 $x$ 无关的上界 $\varepsilon_n\to0$ 控制（三角不等式、M 判别法、Abel 分部求和、三角部分和一致有界）；若怀疑不一致收敛，按否定表述取 $\varepsilon_0>0$、对任意 $N$ 选取 $n>N,p$ 和 $x$ 构造尾段下界。证明单侧极限存在：验证 $f$ 在区间上一致连续（或 $|f(x')-f(x'')|$ 可一致控制）后用函数极限 Cauchy 准则；证明反常积分收敛/发散：用 Cauchy 尾段判据，收敛时估计 $\int_{A'}^{A''}fg$ 与参数无关地趋于 $0$，发散时取半周期/整周期区间构造固定下界。2026-MA-NENU-12（用上确界意义下的一致 Cauchy 条件判定函数列一致收敛）、2026-MA-CNU-11（由反常积分收敛推出任意远尾区间积分趋于零）与 2026-MA-XMU-01（部分和分块估计说明不满足收敛要求）对应此模板。
 
 <!-- AUTO-QUESTIONS-START -->
 

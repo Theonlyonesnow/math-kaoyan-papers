@@ -1,56 +1,133 @@
 # Jordan 标准型
 
-> 所属科目：高等代数 · 状态：`AI 初稿`
+> 所属科目：高等代数 · 状态：`AI 初稿（Wiki 2.0）`
 
 > 常见别名：若尔当标准型 / 若当标准型 / 约当标准型 / Jordan 块
 
 [← 返回知识点讲解总览](/wiki/)
 
-## 核心定义与基本定理
+## 大纲定位
 
-设 $A \in M_n(\mathbb{C})$（或特征值全在数域 $P$ 中）。
+Jordan 标准型刻画复数域上矩阵在相似变换下的最简形式，是矩阵相似分类、特征值与重数、最小多项式、矩阵幂和矩阵函数的统一工具。考研核心考法包括：由特征多项式、最小多项式及秩/几何重数确定 Jordan 块的分拆；求相似变换矩阵 $P$（构造 Jordan 链）；计算 Jordan 块的高次幂与 $e^{tA}$；用 Jordan 标准型证明矩阵命题或判断矩阵方程、方根的存在性。使用前提是基域包含矩阵的全部特征值（特别是 $\mathbb{C}$ 上恒成立），一般数域上需改用有理标准型；实矩阵若含非实特征值，则使用实 Jordan 型（含 $2\times2$ 旋转块）。
 
-1. **Jordan 块**：形如
-   $$J_k(\lambda_0) = \begin{pmatrix} \lambda_0 & 1 & & \\ & \lambda_0 & \ddots & \\ & & \ddots & 1 \\ & & & \lambda_0 \end{pmatrix}_{k \times k}$$
-   的矩阵称为特征值为 $\lambda_0$ 的 $k$ 阶 Jordan 块。
-2. **Jordan 标准型定理**：复数域上任意 $n$ 阶矩阵 $A$ 都相似于一个分块对角阵 $J = \operatorname{diag}(J_{k_1}(\lambda_1), \dots, J_{k_s}(\lambda_s))$，且在不计块排列顺序的意义下**唯一**。
-3. **Jordan 块个数与各阶数的精确计数公式**：
-   对特征值 $\lambda_0$，记 $r_m = \operatorname{rank}\big((\lambda_0 I_n - A)^m\big)$（约定 $r_0 = n$）。则：
-   - 特征值 $\lambda_0$ 对应的 **Jordan 块总个数** $= n - r_1 = \dim \ker(\lambda_0 I - A)$（即几何重数）；
-   - **阶数 $\ge m$** 的 $\lambda_0$-Jordan 块个数 $= r_{m-1} - r_m$；
-   - **阶数恰好等于 $m$** 的 $\lambda_0$-Jordan 块个数 $= (r_{m-1} - r_m) - (r_m - r_{m+1}) = r_{m-1} - 2r_m + r_{m+1}$。
-   （直观理解：每个块 $J_k(\lambda_0)$ 在 $(\lambda_0 I - A)^m$ 中贡献 $\min(m, k)$ 个零度，差分即得块数！）
-4. **与初等因子的对应**：$A$ 的每个 Jordan 块 $J_k(\lambda_0)$ 一一对应 $\lambda I_n - A$ 在 $\mathbb{C}[\lambda]$ 上的一个初等因子 $(\lambda - \lambda_0)^k$。
+## 核心定义与适用条件
 
-## 高频题型与解题套路
+设 $A\in M_n(\mathbb{C})$（或 $A$ 的特征值全在数域 $P$ 中）。
 
-1. **由秩序列 / 最小多项式 / 特征多项式求 Jordan 标准型**：
-   - 已知 $f_A(\lambda)$ 得每个特征值 $\lambda_i$ 的**所有块阶数之和**（代数重数 $a_i$）；
-   - 已知 $m_A(\lambda)$ 得每个特征值 $\lambda_i$ 的**最大块阶数**；
-   - 已知 $r_m = \operatorname{rank}((\lambda_i I - A)^m)$ 用差分公式 $r_{m-1} - 2r_m + r_{m+1}$ 直接算出每种阶数的块个数。
-2. **求相似变换矩阵 $P$（满足 $P^{-1}AP = J$）**：
-   - 对每个 $k$ 阶块 $J_k(\lambda_0)$，寻找一条 **Jordan 链** $v_1, v_2, \dots, v_k$：
-     $$(A - \lambda_0 I) v_1 = 0, \quad (A - \lambda_0 I) v_2 = v_1, \quad \dots, \quad (A - \lambda_0 I) v_k = v_{k-1}.$$
-   - 实战口诀：**从顶向下找**——先在 $\ker(A - \lambda_0 I)^k \setminus \ker(A - \lambda_0 I)^{k-1}$ 中选链头 $v_k$，然后依次左乘 $(A - \lambda_0 I)$ 得到 $v_{k-1}, \dots, v_1$（确保各链的 $v_1$ 线性无关即可保证全组向量线性无关）。
-3. **证明 $A$ 与 $A^T$ 相似**：
-   - 只需证单个 Jordan 块 $J_k(\lambda_0) \sim J_k(\lambda_0)^T$，用反向置换矩阵 $S$（副对角线全为 $1$）计算即得 $S^{-1} J_k(\lambda_0) S = J_k(\lambda_0)^T$。
-4. **求 Jordan 块的高次幂与矩阵函数（如 $e^{tA}$）**：
-   - 写 $J_k(\lambda_0) = \lambda_0 I_k + N_k$（$N_k^k = 0$，且 $\lambda_0 I_k$ 与 $N_k$ 交换），用二项式定理或指数幂级数展开：
-     $$J_k(\lambda_0)^m = \sum_{j=0}^{\min(m, k-1)} \binom{m}{j} \lambda_0^{m-j} N_k^j, \qquad e^{t J_k(\lambda_0)} = e^{\lambda_0 t} \sum_{j=0}^{k-1} \frac{t^j}{j!} N_k^j.$$
-5. **用 Jordan 标准型证明一般性矩阵命题**（如 $A^m$ 的迹/秩、幂零阵指数、$f(A)$ 的 Jordan 块、可对角化阵在复矩阵中稠密等）。
+1. **Jordan 块**：特征值为 $\lambda_0$ 的 $k$ 阶 Jordan 块为
 
-## 易错点与经典反例
+$$
+J_k(\lambda_0)=\begin{pmatrix}\lambda_0&1&&\\&\lambda_0&\ddots&\\&&\ddots&1\\&&&\lambda_0\end{pmatrix}_{k\times k}.
+$$
 
-1. **误以为 $J_k(\lambda_0)^2$ 的 Jordan 块阶数不变**：
-   - 当 $\lambda_0 \neq 0$ 时，$J_k(\lambda_0)^2 \sim J_k(\lambda_0^2)$（块结构不变）；
-   - 当 **$\lambda_0 = 0$** 时，$(J_k(0))^2$ 会**分裂**成两个阶数约为 $k/2$ 的 Jordan 块（例如 $k = 3$ 分裂为 $J_2(0) \oplus J_1(0)$）！
-2. **用错差分公式的边界 $r_0$**：公式中 $r_0 = \operatorname{rank}(I_n) = n$，千万别写成 $0$。检验技巧：所有块阶数乘以各自个数再求和，必须等于该特征值的代数重数 $a_i$。
-3. **写 Jordan 链时列向量排反了**：若 $P = (v_1, v_2, \dots, v_k)$ 且 $A v_1 = \lambda_0 v_1,\ A v_2 = v_1 + \lambda_0 v_2$，则 $P^{-1}AP$ 是**上三角** Jordan 块（$1$ 在主对角线上方）；若把 $(v_k, \dots, v_1)$ 倒排，得到的是下三角 Jordan 块。
-4. **实矩阵在 $\mathbb{R}$ 上未必有 Jordan 标准型**：必须所有特征值都属于基域 $P$（特别是 $\mathbb{C}$ 上恒存在）。
+约定 $1$ 在主对角线上方（上三角 Jordan 块）。
 
-## 状态说明
+2. **Jordan 标准型定理**：存在可逆矩阵 $P$ 使
 
-> 本文由 AI（Gemini Helium）撰写初稿，未经完全人工核验，欢迎点击底部「在 GitHub 上编辑勘误」共同完善。
+$$
+P^{-1}AP=J=\mathrm{diag}\big(J_{k_1}(\lambda_1),\dots,J_{k_s}(\lambda_s)\big),
+$$
+
+且在不计各 Jordan 块排列顺序的意义下 $J$ 唯一。唯一性只到块的重排；同一特征值的不同阶块也按分拆唯一确定。
+
+3. **块数、阶数与秩的计数公式**：固定特征值 $\lambda_0$，令
+
+$$
+r_m=\mathrm{rank}\big((\lambda_0I-A)^m\big),\qquad m\ge0,\quad r_0=n.
+$$
+
+则：
+   - $\lambda_0$ 对应的 Jordan 块总个数（即几何重数 $\dim\ker(\lambda_0I-A)$）为 $n-r_1$；
+   - 阶数 $\ge m$ 的 $\lambda_0$-Jordan 块个数为 $r_{m-1}-r_m$（$m\ge1$）；
+   - 阶数恰好等于 $m$ 的 $\lambda_0$-Jordan 块个数为
+
+   $$
+   (r_{m-1}-r_m)-(r_m-r_{m+1})=r_{m-1}-2r_m+r_{m+1}.
+   $$
+
+   直观上，每个 $k$ 阶块在 $(\lambda_0I-A)^m$ 的核中贡献 $\min(m,k)$ 维，差分即得块数；当 $m$ 超过最大块阶数时 $r_m$ 稳定为 $n-a_{\lambda_0}$，其中 $a_{\lambda_0}$ 为 $\lambda_0$ 的代数重数。
+
+4. **与初等因子、特征多项式和最小多项式的关系**：每个 $k$ 阶 Jordan 块 $J_k(\lambda_0)$ 对应 $\lambda I-A$ 的一个初等因子 $(\lambda-\lambda_0)^k$。于是
+
+$$
+f_A(\lambda)=\prod_{i=1}^s(\lambda-\lambda_i)^{k_i},\qquad m_A(\lambda)=\prod_{\mu}\left(\lambda-\mu\right)^{k_{\max}(\mu)},
+$$
+
+其中 $k_{\max}(\mu)$ 是特征值 $\mu$ 对应的最大 Jordan 块阶数；同一特征值的所有块阶数之和等于其代数重数。
+
+## 二级结论与常用推论
+
+- **相似分类**：两个 $n$ 阶复矩阵相似，当且仅当它们的 Jordan 标准型只差块排列；等价地，对每个 $\lambda\in\mathbb{C}$ 和所有 $m\ge1$，秩 $\mathrm{rank}((\lambda I-A)^m)$ 完全相同；也等价于特征多项式、最小多项式及各特征值的 Jordan 块分拆相同。
+
+- **可对角化判据**：$A$ 可对角化 $\iff$ 所有 Jordan 块均为 $1$ 阶 $\iff$ 每个特征值的几何重数等于代数重数 $\iff$ 最小多项式无重根（在含全部特征值的域上，$m_A$ 分解为互异一次因子的乘积）。
+
+- **最小多项式等于特征多项式**：$m_A=f_A$ $\iff$ 每个特征值只对应一个 Jordan 块 $\iff$ $A$ 的每个特征值的几何重数为 $1$。
+
+- **相似于转置**：对单个 Jordan 块，取副对角线全为 $1$ 的反向置换矩阵 $S$，有 $S^{-1}J_k(\lambda_0)S=J_k(\lambda_0)^T$；因此 $A\sim A^T$（在 $\mathbb{C}$ 上由 Jordan 型，或一般域上由有理标准型）。
+
+- **Jordan 块的幂与矩阵函数**：写 $J_k(\lambda_0)=\lambda_0I_k+N_k$，其中 $N_k^k=0$ 且 $N_k$ 与 $\lambda_0I_k$ 可交换，则对正整数 $m$，
+
+$$
+J_k(\lambda_0)^m=\sum_{j=0}^{\min(m,k-1)}\binom{m}{j}\lambda_0^{m-j}N_k^j,
+$$
+
+并且
+
+$$
+e^{tJ_k(\lambda_0)}=e^{\lambda_0t}\sum_{j=0}^{k-1}\frac{t^j}{j!}N_k^j.
+$$
+
+更一般地，若函数 $f$ 在 $\lambda_0$ 处有直到 $k-1$ 阶导数，则
+
+$$
+f(J_k(\lambda_0))=\sum_{j=0}^{k-1}\frac{f^{(j)}(\lambda_0)}{j!}N_k^j.
+$$
+
+- **幂零块的平方分裂**：$J_k(0)^2$ 相似于 $J_{\lceil k/2\rceil}(0)\oplus J_{\lfloor k/2\rfloor}(0)$（去掉零阶块）；例如 $J_3(0)^2\sim J_2(0)\oplus J_1(0)$，$J_4(0)^2\sim J_2(0)\oplus J_2(0)$。而当 $\lambda_0\ne0$ 时，$J_k(\lambda_0)^2\sim J_k(\lambda_0^2)$，块结构不变。
+
+- **Jordan 链**：对 $k$ 阶块 $J_k(\lambda_0)$，取向量链 $v_1,\dots,v_k$ 满足
+
+$$
+(A-\lambda_0I)v_1=0,\qquad (A-\lambda_0I)v_j=v_{j-1}\quad (j\ge2),
+$$
+
+则 $P=(v_1,\dots,v_k)$ 给出该块；实际做法是先在 $\ker(A-\lambda_0I)^k\setminus\ker(A-\lambda_0I)^{k-1}$ 中选链头 $v_k$，再依次左乘 $(A-\lambda_0I)$ 得到 $v_{k-1},\dots,v_1$。
+
+- **实 Jordan 型**：实矩阵的非实特征值成共轭对 $\alpha\pm i\beta$（$\beta\ne0$），对应实块形如
+
+$$
+\begin{pmatrix}\alpha&\beta\\-\beta&\alpha\end{pmatrix}
+$$
+
+并可按幂零部分耦合；这保证实矩阵在实数域内也有标准形。
+
+## 适用边界与反例
+
+1. **基域不含全部特征值时 Jordan 型不存在（最小反例）**：取 $A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\in M_2(\mathbb{R})$，则 $f_A(\lambda)=\lambda^2+1$ 在 $\mathbb{R}$ 上不可约，特征值 $\pm i\notin\mathbb{R}$。因此不存在实可逆矩阵 $P$ 使 $P^{-1}AP$ 为复 Jordan 块；在 $\mathbb{R}$ 上应使用实 Jordan 型（一个 $2\times2$ 旋转块），在 $\mathbb{C}$ 上才有 $\mathrm{diag}(i,-i)$。这说明“任意实矩阵都有（复）Jordan 型”必须在扩域后理解。
+
+2. **特征值重复不代表不可对角化，反之亦然（最小反例）**：$I_2$ 的特征值 $1$ 代数重数为 $2$，但 $I_2$ 已是对角阵，几何重数为 $2$，可对角化；而 $J_2(0)=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 的特征值 $0$ 代数重数为 $2$、几何重数为 $1$，不可对角化。判据只能是“代数重数等于几何重数”，不能只看是否有重特征值。
+
+3. **Jordan 标准型只在块排列意义下唯一**：例如 $\mathrm{diag}(J_1(1),J_1(2))$ 与 $\mathrm{diag}(J_1(2),J_1(1))$ 是同一个相似类的两个不同矩阵写法；同一特征值的两个 $1$ 阶块交换也不改变标准型。因此说“Jordan 型唯一”时必须补充“不计块排列顺序”。
+
+4. **平方不总保持 Jordan 块结构（最小反例）**：取 $J_3(0)=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$，则 $J_3(0)^2$ 的秩为 $1$、零化指数为 $2$，故 $J_3(0)^2\sim J_2(0)\oplus J_1(0)$，由一个块分裂成两个块；而 $J_3(1)^2\sim J_3(1)$ 仍为单个块。这说明“$J_k(\lambda)^2$ 仍是一个 $k$ 阶块”只对 $\lambda\ne0$ 成立。
+
+5. **计数公式中 $r_0$ 必须取 $n$**：以 $A=J_2(0)$、$\lambda_0=0$ 为例，$r_0=2,r_1=1,r_2=0$。恰好 $1$ 阶块数 $=r_0-2r_1+r_2=2-2+0=0$，恰好 $2$ 阶块数 $=r_1-2r_2+r_3=1$，与 $A$ 为单个 $2$ 阶块一致；若误取 $r_0=0$，第一式会给出 $-2$ 个块，立即矛盾。
+
+6. **两矩阵具有相同的特征多项式与最小多项式仍不能唯一确定 Jordan 型**：在 $6$ 阶矩阵中，块分拆 $(4,1,1)$ 与 $(4,2)$（特征值均为 $0$）都有 $f_A(\lambda)=\lambda^6$、$m_A(\lambda)=\lambda^4$，但前者有 $3$ 个块、后者有 $2$ 个块，因而是不同的相似类。这说明确定 Jordan 型还必须有几何重数或秩序列信息，不能只看 $f_A$ 和 $m_A$。
+
+7. **实矩阵在 $\mathbb{R}$ 上不可对角化不等于在 $\mathbb{C}$ 上不可对角化**：$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 在 $\mathbb{R}$ 上无实特征值、不可对角化，但在 $\mathbb{C}$ 上相似于 $\mathrm{diag}(i,-i)$。讨论对角化或 Jordan 型前必须明确基域。
+
+8. **最大块阶数等于最小多项式中该因子的指数**：例如若 $m_A(\lambda)=(\lambda-1)^3(\lambda-2)$ 且 $f_A(\lambda)=(\lambda-1)^4(\lambda-2)^2$，则特征值 $1$ 的最大块为 $3$ 阶，其余块阶数之和为 $1$，只能是 $3+1$；特征值 $2$ 的最大块阶数为 $1$，但代数重数为 $2$，只能是两个 $1$ 阶块。这里只靠 $f_A$ 和 $m_A$ 在多数小规模情形足够，但一般情形仍需几何重数。
+
+## 高频例题与套路
+
+**原型一：由特征多项式、最小多项式和秩确定 Jordan 块分拆**
+
+先求特征值及代数重数 $a_\lambda$；再由 $g_\lambda=\dim\ker(A-\lambda I)=n-\mathrm{rank}(A-\lambda I)$ 得该特征值的块数；由最小多项式中 $(\lambda-\mu)$ 的指数得最大块阶数；最后在“总阶数为 $a_\lambda$、恰有 $g_\lambda$ 个块、最大块不超过给定阶数”的约束下确定分拆，或者直接用差分公式 $r_{m-1}-2r_m+r_{m+1}$ 从秩序列计算各阶块数。2026-HA-SJTU-03、2026-HA-BIT-07（由 $f_A,m_A$ 确定分拆）与 2026-HA-XMU-04（由秩下降规律读出块结构）对应此模板。
+
+**原型二：构造 Jordan 链求相似变换矩阵，或利用 Jordan 块计算幂与矩阵函数**
+
+求 $P$ 时按块分别找 Jordan 链：先在最高广义特征子空间中选链头，再逐次用 $(A-\lambda I)$ 作用生成链，最后把所有列 $v_1,\dots,v_k$ 依次排入 $P$；注意若把链向量倒排，$P^{-1}AP$ 会变为下三角 Jordan 块。计算 $A^m$ 或 $e^{tA}$ 时，把 $A=PJP^{-1}$ 化为块对角，再对每个块写 $\lambda I+N$ 用二项式或幂级数展开。2026-HA-RUC-06、2026-HA-SUFE-09（构造广义特征向量链化 Jordan 形）与 2026-HA-CCNU-12（由幂零指数与秩确定零特征值块）属于此模板；2026-HA-OUC-06 则用零特征值含 $2$ 阶块说明该块不是任何矩阵的平方。
 
 <!-- AUTO-QUESTIONS-START -->
 

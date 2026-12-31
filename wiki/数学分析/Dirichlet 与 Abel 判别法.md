@@ -1,44 +1,148 @@
 # Dirichlet 与 Abel 判别法
 
-> 所属科目：数学分析 · 状态：`AI 初稿`
+> 所属科目：数学分析 · 状态：`AI 初稿（Wiki 2.0）`
 
 > 常见别名：狄利克雷判别法 / 阿贝尔判别法 / Dirichlet 判别法 / Abel 判别法
 
 [← 返回知识点讲解总览](/wiki/)
 
-## 核心定义与基本定理
+## 大纲定位
 
-两类判别法的统一根基是 **Abel 变换（分部求和法）** 与积分中的 **分部积分 / 第二积分中值定理**。
+Dirichlet 与 Abel 判别法是把“振荡部分部分和有界/收敛”与“单调因子”配对的收敛判别法，统一基础是 **Abel 变换（分部求和）** 与积分中的 **第二积分中值定理/分部积分**。它们适用于数项级数 $\sum a_nb_n$、函数项级数 $\sum a_n(x)b_n(x)$（逐点及一致收敛）以及无穷限（含瑕点）反常积分 $\int_a^{+\infty}fg$（含一致收敛），是判断条件收敛、含参积分一致收敛与交换极限次序的核心工具。考研常见考法：处理含 $\sin nx,\cos nx,(-1)^n,\sin x$ 等振荡因子的级数或积分；证明含参反常积分一致收敛；利用 Abel 第二定理处理幂级数端点；用分部求和做尾部一致估计。使用边界：单调性条件不可省；函数项一致判别中“一致有界/一致趋于零/一致收敛”不可换成逐点；反常积分中要注意被积函数的单调性是否真的成立，不能只看奇偶或符号外观；Dirichlet/Abel 条件充分非必要，不满足时可能仍收敛，需另用比较、绝对收敛或代数变形。
 
-1. **数项级数 $\sum a_n b_n$**：
-   - **Dirichlet 判别法**：若部分和 $A_n = \sum_{k=1}^n a_k$ 有界，且 $\{b_n\}$ 单调趋于 $0$，则 $\sum a_n b_n$ 收敛。
-   - **Abel 判别法**：若 $\sum a_n$ 收敛，且 $\{b_n\}$ 单调有界，则 $\sum a_n b_n$ 收敛。
-2. **函数项级数 $\sum a_n(x) b_n(x)$ 在集合 $E$ 上的一致收敛性**：
-   - **Dirichlet**：部分和 $A_n(x)$ 在 $E$ 上**一致有界**（$\exists M, |A_n(x)| \le M$），且 $\{b_n(x)\}$ 对每个 $x$ 关于 $n$ 单调、在 $E$ 上**一致趋于 $0$**。
-   - **Abel**：$\sum a_n(x)$ 在 $E$ 上**一致收敛**，且 $\{b_n(x)\}$ 对每个 $x$ 关于 $n$ 单调、在 $E$ 上**一致有界**。
-3. **无穷限反常积分 $\int_a^{+\infty} f(x)g(x)\,dx$**：
-   - **Dirichlet**：$\int_a^A f(x)\,dx$ 对一切 $A \ge a$ 有界（或一致有界），$g(x)$ 单调趋于 $0$（或一致趋于 $0$）。
-   - **Abel**：$\int_a^{+\infty} f(x)\,dx$ 收敛（或一致收敛），$g(x)$ 单调有界（或一致有界）。
+## 核心定义与适用条件
 
-## 高频题型与解题套路
+**Abel 变换（分部求和）**：设 $A_n=\sum_{k=1}^n a_k$（$A_0=0$），则对 $1\le m\le n$，
 
-1. **含振荡因子的条件收敛与一致收敛**：见到 $\sin nx, \cos nx, (-1)^n, \sin x, \cos x$ 时优先拆为 $a_n$（部分和有界），常用三角求和恒等式：
-   $$\left|\sum_{k=1}^n \sin kx\right| \le \frac{1}{\sin(x/2)},\quad \left|\sum_{k=1}^n \cos kx\right| \le \frac{1}{\sin(x/2)}\quad (x \notin 2\pi\mathbb{Z}).$$
-2. **单调因子验证技巧**：若 $b_n(x)$ 复杂，可求导或取对数验证其关于 $n$（或 $x$）的最终单调性（只需从某项 $N$ 之后单调即可）。
-3. **乘积多因子拆分**：如 $\sum \frac{\sin nx}{n^\alpha} \ln(1 + \frac{1}{n})$，把已收敛的部分划给 Abel，把有界振荡部分划给 Dirichlet；也可利用单调有界函数 $g(x) = c - h(x)$（$h \downarrow 0$）实现 Abel 与 Dirichlet 的互推。
-4. **Abel 第二定理（幂级数端点）**：若 $\sum a_n$ 收敛，则 $\sum a_n x^n$ 在 $[0, 1]$ 上一致收敛（取 $b_n(x) = x^n$，在 $[0, 1]$ 上单调且 $0 \le x^n \le 1$，直接用 Abel 判别法）。
+$$
+\sum_{k=m}^n a_k b_k=A_nb_n-A_{m-1}b_m+\sum_{k=m}^{n-1}A_k(b_k-b_{k+1}).
+$$
 
-## 易错点与经典反例
+特别地，若 $A_n$ 有界（$|A_k|\le M$）且 $b_k$ 单调，则尾段被 $M$ 乘上 $b$ 的变差控制；若 $b_k$ 单调趋于 $0$，则尾段和可由 $M\sup_{k\ge m}|b_k|$ 的同阶量控制，这正是 Dirichlet 判别法收敛性的来源。积分形式对应分部积分与第二积分中值定理。
 
-1. **遗漏“一致”二字**：在一致收敛判别中，Dirichlet 要求部分和**一致**有界且 $b_n$ **一致**趋于 $0$；Abel 要求 $b_n$ **一致**有界（不能仅逐点有界）。
-2. **忽视 $b_n(x)$ 单调性**：去掉单调性后 Dirichlet/Abel 均失效。反例：数项级数取 $a_n = (-1)^n,\ b_n = \frac{(-1)^n}{n}$，则 $A_n$ 有界且 $b_n \to 0$，但 $\sum a_n b_n = \sum \frac{1}{n}$ 发散。
-3. **混淆反常积分与级数的单调条件**：对于 $\int_0^{+\infty} \frac{\sin x}{\sqrt{x} + \sin x}\,dx$，不能直接套 Dirichlet，因为分母非单调；需做有理化拆项：
-   $$\frac{\sin x}{\sqrt{x}+\sin x} = \frac{\sin x}{\sqrt{x}} - \frac{\sin^2 x}{\sqrt{x}(\sqrt{x}+\sin x)},$$
-   前项用 Dirichlet 收敛，后项与 $\frac{\sin^2 x}{x}$ 同阶而发散，整体发散！
+1. **数项级数 $\sum_{n=1}^\infty a_nb_n$**：
+   - **Dirichlet 判别法**：若部分和 $A_n=\sum_{k=1}^n a_k$ **有界**，且 $\{b_n\}$ **单调**趋于 $0$，则 $\sum a_nb_n$ 收敛。
+   - **Abel 判别法**：若 $\sum_{n=1}^\infty a_n$ **收敛**，且 $\{b_n\}$ **单调有界**，则 $\sum a_nb_n$ 收敛。
+   （Leibniz 交错级数判别法是 Dirichlet 判别法取 $a_n=(-1)^n$、$b_n$ 单调趋于 $0$ 的特例。）
+2. **函数项级数 $\sum_{n=1}^\infty a_n(x)b_n(x)$ 在集合 $E$ 上的一致收敛**：
+   - **Dirichlet 判别法**：若部分和 $A_n(x)=\sum_{k=1}^n a_k(x)$ 在 $E$ 上**一致有界**（存在 $M>0$ 使对一切 $n,x\in E$ 有 $|A_n(x)|\le M$），且对每个 $x\in E$，$\{b_n(x)\}$ 关于 $n$ 单调，并且
 
-## 状态说明
+   $$
+   \sup_{x\in E}|b_n(x)|\to0\quad(n\to\infty)
+   $$
 
-> 本文由 AI（Gemini Helium）撰写初稿，未经完全人工核验，欢迎点击底部「在 GitHub 上编辑勘误」共同完善。
+   （即 $b_n(x)$ 在 $E$ 上一致趋于 $0$），则 $\sum a_n(x)b_n(x)$ 在 $E$ 上一致收敛。
+   - **Abel 判别法**：若 $\sum a_n(x)$ 在 $E$ 上**一致收敛**，且对每个 $x\in E$，$\{b_n(x)\}$ 关于 $n$ 单调，并且 $\{b_n(x)\}$ 在 $E$ 上**一致有界**（存在 $M$ 使对一切 $n,x\in E$ 有 $|b_n(x)|\le M$），则 $\sum a_n(x)b_n(x)$ 在 $E$ 上一致收敛。
+3. **无穷限反常积分 $\int_a^{+\infty}f(x)g(x)\,dx$**（设 $f,g$ 在任意有限区间上可积）：
+   - **Dirichlet 判别法**：若变上限积分 $F(A)=\int_a^A f(x)\,dx$ 对一切 $A\ge a$ **有界**（即存在 $M$ 使 $|F(A)|\le M$），且 $g(x)$ 在 $[a,+\infty)$ 上**单调**且 $\lim_{x\to+\infty}g(x)=0$，则 $\int_a^{+\infty}f(x)g(x)\,dx$ 收敛。
+   - **Abel 判别法**：若 $\int_a^{+\infty}f(x)\,dx$ **收敛**，且 $g(x)$ **单调有界**，则 $\int_a^{+\infty}f(x)g(x)\,dx$ 收敛。
+   含参数 $t\in T$ 时有一致收敛版本：Dirichlet 要求 $F(A,t)$ 关于 $A\ge a,t\in T$ 一致有界，$g(x,t)$ 对每个 $t$ 关于 $x$ 单调且 $g(x,t)\to0$ 关于 $t\in T$ 一致；Abel 要求 $\int_a^{+\infty}f(x,t)\,dx$ 关于 $t\in T$ 一致收敛，$g(x,t)$ 对每个 $t$ 关于 $x$ 单调且关于 $x,t$ 一致有界。瑕积分在瑕点附近有完全平行的表述（把 $x\to+\infty$ 换为 $x\to a^+$ 或 $x\to b^-$）。
+
+## 二级结论与常用推论
+
+- **Abel 变换的尾部估计**：若 $|A_k(x)|\le M$ 且 $b_k(x)$ 关于 $k$ 单调，则对任意 $m\le n$，
+
+$$
+\left|\sum_{k=m}^n a_k(x)b_k(x)\right|
+\le M\left(|b_n(x)|+|b_m(x)|+\sum_{k=m}^{n-1}|b_{k+1}(x)-b_k(x)|\right)
+\le M\big(|b_n(x)|+|b_m(x)|+2\sup_{k\ge m}|b_k(x)|\big),
+$$
+
+即尾段由 $M\sup_{k\ge m}|b_k(x)|$ 控制。数项级数抓收敛时取上确界→0；函数项级数若 $\sup_x|b_k(x)|\to0$ 则得与 $x$ 无关的尾部控制，从而一致收敛。这是 Dirichlet/Abel 判别法的统一证明，也是“分母 $n$、$\ln n$、$n^\alpha$”型题目的核心估计。
+- **Abel 与 Dirichlet 的互推**：若 $g$ 单调有界，令 $c=\lim_{x\to+\infty}g(x)$（或数列极限），则 $g(x)=c+h(x)$，其中 $h$ 单调趋于 $0$；于是 $\int fg=c\int f+\int fh$，第一项由 $\int f$ 收敛，第二项由 Dirichlet 判别法得收敛；函数项级数同理。因此 Abel 判别法可由 Dirichlet 判别法推出。反之 Dirichlet 判别法也可由 Abel 判别法结合平移/分部求和技巧证明，但两者的条件不能互相替代（一个要求部分和有界且因子趋零，一个要求级数收敛且因子有界）。
+- **三角部分和估计**：对 $x\notin2\pi\mathbb Z$，
+
+$$
+\left|\sum_{k=1}^n\sin kx\right|=\left|\frac{\sin\frac{nx}{2}\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\le\frac{1}{\left|\sin\frac{x}{2}\right|},
+$$
+
+$$
+\left|\sum_{k=1}^n\cos kx\right|=\left|\frac{\sin\frac{nx}{2}\cos\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\le\frac{1}{\left|\sin\frac{x}{2}\right|}.
+$$
+
+由此 $\sum \frac{\sin nx}{n^\alpha}$（$\alpha>0$）对每个 $x\notin2\pi\mathbb Z$ 收敛；在离 $2\pi\mathbb Z$ 距离至少为 $\delta$ 的集合（如 $[\delta,2\pi-\delta]$）上部分和一致有界，故一致收敛。若 $x$ 可接近 $2\pi\mathbb Z$，估计中的 $1/|\sin(x/2)|$ 发散，整体区间上不一定一致收敛（需具体分析 $x=0$ 等点）。
+- **含参反常积分一致收敛的典型应用**：对 $\int_1^{+\infty}\frac{\sin x}{x^p}\,dx$（$p>0$）或 $\int_0^{+\infty}e^{-tx}\frac{\sin x}{x}\,dx$ 等，优先把 $\sin x$（或 $\sin x/x$ 的变上限积分）作为有界/收敛部分，把 $1/x^p$、$e^{-tx}$ 等单调因子用 Dirichlet/Abel；含参数时需验证单调性关于 $x$ 对每个 $t$ 成立、$g\to0$ 关于 $t$ 一致或有界一致。典型结论：$\int_1^{+\infty}e^{-tx}\frac{\sin x}{x}dx$ 在 $t\ge0$ 上一致收敛（$t=0$ 处用 Dirichlet，$t>0$ 可用绝对收敛/比较统一处理）。
+- **Abel 第二定理（幂级数端点一致收敛）**：若数项级数 $\sum_{n=0}^\infty a_n$ 收敛，则幂级数 $\sum_{n=0}^\infty a_nx^n$ 在 $[0,1]$ 上一致收敛（取 $a_n(x)=a_n$、$b_n(x)=x^n$，对每个 $x\in[0,1]$ 关于 $n$ 单调，且 $0\le x^n\le1$ 一致有界，用 Abel 判别法）。进一步和函数在 $x=1$ 连续，即 $\lim_{x\to1^-}\sum a_nx^n=\sum a_n$（Abel 极限定理）。类似地，若 $\sum a_n$ 收敛且 $b_n$ 单调有界可推出数项级数收敛。
+- **积分判别的第二中值定理形式**：Dirichlet 反常积分判别的直接证明：设 $|F(A)|\le M$，$g\ge0$ 单调递减趋于 $0$，由第二积分中值定理对 $A<B$ 存在 $\xi\in[A,B]$ 使
+
+$$
+\int_A^B f(x)g(x)\,dx=g(A)\int_A^\xi f(x)\,dx
+$$
+
+（或带 $g(B)$ 的形式，按单调方向选择），于是
+
+$$
+\left|\int_A^B fg\right|\le M\big(g(A)+g(B)\big)\to0
+$$
+
+（具体常数视 $g$ 符号及单调方向而定），由反常积分 Cauchy 准则得收敛。含参一致收敛时取上确界关于参数，同样化为与参数无关的 $\to0$。
+- **绝对收敛与条件收敛的区分**：Dirichlet 判别法通常给出条件收敛（如 $\sum\frac{\sin nx}{n}$、$\int_1^{+\infty}\frac{\sin x}{x}dx$），需另行判断绝对值级数/积分是否收敛；Abel 判别法可在已知绝对收敛时保持绝对收敛（若 $\sum|a_n|<\infty$ 且 $b_n$ 有界，则 $\sum|a_nb_n|<\infty$）。对变号因子非单调的情形（如 $\sum (-1)^n b_n$ 中 $b_n$ 只趋于 $0$ 不单调），Leibniz/Dirichlet 失效，可能发散（见反例）。
+- **有限项与尾部**：判别法只依赖 $n$ 充分大（或 $x$ 充分大）的尾部条件，改变有限项不影响敛散性；验证单调性时只需存在 $N_0$ 使 $n\ge N_0$ 后单调。对函数项级数一致收敛，有限个初始项不影响一致性，可忽略或吸收到前面部分和。
+
+## 适用边界与反例
+
+1. **遗漏单调性条件导致 Dirichlet 判别法失效（最小反例）**：取
+
+$$
+a_n=(-1)^n,\qquad b_n=\frac{(-1)^n}{n}.
+$$
+
+则 $A_n=\sum_{k=1}^n(-1)^k$ 有界（$|A_n|\le1$），$b_n\to0$；但 $\{b_n\}$ 不单调（正负交替），且
+
+$$
+\sum_{n=1}^\infty a_nb_n=\sum_{n=1}^\infty\frac1n
+$$
+
+发散。这说明“部分和有界 + $b_n\to0$”若无单调性不能推出收敛；单调性是 Dirichlet（及 Leibniz）判别法的关键条件。
+
+2. **遗漏“一致”条件导致逐点收敛而非一致收敛（最小反例）**：在 $E=[0,1)$ 上考虑
+
+$$
+\sum_{n=1}^\infty (-1)^n x^n.
+$$
+
+对每个固定 $x\in[0,1)$，$A_n=\sum_{k=1}^n(-1)^k$ 有界，$b_n(x)=x^n$ 关于 $n$ 单调递减且逐点趋于 $0$，由 Dirichlet 判别法该级数逐点收敛。但 $b_n(x)=x^n$ 在 $[0,1)$ 上不一致趋于 $0$（$\sup_{x\in[0,1)}|x^n|=1$），且余项 $\sup_{x\in[0,1)}|R_N(x)|=\frac12\not\to0$，故不一致收敛。若把 $E$ 换成 $[0,r]$（$0<r<1$），则 $\sup_{E}x^n=r^n\to0$，满足一致 Dirichlet 条件，结论为一致收敛。这说明函数项判别中“一致趋于 $0$”不能降为逐点趋于 $0$。
+
+3. **Abel 判别法中“$\sum a_n$ 收敛”不能弱化为部分和有界（最小反例）**：取 $a_n=1$，部分和 $A_n=n$ 无界，$b_n=\frac1n$ 单调有界趋于 $0$。此时 $\sum a_n$ 发散，不满足 Abel 条件；虽然这里 $\sum a_nb_n=\sum\frac1n$ 发散，说明需要对“$\sum a_n$ 收敛”与“$A_n$ 有界”作区分。若误把 Abel 条件弱化为“部分和有界”，会对 $a_n=1,b_n=1/n$ 错误地断言收敛；反过来 Dirichlet 只要求 $A_n$ 有界而不要求 $\sum a_n$ 收敛，两者条件不可互换。
+
+4. **反常积分中被积因子不单调时不能直接套 Dirichlet（最小反例）**：考虑
+
+$$
+\int_0^{+\infty}\frac{\sin x}{\sqrt{x}+\sin x}\,dx.
+$$
+
+分母 $\sqrt{x}+\sin x$ 不是单调函数，不能把 $\frac1{\sqrt{x}+\sin x}$ 直接当作 Dirichlet 中的单调因子 $g$。作恒等变形：
+
+$$
+\frac{\sin x}{\sqrt{x}+\sin x}
+=\frac{\sin x}{\sqrt{x}}-\frac{\sin^2 x}{\sqrt{x}(\sqrt{x}+\sin x)}.
+$$
+
+第一项 $\int_0^{+\infty}\frac{\sin x}{\sqrt{x}}dx$（在 $0$ 处 $\frac{\sin x}{\sqrt x}\sim\sqrt x$ 可积）由 Dirichlet 判别法收敛；第二项被积函数非负，且当 $x\to+\infty$ 时
+
+$$
+\frac{\sin^2x}{\sqrt{x}(\sqrt{x}+\sin x)}\sim\frac{\sin^2x}{x},
+$$
+
+而 $\int_1^{+\infty}\frac{\sin^2x}{x}dx$ 发散（因为 $\sin^2x=\frac{1-\cos2x}{2}$，积分 $\int_1^A\frac{\sin^2x}{x}dx=\frac12\ln A+O(1)\to+\infty$）。故原积分发散。这说明不能仅凭“含 $\sin x$”就断言条件收敛，必须先验证单调因子条件或作精确拆项比较。
+
+5. **缺少“部分和/变上限积分有界”条件（最小反例）**：取 $f(x)=1$、$g(x)=\frac1x$ 在 $[1,+\infty)$ 上。$g$ 单调趋于 $0$，但 $F(A)=\int_1^A1\,dx=A-1$ 无界，不满足 Dirichlet 条件；实际 $\int_1^{+\infty}\frac{dx}{x}$ 发散。类似地，对 $\sum a_nb_n$ 取 $a_n=1$、$b_n=\frac1n$，$b_n$ 单调趋于 $0$ 但 $A_n=n$ 无界，$\sum\frac1n$ 发散。说明“部分和有界”与“单调趋于 $0$”缺一不可。
+
+6. **“逐项乘积收敛”不能只看通项趋于零**：取 $a_n=(-1)^n$、$b_n=\frac{1}{\sqrt n}$ 时 $\sum\frac{(-1)^n}{\sqrt n}$ 收敛（Dirichlet），但取 $b_n=\frac{(-1)^n}{\sqrt n}$ 改为 $a_n=(-1)^n$ 得 $\sum\frac1{\sqrt n}$ 发散；两者通项 $a_nb_n\to0$ 均成立。再次说明通项趋于 $0$ 不能保证级数收敛，关键是内部的振荡-单调配对结构。
+
+7. **绝对收敛不能由 Dirichlet/Abel 自动推出（边界示例）**：$\sum_{n=1}^\infty\frac{\sin nx}{n}$ 对 $x\notin2\pi\mathbb Z$ 由 Dirichlet 收敛，但取 $x=\frac{\pi}{2}$ 得 $\sum\frac{(-1)^{k+1}}{2k-1}$ 条件收敛（绝对值级数为调和型发散）；$\int_1^{+\infty}\frac{\sin x}{x}dx$ 收敛但 $\int_1^{+\infty}\frac{|\sin x|}{x}dx$ 发散。Dirichlet/Abel 判别法给出的是条件收敛（或在绝对收敛前提下的绝对收敛保持），不能自动得到绝对收敛；需单独考察 $\sum|a_nb_n|$ 或 $\int|fg|$。
+
+8. **函数项一致判别中“一致收敛”的 $\sum a_n(x)$ 不能降为逐点收敛（最小反例）**：若在 Abel 判别法中只假设 $\sum a_n(x)$ 逐点收敛而非一致收敛，结论未必一致收敛。例如在 $E=[0,1)$ 上取 $a_n(x)=(-1)^n x^n$、$b_n(x)\equiv1$：$b_n$ 关于 $n$ 单调（常数列）且一致有界，$\sum a_n(x)$ 逐点收敛（几何级数）但不一致收敛，乘 $b_n=1$ 后仍不一致收敛。这说明 Abel 判别法中“$\sum a_n(x)$ 一致收敛”与“$b_n$ 一致有界”两个“一致”条件都不能省略或弱化。
+
+## 高频例题与套路
+
+**原型一：含振荡因子的级数/积分敛散性与一致收敛**
+
+见到 $\sin nx,\cos nx,(-1)^n,\sin x,\cos x$ 等振荡因子，把它划为 $a_n(x)$（或 $f(x)$）并估计其部分和（或变上限积分）的界：数项用 $|A_n|\le M$；三角用求和公式 $\left|\sum_{k=1}^n\sin kx\right|\le \frac{1}{|\sin(x/2)|}$（$x\notin2\pi\mathbb Z$）；反常积分用 $|\int_a^A\sin x\,dx|\le2$ 或对变上限做分部积分。再把剩余因子划为 $b_n(x)$（或 $g(x)$），验证其单调性（求导或比较比值，只需最终单调）与趋于 $0$/有界/一致有界。证明条件收敛时同时说明绝对值的级数/积分发散（如比较 $\sum\frac{|\sin nx|}{n}$ 或 $\int\frac{|\sin x|}{x}$）；若分母非单调（如含 $\sin x$ 的分母），先有理化/加减项拆分或分部积分转化为可判别形式。2026-MA-XJU-05（$\sin nx$ 部分和有界与 $1/n^p$ 单调趋于零）、2026-MA-HUST-11（对 $\sum\frac{\sin kx}{k}$ 作 Abel 变换得与 $x$ 无关余项估计）与 2026-MA-ECUST-05（用 Dirichlet 判别法判断含 $\sin x$ 的反常积分收敛）对应此模板。
+
+**原型二：Abel 判别法、一致有界乘子与含参积分一致收敛**
+
+若已知某级数/积分已收敛或一致收敛，乘上单调有界因子（如 $x^n$ 在 $[0,1]$、$e^{-tx}$ 在 $t\ge0$、$\ln(1+1/n)$ 等）后仍收敛/一致收敛，用 Abel 判别法；证明含参反常积分一致收敛时验证“部分积分一致有界 + 单调因子一致趋于0”或“积分一致收敛 + 单调因子一致有界”，并把余项估计写成与参数无关的 $\varepsilon$；幂级数端点用 Abel 第二定理：若 $\sum a_n$ 收敛，则 $\sum a_nx^n$ 在 $[0,1]$ 上一致收敛。若单调性只在 $n$ 的尾部成立，可忽略有限项或从 $N_0$ 起使用判别法。2026-MA-SHU-11（先用 Dirichlet 判别无穷端一致收敛再用 Abel 处理乘子）、2026-MA-TIJU-04（把 $e^{-sx}f$ 写成已知收敛积分与单调有界因子的乘积用 Abel 判别法收敛）与 2026-MA-SCUT-06（交错级数 $\sum(-1)^nn^{-\alpha}$ 的分类）属于此模板。
 
 <!-- AUTO-QUESTIONS-START -->
 
