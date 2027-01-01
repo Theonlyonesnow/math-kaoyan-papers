@@ -11,74 +11,99 @@
 - 先修知识：含参变量反常积分及其一致收敛、Gamma/Beta 型反常积分的敛散性、分部积分、二重积分变量代换（极坐标）。
 - 本条目解决的问题：掌握 Gamma 函数与 Beta 函数的定义、收敛域、递推关系、相互转化公式及余元公式，并会用它们计算反常积分、三角积分与含参积分。
 
-Gamma 函数与 Beta 函数是含参变量积分的两个标准模型，也是把阶乘、反常积分、三角幂积分与概率分布统一起来的工具。考研中常见考法为：把给定积分化为 Beta 或 Gamma 积分后求值（QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)：化为 Beta 积分并利用 $\Gamma(\frac14)\Gamma(\frac34)=\sqrt2\pi$ 计算）；利用 $\Gamma$ 函数计算 Gaussian 积分与 $\int_0^{+\infty}x^{s-1}e^{-ax}\,\mathrm{d}x$；利用余元公式求 $\Gamma$ 函数在对称点的值。
+Gamma 函数与 Beta 函数是含参变量积分的两个标准模型，也是把阶乘、反常积分、三角幂积分与概率分布统一起来的工具。考研中常见考法为：把给定积分化为 Beta 或 Gamma 积分后求值（[2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)：化为 Beta 积分并利用 $\Gamma(\frac14)\Gamma(\frac34)=\sqrt2\pi$ 计算）；利用 $\Gamma$ 函数计算 Gaussian 积分与 $\int_0^{+\infty}x^{s-1}e^{-ax}\,\mathrm{d}x$；利用余元公式求 $\Gamma$ 函数在对称点的值。
 
 ## 核心定义与适用条件
 
 **Gamma 函数**：对 $s>0$ 定义
+
 $$
 \Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,\mathrm{d}x .
 $$
+
 收敛性：在 $x=0$ 附近，$x^{s-1}e^{-x}\sim x^{s-1}$，由 $\int_0^1 x^{p}\,\mathrm{d}x$ 收敛条件知需 $s>0$；在 $x\to+\infty$ 时 $e^{-x}$ 衰减快于任意幂，对一切 $s$ 收敛。故上述积分的收敛域恰为 $s>0$。进一步，对任意 $0<\delta<M$，在 $s\in[\delta,M]$ 上可用 $x^{\delta-1}$（$0<x\le1$）与 $x^{M-1}e^{-x/2}$（$x\ge1$）分段控制，因此积分在 $(0,+\infty)$ 上内闭一致收敛，从而 $\Gamma$ 在 $(0,+\infty)$ 上连续，且可逐次在积分号下求导：
+
 $$
 \Gamma^{(n)}(s)=\int_0^{+\infty}x^{s-1}(\ln x)^n e^{-x}\,\mathrm{d}x,\qquad s>0,\ n=0,1,2,\dots
 $$
+
 **递推关系**：对 $s>0$ 分部积分，
+
 $$
 \Gamma(s+1)=\int_0^{+\infty}x^{s}e^{-x}\,\mathrm{d}x
 =\Big[-x^s e^{-x}\Big]_0^{+\infty}+s\int_0^{+\infty}x^{s-1}e^{-x}\,\mathrm{d}x
 =s\Gamma(s).
 $$
+
 又 $\Gamma(1)=\int_0^{+\infty}e^{-x}\,\mathrm{d}x=1$，故对正整数 $n$ 有 $\Gamma(n+1)=n!$；$\Gamma(\frac12)=\int_0^{+\infty}x^{-1/2}e^{-x}\,\mathrm{d}x$（令 $x=t^2$）$=2\int_0^{+\infty}e^{-t^2}\,\mathrm{d}t=\sqrt\pi$。递推式 $\Gamma(s+1)=s\Gamma(s)$ 由解析延拓可延拓到 $s\neq0,-1,-2,\dots$，并在非正整数处有简单极点；在初等范围内主要讨论 $s>0$。
 
 **Beta 函数**：对 $p>0$、$q>0$ 定义
+
 $$
 B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x .
 $$
+
 收敛性：在 $x\to0^+$ 需 $p>0$，在 $x\to1^-$ 需 $q>0$；故收敛域为 $p>0,q>0$。在 $x=1-t$ 下积分不变，因此
+
 $$
 B(p,q)=B(q,p).
 $$
+
 常用等价形式（换元可得）：
+
 $$
 B(p,q)=\int_0^{+\infty}\frac{u^{p-1}}{(1+u)^{p+q}}\,\mathrm{d}u
 =2\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,\mathrm{d}\theta
 \qquad(p,q>0).
 $$
+
 其中第二个等号由 $x=\frac{u}{1+u}$ 得到，第三个等号由 $x=\sin^2\theta$ 得到。
 
 **Gamma 与 Beta 的关系**：对 $p>0$、$q>0$，
+
 $$
 B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)} .
 $$
+
 证明思路：由非负性可用二重积分与变量代换（Tonelli 型）：
+
 $$
 \Gamma(p)\Gamma(q)=\int_0^{+\infty}\!\!\int_0^{+\infty}x^{p-1}y^{q-1}e^{-(x+y)}\,\mathrm{d}x\,\mathrm{d}y .
 $$
+
 令 $x=uv$、$y=u(1-v)$（$u>0$，$0<v<1$），雅可比行列式的绝对值为 $u$，于是
+
 $$
 \Gamma(p)\Gamma(q)=\int_0^{+\infty}u^{p+q-1}e^{-u}\,\mathrm{d}u\int_0^1 v^{p-1}(1-v)^{q-1}\,\mathrm{d}v
 =\Gamma(p+q)B(p,q).
 $$
+
 **余元公式（反射公式）**：对 $0<s<1$，
+
 $$
 \Gamma(s)\Gamma(1-s)=\frac{\pi}{\sin(\pi s)} .
 $$
+
 特别地，$s=\frac12$ 给出 $\Gamma(\frac12)^2=\pi$（与 $\Gamma(\frac12)=\sqrt\pi$ 一致）；$s=\frac14$ 给出 $\Gamma(\frac14)\Gamma(\frac34)=\frac{\pi}{\sin(\pi/4)}=\sqrt2\,\pi$。余元公式的证明通常借助 $\frac{1}{\Gamma(s)}$ 的无穷乘积或复分析中的留数，考研中多作为已知结论使用。
 
 **倍元公式（Legendre）**：对 $s>0$，
+
 $$
 \Gamma(s)\Gamma\Bigl(s+\frac12\Bigr)=2^{1-2s}\sqrt{\pi}\,\Gamma(2s).
 $$
+
 取 $s=\frac12$ 得 $\Gamma(\frac12)\Gamma(1)=\sqrt\pi$；取 $s=\frac14$ 得 $\Gamma(\frac14)\Gamma(\frac34)=2^{1/2}\sqrt\pi\,\Gamma(\frac12)=\sqrt2\pi$，与余元公式一致。
 
 **常用积分化归**：对 $a>0,b>0$，
+
 $$
 \int_0^{+\infty}x^{a-1}e^{-bx}\,\mathrm{d}x=\frac{\Gamma(a)}{b^{a}},\qquad
 \int_0^{+\infty}e^{-bx^2}\,\mathrm{d}x=\frac{\sqrt\pi}{2\sqrt b},\qquad
 \int_0^{+\infty}x^{a-1}e^{-bx^m}\,\mathrm{d}x=\frac{1}{m}b^{-a/m}\Gamma\Bigl(\frac{a}{m}\Bigr)\quad(a,m,b>0).
 $$
+
 第一式由 $t=bx$ 换元；第二式令 $t=bx^2$ 可化为 $\Gamma(\frac12)$；第三式令 $t=bx^m$ 即得。Beta 型常用：
+
 $$
 \int_0^1 x^{p-1}(1-x)^{q-1}\,\mathrm{d}x=B(p,q),\qquad
 \int_0^{\pi/2}\sin^m\theta\cos^n\theta\,\mathrm{d}\theta
@@ -88,51 +113,65 @@ $$
 ## 二级结论与常用推论
 
 1. **特殊值与阶乘关系**：
+
 $$
 \Gamma(1)=1,\quad \Gamma(2)=1,\quad \Gamma(n+1)=n!,\quad
 \Gamma\Bigl(\frac12\Bigr)=\sqrt\pi,\quad
 \Gamma\Bigl(\frac32\Bigr)=\frac{\sqrt\pi}{2},\quad
 \Gamma\Bigl(\frac52\Bigr)=\frac{3\sqrt\pi}{4}.
 $$
+
 $\Gamma(s)>0$ 对一切 $s>0$ 成立（被积函数恒正）。
 2. **递推与 Beta 递推**：$\Gamma(s+1)=s\Gamma(s)$；$B(p+1,q)=\frac{p}{p+q}B(p,q)$，$B(p,q+1)=\frac{q}{p+q}B(p,q)$；当 $p,q$ 为正整数时 $B(p,q)=\frac{(p-1)!(q-1)!}{(p+q-1)!}$。这些公式可把含参数积分逐步降到特殊值。
 3. **对称性与余元公式推论**：$B(p,q)=B(q,p)$；$B(\frac12,\frac12)=\pi$；$B(\frac14,\frac34)=\Gamma(\frac14)\Gamma(\frac34)=\sqrt2\pi$（因为 $\Gamma(1)=1$）。余元公式还可写成
+
 $$
 \Gamma\Bigl(\frac12+s\Bigr)\Gamma\Bigl(\frac12-s\Bigr)=\frac{\pi}{\cos(\pi s)}\quad(|s|<\tfrac12).
 $$
+
 4. **三角函数幂积分（Wallis 型）**：
+
 $$
 \int_0^{\pi/2}\sin^m\theta\cos^n\theta\,\mathrm{d}\theta
 =\frac{\Gamma\bigl(\frac{m+1}{2}\bigr)\Gamma\bigl(\frac{n+1}{2}\bigr)}
 {2\Gamma\bigl(\frac{m+n+2}{2}\bigr)}\qquad(m,n>-1).
 $$
+
 特别地 $\int_0^{\pi/2}\sin^m\theta\,\mathrm{d}\theta=\int_0^{\pi/2}\cos^m\theta\,\mathrm{d}\theta=\frac{\sqrt\pi\,\Gamma(\frac{m+1}{2})}{2\Gamma(\frac{m+2}{2})}$；对非负整数 $m$，这与 Wallis 公式一致（如 $m=2m'$ 为偶数时得 $\frac{(2m'-1)!!}{(2m')!!}\cdot\frac{\pi}{2}$）。
 5. **Gaussian 型积分**：
+
 $$
 \int_0^{+\infty}e^{-x^2}\,\mathrm{d}x=\frac{\sqrt\pi}{2},\qquad
 \int_{-\infty}^{+\infty}e^{-x^2}\,\mathrm{d}x=\sqrt\pi,\qquad
 \int_0^{+\infty}x^{2n}e^{-x^2}\,\mathrm{d}x=\frac{(2n-1)!!}{2^{n+1}}\sqrt\pi .
 $$
+
 最后一式由 $\int_0^\infty x^{2n}e^{-x^2}dx=\frac12\Gamma(n+\frac12)$ 得到。更一般地 $\int_{-\infty}^{+\infty}e^{-ax^2+bx}\,\mathrm{d}x=\sqrt{\frac{\pi}{a}}\,e^{b^2/(4a)}$（$a>0$，配方后用 $\int e^{-x^2}$）。
 6. **含指数衰减的 Fourier/Laplace 型积分**：
+
 $$
 \int_0^{+\infty}x^{s-1}e^{-ax}\cos(bx)\,\mathrm{d}x
 =\frac{\Gamma(s)}{(a^2+b^2)^{s/2}}\cos\Bigl(s\arctan\frac{b}{a}\Bigr)\quad(a>0,\ s>0),
 $$
+
 虚部对应 $\sin$；可由 $\int_0^\infty x^{s-1}e^{-(a-ib)x}dx=\Gamma(s)(a-ib)^{-s}$ 取实虚部并选取 $a-ib$ 的辐角得到。特例 $s=1$：$\int_0^\infty e^{-ax}\cos bx\,dx=\frac{a}{a^2+b^2}$，$\int_0^\infty e^{-ax}\sin bx\,dx=\frac{b}{a^2+b^2}$。
 7. **对数积分与 Gamma 导数**：
+
 $$
 \psi(s)=\frac{\Gamma'(s)}{\Gamma(s)}
 =\frac{1}{\Gamma(s)}\int_0^{+\infty}x^{s-1}(\ln x)e^{-x}\,\mathrm{d}x,\qquad
 \psi(1)=-\gamma,\quad \Gamma'(1)=-\gamma,
 $$
+
 其中 $\gamma$ 为 Euler 常数；$\Gamma''(1)=\gamma^2+\frac{\pi^2}{6}$。这些结论用于估计与计算含 $\ln x$ 的积分（如 $\int_0^{\infty}e^{-x}\ln x\,\mathrm{d}x=-\gamma$）。
 8. **Beta 函数的其他形式**：
+
 $$
 \int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,\mathrm{d}\theta=\frac12 B(p,q);
 \qquad
 \int_0^{+\infty}\frac{x^{p-1}}{(1+x)^{p+q}}\,\mathrm{d}x=B(p,q);
 $$
+
 以及 $\int_0^1 \frac{x^{p-1}(1-x)^{q-1}}{(x+a)^{p+q}}\,\mathrm{d}x$ 等可通过线性分式换元化为 Beta 函数。遇到根式 $\sqrt{x(1-x)}$、$\sqrt{a^2-x^2}$ 时，先试三角换元化为 $\sin^m\theta\cos^n\theta$ 型。
 9. **一致收敛与解析性**：$\Gamma(s)$ 与 $B(p,q)$ 在各自定义域内有内闭一致收敛的含参积分表示，故可逐次求导、可交换积分与求导次序；证明 $\Gamma$ 的光滑性正是《含参变量广义积分一致收敛》中 Weierstrass 判别法的典型应用。
 10. **应用场景提示**：求 $\int_0^\infty x^{s-1}e^{-ax}dx$ 型用 Gamma；求 $\int_0^1$ 或 $\int_0^{\pi/2}$ 的幂乘积积分用 Beta；遇到 $\Gamma(\frac14),\Gamma(\frac34),\Gamma(\frac13),\Gamma(\frac23)$ 的乘积优先检查余元公式/倍元公式；遇到 $\int_0^\infty e^{-x^2}dx$ 及其多项式倍先化为 $\Gamma(\frac12)$ 或 $\Gamma(n+\frac12)$。
@@ -153,35 +192,47 @@ $$
 ## 高频例题与套路
 
 **原型 1：三角幂积分化为 Beta 函数。** 计算
+
 $$
 I=\int_0^{\pi/2}\sin^3\theta\cos^2\theta\,\mathrm{d}\theta .
 $$
+
 取 $m=3,n=2$，即 $p=\frac{m+1}{2}=2$、$q=\frac{n+1}{2}=\frac32$，由公式
+
 $$
 I=\frac12 B\Bigl(2,\frac32\Bigr)
 =\frac12\cdot\frac{\Gamma(2)\Gamma(\frac32)}{\Gamma(\frac72)} .
 $$
+
 $\Gamma(2)=1$，$\Gamma(\frac32)=\frac{\sqrt\pi}{2}$，$\Gamma(\frac72)=\frac52\cdot\frac32\cdot\frac12\sqrt\pi=\frac{15\sqrt\pi}{8}$，故
+
 $$
 I=\frac12\cdot\frac{\sqrt\pi/2}{15\sqrt\pi/8}=\frac12\cdot\frac{4}{15}=\frac{2}{15}.
 $$
+
 也可直接用 $u=\cos\theta$ 验证：$\int_0^1(1-u^2)u^2\,du=\frac13-\frac15=\frac2{15}$。决策信号：被积式为 $\sin^m\theta\cos^n\theta$（$m,n>-1$）时直接套 Beta 公式；若 $m,n$ 为非负整数也可用凑微分验证，但含 $\sqrt{\sin\theta}$ 等非整数幂时只能用 Beta/Gamma。
 
-**原型 2：化为 Beta 积分并用余元公式求值（QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02) 型）。** 计算
+**原型 2：化为 Beta 积分并用余元公式求值（[2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02) 型）。** 计算
+
 $$
 J=\int_0^1 x^{-3/4}(1-x)^{-1/4}\,\mathrm{d}x .
 $$
+
 这是 $B(\frac14,\frac34)$，由 Gamma–Beta 关系
+
 $$
 J=\frac{\Gamma(\frac14)\Gamma(\frac34)}{\Gamma(1)}
 =\Gamma\Bigl(\frac14\Bigr)\Gamma\Bigl(\frac34\Bigr).
 $$
+
 由余元公式（$s=\frac14$）
+
 $$
 \Gamma\Bigl(\frac14\Bigr)\Gamma\Bigl(\frac34\Bigr)
 =\frac{\pi}{\sin(\pi/4)}=\sqrt2\,\pi,
 $$
-故 $J=\sqrt2\,\pi$。决策信号：积分限为 $[0,1]$ 且被积式为 $x^{a-1}(1-x)^{b-1}$ 型（含根式可先换元或直接读出 $a,b$）→ 写 $B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$；出现 $\Gamma(\frac14)\Gamma(\frac34)$、$\Gamma(\frac13)\Gamma(\frac23)$ 等互补参数乘积 → 用余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；出现倍角关系 $\Gamma(s)\Gamma(s+\frac12)$ 或 $\Gamma(2s)$ → 用 Legendre 倍元公式。同类真题思路见 QID [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)。
+
+故 $J=\sqrt2\,\pi$。决策信号：积分限为 $[0,1]$ 且被积式为 $x^{a-1}(1-x)^{b-1}$ 型（含根式可先换元或直接读出 $a,b$）→ 写 $B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$；出现 $\Gamma(\frac14)\Gamma(\frac34)$、$\Gamma(\frac13)\Gamma(\frac23)$ 等互补参数乘积 → 用余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；出现倍角关系 $\Gamma(s)\Gamma(s+\frac12)$ 或 $\Gamma(2s)$ → 用 Legendre 倍元公式。同类真题思路见 [2026 复旦大学·第2题](/filter?id=2026-AD-FDU-02)。
 
 **通用步骤**：看积分区间与幂次结构 → 若为 $\int_0^{+\infty}x^{s-1}e^{-x}dx$ 直接读作 $\Gamma(s)$；若为 $\int_0^1 x^{p-1}(1-x)^{q-1}dx$ 或可通过换元（$x=\frac{u}{1+u}$、$x=\sin^2\theta$、$x=t^2$ 等）化成该型的积分，整理为 $B(p,q)$ → 用 $B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$ 转成 Gamma，并用 $\Gamma(s+1)=s\Gamma(s)$ 降到已知值（$1,\frac12$ 等），互补参数用余元公式 → 若被积函数含 $e^{-ax^2}$ 或 $e^{-bx}$ 的幂，先换元凑成 Gamma 型并核对 $b^{-a}$、$\frac12$ 等系数 → 最后用特殊值（如 $a=b=1$ 或 $\Gamma(\frac12)=\sqrt\pi$）做量纲与数值合理性校验。
 

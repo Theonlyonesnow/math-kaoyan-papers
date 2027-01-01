@@ -99,6 +99,12 @@
   background: rgba(248, 113, 113, 0.12);
 }
 
+/* ---- KaTeX SVG（根号等）显式使用文字色，避免暗色插件/强制配色隐藏 ---- */
+.katex svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
 /* ---- Wiki 页面级阅读排版（仅作用于 transformPageData 注入的 zii-wiki-page） ---- */
 .zii-wiki-page .vp-doc {
   line-height: 1.78;
@@ -181,6 +187,12 @@
 .zii-wiki-page .vp-doc svg {
   max-width: 100%;
   height: auto;
+}
+
+/* KaTeX 根号 SVG 由 KaTeX 自身按父级 em 高度排版，不能被通用 svg 的 height:auto 压扁 */
+.zii-wiki-page .vp-doc .katex svg {
+  max-width: none;
+  height: inherit;
 }
 
 @media (max-width: 640px) {

@@ -10,35 +10,46 @@
 ## 核心定义与适用条件
 
 设 $f,g$ 在区间 $[a,b]$ 上平方可积；在 Riemann 积分框架下，有界且 Riemann 可积即可保证平方可积。定义实内积
+
 $$
 (f,g)=\int_a^b f(x)g(x)\,\mathrm{d}x,
 \qquad \|f\|^2=(f,f).
 $$
+
 若 $(f,g)=0$，称 $f,g$ 正交。函数系 $\{\varphi_n\}$ 称为正交函数系，是指各 $\varphi_n$ 不恒为零且两两正交；若还满足 $\|\varphi_n\|=1$，称为标准正交系。复函数情形将内积改为
+
 $$
 (f,g)=\int_a^b f(x)\overline{g(x)}\,\mathrm{d}x.
 $$
 
 对正交函数系 $\{\varphi_n\}$，$f$ 的形式 Fourier 展开为
+
 $$
 f\sim \sum_n c_n\varphi_n,\qquad
 c_n=\frac{(f,\varphi_n)}{(\varphi_n,\varphi_n)}
 =\frac{(f,\varphi_n)}{\|\varphi_n\|^2},
 $$
+
 标准正交时 $c_n=(f,\varphi_n)$。这里 $\sim$ 只表示由系数确定的级数，不预先断言逐点相等或一致收敛。
 
 最基本的标准正交系是周期三角系。对周期为 $2l$ 的函数，在 $[-l,l]$ 上取
+
 $$
 1,\quad \cos\frac{n\pi x}{l},\quad \sin\frac{n\pi x}{l}\qquad(n=1,2,\dots).
 $$
+
 它们两两正交，且相应平方范数分别为 $2l,l,l$。对 $[-l,l]$ 上可积的 $f$，定义 Fourier 系数
+
 $$
 a_n=\frac1l\int_{-l}^{l}f(x)\cos\frac{n\pi x}{l}\,\mathrm{d}x\quad(n=0,1,2,\dots),
 $$
+
 $$
 b_n=\frac1l\int_{-l}^{l}f(x)\sin\frac{n\pi x}{l}\,\mathrm{d}x\quad(n=1,2,\dots),
 $$
+
 并写
+
 $$
 f(x)\sim \frac{a_0}{2}
 +\sum_{n=1}^{\infty}\left(
@@ -46,88 +57,116 @@ a_n\cos\frac{n\pi x}{l}
 +b_n\sin\frac{n\pi x}{l}
 \right).
 $$
+
 特别地，周期为 $2\pi$ 时 $l=\pi$：
+
 $$
 a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,\mathrm{d}x,\qquad
 b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,\mathrm{d}x.
 $$
+
 周期为 $\pi$ 时应取 $l=\pi/2$，或作伸缩变量化为 $2\pi$ 周期；不能直接套用 $l=\pi$ 的系数公式。
 
 复形式为
+
 $$
 c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\,\mathrm{d}x,
 \qquad
 f(x)\sim \sum_{n=-\infty}^{\infty}c_ne^{inx}.
 $$
+
 对实值 $f$，有 $c_n=(a_n-ib_n)/2$（$n\ge1$）以及 $c_0=a_0/2$。
 
 常用的收敛充分条件是 Dirichlet 条件：设 $f$ 以 $2l$ 为周期，在一个周期内分段连续且分段单调（等价地，可用有界变差作为常用充分条件），则其 Fourier 级数在每个 $x$ 收敛到
+
 $$
 \frac{f(x+0)+f(x-0)}2,
 $$
+
 其中端点按周期延拓理解单侧极限。若 $f$ 连续、以 $2l$ 为周期且分段 $C^1$，则 Fourier 级数在 $\mathbb{R}$ 上一致收敛到 $f$。
 
 若 $f$ 可积，则 Riemann–Lebesgue 引理给出
+
 $$
 a_n\to0,\qquad b_n\to0\qquad(n\to\infty)
 $$
+
 （复形式即 $c_n\to0$）。若 $f$ 平方可积，则 Parseval 等式成立：
+
 $$
 \frac1l\int_{-l}^{l}|f(x)|^2\,\mathrm{d}x
 =\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
 $$
+
 复形式为
+
 $$
 \frac1{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\,\mathrm{d}x
 =\sum_{n=-\infty}^{\infty}|c_n|^2.
 $$
+
 对一般的标准正交系，只能先得到 Bessel 不等式；当该正交系完备时，才升级为 Parseval 等式。
 
 ## 二级结论与常用推论
 
 1. **奇偶对称性。** 在 $[-l,l]$ 上，若 $f$ 为偶函数，则 $b_n=0$，且
+
 $$
 a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,\mathrm{d}x;
 $$
+
 若 $f$ 为奇函数，则 $a_n=0$，且
+
 $$
 b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\,\mathrm{d}x.
 $$
+
 若区间不是对称区间，可先平移变量。
 
 2. **半区间展开。** 在 $[0,l]$ 上给定 $f$，可作偶延拓得到余弦级数：
+
 $$
 a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,\mathrm{d}x,
 \qquad
 f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos\frac{n\pi x}{l};
 $$
+
 也可作奇延拓得到正弦级数：
+
 $$
 b_n=\frac2l\int_0^l f(x)\sin\frac{n\pi x}{l}\,\mathrm{d}x,
 \qquad
 f(x)\sim\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{l}.
 $$
+
 正弦级数在 $x=0,l$ 处收敛到 $0$，一般不等于原函数端点值；余弦级数对应偶延拓的端点值。
 
 3. **平移公式。** 设 $f$ 以 $2\pi$ 为周期，$g(x)=f(x+h)$。若 $f$ 的实 Fourier 系数为 $a_n,b_n$，则 $g$ 的系数为
+
 $$
 A_n=a_n\cos nh+b_n\sin nh,\qquad
 B_n=b_n\cos nh-a_n\sin nh.
 $$
+
 复系数满足 $c_n(g)=e^{inh}c_n(f)$。一般周期为 $2l$ 时，将 $nh$ 换为 $n\pi h/l$。这类计算对应 [2026 华中师范大学·第8题](/filter?id=2026-MA-CCNU-08) 的考法。
 
 4. **求导后的系数关系。** 若 $f$ 以 $2l$ 为周期且连续可微，则对 $n\ge1$，
+
 $$
 a_n(f')=\frac{n\pi}{l}b_n(f),\qquad
 b_n(f')=-\frac{n\pi}{l}a_n(f),
 $$
+
 且 $a_0(f')=0$。该式依赖周期边界项消失；不能据此断言原 Fourier 级数可以逐项求导。
 
 5. **最佳平方逼近。** 设 $S_N$ 为 Fourier 级数的前 $N$ 项三角多项式部分和，则在所有次数不超过 $N$ 的三角多项式中，$S_N$ 使
+
 $$
 \int_{-l}^{l}|f(x)-T(x)|^2\,\mathrm{d}x
 $$
+
 最小。有限项 Bessel 不等式为
+
 $$
 \frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)
 \le \frac1l\int_{-l}^{l}f^2(x)\,\mathrm{d}x.
@@ -142,9 +181,11 @@ $$
 - **Fourier 系数存在不等于 Fourier 级数收敛到 $f$。** 只要 $f$ 可积，系数就有定义；但逐点相等需要额外条件。连续周期函数的 Fourier 级数也可能在某点发散（Du Bois-Reymond 型反例），故连续性本身不足以保证逐点或一致收敛。
 
 - **间断点处只能收敛到左右极限平均。** 若 $f$ 在 $x_0$ 有跳跃，Dirichlet 条件保证级数收敛到
+
 $$
 \frac{f(x_0+0)+f(x_0-0)}2,
 $$
+
 一般不等于 $f(x_0)$。改变 $f$ 在有限个点的值不改变任何 Fourier 系数，也不改变上述极限；因此不能通过重新定义单点值来使级数在该点收敛到任意指定值。
 
 - **有间断时不可能一致收敛。** 一致收敛的连续三角函数项级数必收敛到连续函数；跳跃间断附近还会出现 Gibbs 现象。连续加分段 $C^1$ 是得到一致收敛的常用充分条件，但不是必要条件。
@@ -163,21 +204,27 @@ $$
 
 **原型例题：$f(x)=|x|$ 在 $[-\pi,\pi]$ 上的 Fourier 展开及级数求和。**  
 $f$ 为偶函数，$b_n=0$，且
+
 $$
 a_0=\pi,\qquad
 a_n=\frac2\pi\int_0^\pi x\cos nx\,\mathrm{d}x
 =\frac{2(((-1)^n-1)}{\pi n^2}.
 $$
+
 因此奇数项为 $-4/(\pi n^2)$，偶数项为 $0$，展开式为
+
 $$
 f(x)=\frac{\pi}{2}
 -\frac4\pi\sum_{k=1}^{\infty}
 \frac{\cos((2k-1)x)}{(2k-1)^2}.
 $$
+
 因 $f$ 连续且分段 $C^1$，该等式在 $[-\pi,\pi]$ 上一致成立。令 $x=0$ 得
+
 $$
 \sum_{k=1}^{\infty}\frac1{(2k-1)^2}=\frac{\pi^2}{8},
 $$
+
 再结合偶数项即得 $\sum_{n=1}^{\infty}1/n^2=\pi^2/6$。
 
 **解题决策步骤：**

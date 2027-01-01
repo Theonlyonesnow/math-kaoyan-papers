@@ -184,7 +184,7 @@ $$
 5. **无界函数不是 Riemann 可积，即使反常积分收敛（最小反例）**：取 $f(x)=x^{-1/2}$（$0<x\le1$），并定义 $f(0)=0$。则 $f$ 在 $[0,1]$ 上无界，故不满足 Riemann 可积定义的“有界”前提，$f\notin R[0,1]$。但反常积分
 
 $$
-\int_0^1\frac{dx}{\sqrt x}=\lim_{\varepsilon\to0^+}\int_\varepsilon^1x^{-1/2}\,dx
+\int_0^1\frac{dx}{\sqrt{x}}=\lim_{\varepsilon\to0^+}\int_\varepsilon^1x^{-1/2}\,dx
 =\lim_{\varepsilon\to0^+}2(1-\sqrt\varepsilon)=2
 $$
 
