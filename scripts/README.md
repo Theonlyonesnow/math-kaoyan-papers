@@ -70,6 +70,9 @@ data/
 
 排版预览：`python scripts/polish_solutions.py --dry-run` 会遍历编号 shard；人工检查后再加 `--write`。
 
+长展示公式折行：`python scripts/wrap_long_formulas.py --dry-run` 只扫描 Wiki 正文区和 2026 解答 shard 中超过 85 字符的单行 `$$...$$` 公式，按顶层分隔符/关系链生成 `aligned` 候选，并用 KaTeX 校验原式与改写式；默认只预览，确认样本后才用 `--apply` 写入。矩阵、分段函数、已有多行环境和不满足长度收益阈值的公式会跳过；写入时保留 Wiki `AUTO-QUESTIONS` 区块，更新受影响 shard 并重建 manifest，同时生成本地 `_info_and_todo/LONG_FORMULAS_TIER3.md` 待人工处理清单。当前脚本范围固定为 2026，扩展新年份前需先增加 `--year` 支持。
+
+
 ## 知识库维护与质量工具
 
 - `generate_wiki.py`：按 skeleton / legacy / all 范围生成 Wiki 2.0 草稿；支持 dry-run、断点续跑与人工核验页保护。调用模型前先检查目标范围和 prompt。
@@ -78,6 +81,7 @@ data/
 - `audit_knowledge.py`、`normalize_knowledge.py`、`classify_pending_knowledge.py`：分别用于本地知识点审计、无语义别名规范化、以及生成待审分类映射草案；模型模式需显式启用。
 - `linkify_wiki_qids.py`：将 Wiki 正文中的题目 ID 转成筛题页深链；`clean_solution_briefs.py`：清理解答知识点 brief 的公式定界符。
 - `repack_solutions.py`：按年度显式重打包解答 shard；`polish_solutions.py`：规范解答标题和短公式。
+- `wrap_long_formulas.py`：保守折行超长单行展示公式；先 `--dry-run` 抽查，确认后才用 `--apply`。
 
 离线单测共 **31 项**：v3 抽题与打标 21 项，新增 `test_extract_questions_v3.py` 6 项章节标题/说明句回归测试，另有 `scripts/tests/test_build_pages_wiki_status.py` 4 项覆盖 Wiki 状态归一化、`AI 初稿（Wiki 2.0）` 计入 AI 初稿（125 篇时 AI 初稿 125 / 其他 0）与生成器保留正文；全部用临时目录和 mock，不触碰真实 `data/`：
 

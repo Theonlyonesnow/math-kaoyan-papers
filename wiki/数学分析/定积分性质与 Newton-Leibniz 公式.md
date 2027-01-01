@@ -18,7 +18,10 @@ $$
 存在且与分划、取点无关，则称 $f$ 在 $[a,b]$ 上 Riemann 可积。连续函数在闭区间上可积；单调有界函数可积；有界且只有有限个间断点的函数可积。以上均为充分条件，不是可积的必要条件。约定
 
 $$
-\int_b^a f(x)\,\mathrm{d}x=-\int_a^b f(x)\,\mathrm{d}x,\qquad \int_a^a f(x)\,\mathrm{d}x=0.
+\begin{aligned}
+\int_b^a f(x)\,\mathrm{d}x &= -\int_a^b f(x)\,\mathrm{d}x, \\
+\int_a^a f(x)\,\mathrm{d}x &= 0.
+\end{aligned}
 $$
 
 定积分的基本性质如下，均以 $a<b$ 且相关函数可积为前提：

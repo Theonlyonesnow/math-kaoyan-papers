@@ -100,7 +100,10 @@ $$
 2. **一致收敛但非绝对收敛，M 判别法必然失效（最小反例）**：考虑
 
 $$
-\sum_{n=1}^{\infty}\frac{\sin nx}{n},\qquad x\in[\delta,2\pi-\delta]\quad(0<\delta<\pi).
+\begin{aligned}
+& \sum_{n=1}^{\infty}\frac{\sin nx}{n}, \\
+& x\in[\delta,2\pi-\delta]\quad(0<\delta<\pi).
+\end{aligned}
 $$
 
 由三角部分和估计 $\left|\sum_{k=1}^n\sin kx\right|\le\frac1{\sin(x/2)}\le\frac1{\sin(\delta/2)}$，且 $\{1/n\}$ 单调递减趋于 $0$，由 Dirichlet 判别法该级数在 $[\delta,2\pi-\delta]$ 上一致收敛。但取 $x=\pi/2$（若 $\delta<\pi/2$），$\sum_{n=1}^{\infty}\left|\sin\frac{n\pi}{2}\right|\frac1n=\sum_{k=0}^{\infty}\frac1{2k+1}$ 发散，故非绝对收敛。由于对每个 $n$ 有 $\sup_{[\delta,2\pi-\delta]}|\sin nx|/n=1/n$（$n$ 充分大时在区间内可取到 $|\sin nx|=1$），任何优级数 $\sum M_n$ 都必须满足 $M_n\ge1/n$，从而 $\sum M_n$ 发散，M 判别法无法使用。这说明 M 判别法不能处理条件一致收敛，必须改用 Dirichlet/Abel 判别法。

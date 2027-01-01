@@ -15,7 +15,10 @@ Hamilton-Cayley 定理断言每个 $n$ 阶方阵都被自己的特征多项式�
 设 $A\in M_n(P)$（$P$ 为数域），其特征多项式为
 
 $$
-f_A(\lambda)=\det(\lambda I_n-A)=\lambda^n+c_{n-1}\lambda^{n-1}+\cdots+c_1\lambda+c_0,
+\begin{aligned}
+f_A(\lambda) &= \det(\lambda I_n-A) \\
+&= \lambda^n+c_{n-1}\lambda^{n-1}+\cdots+c_1\lambda+c_0,
+\end{aligned}
 $$
 
 其中 $c_{n-1}=-\mathrm{tr}\,A$，$c_0=(-1)^n\det A$。

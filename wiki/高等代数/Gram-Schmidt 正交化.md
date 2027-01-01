@@ -34,7 +34,10 @@ $$
 5. **Gram 矩阵**：$G(\alpha_1,\dots,\alpha_m)=\big((\alpha_i,\alpha_j)\big)_{m\times m}$ 恒为半正定矩阵（Hermite 半正定）；并且
 
 $$
-G(\alpha_1,\dots,\alpha_m)\text{ 正定}\iff \alpha_1,\dots,\alpha_m\text{ 线性无关}\iff |G(\alpha_1,\dots,\alpha_m)|>0.
+\begin{aligned}
+G(\alpha_1,\dots,\alpha_m)\text{ 正定} &\iff \alpha_1,\dots,\alpha_m\text{ 线性无关} \\
+&\iff |G(\alpha_1,\dots,\alpha_m)|>0.
+\end{aligned}
 $$
 
 ## 二级结论与常用推论

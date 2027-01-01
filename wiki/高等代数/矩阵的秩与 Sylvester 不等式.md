@@ -129,7 +129,13 @@ $\dim(\ker A\cap\mathrm{Im}(BC))\le\dim(\ker A\cap\mathrm{Im}B)=\mathrm{rank}(B)
 - **幂的秩序列稳定**：对 $n$ 阶矩阵 $A$，
 
 $$
-\mathrm{rank}(A)\ge\mathrm{rank}(A^2)\ge\cdots\ge\mathrm{rank}(A^n)=\mathrm{rank}(A^{n+1})=\cdots
+\begin{aligned}
+\mathrm{rank}(A) &\ge \mathrm{rank}(A^2) \\
+&\ge \cdots \\
+&\ge \mathrm{rank}(A^n) \\
+&= \mathrm{rank}(A^{n+1}) \\
+&= \cdots
+\end{aligned}
 $$
 
 且一旦 $\mathrm{rank}(A^k)=\mathrm{rank}(A^{k+1})$，则此后所有秩均相等。理由：$\mathrm{Im}A^{k+1}\subseteq\mathrm{Im}A^k$，维数相等即子空间相等，再由 $A$ 作用保持相等；又由 Frobenius 不等式
@@ -146,7 +152,10 @@ $$
 - **$A+B$ 秩可加的条件**：$\mathrm{rank}(A+B)=\mathrm{rank}(A)+\mathrm{rank}(B)$ 当且仅当
 
 $$
-\mathrm{Im}A\cap\mathrm{Im}B=\{0\}\quad\text{且}\quad \mathrm{Im}A^T\cap\mathrm{Im}B^T=\{0\}.
+\begin{aligned}
+\mathrm{Im}A\cap\mathrm{Im}B &= \{0\} \\
+\text{且}\ \mathrm{Im}A^T\cap\mathrm{Im}B^T &= \{0\}.
+\end{aligned}
 $$
 
 必要性由 $\mathrm{Im}(A+B)\subseteq\mathrm{Im}A+\mathrm{Im}B$ 及转置同秩得到；充分性利用列空间直和推出 $\ker(A+B)=\ker A\cap\ker B$，行空间直和推出 $\ker A+\ker B=P^n$，再由

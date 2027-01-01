@@ -152,7 +152,10 @@ $$
 $f_x(0,0)=f_y(0,0)=0$，但沿 $\mathbf{e}=(\cos\theta,\sin\theta)$：
 
 $$
-D_{\mathbf{e}}f(0,0)=\lim_{t\to0^+}\frac{t^3\cos^2\theta\sin\theta}{t^2}/t=\cos^2\theta\sin\theta,
+\begin{aligned}
+D_{\mathbf{e}}f(0,0) &= \lim_{t\to0^+}\frac{t^3\cos^2\theta\sin\theta}{t^2}/t \\
+&= \cos^2\theta\sin\theta,
+\end{aligned}
 $$
 
 例如 $\theta=\frac{\pi}{4}$ 时 $D_{\mathbf{e}}f(0,0)=\frac{\sqrt2}{4}\neq0=\nabla f(0,0)\cdot\mathbf{e}$。方向导数公式 $D_{\mathbf{e}}f=\nabla f\cdot\mathbf{e}$ 的前提是 $f$ 在该点可微，不是“偏导存在”或“方向导数存在”。

@@ -833,7 +833,7 @@
         "author": "DeepSeek V4.1 Flash",
         "solved_at": "2026-12-30T17:47:06+08:00",
         "verified": false,
-        "content": "#### 参考解答\n\n设 $J$ 为元素全为 $1$ 的 $n$ 阶方阵，记 $\\mathbf 1=(1,1,\\dots,1)^T$，则 $J=\\mathbf1\\mathbf1^T$。直接计算得\n\n$$J^2=(\\mathbf1\\mathbf1^T)(\\mathbf1\\mathbf1^T)=\\mathbf1(\\mathbf1^T\\mathbf1)\\mathbf1^T=n\\mathbf1\\mathbf1^T=nJ.$$\n\n因此 $J^2-nJ=0$,\n\n即首一多项式\n\n$$m(x)=x(x-n)$$\n\n可以零化 $J$。\n\n当 $n\\ge2$ 时，$J$ 不是数量矩阵，故一次多项式不能成为其极小多项式；而 $x(x-n)$ 已零化 $J$，所以极小多项式为\n\n$$\\boxed{x(x-n)}\\quad (n\\ge2).$$\n\n当 $n=1$ 时，$J=(1)$，其极小多项式为 $\\boxed{x-1}$.\n\n若题目默认 $n\\ge2$，填 $x(x-n)$ 即可。\n\n#### 拓展与思考\n\n全 $1$ 矩阵满足秩为 $1$，其特征值为 $n$（单根）与 $0$（$n-1$ 重），且 $J^2=nJ$。因其极小多项式 $x(x-n)$ 无重根，故 $J$ 可对角化，这与实对称矩阵必可正交对角化一致。"
+        "content": "#### 参考解答\n\n设 $J$ 为元素全为 $1$ 的 $n$ 阶方阵，记 $\\mathbf 1=(1,1,\\dots,1)^T$，则 $J=\\mathbf1\\mathbf1^T$。直接计算得\n\n$$\n\\begin{aligned}\nJ^2 &= (\\mathbf1\\mathbf1^T)(\\mathbf1\\mathbf1^T) \\\\\n&= \\mathbf1(\\mathbf1^T\\mathbf1)\\mathbf1^T \\\\\n&= n\\mathbf1\\mathbf1^T \\\\\n&= nJ.\n\\end{aligned}\n$$\n\n因此 $J^2-nJ=0$,\n\n即首一多项式\n\n$$m(x)=x(x-n)$$\n\n可以零化 $J$。\n\n当 $n\\ge2$ 时，$J$ 不是数量矩阵，故一次多项式不能成为其极小多项式；而 $x(x-n)$ 已零化 $J$，所以极小多项式为\n\n$$\\boxed{x(x-n)}\\quad (n\\ge2).$$\n\n当 $n=1$ 时，$J=(1)$，其极小多项式为 $\\boxed{x-1}$.\n\n若题目默认 $n\\ge2$，填 $x(x-n)$ 即可。\n\n#### 拓展与思考\n\n全 $1$ 矩阵满足秩为 $1$，其特征值为 $n$（单根）与 $0$（$n-1$ 重），且 $J^2=nJ$。因其极小多项式 $x(x-n)$ 无重根，故 $J$ 可对角化，这与实对称矩阵必可正交对角化一致。"
       }
     ],
     "knowledge_points": [

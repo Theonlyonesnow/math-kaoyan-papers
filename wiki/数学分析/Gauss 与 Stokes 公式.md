@@ -108,7 +108,10 @@ $$
 故外曲面通量等于小球面（取外法向）通量，且与 $\varepsilon$ 及小球形状无关（只要包围 $P_0$ 且不碰其他奇点）。对点源场
 
 $$
-\mathbf F=\frac{\mathbf r}{r^3}=\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}},\qquad r=\sqrt{x^2+y^2+z^2},
+\begin{aligned}
+\mathbf F &= \frac{\mathbf r}{r^3}=\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}, \\
+r &= \sqrt{x^2+y^2+z^2},
+\end{aligned}
 $$
 
 在 $\mathbb R^3\setminus\{0\}$ 上 $\mathrm{div}\,\mathbf F=0$，而单位球面外侧通量为

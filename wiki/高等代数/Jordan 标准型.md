@@ -52,7 +52,10 @@ $$
 4. **与初等因子、特征多项式和最小多项式的关系**：每个 $k$ 阶 Jordan 块 $J_k(\lambda_0)$ 对应 $\lambda I-A$ 的一个初等因子 $(\lambda-\lambda_0)^k$。于是
 
 $$
-f_A(\lambda)=\prod_{i=1}^s(\lambda-\lambda_i)^{k_i},\qquad m_A(\lambda)=\prod_{\mu}\left(\lambda-\mu\right)^{k_{\max}(\mu)},
+\begin{aligned}
+f_A(\lambda) &= \prod_{i=1}^s(\lambda-\lambda_i)^{k_i}, \\
+m_A(\lambda) &= \prod_{\mu}\left(\lambda-\mu\right)^{k_{\max}(\mu)},
+\end{aligned}
 $$
 
 其中 $k_{\max}(\mu)$ 是特征值 $\mu$ 对应的最大 Jordan 块阶数；同一特征值的所有块阶数之和等于其代数重数。

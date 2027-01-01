@@ -52,7 +52,12 @@ $$(\ln x)^{(n)}=\frac{(-1)^{n-1}(n-1)!}{x^n}\quad(x>0),$$
 
 $$(\ln(1+x))^{(n)}=\frac{(-1)^{n-1}(n-1)!}{(1+x)^n}\quad(x>-1).$$
 
-$$\left(\frac{1}{ax+b}\right)^{(n)}=\frac{(-1)^n n!\,a^n}{(ax+b)^{n+1}},\qquad ax+b\ne 0.$$
+$$
+\begin{aligned}
+& \left(\frac{1}{ax+b}\right)^{(n)}=\frac{(-1)^n n!\,a^n}{(ax+b)^{n+1}}, \\
+& ax+b\ne 0.
+\end{aligned}
+$$
 
 特别地，
 

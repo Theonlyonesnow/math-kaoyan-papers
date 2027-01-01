@@ -24,7 +24,10 @@ $$
 收敛性：在 $x=0$ 附近，$x^{s-1}e^{-x}\sim x^{s-1}$，由 $\int_0^1 x^{p}\,\mathrm{d}x$ 收敛条件知需 $s>0$；在 $x\to+\infty$ 时 $e^{-x}$ 衰减快于任意幂，对一切 $s$ 收敛。故上述积分的收敛域恰为 $s>0$。进一步，对任意 $0<\delta<M$，在 $s\in[\delta,M]$ 上可用 $x^{\delta-1}$（$0<x\le1$）与 $x^{M-1}e^{-x/2}$（$x\ge1$）分段控制，因此积分在 $(0,+\infty)$ 上内闭一致收敛，从而 $\Gamma$ 在 $(0,+\infty)$ 上连续，且可逐次在积分号下求导：
 
 $$
-\Gamma^{(n)}(s)=\int_0^{+\infty}x^{s-1}(\ln x)^n e^{-x}\,\mathrm{d}x,\qquad s>0,\ n=0,1,2,\dots
+\begin{aligned}
+& \Gamma^{(n)}(s)=\int_0^{+\infty}x^{s-1}(\ln x)^n e^{-x}\,\mathrm{d}x, \\
+& s>0,\ n=0,1,2,\dots
+\end{aligned}
 $$
 
 **递推关系**：对 $s>0$ 分部积分，

@@ -20,7 +20,7 @@
           "pack": "HA",
           "path": "solutions/HA-01.json",
           "count": 45,
-          "bytes": 119833,
+          "bytes": 120008,
           "schools": [
             "DHU",
             "NEU",
@@ -62,7 +62,7 @@
           "pack": "HA",
           "path": "solutions/HA-03.json",
           "count": 49,
-          "bytes": 113041,
+          "bytes": 112014,
           "schools": [
             "BIT",
             "BJUT",
@@ -83,7 +83,7 @@
           "pack": "HA",
           "path": "solutions/HA-04.json",
           "count": 47,
-          "bytes": 111482,
+          "bytes": 110496,
           "schools": [
             "CCNU",
             "ECNU",
@@ -125,7 +125,7 @@
           "pack": "HA",
           "path": "solutions/HA-06.json",
           "count": 46,
-          "bytes": 106196,
+          "bytes": 105198,
           "schools": [
             "HFUT",
             "HIT",
@@ -163,7 +163,7 @@
           "pack": "HA",
           "path": "solutions/HA-08.json",
           "count": 45,
-          "bytes": 103596,
+          "bytes": 102730,
           "schools": [
             "AHU",
             "SXNU",
@@ -182,7 +182,7 @@
           "pack": "HA",
           "path": "solutions/HA-09.json",
           "count": 47,
-          "bytes": 109312,
+          "bytes": 108300,
           "schools": [
             "HHU",
             "JNU",
@@ -222,7 +222,7 @@
           "pack": "HA",
           "path": "solutions/HA-11.json",
           "count": 52,
-          "bytes": 129217,
+          "bytes": 128034,
           "schools": [
             "FZU",
             "NWPU",
@@ -243,7 +243,7 @@
           "pack": "HA",
           "path": "solutions/HA-12.json",
           "count": 45,
-          "bytes": 105970,
+          "bytes": 106014,
           "schools": [
             "SWJTU",
             "SWUFE",
@@ -262,7 +262,7 @@
           "pack": "HA",
           "path": "solutions/HA-13.json",
           "count": 47,
-          "bytes": 119076,
+          "bytes": 118006,
           "schools": [
             "CHD",
             "CNU",
@@ -281,7 +281,7 @@
           "pack": "MA",
           "path": "solutions/MA-01.json",
           "count": 49,
-          "bytes": 113208,
+          "bytes": 112134,
           "schools": [
             "NENU",
             "NEU",
@@ -302,7 +302,7 @@
           "pack": "MA",
           "path": "solutions/MA-02.json",
           "count": 50,
-          "bytes": 118553,
+          "bytes": 117512,
           "schools": [
             "CSU",
             "CUG",
@@ -380,7 +380,7 @@
           "pack": "MA",
           "path": "solutions/MA-06.json",
           "count": 45,
-          "bytes": 123373,
+          "bytes": 122383,
           "schools": [
             "CCNU",
             "HUST",
@@ -420,7 +420,7 @@
           "pack": "MA",
           "path": "solutions/MA-08.json",
           "count": 35,
-          "bytes": 94016,
+          "bytes": 94157,
           "schools": [
             "HFUT",
             "JLU",
@@ -437,7 +437,7 @@
           "pack": "MA",
           "path": "solutions/MA-09.json",
           "count": 53,
-          "bytes": 129029,
+          "bytes": 127829,
           "schools": [
             "DLUT",
             "HIT",
@@ -475,7 +475,7 @@
           "pack": "MA",
           "path": "solutions/MA-11.json",
           "count": 52,
-          "bytes": 109640,
+          "bytes": 108500,
           "schools": [
             "JNU",
             "QFNU",
@@ -532,7 +532,7 @@
           "pack": "MA",
           "path": "solutions/MA-14.json",
           "count": 41,
-          "bytes": 105258,
+          "bytes": 105304,
           "schools": [
             "FJNU",
             "FZU",
@@ -551,7 +551,7 @@
           "pack": "MA",
           "path": "solutions/MA-15.json",
           "count": 50,
-          "bytes": 118026,
+          "bytes": 116962,
           "schools": [
             "NWPU",
             "NWU",
@@ -591,7 +591,7 @@
           "pack": "MA",
           "path": "solutions/MA-17.json",
           "count": 26,
-          "bytes": 66016,
+          "bytes": 65561,
           "schools": [
             "CNU",
             "SNNU"
@@ -606,7 +606,7 @@
           "pack": "MIX",
           "path": "solutions/MIX-01.json",
           "count": 40,
-          "bytes": 100324,
+          "bytes": 99494,
           "schools": [
             "FDU",
             "NENU",
@@ -623,7 +623,7 @@
           "pack": "MIX",
           "path": "solutions/MIX-02.json",
           "count": 49,
-          "bytes": 122310,
+          "bytes": 121274,
           "schools": [
             "BNU",
             "BUPT",
@@ -642,7 +642,7 @@
           "pack": "MIX",
           "path": "solutions/MIX-03.json",
           "count": 19,
-          "bytes": 48722,
+          "bytes": 48326,
           "schools": [
             "JLU",
             "SDU"
