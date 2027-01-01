@@ -79,7 +79,7 @@ data/
 - `linkify_wiki_qids.py`：将 Wiki 正文中的题目 ID 转成筛题页深链；`clean_solution_briefs.py`：清理解答知识点 brief 的公式定界符。
 - `repack_solutions.py`：按年度显式重打包解答 shard；`polish_solutions.py`：规范解答标题和短公式。
 
-离线单测共覆盖 v3 抽题与打标 **21 项**，全部用临时目录和 mock，不触碰真实 `data/`：
+离线单测共 **25 项**：v3 抽题与打标 21 项，另有 `scripts/tests/test_build_pages_wiki_status.py` 4 项覆盖 Wiki 状态归一化、`AI 初稿（Wiki 2.0）` 计入 AI 初稿（125 篇时 AI 初稿 125 / 其他 0）与生成器保留正文；全部用临时目录和 mock，不触碰真实 `data/`：
 
 ```powershell
 python -m unittest discover -s scripts/tests -v
@@ -89,6 +89,7 @@ PR 门禁还运行 `python scripts/lint_papers.py --check-questions` 与 `NODE_O
 
 ## 注意事项
 
+- `build_pages.py` 会重建 `data/manifest.json`，并重写 `topics/`、`wiki/` 的反链区块与 `papers/<year>/README.md`；**运行期间禁止与 `solve_questions.py`、`repack_solutions.py`、`extract_questions.py` 并发**，避免 manifest 与解答 shard 写入互相覆盖。确认没有其他数据任务在跑后再单独执行。
 - `.env`、`_raw_pdfs/`、`_parsed/`、`_ai_proofread/` 与 `public/data/` 均已加入 `.gitignore`。
 - VitePress 构建前会自动通过 `syncPublicData()` 将 `data/` 分片同步到 `public/data/`。
 - `topics/` 考点页不再重复内嵌长解答正文，改为轻量化卡片并一键跳转 `/filter?id=<new_id>`，防止未来扩充多年题库时 SSR OOM。

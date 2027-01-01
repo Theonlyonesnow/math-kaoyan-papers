@@ -98,3 +98,128 @@
   border-color: rgba(248, 113, 113, 0.35);
   background: rgba(248, 113, 113, 0.12);
 }
+
+/* ---- Wiki 页面级阅读排版（仅作用于 transformPageData 注入的 zii-wiki-page） ---- */
+.zii-wiki-page .vp-doc {
+  line-height: 1.78;
+}
+
+.zii-wiki-page .vp-doc p {
+  margin: 0.9rem 0;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+
+.zii-wiki-page .vp-doc h2 {
+  margin-top: 2.4rem;
+  padding-top: 1.2rem;
+  line-height: 1.35;
+}
+
+.zii-wiki-page .vp-doc h3 {
+  margin-top: 1.7rem;
+  margin-bottom: 0.7rem;
+  line-height: 1.4;
+}
+
+.zii-wiki-page .vp-doc ul,
+.zii-wiki-page .vp-doc ol {
+  line-height: 1.76;
+}
+
+.zii-wiki-page .vp-doc li {
+  margin: 0.5rem 0;
+}
+
+.zii-wiki-page .vp-doc li > p {
+  margin: 0.45rem 0;
+}
+
+.zii-wiki-page .vp-doc li > ul,
+.zii-wiki-page .vp-doc li > ol {
+  margin: 0.4rem 0;
+}
+
+.zii-wiki-page .vp-doc strong {
+  font-weight: 600;
+}
+
+.zii-wiki-page .vp-doc a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.zii-wiki-page .vp-doc .katex {
+  font-size: 1.02em;
+}
+
+.zii-wiki-page .vp-doc .katex-display {
+  margin: 1.05rem 0;
+  padding: 0.35rem 0.2rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.zii-wiki-page .vp-doc div[class*='language-'] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.zii-wiki-page .vp-doc div[class*='language-'] pre {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.zii-wiki-page .vp-doc :not(pre) > code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.zii-wiki-page .vp-doc img,
+.zii-wiki-page .vp-doc svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .zii-wiki-page .vp-doc {
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+
+  .zii-wiki-page .vp-doc p {
+    margin: 0.85rem 0;
+    line-height: 1.82;
+  }
+
+  .zii-wiki-page .vp-doc h2 {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    font-size: 1.32rem;
+  }
+
+  .zii-wiki-page .vp-doc h3 {
+    margin-top: 1.45rem;
+    font-size: 1.12rem;
+  }
+
+  .zii-wiki-page .vp-doc ul,
+  .zii-wiki-page .vp-doc ol {
+    padding-left: 1.2rem;
+  }
+
+  .zii-wiki-page .vp-doc li {
+    margin: 0.55rem 0;
+  }
+
+  .zii-wiki-page .vp-doc .katex {
+    font-size: 1em;
+  }
+
+  .zii-wiki-page .vp-doc .katex-display {
+    margin: 0.9rem 0;
+    padding: 0.4rem 0.15rem;
+  }
+}

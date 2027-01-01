@@ -462,6 +462,18 @@ def _extract_wiki_status(text: str) -> str:
     return raw
 
 
+def _normalize_wiki_count_status(page_status: str) -> str:
+    """Map descriptive status labels to the aggregate status buckets.
+
+    Labels such as ``AI 初稿（Wiki 2.0）`` are descriptive variants of the
+    AI-draft status. They must count as ``AI 初稿`` instead of falling into the
+    uncounted "其他" bucket; the original label is still preserved on the page.
+    """
+    if page_status.startswith("AI 初稿（") and page_status.endswith("）"):
+        return "AI 初稿"
+    return page_status
+
+
 def _default_wiki_skeleton(subj: str, entry: dict) -> str:
     name = entry["name"].strip()
     aliases = entry.get("aliases", [])
@@ -576,11 +588,7 @@ def build_wiki(
             page_status = _extract_wiki_status(new_text)
             # Wiki 2.0 labels are descriptive variants of the AI-draft status;
             # normalize only for aggregate counts and preserve the page label.
-            count_status = (
-                "AI 初稿"
-                if page_status.startswith("AI 初稿（") and page_status.endswith("）")
-                else page_status
-            )
+            count_status = _normalize_wiki_count_status(page_status)
             status_counts[count_status] += 1
 
             if not page_path.exists() or new_text != page_path.read_text(encoding="utf-8"):

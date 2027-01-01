@@ -316,6 +316,17 @@ export default defineConfig({
     'wiki/README.md': 'wiki/index.md',
   },
 
+  transformPageData(pageData) {
+    if (pageData.relativePath.startsWith('wiki/')) {
+      const existing = pageData.frontmatter.pageClass
+      const classes = typeof existing === 'string'
+        ? existing.split(/\s+/).filter(Boolean)
+        : []
+      if (!classes.includes('zii-wiki-page')) classes.push('zii-wiki-page')
+      pageData.frontmatter.pageClass = classes.join(' ')
+    }
+  },
+
   markdown: {
     math: false,
     config(md) {
