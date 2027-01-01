@@ -223,3 +223,369 @@
     padding: 0.4rem 0.15rem;
   }
 }
+
+/* ========================================================================
+   Wiki 讲义级视觉（A 层：仅 .zii-wiki-page，配合 markdown-it-wiki-visual）
+   ======================================================================== */
+.zii-wiki-page .vp-doc {
+  --wiki-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .zii-wiki-page .vp-doc {
+  --wiki-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- 各分区色彩令牌（亮色） ---- */
+.zii-wiki-page .vp-doc .wiki-section--overview {
+  --wiki-accent: #4f6ef7;
+  --wiki-accent-soft: rgba(79, 110, 247, 0.08);
+  --wiki-accent-border: rgba(79, 110, 247, 0.22);
+  --wiki-accent-strong: #3b55d9;
+  --wiki-section-bg: var(--vp-c-bg-soft);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--core {
+  --wiki-accent: #0f8f86;
+  --wiki-accent-soft: rgba(15, 143, 134, 0.065);
+  --wiki-accent-border: rgba(15, 143, 134, 0.24);
+  --wiki-accent-strong: #0b6b64;
+  --wiki-section-bg: rgba(15, 143, 134, 0.045);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--corollary {
+  --wiki-accent: #6d5bd0;
+  --wiki-accent-soft: rgba(109, 91, 208, 0.065);
+  --wiki-accent-border: rgba(109, 91, 208, 0.22);
+  --wiki-accent-strong: #5b48c2;
+  --wiki-section-bg: rgba(109, 91, 208, 0.04);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--boundary {
+  --wiki-accent: #c2740a;
+  --wiki-accent-soft: rgba(245, 158, 11, 0.09);
+  --wiki-accent-border: rgba(217, 119, 6, 0.24);
+  --wiki-accent-strong: #9a5b06;
+  --wiki-section-bg: rgba(245, 158, 11, 0.045);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--examples {
+  --wiki-accent: #0f9d6b;
+  --wiki-accent-soft: rgba(5, 150, 105, 0.065);
+  --wiki-accent-border: rgba(5, 150, 105, 0.22);
+  --wiki-accent-strong: #047857;
+  --wiki-section-bg: rgba(5, 150, 105, 0.032);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--index {
+  --wiki-accent: #64748b;
+  --wiki-accent-soft: rgba(100, 116, 139, 0.08);
+  --wiki-accent-border: rgba(100, 116, 139, 0.22);
+  --wiki-accent-strong: #475569;
+  --wiki-section-bg: var(--vp-c-bg-soft);
+}
+
+/* ---- 各分区色彩令牌（暗色） ---- */
+.dark .zii-wiki-page .vp-doc .wiki-section--overview {
+  --wiki-accent: #8fa2ff;
+  --wiki-accent-soft: rgba(143, 162, 255, 0.1);
+  --wiki-accent-border: rgba(143, 162, 255, 0.24);
+  --wiki-accent-strong: #b4c0ff;
+  --wiki-section-bg: rgba(148, 163, 184, 0.06);
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--core {
+  --wiki-accent: #5eead4;
+  --wiki-accent-soft: rgba(45, 212, 191, 0.07);
+  --wiki-accent-border: rgba(94, 234, 212, 0.24);
+  --wiki-accent-strong: #99f6e4;
+  --wiki-section-bg: rgba(45, 212, 191, 0.055);
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--corollary {
+  --wiki-accent: #b4a4ff;
+  --wiki-accent-soft: rgba(180, 164, 255, 0.08);
+  --wiki-accent-border: rgba(180, 164, 255, 0.22);
+  --wiki-accent-strong: #d6ccff;
+  --wiki-section-bg: rgba(180, 164, 255, 0.055);
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--boundary {
+  --wiki-accent: #fbbf24;
+  --wiki-accent-soft: rgba(251, 191, 36, 0.1);
+  --wiki-accent-border: rgba(251, 191, 36, 0.25);
+  --wiki-accent-strong: #fde68a;
+  --wiki-section-bg: rgba(251, 191, 36, 0.05);
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--examples {
+  --wiki-accent: #34d399;
+  --wiki-accent-soft: rgba(52, 211, 153, 0.09);
+  --wiki-accent-border: rgba(52, 211, 153, 0.22);
+  --wiki-accent-strong: #6ee7b7;
+  --wiki-section-bg: rgba(52, 211, 153, 0.045);
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--index {
+  --wiki-accent: #94a3b8;
+  --wiki-accent-soft: rgba(148, 163, 184, 0.1);
+  --wiki-accent-border: rgba(148, 163, 184, 0.24);
+  --wiki-accent-strong: #cbd5e1;
+  --wiki-section-bg: rgba(148, 163, 184, 0.05);
+}
+
+/* ---- 顶部元信息胶囊：仅首两条引用块（全部 Wiki 页均为元信息） ---- */
+.zii-wiki-page .vp-doc h1 + blockquote {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote p {
+  margin: 0;
+}
+
+.zii-wiki-page .vp-doc .wiki-meta-alias {
+  display: block;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 0.95em;
+  line-height: 1.65;
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote + blockquote {
+  border-left-color: rgba(100, 116, 139, 0.45);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 0.8rem;
+}
+
+.dark .zii-wiki-page .vp-doc h1 + blockquote + blockquote {
+  border-left-color: rgba(148, 163, 184, 0.45);
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote code {
+  display: inline-block;
+  padding: 0.06em 0.55em;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #036b4e;
+  font-size: 0.78em;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: 0.05em;
+  white-space: nowrap;
+}
+
+.dark .zii-wiki-page .vp-doc h1 + blockquote code {
+  border-color: rgba(110, 231, 183, 0.3);
+  background: rgba(52, 211, 153, 0.13);
+  color: #6ee7b7;
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote + blockquote + p {
+  margin: 0.55rem 0 1.15rem;
+  font-size: 0.82rem;
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote + blockquote + p a {
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+.zii-wiki-page .vp-doc h1 + blockquote + blockquote + p a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* ---- 分区卡片 ---- */
+.zii-wiki-page .vp-doc .wiki-section {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1.6rem 0 2rem;
+  padding: 1.05rem 1.2rem 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--wiki-accent, var(--vp-c-divider));
+  border-radius: 14px;
+  background: var(--wiki-section-bg, var(--vp-c-bg-soft));
+  box-shadow: var(--wiki-shadow);
+}
+
+.zii-wiki-page .vp-doc .wiki-section > h2 {
+  margin: 0 0 0.95rem;
+  padding: 0 0 0.7rem;
+  border-top: 0;
+  border-bottom: 1px solid var(--wiki-accent-border, var(--vp-c-divider));
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+}
+
+.zii-wiki-page .vp-doc .wiki-section > h2::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.55rem;
+  border-radius: 3px;
+  background: var(--wiki-accent);
+  box-shadow: 0 0 0 3px var(--wiki-accent-soft);
+  vertical-align: 0.12em;
+}
+
+.zii-wiki-page .vp-doc .wiki-section > h2 + * {
+  margin-top: 0;
+}
+
+.zii-wiki-page .vp-doc .wiki-section > :last-child {
+  margin-bottom: 0;
+}
+
+/* 核心定义：青绿左竖线 + 定义项强调 */
+.zii-wiki-page .vp-doc .wiki-section--core > ul > li::marker,
+.zii-wiki-page .vp-doc .wiki-section--core > ol > li::marker {
+  color: var(--wiki-accent);
+  font-weight: 600;
+}
+
+.zii-wiki-page .vp-doc .wiki-section--core li > strong:first-child,
+.zii-wiki-page .vp-doc .wiki-section--core > p > strong:first-child {
+  color: var(--wiki-accent-strong);
+}
+
+/* 二级结论：简洁编号层次 */
+.zii-wiki-page .vp-doc .wiki-section--corollary > ol,
+.zii-wiki-page .vp-doc .wiki-section--corollary > ul {
+  padding-left: 1.45rem;
+}
+
+.zii-wiki-page .vp-doc .wiki-section--corollary > ol > li::marker {
+  color: var(--wiki-accent);
+  font-weight: 600;
+}
+
+.zii-wiki-page .vp-doc .wiki-section--corollary > ul > li::marker {
+  color: var(--wiki-accent);
+}
+
+.zii-wiki-page .vp-doc .wiki-section--corollary li > strong:first-child,
+.zii-wiki-page .vp-doc .wiki-section--corollary > p > strong:first-child {
+  color: var(--wiki-accent-strong);
+}
+
+/* 适用边界与反例：暖橙左条 + 玫瑰色标记 */
+.zii-wiki-page .vp-doc .wiki-section--boundary > ul > li::marker,
+.zii-wiki-page .vp-doc .wiki-section--boundary > ol > li::marker {
+  color: #c2410c;
+}
+
+.dark .zii-wiki-page .vp-doc .wiki-section--boundary > ul > li::marker,
+.dark .zii-wiki-page .vp-doc .wiki-section--boundary > ol > li::marker {
+  color: #fdba74;
+}
+
+.zii-wiki-page .vp-doc .wiki-section--boundary li > strong:first-child,
+.zii-wiki-page .vp-doc .wiki-section--boundary > p > strong:first-child {
+  color: var(--wiki-accent-strong);
+}
+
+/* 高频例题：浅底圆角例题卡片 */
+.zii-wiki-page .vp-doc .wiki-example {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem 0.85rem;
+  border: 1px solid var(--wiki-accent-border);
+  border-radius: 12px;
+  background: var(--wiki-accent-soft);
+}
+
+.zii-wiki-page .vp-doc .wiki-example > :last-child {
+  margin-bottom: 0;
+}
+
+.zii-wiki-page .vp-doc .wiki-example__head {
+  margin: 0 0 0.6rem;
+  padding: 0 0 0.5rem;
+  border-bottom: 1px dashed var(--wiki-accent-border);
+  color: var(--wiki-accent-strong);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.zii-wiki-page .vp-doc .wiki-example__head strong {
+  color: inherit;
+}
+
+/* 决策信号徽章 */
+.zii-wiki-page .vp-doc .decision-signal {
+  display: inline-block;
+  margin: 0 0.2em;
+  padding: 0.04em 0.55em;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #1d4ed8;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: 0.06em;
+}
+
+.dark .zii-wiki-page .vp-doc .decision-signal {
+  border-color: rgba(147, 197, 253, 0.32);
+  background: rgba(96, 165, 250, 0.15);
+  color: #bfdbfe;
+}
+
+/* 关联真题索引卡片内表格 */
+.zii-wiki-page .vp-doc .wiki-section--index {
+  padding-bottom: 0.85rem;
+}
+
+.zii-wiki-page .vp-doc .math-block {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .zii-wiki-page .vp-doc h1 + blockquote {
+    padding: 0.5rem 0.7rem;
+    border-radius: 9px;
+    font-size: 0.8rem;
+  }
+
+  .zii-wiki-page .vp-doc h1 + blockquote + blockquote {
+    font-size: 0.76rem;
+  }
+
+  .zii-wiki-page .vp-doc .wiki-section {
+    margin: 1.25rem 0 1.6rem;
+    padding: 0.85rem 0.8rem 0.8rem;
+    border-radius: 12px;
+  }
+
+  .zii-wiki-page .vp-doc .wiki-section > h2 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.55rem;
+    font-size: 1.1rem;
+  }
+
+  .zii-wiki-page .vp-doc .wiki-example {
+    padding: 0.75rem 0.75rem 0.7rem;
+    border-radius: 10px;
+  }
+
+  .zii-wiki-page .vp-doc .wiki-section--corollary > ol,
+  .zii-wiki-page .vp-doc .wiki-section--corollary > ul {
+    padding-left: 1.2rem;
+  }
+}
