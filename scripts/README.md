@@ -23,7 +23,7 @@ data/
 
 重新整理年度解答分片：`python scripts/repack_solutions.py --year 2026`。默认目标约 125 KiB，整卷尽量放在同一 shard；单卷超过 160 KiB 时才按题拆分。题目元数据通过 `solution_shard` 定位分包，manifest 索引 shard 路径、题数、字节数和学校列表。
 
-2026 年有 1,573 道题，其中 51 道标记为回忆不全；其余完整题的 AI 初稿解答覆盖率为 1,522 / 1,522（100.0%）。该覆盖率只统计 AI 初稿是否存在，不代表人工复核完成；人工复核完成率尚未统计。
+2026 年有 1,567 道题，其中 51 道标记为回忆不全；其余完整题的 AI 初稿解答覆盖率为 1,516 / 1,516（100.0%）。该覆盖率只统计 AI 初稿是否存在，不代表人工复核完成；人工复核完成率尚未统计。
 
 ## 流水线总览
 
@@ -79,7 +79,7 @@ data/
 - `linkify_wiki_qids.py`：将 Wiki 正文中的题目 ID 转成筛题页深链；`clean_solution_briefs.py`：清理解答知识点 brief 的公式定界符。
 - `repack_solutions.py`：按年度显式重打包解答 shard；`polish_solutions.py`：规范解答标题和短公式。
 
-离线单测共 **25 项**：v3 抽题与打标 21 项，另有 `scripts/tests/test_build_pages_wiki_status.py` 4 项覆盖 Wiki 状态归一化、`AI 初稿（Wiki 2.0）` 计入 AI 初稿（125 篇时 AI 初稿 125 / 其他 0）与生成器保留正文；全部用临时目录和 mock，不触碰真实 `data/`：
+离线单测共 **31 项**：v3 抽题与打标 21 项，新增 `test_extract_questions_v3.py` 6 项章节标题/说明句回归测试，另有 `scripts/tests/test_build_pages_wiki_status.py` 4 项覆盖 Wiki 状态归一化、`AI 初稿（Wiki 2.0）` 计入 AI 初稿（125 篇时 AI 初稿 125 / 其他 0）与生成器保留正文；全部用临时目录和 mock，不触碰真实 `data/`：
 
 ```powershell
 python -m unittest discover -s scripts/tests -v

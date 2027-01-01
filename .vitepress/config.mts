@@ -301,6 +301,7 @@ export default defineConfig({
     '_raw_pdfs/**',
     '_parsed/**',
     '_ai_proofread/**',
+    '_info_and_todo/**',
     '.venv/**',
     'scripts/**',
     'node_modules/**',

@@ -232,6 +232,9 @@ class ExtractQuestionsV3Tests(unittest.TestCase):
 
     # ---------- tests ----------
 
+    def _split_body(self, body: str, subject: str = "数学分析") -> list[dict]:
+        return eq.split_paper_into_questions(body.strip("\n").splitlines(), subject)
+
     def test_dry_run_zero_writes(self) -> None:
         self._write_paper(
             2026,
@@ -815,6 +818,127 @@ class ExtractQuestionsV3Tests(unittest.TestCase):
         ids = [q["id"] for q in self._load_year(2026)]
         self.assertIn("2026-MA-TEST-06", ids)
         self.assertEqual(len(ids), 6)
+
+
+    def test_section_helpers_strip_numbers_and_subjects(self) -> None:
+        self.assertEqual(eq.detect_section_subject("一、高等代数部分"), "高等代数")
+        self.assertEqual(eq.detect_section_subject("二、常微分方程部分"), "常微分方程")
+        self.assertEqual(
+            eq.detect_section_subject("二、高等代数部分（每题 15 分，共 120 分）"),
+            "高等代数",
+        )
+        self.assertIsNone(eq.detect_section_subject("一、解答题（每题 15 分）"))
+        self.assertTrue(eq.is_section_header("高等代数部分"))
+        self.assertTrue(eq.is_section_header("解析几何部分（每题 15 分，共 30 分）"))
+        self.assertFalse(eq.is_section_header("（15 分）"))
+        self.assertTrue(
+            eq.is_topic_section_heading("平面图形面积与旋转体体积（15 分）", "1. 求面积。")
+        )
+        self.assertFalse(eq.is_topic_section_heading("（15 分）", "设实数列 $a_n$。"))
+
+    def test_sdu_mixed_subject_sections_no_heading_phantom(self) -> None:
+        body = """
+## 一、高等代数部分
+
+1. 已知线性方程组 $Ax=b$，讨论解的结构。
+
+2. 设 $A$ 为 $n$ 阶方阵，证明 $r(A)=1$ 时 $A^2=kA$。
+
+## 二、常微分方程部分
+
+1. 求解 $y'=y$，初值 $y(0)=1$。
+
+2. 求解 $y''=0$。
+"""
+        self._write_paper(2027, "数学分析", "测试大学", body)
+        code, out = self._run_extract(["--year", "2027"])
+        self.assertEqual(code, 0, out)
+        qs = self._load_year(2027)
+        self.assertEqual(len(qs), 4)
+        self.assertEqual([q["qnum"] for q in qs], ["一-1", "一-2", "二-1", "二-2"])
+        self.assertTrue(all("部分" not in q["stem"] for q in qs))
+        self.assertTrue(all(q["stem"][0].isdigit() for q in qs))
+
+    def test_nenu_topic_sections_keep_real_questions(self) -> None:
+        qs = self._split_body(
+            """
+## 一、计算题（每题 6 分，共 30 分）
+
+1. 求极限 $\\lim_{n\\to\\infty} \\frac{1}{n}$。
+
+## 五、平面图形面积与旋转体体积（15 分）
+
+1. 求由曲线 $y=2x^{2}$ 与 $y=x$ 所围图形的面积。
+
+## 六、二元函数最值（15 分）
+
+1. 求函数 $f(x,y)=x^{2}+y^{2}$ 在区域 $D$ 上的最大值与最小值。
+
+## 七、函数列一致收敛（20 分）
+
+1. 设 $f_n(x)=x^{n}$，讨论其在 $[0,1]$ 上的一致收敛性。
+"""
+        )
+        self.assertEqual(len(qs), 4)
+        self.assertEqual([q["qnum"] for q in qs], ["一-1", "五-1", "六-1", "七-1"])
+        self.assertTrue(all(not q["stem"].startswith(("五、", "六、", "七、")) for q in qs))
+        self.assertTrue(all(q["stem"][0].isdigit() for q in qs))
+
+    def test_xdu_judgment_preamble_not_extracted(self) -> None:
+        qs = self._split_body(
+            """
+## 一、计算题（每题 7 分，共 42 分）
+
+1. 计算积分 $\\int_0^1 x\\,\\mathrm{d}x$。
+
+## 二、判断题（每题 6 分，共 24 分）
+
+正确说明理由，错误给出反例。
+
+7. 若 $a_n>0$ 且 $\\lim_{n\\to\\infty}\\frac{a_{n+1}}{a_n}>1$，则级数 $\\sum a_n$ 发散。
+
+8. 任意数列都有单调子列。
+"""
+        )
+        self.assertEqual(len(qs), 3)
+        self.assertEqual([q["qnum"] for q in qs], ["一-1", "二-7", "二-8"])
+        self.assertTrue(all(q["stem"] != "正确说明理由，错误给出反例。" for q in qs))
+        self.assertIn("任意数列都有单调子列", qs[-1]["stem"])
+
+    def test_sufe_style_proof_sections_keep_numbered_questions(self) -> None:
+        qs = self._split_body(
+            """
+## 一、解答题（每题 15 分，共 90 分）
+
+1. 计算 $\\int_0^1 x\\,\\mathrm{d}x$。
+
+2. 求极限 $\\lim_{n\\to\\infty}\\frac{1}{n}$。
+
+## 二、证明题（每题 10 分，共 60 分）
+
+7. 设 $f(x)$ 在 $[a,b]$ 上可导，证明存在 $\\xi$ 使 $f'(\\xi)=0$。
+"""
+        )
+        self.assertEqual(len(qs), 3)
+        self.assertEqual([q["qnum"] for q in qs], ["一-1", "一-2", "二-7"])
+        self.assertTrue(all("解答题" not in q["stem"] and "证明题" not in q["stem"] for q in qs))
+
+    def test_dhu_score_only_heading_stays_question(self) -> None:
+        qs = self._split_body(
+            """
+## 一、计算题（每题 8 分，共 40 分）
+
+1. 求积分 $\\int_0^1 x\\,\\mathrm{d}x$。
+
+## 二、（15 分）
+
+设实数列 $\\lbrace a_n \\rbrace$ 满足 $a_1>0$，证明 $\\lim_{n\\to\\infty} a_n=2$。
+"""
+        )
+        self.assertEqual(len(qs), 2)
+        self.assertEqual([q["qnum"] for q in qs], ["一-1", "二"])
+        self.assertIn("设实数列", qs[1]["stem"])
+        self.assertIn("（15 分）", qs[1]["stem"])
 
 
 if __name__ == "__main__":

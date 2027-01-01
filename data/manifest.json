@@ -3,12 +3,12 @@
   "years": [
     {
       "year": 2026,
-      "total": 1573,
-      "complete": 1522,
+      "total": 1567,
+      "complete": 1516,
       "incomplete": 51,
-      "solved": 1522,
+      "solved": 1516,
       "human_solved": 0,
-      "ai_solved": 1522,
+      "ai_solved": 1516,
       "packs": [
         "MA",
         "HA",
@@ -280,8 +280,8 @@
           "id": "MA-01",
           "pack": "MA",
           "path": "solutions/MA-01.json",
-          "count": 52,
-          "bytes": 119802,
+          "count": 49,
+          "bytes": 113208,
           "schools": [
             "NENU",
             "NEU",
@@ -571,8 +571,8 @@
           "id": "MA-16",
           "pack": "MA",
           "path": "solutions/MA-16.json",
-          "count": 54,
-          "bytes": 126100,
+          "count": 53,
+          "bytes": 124814,
           "schools": [
             "CHD",
             "CQTK",
@@ -641,8 +641,8 @@
           "id": "MIX-03",
           "pack": "MIX",
           "path": "solutions/MIX-03.json",
-          "count": 21,
-          "bytes": 50466,
+          "count": 19,
+          "bytes": 48722,
           "schools": [
             "JLU",
             "SDU"
@@ -656,12 +656,12 @@
     }
   ],
   "totals": {
-    "total": 1573,
-    "complete": 1522,
+    "total": 1567,
+    "complete": 1516,
     "incomplete": 51,
-    "solved": 1522,
+    "solved": 1516,
     "human_solved": 0,
-    "ai_solved": 1522
+    "ai_solved": 1516
   },
   "subjects": {
     "分析与代数": {
@@ -673,12 +673,12 @@
       "ai_solved": 24
     },
     "数学分析": {
-      "total": 818,
-      "complete": 795,
+      "total": 814,
+      "complete": 791,
       "incomplete": 23,
-      "solved": 795,
+      "solved": 791,
       "human_solved": 0,
-      "ai_solved": 795
+      "ai_solved": 791
     },
     "数学分析与高等代数": {
       "total": 9,
@@ -689,12 +689,12 @@
       "ai_solved": 9
     },
     "线性代数与常微分方程": {
-      "total": 13,
-      "complete": 13,
+      "total": 11,
+      "complete": 11,
       "incomplete": 0,
-      "solved": 13,
+      "solved": 11,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 11
     },
     "线性代数与解析几何": {
       "total": 16,
@@ -1736,12 +1736,12 @@
       "school": "山东大学",
       "code": "SDU",
       "source_path": "papers/2026/高等代数/山东大学_线性代数与常微分方程.md",
-      "total": 13,
-      "complete": 13,
+      "total": 11,
+      "complete": 11,
       "incomplete": 0,
-      "solved": 13,
+      "solved": 11,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 11
     },
     {
       "year": 2026,
@@ -2186,12 +2186,12 @@
       "school": "东北师范大学",
       "code": "NENU",
       "source_path": "papers/2026/数学分析/东北师范大学.md",
-      "total": 15,
-      "complete": 15,
+      "total": 12,
+      "complete": 12,
       "incomplete": 0,
-      "solved": 15,
+      "solved": 12,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 12
     },
     {
       "year": 2026,
@@ -2681,12 +2681,12 @@
       "school": "西安电子科技大学",
       "code": "XDU",
       "source_path": "papers/2026/数学分析/西安电子科技大学.md",
-      "total": 17,
-      "complete": 17,
+      "total": 16,
+      "complete": 16,
       "incomplete": 0,
-      "solved": 17,
+      "solved": 16,
       "human_solved": 0,
-      "ai_solved": 17
+      "ai_solved": 16
     },
     {
       "year": 2026,

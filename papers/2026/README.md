@@ -10,7 +10,7 @@
 | 2 | 上海大学 | 数学分析 | AI初校待人工复核 | `Qwen/Qwen3.8-Flash-Next:auto` | 8 / 8 | [上海大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%8A%E6%B5%B7%E5%A4%A7%E5%AD%A6.md) |
 | 3 | 上海财经大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 13 / 13 | [上海财经大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%8A%E6%B5%B7%E8%B4%A2%E7%BB%8F%E5%A4%A7%E5%AD%A6.md) |
 | 4 | 东北大学 | 数学分析 | AI初校待人工复核 | - | 9 / 9 | [东北大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%9C%E5%8C%97%E5%A4%A7%E5%AD%A6.md) |
-| 5 | 东北师范大学 | 数学分析 | AI初校待人工复核 | `Qwen/Qwen3.8-Flash-Next:auto` | 15 / 15 | [东北师范大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%9C%E5%8C%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6.md) |
+| 5 | 东北师范大学 | 数学分析 | AI初校待人工复核 | `Qwen/Qwen3.8-Flash-Next:auto` | 12 / 12 | [东北师范大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%9C%E5%8C%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6.md) |
 | 6 | 东华大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 12 / 12 | [东华大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%9C%E5%8D%8E%E5%A4%A7%E5%AD%A6.md) |
 | 7 | 中南大学 | 数学分析 | AI初校待人工复核 | `Qwen/Qwen3.8-Flash-Next:auto` | 10 / 10 | [中南大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%AD%E5%8D%97%E5%A4%A7%E5%AD%A6.md) |
 | 8 | 中国人民大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 10 / 10 | [中国人民大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E5%A4%A7%E5%AD%A6.md) |
@@ -71,7 +71,7 @@
 | 63 | 西北工业大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 10 / 10 | [西北工业大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E8%A5%BF%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6.md) |
 | 64 | 西南交通大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 12 / 12 | [西南交通大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E8%A5%BF%E5%8D%97%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6.md) |
 | 65 | 西南财经大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 8 / 8 | [西南财经大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E8%A5%BF%E5%8D%97%E8%B4%A2%E7%BB%8F%E5%A4%A7%E5%AD%A6.md) |
-| 66 | 西安电子科技大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 17 / 17 | [西安电子科技大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E8%A5%BF%E5%AE%89%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6.md) |
+| 66 | 西安电子科技大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 16 / 16 | [西安电子科技大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E8%A5%BF%E5%AE%89%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6.md) |
 | 67 | 郑州大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 11 / 11 | [郑州大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E9%83%91%E5%B7%9E%E5%A4%A7%E5%AD%A6.md) |
 | 68 | 重庆统考 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 15 / 15 | [重庆统考.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E9%87%8D%E5%BA%86%E7%BB%9F%E8%80%83.md) |
 | 69 | 长安大学 | 数学分析 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 11 / 11 | [长安大学.md](./%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90/%E9%95%BF%E5%AE%89%E5%A4%A7%E5%AD%A6.md) |
@@ -122,7 +122,7 @@
 | 38 | 天津大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 9 / 9 | [天津大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%A4%A9%E6%B4%A5%E5%A4%A7%E5%AD%A6.md) |
 | 39 | 太原理工大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 8 / 8 | [太原理工大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%A4%AA%E5%8E%9F%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%A6.md) |
 | 40 | 安徽大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 20 / 20 | [安徽大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%AE%89%E5%BE%BD%E5%A4%A7%E5%AD%A6.md) |
-| 41 | 山东大学 | 线性代数与常微分方程 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 13 / 13 | [山东大学_线性代数与常微分方程.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6_%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B.md) |
+| 41 | 山东大学 | 线性代数与常微分方程 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 11 / 11 | [山东大学_线性代数与常微分方程.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6_%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E4%B8%8E%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B.md) |
 | 42 | 山西师范大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 8 / 8 | [山西师范大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E5%B1%B1%E8%A5%BF%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6.md) |
 | 43 | 新疆大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 8 / 8 | [新疆大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E6%96%B0%E7%96%86%E5%A4%A7%E5%AD%A6.md) |
 | 44 | 武汉理工大学 | 高等代数 | AI初校待人工复核 | `deepseek-ai/DeepSeek-V4.1-Flash-1214:auto` | 9 / 9 | [武汉理工大学.md](./%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0/%E6%AD%A6%E6%B1%89%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%A6.md) |

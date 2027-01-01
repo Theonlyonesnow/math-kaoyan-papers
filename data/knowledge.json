@@ -2917,14 +2917,6 @@
       "classification_note": "点到圆的距离未落入所列标准小节"
     },
     {
-      "name": "命题真假判定",
-      "subject": "数学分析",
-      "first_seen_in": "2026-MA-XDU-07",
-      "brief": "题干仅给出“正确说明理由，错误给出反例”的作答要求，未给出待判断的具体命题。",
-      "classification": "method_tag",
-      "classification_note": "命题真假判定是跨章节的通用解题方法"
-    },
-    {
       "name": "达布函数与反例构造",
       "subject": "数学分析",
       "first_seen_in": "2026-MA-XDU-10",
@@ -3003,22 +2995,6 @@
       "brief": "证明存在正定矩阵 B 使 A=B^2 当且仅当 A 正定。",
       "classification": "keep_pending",
       "classification_note": "矩阵平方根需综合矩阵函数与标准型，无单一对应小节"
-    },
-    {
-      "name": "高等代数",
-      "subject": "线性代数与常微分方程",
-      "first_seen_in": "2026-LO-SDU-01",
-      "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。",
-      "classification": "keep_pending",
-      "classification_note": "学科名而非具体知识点"
-    },
-    {
-      "name": "常微分方程",
-      "subject": "线性代数与常微分方程",
-      "first_seen_in": "2026-LO-SDU-08",
-      "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。",
-      "classification": "keep_pending",
-      "classification_note": "学科总称，无对应单一标准小节"
     }
   ]
 }

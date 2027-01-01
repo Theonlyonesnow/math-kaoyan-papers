@@ -111,6 +111,14 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], list[str]]:
     return meta, lines[end_idx + 1 :]
 
 
+def _strip_heading_number(text: str) -> str:
+    s = text.strip()
+    s = re.sub(r"^第\s*[一二三四五六七八九十\d]+\s*[部分卷章节]\s*[、.:：\s]*", "", s)
+    s = re.sub(r"^[（(]\s*(?:[一二三四五六七八九十]+|\d+)\s*[）)]\s*[、.:：\s]*", "", s)
+    s = re.sub(r"^(?:[一二三四五六七八九十]+|\d+)\s*[、.:：]\s*", "", s)
+    return s.strip()
+
+
 def is_section_header(label_rest: str) -> bool:
     s = label_rest.strip()
     if not s:
@@ -119,10 +127,49 @@ def is_section_header(label_rest: str) -> bool:
         return False
     if SCORE_EACH_RE.search(s):
         return True
+    if detect_section_subject(s) is not None:
+        return True
     s_clean = re.sub(r"[（(\[][^）)\]]*[）)\]]", "", s).strip(" .、:：")
+    if re.search(r"(?:部分|分卷|科目|试卷)$", s_clean) and not re.search(
+        r"设|求|证明|计算|讨论|判断|叙述|试|已知|若|则", s_clean
+    ):
+        return True
     if len(s_clean) <= 14 and SECTION_TYPE_RE.search(s_clean):
         return True
     return False
+
+
+def is_topic_section_heading(label_rest: str, next_line: str) -> bool:
+    """Detect topic-only `## 五、主题（15 分）` headings followed by `1. ...`.
+
+    Some papers (e.g. NENU) use one section heading per topic and put the real
+    questions under Arabic numbering. Such a heading is a section header, not
+    a question stem. A score-only heading like `## 二、（15 分）` (DHU) has empty
+    cleaned rest and stays a real question.
+    """
+    s = label_rest.strip()
+    if not s or "$" in s or "```" in s:
+        return False
+    if not ARABIC_START_RE.match(next_line or ""):
+        return False
+    s_clean = re.sub(r"[（(\[][^）)\]]*[）)\]]", "", s).strip(" .、:：")
+    if not s_clean or len(s_clean) > 30:
+        return False
+    if re.search(r"设|求|证明|计算|讨论|判断|叙述|试|已知|若|则", s_clean):
+        return False
+    return True
+
+
+def is_instruction_preamble(line: str) -> bool:
+    """Detect standalone section instructions such as XDU's judgment preamble."""
+    s = line.strip()
+    if not s or "$" in s or "```" in s or len(s) > 80:
+        return False
+    if re.match(r"^(?:[一二三四五六七八九十]+|\d+)\s*[、.:：]", s):
+        return False
+    if not re.search(r"理由|反例|说明|判断|正确|错误", s):
+        return False
+    return s.endswith(("。", ".", "：", ":")) or len(s) <= 30
 
 
 def extract_score(text: str, default_score: int | None) -> int | None:
@@ -138,9 +185,11 @@ def extract_score(text: str, default_score: int | None) -> int | None:
 
 
 def detect_section_subject(heading: str) -> str | None:
-    h = heading.replace("部分", "").strip()
+    h = _strip_heading_number(heading)
+    h = re.sub(r"[（(][^）)]*[）)]\s*$", "", h).strip()
+    h = re.sub(r"(?:部分|分卷|科目|试卷)$", "", h).strip()
     for key, val in SECTION_SUBJECT_MAP.items():
-        if h == key or h.startswith(key):
+        if h == key:
             return val
     return None
 
@@ -157,6 +206,12 @@ def split_paper_into_questions(body_lines: list[str], file_subject: str) -> list
     cur_section_subject: str | None = None
     in_fence = False
     in_display = False
+
+    def next_nonempty(idx: int) -> str:
+        for j in range(idx + 1, len(body_lines)):
+            if body_lines[j].strip():
+                return body_lines[j].strip()
+        return ""
 
     def flush() -> None:
         nonlocal cur_lines, cur_qnum
@@ -180,7 +235,7 @@ def split_paper_into_questions(body_lines: list[str], file_subject: str) -> list
         cur_lines = []
         cur_qnum = None
 
-    for line in body_lines:
+    for idx, line in enumerate(body_lines):
         stripped = line.strip()
 
         if stripped.startswith("```"):
@@ -228,24 +283,29 @@ def split_paper_into_questions(body_lines: list[str], file_subject: str) -> list
             if re.match(r"^[（(]\s*注[\.、:：]", h2_text):
                 continue
 
+            m_h2_cn = H2_CN_RE.match(stripped)
             subj_hint = detect_section_subject(h2_text)
             if subj_hint is not None:
                 flush()
                 cur_section_subject = subj_hint
-                cur_section_cn = None
-                cur_section_score = None
+                cur_section_cn = m_h2_cn.group(1) if m_h2_cn else None
+                score_text = m_h2_cn.group(2) if m_h2_cn else h2_text
+                m_each = SCORE_EACH_RE.search(score_text)
+                cur_section_score = int(m_each.group(1)) if m_each else None
                 continue
 
-            m_h2_cn = H2_CN_RE.match(stripped)
             if m_h2_cn:
                 flush()
                 cn_num, rest = m_h2_cn.group(1), m_h2_cn.group(2)
                 m_each = SCORE_EACH_RE.search(rest)
                 cur_section_score = int(m_each.group(1)) if m_each else None
                 cur_section_cn = cn_num
-                if not is_section_header(rest):
-                    cur_qnum = cn_num
-                    cur_lines.append(f"{cn_num}、{rest}".strip())
+                if is_section_header(rest) or is_topic_section_heading(
+                    rest, next_nonempty(idx)
+                ):
+                    continue
+                cur_qnum = cn_num
+                cur_lines.append(f"{cn_num}、{rest}".strip())
                 continue
 
             flush()
@@ -273,6 +333,17 @@ def split_paper_into_questions(body_lines: list[str], file_subject: str) -> list
             num_str = m_ar.group(1)
             cur_qnum = f"{cur_section_cn}-{num_str}" if cur_section_cn else num_str
             cur_lines.append(line)
+            continue
+
+        # Skip a standalone section instruction line (e.g. XDU "正确说明理由，
+        # 错误给出反例。") only when it precedes an Arabic-numbered question and
+        # no question is currently open.
+        if (
+            not cur_lines
+            and cur_qnum is None
+            and ARABIC_START_RE.match(next_nonempty(idx))
+            and is_instruction_preamble(stripped)
+        ):
             continue
 
         if cur_lines or cur_qnum is not None:

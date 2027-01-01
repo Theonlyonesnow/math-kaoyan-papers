@@ -723,26 +723,6 @@
     ],
     "difficulty": 3
   },
-  "2026-MA-XDU-07": {
-    "human_solutions": [],
-    "ai_solutions": [
-      {
-        "model": "deepseek-v4.1-flash-1214",
-        "author": "DeepSeek V4.1 Flash",
-        "solved_at": "2026-12-30T17:38:52+08:00",
-        "verified": false,
-        "content": "#### 参考解答\n\n本题题干仅给出“正确说明理由，错误给出反例”这一判断说明题的总要求，没有给出需要判断真假的具体命题，因此信息不足，无法确定正误并给出唯一解答。\n\n若该要求针对紧随其后的第 7 题命题“若 $a_n>0$ 且 $\\lim\\limits_{n\\to\\infty}\\dfrac{a_{n+1}}{a_n}>1$，则级数 $\\sum\\limits_{n=1}^{\\infty}a_n$ 发散”，则该命题正确，完整解答见下一题（QID: 2026-MA-XDU-07-2）。若原题另有遗漏的命题，需补充题干后才能作答。\n\n#### 拓展与思考\n判断说明题应先明确命题的量词与条件；举反例时必须使反例满足全部前提而否定结论。题干缺失时不应臆造命题。"
-      }
-    ],
-    "knowledge_points": [],
-    "difficulty": 2,
-    "method_tags": [
-      {
-        "name": "命题真假判定",
-        "brief": "题干仅给出“正确说明理由，错误给出反例”的作答要求，未给出待判断的具体命题。"
-      }
-    ]
-  },
   "2026-MA-XDU-07-2": {
     "human_solutions": [],
     "ai_solutions": [

@@ -1208,31 +1208,6 @@
     "solution_shard": "MA-01"
   },
   {
-    "id": "2026-MA-NENU-08",
-    "legacy_id": "2026-数学分析-东北师范大学-10",
-    "year": 2026,
-    "subject": "数学分析",
-    "subject_code": "MA",
-    "solution_pack": "MA",
-    "school": "东北师范大学",
-    "school_code": "NENU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "五",
-    "score": 15,
-    "topics": [
-      "不定积分与定积分"
-    ],
-    "stem": "五、平面图形面积与旋转体体积（15 分）",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 3,
-    "solution_shard": "MA-01"
-  },
-  {
     "id": "2026-MA-NENU-01-5",
     "legacy_id": "2026-数学分析-东北师范大学-11",
     "year": 2026,
@@ -1258,31 +1233,6 @@
     "solution_shard": "MA-01"
   },
   {
-    "id": "2026-MA-NENU-10",
-    "legacy_id": "2026-数学分析-东北师范大学-12",
-    "year": 2026,
-    "subject": "数学分析",
-    "subject_code": "MA",
-    "solution_pack": "MA",
-    "school": "东北师范大学",
-    "school_code": "NENU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "六",
-    "score": 15,
-    "topics": [
-      "多元函数微分"
-    ],
-    "stem": "六、二元函数最值（15 分）",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 2,
-    "solution_shard": "MA-01"
-  },
-  {
     "id": "2026-MA-NENU-01-6",
     "legacy_id": "2026-数学分析-东北师范大学-13",
     "year": 2026,
@@ -1299,31 +1249,6 @@
       "多元函数微分"
     ],
     "stem": "1. 求函数 $f(x,y)=x^{2}+y^{2}-6x+8y$ 在区域 $D:x^{2}+y^{2}\\leq 25$ 上的最大值与最小值。（15 分）",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 3,
-    "solution_shard": "MA-01"
-  },
-  {
-    "id": "2026-MA-NENU-12",
-    "legacy_id": "2026-数学分析-东北师范大学-14",
-    "year": 2026,
-    "subject": "数学分析",
-    "subject_code": "MA",
-    "solution_pack": "MA",
-    "school": "东北师范大学",
-    "school_code": "NENU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/东北师范大学.md",
-    "qnum": "七",
-    "score": 20,
-    "topics": [
-      "函数项级数与一致收敛"
-    ],
-    "stem": "七、函数列一致收敛（20 分）",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -19624,31 +19549,6 @@
     "solution_shard": "MA-16"
   },
   {
-    "id": "2026-MA-XDU-07",
-    "legacy_id": "2026-数学分析-西安电子科技大学-07",
-    "year": 2026,
-    "subject": "数学分析",
-    "subject_code": "MA",
-    "solution_pack": "MA",
-    "school": "西安电子科技大学",
-    "school_code": "XDU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/数学分析/西安电子科技大学.md",
-    "qnum": "7",
-    "score": 6,
-    "topics": [
-      "数项级数"
-    ],
-    "stem": "正确说明理由，错误给出反例。",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 2,
-    "solution_shard": "MA-16"
-  },
-  {
     "id": "2026-MA-XDU-07-2",
     "legacy_id": "2026-数学分析-西安电子科技大学-08",
     "year": 2026,
@@ -32429,31 +32329,6 @@
     "solution_shard": "HA-08"
   },
   {
-    "id": "2026-LO-SDU-01",
-    "legacy_id": "2026-线性代数与常微分方程-山东大学-01",
-    "year": 2026,
-    "subject": "线性代数与常微分方程",
-    "subject_code": "LO",
-    "solution_pack": "MIX",
-    "school": "山东大学",
-    "school_code": "SDU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山东大学_线性代数与常微分方程.md",
-    "qnum": "一",
-    "score": null,
-    "topics": [
-      "线性方程组与向量空间"
-    ],
-    "stem": "一、高等代数部分",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 1,
-    "solution_shard": "MIX-03"
-  },
-  {
     "id": "2026-LO-SDU-01-2",
     "legacy_id": "2026-线性代数与常微分方程-山东大学-02",
     "year": 2026,
@@ -32602,31 +32477,6 @@
     "has_ai_solution": true,
     "verified": false,
     "difficulty": 2,
-    "solution_shard": "MIX-03"
-  },
-  {
-    "id": "2026-LO-SDU-08",
-    "legacy_id": "2026-线性代数与常微分方程-山东大学-08",
-    "year": 2026,
-    "subject": "线性代数与常微分方程",
-    "subject_code": "LO",
-    "solution_pack": "MIX",
-    "school": "山东大学",
-    "school_code": "SDU",
-    "source_type": "整卷",
-    "source_path": "papers/2026/高等代数/山东大学_线性代数与常微分方程.md",
-    "qnum": "二",
-    "score": null,
-    "topics": [
-      "常微分方程"
-    ],
-    "stem": "二、常微分方程部分",
-    "incomplete": false,
-    "has_solution": true,
-    "has_human_solution": false,
-    "has_ai_solution": true,
-    "verified": false,
-    "difficulty": 1,
     "solution_shard": "MIX-03"
   },
   {

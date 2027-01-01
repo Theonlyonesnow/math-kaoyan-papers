@@ -50,9 +50,9 @@ features:
 
 <div class="zii-stats-bar">
   <div class="zii-stat-item"><strong>137</strong><span>份高校整卷</span></div>
-  <div class="zii-stat-item"><strong>1,573</strong><span>道单题</span></div>
+  <div class="zii-stat-item"><strong>1,567</strong><span>道单题</span></div>
   <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
-  <div class="zii-stat-item"><strong>100%</strong><span>AI 初稿解答覆盖率<br>1,522 / 1,522 完整题</span></div>
+  <div class="zii-stat-item"><strong>100%</strong><span>AI 初稿解答覆盖率<br>1,516 / 1,516 完整题</span></div>
 </div>
 
 ## 快速直达 · 考点索引

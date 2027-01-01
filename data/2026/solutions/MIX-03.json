@@ -189,26 +189,6 @@
       }
     ]
   },
-  "2026-LO-SDU-01": {
-    "human_solutions": [],
-    "ai_solutions": [
-      {
-        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
-        "author": "DeepSeek V4.1 Flash",
-        "solved_at": "2026-12-30T14:44:49+08:00",
-        "verified": false,
-        "content": "#### 参考解答\n\n本题题干仅给出“一、高等代数部分”的章节标题，没有提供具体题目内容，因此无法确定所求问题并给出参考解答。请补充完整题干后再作答。\n\n#### 拓展与思考\n\n无具体题目，暂无法讨论解题方法与拓展内容。"
-      }
-    ],
-    "knowledge_points": [],
-    "difficulty": 1,
-    "pending_knowledge_points": [
-      {
-        "name": "高等代数",
-        "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
-      }
-    ]
-  },
   "2026-LO-SDU-01-2": {
     "human_solutions": [],
     "ai_solutions": [
@@ -461,25 +441,5 @@
       }
     ],
     "difficulty": 2
-  },
-  "2026-LO-SDU-08": {
-    "human_solutions": [],
-    "ai_solutions": [
-      {
-        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
-        "author": "DeepSeek V4.1 Flash",
-        "solved_at": "2026-12-30T14:44:49+08:00",
-        "verified": false,
-        "content": "#### 参考解答\n\n本题题干仅给出“二、常微分方程部分”的章节标题，没有提供具体题目内容，因此无法确定所求问题并给出参考解答。请补充完整题干后再作答。\n\n#### 拓展与思考\n\n无具体题目，暂无法讨论解题方法与拓展内容。"
-      }
-    ],
-    "knowledge_points": [],
-    "difficulty": 1,
-    "pending_knowledge_points": [
-      {
-        "name": "常微分方程",
-        "brief": "题干仅给出章节标题，缺失具体题目信息，无法确定具体知识点。"
-      }
-    ]
   }
 }
