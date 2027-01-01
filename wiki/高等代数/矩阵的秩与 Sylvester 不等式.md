@@ -8,15 +8,28 @@
 
 ## 大纲定位
 
-- **定位**：矩阵的秩是矩阵（或线性映射）最重要的相似/等价不变量之一，可用“最大非零子式阶数”“行秩或列秩”“像空间维数”“等价标准形中单位块个数”多种方式刻画。秩的核心工具包括等价标准形与满秩分解、子加性与乘积上界、Sylvester 秩不等式、Frobenius 秩不等式、秩—零化度定理、幂等与对合矩阵的秩等式以及秩 $1$ 分解。
-- **常见考法**：用秩不等式证明秩等式或求秩的范围；判断含参数矩阵或向量组的秩；利用秩标准形/满秩分解构造满足条件的矩阵；证明幂等矩阵、$A^2=0$ 型矩阵、秩一矩阵的秩与迹关系；证明秩的稳定性 $\mathrm{rank}(A^k)$；结合实矩阵 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$ 处理方程与最小二乘。
-- **使用边界**：不等式等号成立需要附加空间相交或包含条件；复数域上必须用共轭转置 $A^H$ 而非 $A^T$；秩函数不是连续函数，不能对奇异情形随意套用可逆情形的秩等式；$AB=0$ 只能推出秩和不超过公共内维数。
+- **定位**：矩阵的秩是矩阵（或线性映射）最重要的相似/等价不变量之一，可用“最大非零子式阶数”“行秩或列秩”“像空间维数”“等价标准形中单位块个数”多种方式刻画。
+- **核心工具**：等价标准形与满秩分解、子加性与乘积上界、Sylvester 秩不等式、Frobenius 秩不等式、秩—零化度定理、幂等与对合矩阵的秩等式以及秩 $1$ 分解。
+- **常见考法**：
+  - 用秩不等式证明秩等式或求秩的范围；
+  - 判断含参数矩阵或向量组的秩；
+  - 利用秩标准形/满秩分解构造满足条件的矩阵；
+  - 证明幂等矩阵、$A^2=0$ 型矩阵、秩一矩阵的秩与迹关系；
+  - 证明秩的稳定性 $\mathrm{rank}(A^k)$；
+  - 结合实矩阵 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$ 处理方程与最小二乘。
+- **使用边界**：
+  - 不等式等号成立需要附加空间相交或包含条件；
+  - 复数域上必须用共轭转置 $A^H$ 而非 $A^T$；
+  - 秩函数不是连续函数，不能对奇异情形随意套用可逆情形的秩等式；
+  - $AB=0$ 只能推出秩和不超过公共内维数。
 
 ## 核心定义与适用条件
 
 设 $A$ 为 $m\times n$ 矩阵，$P$ 为数域（$\mathbb R$ 或 $\mathbb C$）。
 
-1. **秩的定义与等价刻画**：
+### 秩的定义与等价刻画
+
+
    - **子式定义**：$A$ 中非零子式的最高阶数称为 $A$ 的秩，记 $\mathrm{rank}(A)$；等价地，$\mathrm{rank}(A)\ge r$ 当且仅当 $A$ 存在一个 $r$ 阶非零子式，$\mathrm{rank}(A)=0$ 当且仅当 $A=0$。
    - **行秩与列秩**：$A$ 的行秩（行向量组的极大线性无关组大小）等于列秩（列向量组的极大线性无关组大小），并等于 $\mathrm{rank}(A)$，且 $\mathrm{rank}(A)\le\min(m,n)$。
    - **线性映射观点**：将 $A$ 看作线性映射 $x\mapsto Ax$（从 $P^n$ 到 $P^m$），则
@@ -32,7 +45,9 @@
    $$
 
    （注意是定义域维数/列数 $n$，不是行数 $m$）。
-2. **初等变换与等价标准形**：初等行/列变换不改变秩；若 $P\in GL_m(P)$、$Q\in GL_n(P)$，则
+### 初等变换与等价标准形
+
+初等行/列变换不改变秩；若 $P\in GL_m(P)$、$Q\in GL_n(P)$，则
 
 $$
 \mathrm{rank}(PAQ)=\mathrm{rank}(A).
@@ -45,14 +60,18 @@ $$
 $$
 
 即存在可逆 $P,Q$ 使 $PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$。
-3. **满秩分解**：若 $\mathrm{rank}(A)=r>0$，则存在 $m\times r$ 列满秩矩阵 $F$ 与 $r\times n$ 行满秩矩阵 $G$ 使
+### 满秩分解
+
+若 $\mathrm{rank}(A)=r>0$，则存在 $m\times r$ 列满秩矩阵 $F$ 与 $r\times n$ 行满秩矩阵 $G$ 使
 
 $$
 A=FG.
 $$
 
 取法：对 $A$ 作行初等变换化为行最简形，主元列对应的原矩阵列组成 $F$，行最简形的非零行组成 $G$；满秩分解一般不唯一。
-4. **基本秩不等式**：
+### 基本秩不等式
+
+
    - **子加性**：
 
    $$
@@ -66,7 +85,9 @@ $$
    \mathrm{rank}(AB)\le\min\{\mathrm{rank}(A),\mathrm{rank}(B)\}.
    $$
 
-5. **Sylvester 秩不等式**：设 $A$ 为 $m\times n$，$B$ 为 $n\times s$，则
+### Sylvester 秩不等式
+
+设 $A$ 为 $m\times n$，$B$ 为 $n\times s$，则
 
 $$
 \mathrm{rank}(A)+\mathrm{rank}(B)-n\le\mathrm{rank}(AB).
@@ -88,7 +109,9 @@ $$
    $$
 
    这些条件都是相应等号成立的**充分必要条件**，不可只记结论而漏掉空间关系。
-6. **Frobenius 秩不等式**：设 $A,B,C$ 使乘积 $ABC$ 有意义（$A$ 为 $m\times n$，$B$ 为 $n\times s$，$C$ 为 $s\times t$），则
+### Frobenius 秩不等式
+
+设 $A,B,C$ 使乘积 $ABC$ 有意义（$A$ 为 $m\times n$，$B$ 为 $n\times s$，$C$ 为 $s\times t$），则
 
 $$
 \mathrm{rank}(AB)+\mathrm{rank}(BC)\le \mathrm{rank}(B)+\mathrm{rank}(ABC).
@@ -170,7 +193,9 @@ $$
 
 ## 适用边界与反例
 
-1. **复数域上误用 $A^TA$ 代替 $A^HA$（最小反例）**：取
+### 反例 1：复矩阵勿用 A^TA
+
+最小反例：取
 
 $$
 A=\begin{pmatrix}1\\ i\end{pmatrix}\in M_{2\times1}(\mathbb C).
@@ -184,9 +209,13 @@ $$
 
 故 $\mathrm{rank}(A^TA)=0\ne1=\mathrm{rank}(A)$。因此 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$ 只对实矩阵成立；复矩阵必须使用共轭转置，$\mathrm{rank}(A^HA)=\mathrm{rank}(A)$（本例 $A^HA=2\ne0$，秩为 $1$）。类似地 $\ker(A^TA)$ 也可能扩大为全空间，而 $\ker(A^HA)=\ker A$。
 
-2. **$AB=0$ 时秩和上界中的维数写错（最小反例）**：取 $A=\begin{pmatrix}1&0\end{pmatrix}_{1\times2}$，$B=\begin{pmatrix}0\\1\end{pmatrix}_{2\times1}$。则 $AB=0$，$\mathrm{rank}(A)+\mathrm{rank}(B)=1+1=2=n$（公共内维数 $n=2$），恰好取等；若把公共内维数误写成 $A$ 的行数 $m=1$，会得到 $2\le1$ 的错误结论。记住 $AB=0$ 的秩和上界 $n$ 是 $A$ 的列数（同时也是 $B$ 的行数），既不是 $A$ 的行数也不是 $B$ 的列数。
+### 反例 2：秩和上界维数写错
 
-3. **Sylvester 等号条件误写为“$\ker A+\mathrm{Im}B=P^n$”（最小反例）**：取 $A=\mathrm{diag}(1,0)$、$B=\mathrm{diag}(0,1)$（$n=2$）。则 $\mathrm{rank}(A)=1,\mathrm{rank}(B)=1,\mathrm{rank}(AB)=0$，满足
+最小反例：取 $A=\begin{pmatrix}1&0\end{pmatrix}_{1\times2}$，$B=\begin{pmatrix}0\\1\end{pmatrix}_{2\times1}$。则 $AB=0$，$\mathrm{rank}(A)+\mathrm{rank}(B)=1+1=2=n$（公共内维数 $n=2$），恰好取等；若把公共内维数误写成 $A$ 的行数 $m=1$，会得到 $2\le1$ 的错误结论。记住 $AB=0$ 的秩和上界 $n$ 是 $A$ 的列数（同时也是 $B$ 的行数），既不是 $A$ 的行数也不是 $B$ 的列数。
+
+### 反例 3：等号条件勿混用
+
+最小反例：取 $A=\mathrm{diag}(1,0)$、$B=\mathrm{diag}(0,1)$（$n=2$）。则 $\mathrm{rank}(A)=1,\mathrm{rank}(B)=1,\mathrm{rank}(AB)=0$，满足
 
 $$
 \mathrm{rank}(A)+\mathrm{rank}(B)-2=0=\mathrm{rank}(AB),
@@ -194,33 +223,51 @@ $$
 
 但 $\ker A=\mathrm{span}\{e_2\}$、$\mathrm{Im}B=\mathrm{span}\{e_2\}$，故 $\ker A+\mathrm{Im}B=\mathrm{span}\{e_2\}\ne\mathbb R^2$。事实上正确等号条件是 $\ker A\subseteq\mathrm{Im}B$（本例成立），而“$\ker A+\mathrm{Im}B=P^n$”对应的是另一个命题 $\mathrm{rank}(AB)=\mathrm{rank}(A)$；不能把两个等号条件混用。
 
-4. **$\mathrm{rank}(A+B)$ 可加只检查列空间或只检查行空间不够（最小反例）**：取
+### 反例 4：可加须验行与列
+
+最小反例：取
 
 $$
 A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
 B=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
 $$
 
-二者秩均为 $1$，列空间都为 $\mathrm{span}\{e_1\}$（交非零），行空间分别为 $\mathrm{span}\{e_1\}$ 与 $\mathrm{span}\{e_2\}$（交为零）；此时 $A+B=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 秩为 $1\ne2$，不满足可加。反过来取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$：行空间相同、列空间不同，同样秩不增。必须同时要求列空间交为零与行空间交为零，缺一不可（例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ 两者交都为零，$A+B=I_2$ 秩为 $2=1+1$）。
+二者秩均为 $1$，列空间都为 $\mathrm{span}\{e_1\}$（交非零），行空间分别为 $\mathrm{span}\{e_1\}$ 与 $\mathrm{span}\{e_2\}$（交为零）；此时 $A+B=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ 秩为 $1\ne2$，不满足可加。
 
-5. **满秩不保持秩中可逆条件不可省**：若只要求 $P$ 或 $Q$ 一方可逆，$\mathrm{rank}(PAQ)=\mathrm{rank}(A)$ 未必成立；例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$P=\begin{pmatrix}0&1\\0&0\end{pmatrix}$（不可逆）、$Q=I_2$，则 $PA=0$，$\mathrm{rank}(PA)=0\ne1=\mathrm{rank}(A)$。只有当左乘与右乘的矩阵都可逆时才保持秩；不可逆乘法只能用乘积上界 $\mathrm{rank}(PA)\le\min(\mathrm{rank}P,\mathrm{rank}A)$。
+反过来取 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$：行空间相同、列空间不同，同样秩不增。
 
-6. **不能由秩相同推出矩阵等价或相似（最小反例）**：矩阵 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ 与 $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 的秩均为 $1$，但它们不相似（$A^2=A$、$B^2=0$，最小多项式与 Jordan 型不同）；即使同阶同秩也不一定相似。若说“等价”，则同秩矩阵在初等行/列变换下确实等价于同一个 $\mathrm{diag}(I_r,0)$，但“等价”是 $PAQ$ 意义下的等价，不是相似；相似还要求 $P=Q^{-1}$ 并保持特征值等不变量。
+必须同时要求列空间交为零与行空间交为零，缺一不可（例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$B=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ 两者交都为零，$A+B=I_2$ 秩为 $2=1+1$）。
 
-7. **秩函数不连续，不能对奇异矩阵直接取极限套秩等式（最小反例）**：对 $A_\varepsilon=\begin{pmatrix}1&0\\0&\varepsilon\end{pmatrix}$（$\varepsilon\ne0$），$\mathrm{rank}(A_\varepsilon)=2$；但 $\lim_{\varepsilon\to0}A_\varepsilon=\mathrm{diag}(1,0)=A$ 的秩为 $1\ne2$。因此用多项式扰动证明行列式恒等式可行（行列式连续），但证明秩等式不能简单“令 $\varepsilon\to0$”；只能得到秩的上半连续性（$\mathrm{rank}(A)\le\liminf \mathrm{rank}(A_\varepsilon)$），或需要对具体结构作额外分析。
+### 反例 5：保秩须双方可逆
 
-8. **$A^2=0$ 非零矩阵的秩上界（边界示例）**：若 $A^2=0$，则 $\mathrm{Im}A\subseteq\ker A$，故 $\mathrm{rank}(A)\le n-\mathrm{rank}(A)$，即 $\mathrm{rank}(A)\le n/2$。例如 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 秩为 $1=n/2$，取到上界；$3$ 阶非零零矩阵 $A^2=0$ 的秩至多为 $1$，不可能达到 $2$。这说明仅由 $A^2=0$ 不能推出 $\mathrm{rank}(A)=0$，但秩受到阶数一半的限制。
+若只要求 $P$ 或 $Q$ 一方可逆，$\mathrm{rank}(PAQ)=\mathrm{rank}(A)$ 未必成立；例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$、$P=\begin{pmatrix}0&1\\0&0\end{pmatrix}$（不可逆）、$Q=I_2$，则 $PA=0$，$\mathrm{rank}(PA)=0\ne1=\mathrm{rank}(A)$。只有当左乘与右乘的矩阵都可逆时才保持秩；不可逆乘法只能用乘积上界 $\mathrm{rank}(PA)\le\min(\mathrm{rank}P,\mathrm{rank}A)$。
+
+### 反例 6：同秩不等价更不相似
+
+最小反例：矩阵 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ 与 $B=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 的秩均为 $1$，但它们不相似（$A^2=A$、$B^2=0$，最小多项式与 Jordan 型不同）；即使同阶同秩也不一定相似。
+
+若说“等价”，则同秩矩阵在初等行/列变换下确实等价于同一个 $\mathrm{diag}(I_r,0)$，但“等价”是 $PAQ$ 意义下的等价，不是相似；相似还要求 $P=Q^{-1}$ 并保持特征值等不变量。
+
+### 反例 7：秩函数不连续
+
+最小反例：对 $A_\varepsilon=\begin{pmatrix}1&0\\0&\varepsilon\end{pmatrix}$（$\varepsilon\ne0$），$\mathrm{rank}(A_\varepsilon)=2$；但 $\lim_{\varepsilon\to0}A_\varepsilon=\mathrm{diag}(1,0)=A$ 的秩为 $1\ne2$。因此用多项式扰动证明行列式恒等式可行（行列式连续），但证明秩等式不能简单“令 $\varepsilon\to0$”。
+
+只能得到秩的上半连续性（$\mathrm{rank}(A)\le\liminf \mathrm{rank}(A_\varepsilon)$），或需要对具体结构作额外分析。
+
+### 反例 8：幂零秩至多一半
+
+边界示例：若 $A^2=0$，则 $\mathrm{Im}A\subseteq\ker A$，故 $\mathrm{rank}(A)\le n-\mathrm{rank}(A)$，即 $\mathrm{rank}(A)\le n/2$。例如 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 秩为 $1=n/2$，取到上界；$3$ 阶非零零矩阵 $A^2=0$ 的秩至多为 $1$，不可能达到 $2$。这说明仅由 $A^2=0$ 不能推出 $\mathrm{rank}(A)=0$，但秩受到阶数一半的限制。
 
 ## 高频例题与套路
 
-**原型一：证明矩阵秩等式与秩不等式**
+### 原型一：证秩等式与不等式
 
 - 遇到抽象秩命题，优先把矩阵看作线性映射并用“限制—核—维数”论证：写出 $\mathrm{rank}(AB)=\mathrm{rank}(B)-\dim(\ker A\cap\mathrm{Im}B)$、$\mathrm{rank}(BC)-\mathrm{rank}(ABC)=\dim(\ker A\cap\mathrm{Im}(BC))$，再比较子空间包含关系或维数；
 - 遇到乘积为零、幂等、对合、秩一分解，则用 $AB=0\Rightarrow\mathrm{Im}B\subseteq\ker A$、$A^2=A\Rightarrow V=\mathrm{Im}A\oplus\ker A$、$A^2=0\Rightarrow\mathrm{Im}A\subseteq\ker A$ 等包含关系配合秩—零化度。
 - 需要构造满足给定秩的矩阵时用等价标准形或满秩分解；证明 $\mathrm{rank}(A^TA)=\mathrm{rank}(A)$（实）用 $\ker(A^TA)=\ker A$；证 $\mathrm{rank}(A^k)$ 稳定用降链与 Frobenius 秩差单调。
 - [2026 上海交通大学·第8题](/filter?id=2026-HA-SJTU-08)（由 $AB$ 的零空间分解得到 Sylvester 秩不等式）、[2026 华中师范大学·第13题](/filter?id=2026-HA-CCNU-13)（Sylvester 秩不等式的像与原像维数证明）、[2026 厦门大学·第4题](/filter?id=2026-HA-XMU-04)（用 Frobenius 秩不等式约束 $\mathrm{rank}(A^2)$）与 [2026 湖南大学·第7题](/filter?id=2026-HA-HNU-07)（Frobenius 秩不等式的维数含义）属于此模板。
 
-**原型二：具体矩阵求秩、满秩分解与秩一/秩标准形计算**
+### 原型二：求秩与满秩分解
 
 - 对具体（含参数）矩阵，优先作初等行变换化为阶梯形：非零行数即行秩，主元列数即列秩；需要满秩分解时取主元列组成 $F$、行最简形非零行组成 $G$，验证 $A=FG$；含参数时先找非零子式或阶梯形主元，再对主元可能为零的参数值分别讨论（注意不要随意除以含参数表达式）。
 - 若矩阵呈现“秩一矩阵之和”“$A=\alpha\beta^T$”或低秩扰动结构，直接利用 $\mathrm{rank}(A)\le\sum\mathrm{rank}(A_i)$ 与秩一矩阵的像/核；若需证明秩下界，构造非零 $r$ 阶子式或找出 $r$ 个线性无关的列向量。

@@ -601,3 +601,56 @@
     padding-left: 1.2rem;
   }
 }
+
+/* ========== H3 提级适配（Wiki 精校阶段 1 结构升级） ========== */
+
+/* 1) 卡片内 H3 层级：默认 20px 会大于 H2 卡头（1.16rem），压回 H3 层级 */
+.zii-wiki-page .vp-doc .wiki-section > h3 {
+  margin-top: 1.5rem;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  font-weight: 650;
+  letter-spacing: 0;
+  scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+}
+
+.zii-wiki-page .vp-doc .wiki-section > h3:first-of-type {
+  margin-top: 1.15rem;
+}
+
+/* 2) H3 前强调短竖条：继承所在分节卡片的 --wiki-accent，呼应左条视觉 */
+.zii-wiki-page .vp-doc .wiki-section > h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 0.95em;
+  margin-right: 0.5rem;
+  border-radius: 2px;
+  background: var(--wiki-accent, var(--vp-c-divider));
+  vertical-align: -0.08em;
+}
+
+/* 3) 右栏「本页目录」：长中文标题换行显示（默认 nowrap + ellipsis 会截断） */
+.VPDocAsideOutline a.outline-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.5;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+/* 移动端「本页目录」下拉同样允许换行（提高一级特异性以覆盖组件 scoped 样式） */
+.VPLocalNavOutlineDropdown a.outline-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .zii-wiki-page .vp-doc .wiki-section > h3 {
+    margin-top: 1.3rem;
+    font-size: 1.02rem;
+  }
+}
