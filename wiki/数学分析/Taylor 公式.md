@@ -71,7 +71,12 @@ $$
 $$
 
 $$
-(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n),
+\begin{aligned}
+(1+x)^\alpha
+&=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots\\
+&\quad+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n\\
+&\quad+o(x^n),
+\end{aligned}
 $$
 
 $$

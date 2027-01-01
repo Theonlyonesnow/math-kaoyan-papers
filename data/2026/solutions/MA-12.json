@@ -894,7 +894,7 @@
         "author": "DeepSeek V4.1 Flash",
         "solved_at": "2026-12-30T12:57:12+08:00",
         "verified": false,
-        "content": "#### 参考解答\n\n设函数列 $\\{f_n(x)\\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$，即\n$$\\lim_{n\\to\\infty}\\sup_{x\\in[a,b]}|f_n(x)-f(x)|=0.$$\n\n因为 $g(x)$ 在闭区间 $[a,b]$ 上可积，所以 $g(x)$ 在 $[a,b]$ 上有界。令\n$$M=\\sup_{x\\in[a,b]}|g(x)|<\\infty .$$\n于是\n$$\\begin{aligned}\n\\sup_{x\\in[a,b]}|f_n(x)g(x)-f(x)g(x)|\n&=\\sup_{x\\in[a,b]}|f_n(x)-f(x)|\\,|g(x)|\\\\\n&\\le M\\sup_{x\\in[a,b]|f_n(x)-f(x)|.\n\\end{aligned}\n$$\n由 $f_n\\rightrightarrows f$ 知\n$$\\sup_{x\\in[a,b]}|f_n(x)-f(x)|\\to0.$$\n故 $\\sup_{x\\in[a,b]}|f_n(x)g(x)-f(x)g(x)|\\to0$,\n即 $\\{f_n(x)g(x)\\}$ 在 $[a,b]$ 上一致收敛于 $f(x)g(x)$。\n\n因此题中命题成立。\n\n#### 拓展与思考\n\n核心是“一致收敛 + 有界因子”仍一致收敛。若 $g$ 在区间上无界，则即使 $f_n\\rightrightarrows f$，乘积也未必一致收敛。这里闭区间上的常义 Riemann 可积性保证了 $g$ 有界，且不需要 $g$ 连续。"
+        "content": "#### 参考解答\n\n设函数列 $\\{f_n(x)\\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$，即\n$$\\lim_{n\\to\\infty}\\sup_{x\\in[a,b]}|f_n(x)-f(x)|=0.$$\n\n因为 $g(x)$ 在闭区间 $[a,b]$ 上可积，所以 $g(x)$ 在 $[a,b]$ 上有界。令\n$$M=\\sup_{x\\in[a,b]}|g(x)|<\\infty .$$\n于是\n$$\\begin{aligned}\n\\sup_{x\\in[a,b]}|f_n(x)g(x)-f(x)g(x)|\n&=\\sup_{x\\in[a,b]}|f_n(x)-f(x)|\\,|g(x)|\\\\\n&\\le M\\sup_{x\\in[a,b]}|f_n(x)-f(x)|.\n\\end{aligned}\n$$\n由 $f_n\\rightrightarrows f$ 知\n$$\\sup_{x\\in[a,b]}|f_n(x)-f(x)|\\to0.$$\n故 $\\sup_{x\\in[a,b]}|f_n(x)g(x)-f(x)g(x)|\\to0$,\n即 $\\{f_n(x)g(x)\\}$ 在 $[a,b]$ 上一致收敛于 $f(x)g(x)$。\n\n因此题中命题成立。\n\n#### 拓展与思考\n\n核心是“一致收敛 + 有界因子”仍一致收敛。若 $g$ 在区间上无界，则即使 $f_n\\rightrightarrows f$，乘积也未必一致收敛。这里闭区间上的常义 Riemann 可积性保证了 $g$ 有界，且不需要 $g$ 连续。"
       }
     ],
     "knowledge_points": [

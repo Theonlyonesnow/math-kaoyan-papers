@@ -102,7 +102,11 @@ $$
 - **挖洞法（奇点处理）**：若 $\mathbf F$ 在 $\Omega$ 内一点 $P_0$ 处无定义或无 $C^1$ 连续性，但 $\mathrm{div}\,\mathbf F=0$ 在 $\Omega\setminus\{P_0\}$ 上成立，则在 $\Omega$ 内挖去以 $P_0$ 为中心的小球 $B_\varepsilon(P_0)$（或小盒/小椭球），对区域 $\Omega_\varepsilon=\Omega\setminus\overline{B_\varepsilon}$ 应用 Gauss 公式（其边界为外侧 $\partial\Omega$ 与小球面的内侧，注意小球面定向为指向 $P_0$）：
 
 $$
-\iint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dS-\iint_{S_\varepsilon}\mathbf F\cdot\mathbf n_{\text{外}}\,dS=\iiint_{\Omega_\varepsilon}\mathrm{div}\,\mathbf F\,dV=0,
+\begin{aligned}
+\iint_{\partial\Omega}\mathbf F\cdot\mathbf n\,dS&-\iint_{S_\varepsilon}\mathbf F\cdot\mathbf n_{\text{外}}\,dS\\
+&=\iiint_{\Omega_\varepsilon}\mathrm{div}\,\mathbf F\,dV\\
+&=0,
+\end{aligned}
 $$
 
 故外曲面通量等于小球面（取外法向）通量，且与 $\varepsilon$ 及小球形状无关（只要包围 $P_0$ 且不碰其他奇点）。对点源场

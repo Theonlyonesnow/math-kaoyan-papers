@@ -55,11 +55,17 @@ $$
 - **三角部分和估计**：对 $x\notin2\pi\mathbb Z$，
 
 $$
-\left|\sum_{k=1}^n\sin kx\right|=\left|\frac{\sin\frac{nx}{2}\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\le\frac{1}{\left|\sin\frac{x}{2}\right|},
+\begin{aligned}
+\left|\sum_{k=1}^n\sin kx\right|&=\left|\frac{\sin\frac{nx}{2}\sin\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\\
+&\le\frac{1}{\left|\sin\frac{x}{2}\right|},
+\end{aligned}
 $$
 
 $$
-\left|\sum_{k=1}^n\cos kx\right|=\left|\frac{\sin\frac{nx}{2}\cos\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\le\frac{1}{\left|\sin\frac{x}{2}\right|}.
+\begin{aligned}
+\left|\sum_{k=1}^n\cos kx\right|&=\left|\frac{\sin\frac{nx}{2}\cos\frac{(n+1)x}{2}}{\sin\frac{x}{2}}\right|\\
+&\le\frac{1}{\left|\sin\frac{x}{2}\right|}.
+\end{aligned}
 $$
 
 由此 $\sum \frac{\sin nx}{n^\alpha}$（$\alpha>0$）对每个 $x\notin2\pi\mathbb Z$ 收敛；在离 $2\pi\mathbb Z$ 距离至少为 $\delta$ 的集合（如 $[\delta,2\pi-\delta]$）上部分和一致有界，故一致收敛。若 $x$ 可接近 $2\pi\mathbb Z$，估计中的 $1/|\sin(x/2)|$ 发散，整体区间上不一定一致收敛（需具体分析 $x=0$ 等点）。
