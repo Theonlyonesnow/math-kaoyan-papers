@@ -215,7 +215,6 @@
     "code": "ECNU",
     "name": "华东师范大学",
     "aliases": [
-      "华师",
       "华师大",
       "华东师大",
       "ECNU",
@@ -235,7 +234,6 @@
     "code": "CCNU",
     "name": "华中师范大学",
     "aliases": [
-      "华师",
       "华中师大",
       "CCNU",
       "Central China Normal University"
@@ -399,7 +397,6 @@
     "name": "天津大学",
     "aliases": [
       "天大",
-      "TJU",
       "Tianjin University",
       "TIJU"
     ]
@@ -690,6 +687,104 @@
       "首师大",
       "CNU",
       "Capital Normal University"
+    ]
+  },
+  {
+    "code": "WHU",
+    "name": "武汉大学",
+    "aliases": [
+      "武大",
+      "WHU",
+      "Wuhan University"
+    ]
+  },
+  {
+    "code": "SEU",
+    "name": "东南大学",
+    "aliases": [
+      "东南",
+      "SEU",
+      "Southeast University"
+    ]
+  },
+  {
+    "code": "XJTU",
+    "name": "西安交通大学",
+    "aliases": [
+      "西交",
+      "西交大",
+      "XJTU",
+      "Xi'an Jiaotong University"
+    ]
+  },
+  {
+    "code": "CQU",
+    "name": "重庆大学",
+    "aliases": [
+      "重大",
+      "CQU",
+      "Chongqing University"
+    ]
+  },
+  {
+    "code": "SCNU",
+    "name": "华南师范大学",
+    "aliases": [
+      "华南师大",
+      "SCNU",
+      "South China Normal University"
+    ]
+  },
+  {
+    "code": "NCU",
+    "name": "南昌大学",
+    "aliases": [
+      "昌大",
+      "NCU",
+      "Nanchang University"
+    ]
+  },
+  {
+    "code": "HEU",
+    "name": "哈尔滨工程大学",
+    "aliases": [
+      "哈工程",
+      "HEU",
+      "Harbin Engineering University"
+    ]
+  },
+  {
+    "code": "GXU",
+    "name": "广西大学",
+    "aliases": [
+      "GXU",
+      "Guangxi University"
+    ]
+  },
+  {
+    "code": "YZU",
+    "name": "扬州大学",
+    "aliases": [
+      "扬大",
+      "YZU",
+      "Yangzhou University"
+    ]
+  },
+  {
+    "code": "HEBUT",
+    "name": "河北工业大学",
+    "aliases": [
+      "河工大",
+      "HEBUT",
+      "Hebei University of Technology"
+    ]
+  },
+  {
+    "code": "SWU",
+    "name": "西南大学",
+    "aliases": [
+      "SWU",
+      "Southwest University"
     ]
   }
 ]
