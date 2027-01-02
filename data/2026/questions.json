@@ -5861,7 +5861,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "10. **[疑似有误]** 计算\n\n$$I=\\iint_{\\Sigma}\\left(\\frac{2\\,\\mathrm{d}y\\,\\mathrm{d}z}{x\\cos^2 x}+\\frac{\\mathrm{d}z\\,\\mathrm{d}x}{\\cos^2 y}-\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{z\\cos^2 z}\\right),\\quad \\Sigma:x^2+y^2+z^2=1,$$\n\n取外侧。\n\n> **[AI 校对说明]** 原题第二项分母为 $\\cos^2 y$，疑漏因子 $y$；第一、三项分母含 $x\\cos^2x$ 与 $z\\cos^2z$，在球面 $\\Sigma$ 上可能为零，积分可能奇异，请核对原题。原曲面符号已由 $\\sum$ 规范为 $\\Sigma$。",
+    "stem": "10. 计算\n\n$$I=\\iint_{\\Sigma}\\left(\\frac{2\\,\\mathrm{d}y\\,\\mathrm{d}z}{x\\cos^2 x}+\\frac{\\mathrm{d}z\\,\\mathrm{d}x}{\\cos^2 y}-\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{z\\cos^2 z}\\right),\\quad \\Sigma:x^2+y^2+z^2=1,$$\n\n取外侧。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -5871,7 +5871,10 @@
     "solution_shard": "MA-04",
     "knowledge_tags": [
       "Gauss 与 Stokes 公式"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：第二项分母 $\\cos^2y$ 本就成立，不漏因子 $y$；写成通量形式 $Pn_x+Qn_y+Rn_z=2\\sec^2x+y\\sec^2y-\\sec^2z$ 后，$x=0,z=0$ 的坏分母与外法向分量相消可连续延拓，奇项由球面对称积分为 $0$，得 $I=4\\pi\\tan1$。校对说明“疑漏因子 $y$”无原卷证据（补 $y$ 会改为 $8\\pi\\tan1$），题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-BNU-01",
@@ -6066,7 +6069,7 @@
       "函数极限与连续",
       "多元函数微分"
     ],
-    "stem": "7. （15 分）**[疑似有误]** 设 $\\delta\\in[0,+\\infty)$，讨论函数\n\n```math\nf(x,y)=\\begin{cases}\n\\dfrac{\\sin\\left(x^{1+\\delta}y\\right)}{x^{2}+y^{2}}, & (x,y)\\neq(0,0); \\\\[4pt]\n0, & (x,y)=(0,0).\n\\end{cases}\n```\n\n的连续性、可微性。\n\n> **[AI 校对说明]** 原题对 $\\delta\\in[0,+\\infty)$ 未限制 $\\delta$ 为整数，而 $x^{1+\\delta}$ 在 $x<0$ 且 $\\delta$ 非整数时一般无实定义；可能需要补充定义域限制或 $\\delta$ 的取值条件，请人工核对。",
+    "stem": "7. （15 分） 设 $\\delta\\in[0,+\\infty)$，讨论函数\n\n```math\nf(x,y)=\\begin{cases}\n\\dfrac{\\sin\\left(|x|^{1+\\delta}y\\right)}{x^{2}+y^{2}}, & (x,y)\\neq(0,0); \\\\[4pt]\n0, & (x,y)=(0,0).\n\\end{cases}\n```\n\n的连续性、可微性。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -6077,7 +6080,11 @@
     "knowledge_tags": [
       "偏导数与全微分",
       "重要极限与等价无穷小"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 $x^{1+\\delta}$ 在 $x<0$ 且 $\\delta$ 非整数时无实定义；订正为 $|x|^{1+\\delta}y$，保留 $\\delta\\in[0,+\\infty)$ 实数范围，解答中 $|\\sin(x^{1+\\delta}y)|\\le|x|^{1+\\delta}|y|$ 的估计逐字适用（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-BNU-07"
   },
   {
     "id": "2026-MA-BNU-08",
@@ -8466,7 +8473,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "9. **[疑似有误]** 已知\n\n```math\nf(x,y)=\\begin{cases}\n\\dfrac{x^3}{x^2+y^2}, & x^2+y^2\\ne 0,\\\\[4pt]\n0, & x^2+y^2\\ne 0\\quad\\text{（原文注：应为 }x^2+y^2=0\\text{）}.\n\\end{cases}\n```\n\n(1) 若 $x=x(t)$，$y=y(t)$ 是过原点的任意可微曲线（即 $t=0$ 时，$x^2(0)+y^2(0)=0$；$t\\ne0$ 时，$x^2(t)+y^2(t)\\ne0$），证明：$f(x(t),y(t))$ 可微。\n\n(2) 求证 $f(x,y)$ 在 $(0,0)$ 处不可微。\n\n> **[AI 校对说明]** 分段函数第二分支条件原文写作 $x^2+y^2\\ne 0$，与第一分支重复；原注“应该是 $x^2+y^2=0$”。此处保留原注，推测第二分支条件应为 $x^2+y^2=0$。",
+    "stem": "9. 已知\n\n```math\nf(x,y)=\\begin{cases}\n\\dfrac{x^3}{x^2+y^2}, & x^2+y^2\\ne 0,\\\\[4pt]\n0, & x^2+y^2=0.\n\\end{cases}\n```\n\n(1) 若 $x=x(t)$，$y=y(t)$ 是过原点的任意可微曲线（即 $t=0$ 时，$x^2(0)+y^2(0)=0$；$t\\ne0$ 时，$x^2(t)+y^2(t)\\ne0$），证明：$f(x(t),y(t))$ 可微。\n\n(2) 求证 $f(x,y)$ 在 $(0,0)$ 处不可微。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -8478,7 +8485,11 @@
       "偏导数与全微分",
       "基本求导法则",
       "多元函数极限与连续性"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "分段函数第二分支条件原文与第一分支重复，且题内原注已指明“应为 $x^2+y^2=0$”；据此订正条件并删去括注，解答现成。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-SCUT-09"
   },
   {
     "id": "2026-MA-SCUT-01-2",
@@ -11749,7 +11760,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "10. **[疑似有误]** 计算曲面积分\n\n$$\nI = \\iint \\frac{x\\,\\mathrm{d}y\\,\\mathrm{d}z + y\\,\\mathrm{d}z\\,\\mathrm{d}x + z\\,\\mathrm{d}x\\,\\mathrm{d}y}{s(2024x^2+2025y^2+2026z^2)^{\\frac{3}{2}}}.\n$$\n\n其中 $S$ 是球面 $x^2+y^2+z^2=1$ 的外侧。\n\n> **[AI 校对说明]** 分母中的 `s` 含义不明，疑为 OCR 误识（如 `\\sqrt{}` 或多余字符），请核对原题；其余数据按原卷保留。",
+    "stem": "10. 计算曲面积分\n\n$$\nI = \\iint \\frac{x\\,\\mathrm{d}y\\,\\mathrm{d}z + y\\,\\mathrm{d}z\\,\\mathrm{d}x + z\\,\\mathrm{d}x\\,\\mathrm{d}y}{(2024x^2+2025y^2+2026z^2)^{\\frac{3}{2}}}.\n$$\n\n其中 $S$ 是球面 $x^2+y^2+z^2=1$ 的外侧。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -11759,7 +11770,11 @@
     "solution_shard": "MA-09",
     "knowledge_tags": [
       "Gauss 与 Stokes 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "分母中的 $s$ 系积分曲面记号 $S$ 误排入分母，订正后为 $I=\\iint_S\\frac{x\\,\\mathrm dy\\,\\mathrm dz+y\\,\\mathrm dz\\,\\mathrm dx+z\\,\\mathrm dx\\,\\mathrm dy}{(2024x^2+2025y^2+2026z^2)^{3/2}}$（排版勘误，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-HIT-10"
   },
   {
     "id": "2026-MA-SCU-01",
@@ -13103,7 +13118,7 @@
     "topics": [
       "函数极限与连续"
     ],
-    "stem": "2. **[疑似有误]** 计算极限 $\\lim_{x \\to 0^+} \\frac{\\sqrt{e^x-1}-e\\sqrt[x]{x}}{\\sqrt[x]{x}}$。\n\n   > **[AI 校对说明]** 原式极限变量原写作 $r$，已按上下文改为 $x$；$\\sqrt[x]{x}$ 及 $e\\sqrt[x]{x}$ 在 $x \\to 0^+$ 时形式可疑，可能为 OCR 误识（如 $\\sqrt{x}$ 等），建议核对原题。",
+    "stem": "2. 计算极限 $\\lim_{x \\to 0^+} \\frac{\\sqrt{e^x-1}-e\\sqrt{x}}{\\sqrt{x}}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -13113,7 +13128,11 @@
     "solution_shard": "MA-09",
     "knowledge_tags": [
       "重要极限与等价无穷小"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "两处 $\\sqrt[x]{x}=x^{1/x}$ 在 $x\\to0^+$ 时使极限发散到 $+\\infty$，结合量级与 $e\\sqrt{\\cdot}$ 结构订正为 $\\sqrt{x}$，得 $1-e$（推断修订，非逐字原卷；补写新证明，字面发散分析移入拓展与思考）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-DLUT-02"
   },
   {
     "id": "2026-MA-DLUT-03",
@@ -13367,7 +13386,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "1. **[疑似有误]** 计算曲线积分\n\n   $$\n   \\int_{L} \\left(y^{2}+z^{2}\\right)\\,\\mathrm{d}x + \\left(z^{2}+x^{2}\\right)\\,\\mathrm{d}y + \\left(x^{2}+y^{2}\\right)\\,\\mathrm{d}z.\n   $$\n\n   其中曲线 $L$ 为球面 $x^{2}+y^{2}+z^{2}=1$（$x \\geq 0, y \\geq 0, z \\geq 0$）与三坐标轴的交线，它的定向使得球面的上侧在曲线左侧。\n\n   > **[AI 校对说明]** “三坐标轴的交线”疑似应为“三坐标面的交线”，否则球面与坐标轴仅有若干孤立交点，曲线 $L$ 不明确；此处保留原文。",
+    "stem": "1. 计算曲线积分\n\n   $$\n   \\int_{L} \\left(y^{2}+z^{2}\\right)\\,\\mathrm{d}x + \\left(z^{2}+x^{2}\\right)\\,\\mathrm{d}y + \\left(x^{2}+y^{2}\\right)\\,\\mathrm{d}z.\n   $$\n\n   其中曲线 $L$ 为球面 $x^{2}+y^{2}+z^{2}=1$（$x \\geq 0, y \\geq 0, z \\geq 0$）与三坐标面的交线，它的定向使得球面的上侧在曲线左侧。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -13379,7 +13398,11 @@
       "Gauss 与 Stokes 公式",
       "第二型曲线积分",
       "第二型曲面积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "球面与三条坐标轴只有孤立交点，不能构成曲线 $L$；订正为“与三坐标面的交线”后 $L$ 为球面片边界，由 Stokes 公式得积分 $0$（单字勘误，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-DLUT-01-2"
   },
   {
     "id": "2026-MA-DLUT-02-2",
@@ -15864,7 +15887,7 @@
       "不定积分与定积分",
       "重积分与含参变量积分"
     ],
-    "stem": "3. **[疑似有误]** 已知\n\n$$f(x)=\\int \\frac{\\sqrt{\\pi/2}}{\\sqrt{x}}\\,\\frac{1}{1+\\tan y^2}\\,\\mathrm{d}y$$\n\n求\n\n$$\\int_0^{\\frac{\\pi}{2}}\\frac{f(x)}{\\sqrt{x}}\\,\\mathrm{d}x.$$\n\n> **[AI 校对说明]** 原题积分号后直接跟 $\\frac{\\sqrt{\\pi/2}}{\\sqrt{x}}$，未见积分上下限，可能原意为上限 $\\sqrt{\\pi/(2x)}$ 且下限为 $0$；另 $\\tan y^2$ 的写法可能有歧义（可能为 $\\tan^2 y$）。此处保留原式，请人工核对。",
+    "stem": "3. 已知\n\n$$f(x)=\\int_{\\sqrt{x}}^{\\sqrt{\\pi/2}}\\frac{1}{1+\\tan(y^2)}\\,\\mathrm{d}y$$\n\n求\n\n$$\\int_0^{\\frac{\\pi}{2}}\\frac{f(x)}{\\sqrt{x}}\\,\\mathrm{d}x.$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -15875,7 +15898,11 @@
     "knowledge_tags": [
       "含参变量积分",
       "二重积分与累次积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题积分上下限 $\\sqrt{x}$ 与 $\\sqrt{\\pi/2}$ 被压成分式 $\\frac{\\sqrt{\\pi/2}}{\\sqrt{x}}$，还原为 $f(x)=\\int_{\\sqrt{x}}^{\\sqrt{\\pi/2}}\\frac{1}{1+\\tan(y^2)}\\,\\mathrm dy$，换序后得 $I=\\frac{\\pi}{4}$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-WHUT-03"
   },
   {
     "id": "2026-MA-WHUT-04",
@@ -16652,7 +16679,7 @@
       "微分中值定理与导数应用",
       "不定积分与定积分"
     ],
-    "stem": "18. **[疑似有误]** 函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，证明：\n\n    $$\n    \\int_0^1 |f'(x)|\\,\\mathrm{d}x < 2\\int_0^1 |f(x)|\\,\\mathrm{d}x+\\int_0^1 |f''(x)|\\,\\mathrm{d}x.\n    $$\n\n    > **[AI 校对说明]** 若 $f\\equiv0$，则题中严格不等式不成立；原式可能应为“$\\le$”或需补充 $f$ 不恒为零等条件，请核对原题。",
+    "stem": "18. 函数 $f(x)$ 在 $[0,1]$ 上二阶可导，$f(0)=f(1)=0$，且 $f$ 不恒为零，证明：\n\n    $$\n    \\int_0^1 |f'(x)|\\,\\mathrm{d}x < 2\\int_0^1 |f(x)|\\,\\mathrm{d}x+\\int_0^1 |f''(x)|\\,\\mathrm{d}x.\n    $$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -16663,7 +16690,11 @@
     "knowledge_tags": [
       "介值定理与零点定理",
       "定积分性质与 Newton-Leibniz 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "若 $f\\equiv0$ 则严格不等式不成立；补写“且 $f$ 不恒为零”以保留严格不等式（$\\int_0^1f'=0$ 给出 $f'(\\xi)=0$，进而 $\\int|f'|\\le\\int|f''|<2\\int|f|+\\int|f''|$），解答现成（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-JNU-18"
   },
   {
     "id": "2026-MA-JNU-19",
@@ -24718,7 +24749,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "2. （20 分）**[疑似有误]** 已知线性方程组\n\n```math\n\\begin{cases}\nx_1+2x_2+2x_4=0 \\\\\nx_1-2x_2+(b-1)x_3+x_4=1 \\\\\n4x_1-4x_2+3x_3+5x_4=a\n\\end{cases}\n```\n\n解空间的维数是 2，求 $a,b$ 的值并求出方程组的通解。\n\n> **[AI 校对说明]** 题干称“解空间的维数是 2”与“非齐次线性方程组”的通常表述不完全一致：非齐次线性方程组的解集一般不构成线性空间（相容时为仿射空间）。通常应理解为对应齐次方程组的解空间维数为 2，或该解集作为仿射空间的维数为 2；请人工核实。",
+    "stem": "2. （20 分） 已知线性方程组\n\n```math\n\\begin{cases}\nx_1+2x_2+2x_4=0 \\\\\nx_1-2x_2+(b-1)x_3+x_4=1 \\\\\n4x_1-4x_2+3x_3+5x_4=a\n\\end{cases}\n```\n\n解空间的维数是 2，求 $a,b$ 的值并求出方程组的通解。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -24729,7 +24760,10 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "矩阵的秩与 Sylvester 不等式"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：“解空间的维数是 $2$”用于非齐次方程组属术语不严谨（解集为二维仿射空间），但数学条件无歧义：相容要求 $\\operatorname{rank}A=\\operatorname{rank}\\bar A=2$，唯一给出 $a=3,b=2$ 与通解，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-SJTU-03",
@@ -24807,7 +24841,7 @@
       "欧氏空间与酉空间",
       "矩阵"
     ],
-    "stem": "5. （20 分）**[疑似有误]** 设\n\n```math\nA=\\begin{pmatrix}\n1 & -1 & 1 \\\\\n1 & 1 & -1\n\\end{pmatrix}\n```\n\n(1) 计算 $A$ 的奇异值 $s_1\\ge s_2>0$。\n\n(2) 写出 $A$ 的奇异值分解。\n\n> **[AI 校对说明]** 原题矩阵排版错乱，仅显示为若干列向量片段；上面按原式中三个列向量 $(1,1)^{\\mathrm{T}}$、$(-1,1)^{\\mathrm{T}}$、$(1,-1)^{\\mathrm{T}}$ 还原为 $2\\times 3$ 矩阵，请人工核实。",
+    "stem": "5. （20 分） 设\n\n```math\nA=\\begin{pmatrix}\n1 & -1 & 1 \\\\\n1 & 1 & -1\n\\end{pmatrix}\n```\n\n(1) 计算 $A$ 的奇异值 $s_1\\ge s_2>0$。\n\n(2) 写出 $A$ 的奇异值分解。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -24818,7 +24852,11 @@
     "knowledge_tags": [
       "奇异值分解与极分解",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题矩阵排版错乱，仅显示若干列向量片段；按三个 2 维列向量 $(1,1)^{\\mathrm T}$、$(-1,1)^{\\mathrm T}$、$(1,-1)^{\\mathrm T}$ 还原为 2×3 矩阵 $A=\\begin{pmatrix}1&-1&1\\\\1&1&-1\\end{pmatrix}$（用户确认 2×3，推断修订，非逐字原卷），解答给出 $s_1=2,s_2=\\sqrt2$ 与完整 SVD。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SJTU-05"
   },
   {
     "id": "2026-HA-SJTU-06",
@@ -25750,7 +25788,7 @@
       "特征值与对角化",
       "矩阵"
     ],
-    "stem": "8.（15 分）**[疑似有误]** 设\n\n```math\nA=\\begin{pmatrix}\na & b\\\\\nc & d\n\\end{pmatrix}\\in\\mathbb{R}^{2\\times2},\\quad |A|=1.\n```\n\n证明：\n\n(1) 当 $|a+d|>2$ 时，$A$ 与\n\n```math\n\\begin{pmatrix}\n\\lambda & 0\\\\\n0 & \\frac{1}{\\lambda}\n\\end{pmatrix}\n```\n\n相似，其中 $\\lambda\\neq\\pm1,0$ 且 $\\lambda\\in\\mathbb{R}$。\n\n(2) 当 $|a+d|=2$ 时，则\n\n```math\nA=\\pm\\begin{pmatrix}\n1 & 0\\\\\n0 & 1\n\\end{pmatrix}\n```\n\n或相似于\n\n```math\n\\begin{pmatrix}\n1 & 1\\\\\n0 & 1\n\\end{pmatrix}\n```\n\n或\n\n```math\n\\begin{array}{c}\n\\binom{-1}{0}\\quad 1\\\\\n0\n\\end{array}\n```\n\n(3) 当 $|a+d|<2$ 时，证明：存在可逆矩阵 $P$，使得\n\n```math\nP^{-1}AP=\\begin{pmatrix}\n\\cos\\theta & \\sin\\theta\\\\\n-\\sin\\theta & \\cos\\theta\n\\end{pmatrix},\n```\n\n并求 $P$。\n\n> **[AI 校对说明]** 第 (2) 问末尾的矩阵公式 OCR 严重错乱，疑为对角元均为 $-1$、右上角为 $1$ 的 $2\\times2$ 矩阵；此处按原识别结果保留，未擅自补全，请人工核对。",
+    "stem": "8.（15 分） 设\n\n```math\nA=\\begin{pmatrix}\na & b\\\\\nc & d\n\\end{pmatrix}\\in\\mathbb{R}^{2\\times2},\\quad |A|=1.\n```\n\n证明：\n\n(1) 当 $|a+d|>2$ 时，$A$ 与\n\n```math\n\\begin{pmatrix}\n\\lambda & 0\\\\\n0 & \\frac{1}{\\lambda}\n\\end{pmatrix}\n```\n\n相似，其中 $\\lambda\\neq\\pm1,0$ 且 $\\lambda\\in\\mathbb{R}$。\n\n(2) 当 $|a+d|=2$ 时，则\n\n```math\nA=\\pm\\begin{pmatrix}\n1 & 0\\\\\n0 & 1\n\\end{pmatrix}\n```\n\n或相似于\n\n```math\n\\begin{pmatrix}\n1 & 1\\\\\n0 & 1\n\\end{pmatrix}\n```\n\n或\n\n```math\n\\begin{pmatrix}\n-1 & 1\\\\\n0 & -1\n\\end{pmatrix}\n```\n\n(3) 当 $|a+d|<2$ 时，证明：存在可逆矩阵 $P$，使得\n\n```math\nP^{-1}AP=\\begin{pmatrix}\n\\cos\\theta & \\sin\\theta\\\\\n-\\sin\\theta & \\cos\\theta\n\\end{pmatrix},\n```\n\n并求 $P$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -25762,7 +25800,11 @@
       "特征值与相似对角化",
       "Hamilton-Cayley 定理",
       "Jordan 标准型"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问末尾矩阵 OCR 严重错乱；由 $t=-2$、$\\det A=1$、$A\\ne-I$ 得唯一可能的 Jordan 块 $\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix}$，解答已完整分类证明（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-NEU-08"
   },
   {
     "id": "2026-HA-NEU-09",
@@ -35821,7 +35863,7 @@
       "矩阵",
       "特征值与对角化"
     ],
-    "stem": "1. **[疑似有误]** 设 $A,B\\in M_{m\\times n}(\\mathbb{F})$，证明：$(m+n)\\times(m+n)$ 型矩阵\n\n```math\n\\begin{pmatrix}\nO & A\\\\\nO & O\n\\end{pmatrix}\n\\quad \\text{与} \\quad\n\\begin{pmatrix}\nO & B\\\\\nO & O\n\\end{pmatrix}\n```\n\n相似当且仅当 $A$ 与 $B$ 的秩相等。\n\n> **[AI 校对说明]** 原题分块矩阵公式 OCR 严重（如 `\\binom`、`\\overset` 等），此处按常见分块矩阵结构恢复为右上块分别为 $A$、$B$ 的幂零分块矩阵，建议核对原题分块结构。",
+    "stem": "1. 设 $A,B\\in M_{m\\times n}(\\mathbb{F})$，证明：$(m+n)\\times(m+n)$ 型矩阵\n\n```math\n\\begin{pmatrix}\nO & A\\\\\nO & O\n\\end{pmatrix}\n\\quad \\text{与} \\quad\n\\begin{pmatrix}\nO & B\\\\\nO & O\n\\end{pmatrix}\n```\n\n相似当且仅当 $A$ 与 $B$ 的秩相等。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -35832,7 +35874,11 @@
     "knowledge_tags": [
       "Jordan 标准型",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题分块矩阵公式 OCR 严重（含 `\\binom`、`\\overset` 等），按常见幂零分块结构恢复为右上块分别为 $A$、$B$ 的方阵；由平方零矩阵 Jordan 标准形仅由秩决定得证（推断修订，非逐字原卷；结论对上下分块位置不敏感）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SCU-01-6"
   },
   {
     "id": "2026-HA-SCU-02-6",
@@ -35850,7 +35896,7 @@
     "topics": [
       "特征值与对角化"
     ],
-    "stem": "2. **[疑似有误]** 设 $F$ 上的 $n$ 阶方阵 $A$ 不相似于 $(1,1)$ 元为 $0$ 的方阵，$n>1$，证明：存在 $0\\neq a\\in\\mathbb{F}$ 使得 $A=aE_n$，其中 $E_n$ 是 $n$ 阶单位阵。\n\n> **[AI 校对说明]** “不相似于 $(1,1)$ 元为 $0$ 的方阵”表述不完整：未说明该方阵的具体形式，条件疑似缺漏；已保留原文，建议核对。",
+    "stem": "2. 设 $F$ 上的 $n$ 阶方阵 $A$ 不相似于任何 $(1,1)$ 元为 $0$ 的方阵，$n>1$，证明：存在 $0\\neq a\\in\\mathbb{F}$ 使得 $A=aE_n$，其中 $E_n$ 是 $n$ 阶单位阵。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -35861,7 +35907,11 @@
     "knowledge_tags": [
       "特征值与相似对角化",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原表述“不相似于 $(1,1)$ 元为 $0$ 的方阵”缺量词，补为“不与任何 $(1,1)$ 元为 $0$ 的方阵相似”；解答用线性泛函与第一坐标泛函构造完整证明（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SCU-02-6"
   },
   {
     "id": "2026-HA-DLUT-01",
@@ -35938,7 +35988,7 @@
     "topics": [
       "Jordan标准型与λ-矩阵"
     ],
-    "stem": "3. **[疑似有误]** 若矩阵\n\n```math\nA=\\left(\\begin{array}{ccccc}\n1 & 1 & & & \\\\\n& 2 & 2 & & \\\\\n& & 3 & \\ddots & \\\\\n& & & \\ddots & n-1 \\\\\n& & & & n\n\\end{array}\\right)\n```\n\n的若尔当标准形 $J$。\n\n> **[AI 校对说明]** 原题干“若矩阵……的若尔当标准形 $J$”表述不完整，疑似应为“求矩阵 $A$ 的若尔当标准形 $J$”；矩阵中省略号位置按原稿保留，请核对矩阵元素。",
+    "stem": "3. 求矩阵\n\n```math\nA=\\left(\\begin{array}{ccccc}\n1 & 1 & & & \\\\\n& 2 & 2 & & \\\\\n& & 3 & \\ddots & \\\\\n& & & \\ddots & n-1 \\\\\n& & & & n\n\\end{array}\\right)\n```\n\n的若尔当标准形 $J$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -35949,7 +35999,11 @@
     "knowledge_tags": [
       "特征值与相似对角化",
       "Jordan 标准型"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题干缺谓语动词，按上下文补“求”字；矩阵上三角且对角元 $1,2,\\cdots,n$ 互异，故 $J=\\mathrm{diag}(1,2,\\cdots,n)$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-DLUT-03"
   },
   {
     "id": "2026-HA-DLUT-01-2",
@@ -36553,7 +36607,7 @@
     "topics": [
       "多项式"
     ],
-    "stem": "2. **[疑似有误]** 证明：次数大于 0 且首项系数为 1 的多项式 $f(x)$ 是不可约多项式的充分必要条件是对任意多项式 $g(x)$，满足 $(f(x),g(x))=1$ 或者存在一个正整数 $m$ 使得 $f(x)\\mid g^m(x)$。\n\n> **[AI 校对说明]** 该充要条件的必要性对不可约多项式成立，但充分性对含重因子的可约多项式（如 $f(x)=(x-1)^2$）也可能成立；疑原题遗漏“无重因式”等条件。",
+    "stem": "2. 证明：次数大于 0、首项系数为 1 且无重因式的多项式 $f(x)$ 是不可约多项式的充分必要条件是对任意多项式 $g(x)$，满足 $(f(x),g(x))=1$ 或者存在一个正整数 $m$ 使得 $f(x)\\mid g^m(x)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -36564,7 +36618,11 @@
     "knowledge_tags": [
       "不可约多项式与 Eisenstein 判别法",
       "多项式整除与最大公因式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$f=(x-1)^2$ 为反例证伪原命题充分性：所给条件仅等价于 $f$ 是某个不可约多项式的正整数次幂；补设“$f(x)$ 无重因式”以保留“不可约”结论，解答末段已给出完整证明，一般 $p^e$ 结论移入拓展（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-TYUT-02"
   },
   {
     "id": "2026-HA-TYUT-03",
@@ -36908,7 +36966,7 @@
     "topics": [
       "Jordan标准型与λ-矩阵"
     ],
-    "stem": "6. **[疑似有误]** 设矩阵 $A$ 的初等因子为 $\\lambda,\\lambda,\\lambda^3,(\\lambda-1)^2,\\lambda-2,(\\lambda-2)^2$，且 $A$ 的秩为 $4$，则 $A$ 的所有不变因子为\n\n> **[AI 校对说明]** 由所列初等因子知零特征值的 Jordan 块数为 3、矩阵阶数为 10，秩应为 7 而非 4；条件“秩为 4”疑似抄错，请核对原题。",
+    "stem": "6. 设矩阵 $A$ 的初等因子为 $\\lambda,\\lambda,\\lambda^3,(\\lambda-1)^2,\\lambda-2,(\\lambda-2)^2$，且 $A$ 的秩为 $7$，则 $A$ 的所有不变因子为",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -36919,7 +36977,11 @@
     "knowledge_tags": [
       "λ-矩阵与 Smith 标准型",
       "Jordan 标准型"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "由所列初等因子知矩阵阶数 $1+1+3+2+1+2=10$、零特征值 Jordan 块为 $3,1,1$ 共 3 个，故 $r(A)=10-3=7$，不变因子次数 $1+2+7=10$；初等因子已唯一决定秩与不变因子，将“秩为 $4$”订正为“秩为 $7$”（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-AHU-06"
   },
   {
     "id": "2026-HA-AHU-07",
@@ -38435,7 +38497,7 @@
     "topics": [
       "二次型"
     ],
-    "stem": "9. **[疑似有误]** 设 $A,B$ 为 $n$ 阶实对称正定矩阵，证明：\n\n$$\n\\left|A+B\\right| > \\left|A\\right| + \\left|B\\right|.\n$$\n\n> **[AI 校对说明]** 原题未限定 $n\\ge 2$；当 $n=1$ 时两边相等，严格不等式不成立。若题意为 $n\\ge 2$，则结论成立。此处保留原题，未擅自补条件。",
+    "stem": "9. 设 $n\\ge 2$，$A,B$ 为 $n$ 阶实对称正定矩阵，证明：\n\n$$\n\\left|A+B\\right| > \\left|A\\right| + \\left|B\\right|.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38446,7 +38508,11 @@
     "knowledge_tags": [
       "正定矩阵与半正定矩阵",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题未限定 $n\\ge2$，$n=1$ 取 $A=B=1$ 时严格不等式不成立；补设 $n\\ge2$ 后由同时合同对角化与 $\\prod(1+\\lambda_i)>1+\\prod\\lambda_i$ 得证（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-WHUT-09"
   },
   {
     "id": "2026-HA-JNU-01",
@@ -39890,7 +39956,7 @@
       "特征值与对角化",
       "矩阵"
     ],
-    "stem": "1. **[疑似有误]** 假如 $A$ 是 $4$ 阶整数矩阵，它有特征值 $\\sqrt{5}+\\sqrt{3}$，那么在复数范围内 $A$ 的相似标准型为 ______，$\\left|2\\sqrt{5}E-A^*\\right|=$ ______。\n\n> **[AI 校对说明]** 题干中“相似标准型为”后直接接 $\\left|2\\sqrt{5}E-A^*\\right|=$，疑为两个填空或漏字；且仅给出一个特征值，请核对原题是否还给出了其余条件。",
+    "stem": "1. 假如 $A$ 是 $4$ 阶整数矩阵，它有特征值 $\\sqrt{5}+\\sqrt{3}$，那么在复数范围内 $A$ 的相似标准型为 ______，$\\left|2\\sqrt{5}E-A^*\\right|=$ ______。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -39903,7 +39969,10 @@
       "最小多项式",
       "不可约多项式与 Eisenstein 判别法",
       "伴随矩阵与矩阵方程"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：4 阶整系数矩阵有特征值 $\\sqrt5+\\sqrt3$，其最小多项式 $x^4-16x^2+4$ 次数占满 4 阶，四个互异共轭特征值唯一确定，$\\det A=4$、$A^*=4A^{-1}$，$|2\\sqrt5E-A^*|=-816$；两个填空为正常排版，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-ZJU-02",
@@ -40303,7 +40372,7 @@
       "特征值与对角化",
       "线性变换"
     ],
-    "stem": "4. （20 分）**[疑似有误]** 设 $A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$A$ 和 $B$ 没有相同特征值。\n\n   (1) 若 $f(x)$ 为 $A$ 的特征多项式，证明： $f(B)$ 可逆；\n\n   (2) 设 $T(X)=XA-BX$，其中 $X$ 为 $m \\times n$ 阶矩阵，证明： $T$ 可逆。\n\n> **[AI 校对说明]** 第 (2) 问中 $X$ 为 $m \\times n$ 阶矩阵时，$XA$ 与 $BX$ 的矩阵乘法维数不匹配；若 $X$ 为 $n \\times m$ 阶则合法，或算子可能应为 $AX-XB$。疑为回忆或抄录误差，以上保留原题。",
+    "stem": "4. （20 分） 设 $A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$A$ 和 $B$ 没有相同特征值。\n\n   (1) 若 $f(x)$ 为 $A$ 的特征多项式，证明： $f(B)$ 可逆；\n\n   (2) 设 $T(X)=XA-BX$，其中 $X$ 为 $n \\times m$ 阶矩阵，证明： $T$ 可逆。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -40315,7 +40384,11 @@
       "特征值与相似对角化",
       "Hamilton-Cayley 定理",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 $X$ 为 $m\\times n$ 阶时 $XA$ 与 $BX$ 维数不匹配；订正为 $X$ 为 $n\\times m$ 阶矩阵以保留 $T(X)=XA-BX$，由 $Xf(A)=f(B)X$ 及 (1) 得 $\\ker T=\\{0\\}$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-ZJUT-04"
   },
   {
     "id": "2026-HA-HNU-01",
@@ -41037,7 +41110,7 @@
     "topics": [
       "多项式"
     ],
-    "stem": "2. **[疑似有误]** $f(\\lambda)$ 是首项系数为 $1$ 的整系数多项式，若 $f(2+\\sqrt{3})=0$，则 $f(5)=$ ______。\n\n> **[AI 校对说明]** 条件不足以唯一确定 $f(5)$：由 $2+\\sqrt{3}$ 为根可知其共轭 $2-\\sqrt{3}$ 也是根，最低首一整系数多项式为 $x^2-4x+1$，此时 $f(5)=6$；但 $f$ 可再乘任意首一整系数多项式，$f(5)$ 不唯一。原题可能缺少“次数最低/不可约”等条件，请核对。",
+    "stem": "2. $f(\\lambda)$ 是首项系数为 $1$ 且次数最低的整系数多项式，若 $f(2+\\sqrt{3})=0$，则 $f(5)=$ ______。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -41048,7 +41121,11 @@
     "knowledge_tags": [
       "多项式整除与最大公因式",
       "不可约多项式与 Eisenstein 判别法"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干已含首一条件“首项系数为 $1$”，故仅补“且次数最低”：由 $x^2-4x+1\\mid f$ 且 $f$ 首一、次数最低得 $f=x^2-4x+1$，$f(5)=6$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-UESTC-02"
   },
   {
     "id": "2026-HA-UESTC-03",

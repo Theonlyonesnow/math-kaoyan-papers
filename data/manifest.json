@@ -9,7 +9,7 @@
       "solved": 1516,
       "human_solved": 0,
       "ai_solved": 1516,
-      "ai_revised": 51,
+      "ai_revised": 68,
       "ai_generated": 1,
       "packs": [
         "MA",
@@ -22,7 +22,7 @@
           "pack": "HA",
           "path": "solutions/HA-01.json",
           "count": 45,
-          "bytes": 121252,
+          "bytes": 120048,
           "schools": [
             "DHU",
             "NEU",
@@ -146,7 +146,7 @@
           "pack": "HA",
           "path": "solutions/HA-07.json",
           "count": 46,
-          "bytes": 115829,
+          "bytes": 114984,
           "schools": [
             "DLUT",
             "SCU",
@@ -165,7 +165,7 @@
           "pack": "HA",
           "path": "solutions/HA-08.json",
           "count": 45,
-          "bytes": 102730,
+          "bytes": 102222,
           "schools": [
             "AHU",
             "SXNU",
@@ -203,7 +203,7 @@
           "pack": "HA",
           "path": "solutions/HA-10.json",
           "count": 50,
-          "bytes": 117947,
+          "bytes": 117305,
           "schools": [
             "HNU",
             "HUNNU",
@@ -344,7 +344,7 @@
           "pack": "MA",
           "path": "solutions/MA-04.json",
           "count": 49,
-          "bytes": 121187,
+          "bytes": 120706,
           "schools": [
             "BJTU",
             "BJUT",
@@ -439,7 +439,7 @@
           "pack": "MA",
           "path": "solutions/MA-09.json",
           "count": 53,
-          "bytes": 127829,
+          "bytes": 126210,
           "schools": [
             "DLUT",
             "HIT",
@@ -477,7 +477,7 @@
           "pack": "MA",
           "path": "solutions/MA-11.json",
           "count": 52,
-          "bytes": 108500,
+          "bytes": 107672,
           "schools": [
             "JNU",
             "QFNU",
@@ -690,7 +690,7 @@
     "solved": 1516,
     "human_solved": 0,
     "ai_solved": 1516,
-    "ai_revised": 51,
+    "ai_revised": 68,
     "ai_generated": 1
   },
   "subjects": {
@@ -711,7 +711,7 @@
       "solved": 791,
       "human_solved": 0,
       "ai_solved": 791,
-      "ai_revised": 30,
+      "ai_revised": 37,
       "ai_generated": 0
     },
     "数学分析与高等代数": {
@@ -761,7 +761,7 @@
       "solved": 617,
       "human_solved": 0,
       "ai_solved": 617,
-      "ai_revised": 16,
+      "ai_revised": 26,
       "ai_generated": 1
     },
     "高等代数与概率论": {
@@ -902,7 +902,7 @@
       "solved": 20,
       "human_solved": 0,
       "ai_solved": 20,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1089,7 +1089,7 @@
       "solved": 12,
       "human_solved": 0,
       "ai_solved": 12,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1310,7 +1310,7 @@
       "solved": 9,
       "human_solved": 0,
       "ai_solved": 9,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1463,7 +1463,7 @@
       "solved": 17,
       "human_solved": 0,
       "ai_solved": 17,
-      "ai_revised": 0,
+      "ai_revised": 2,
       "ai_generated": 0
     },
     {
@@ -1514,7 +1514,7 @@
       "solved": 8,
       "human_solved": 0,
       "ai_solved": 8,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1684,7 +1684,7 @@
       "solved": 8,
       "human_solved": 0,
       "ai_solved": 8,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1718,7 +1718,7 @@
       "solved": 13,
       "human_solved": 0,
       "ai_solved": 13,
-      "ai_revised": 1,
+      "ai_revised": 2,
       "ai_generated": 1
     },
     {
@@ -1769,7 +1769,7 @@
       "solved": 9,
       "human_solved": 0,
       "ai_solved": 9,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1871,7 +1871,7 @@
       "solved": 4,
       "human_solved": 0,
       "ai_solved": 4,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -1990,7 +1990,7 @@
       "solved": 10,
       "human_solved": 0,
       "ai_solved": 10,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -2177,7 +2177,7 @@
       "solved": 18,
       "human_solved": 0,
       "ai_solved": 18,
-      "ai_revised": 0,
+      "ai_revised": 2,
       "ai_generated": 0
     },
     {
@@ -2296,7 +2296,7 @@
       "solved": 14,
       "human_solved": 0,
       "ai_solved": 14,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -2381,7 +2381,7 @@
       "solved": 20,
       "human_solved": 0,
       "ai_solved": 20,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -2636,7 +2636,7 @@
       "solved": 12,
       "human_solved": 0,
       "ai_solved": 12,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
@@ -2976,7 +2976,7 @@
       "solved": 12,
       "human_solved": 0,
       "ai_solved": 12,
-      "ai_revised": 0,
+      "ai_revised": 1,
       "ai_generated": 0
     },
     {
