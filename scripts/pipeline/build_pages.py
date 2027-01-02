@@ -279,6 +279,8 @@ def build_topics(
             page_dir.mkdir(parents=True, exist_ok=True)
             page_path = page_dir / f"{topic}.md"
 
+            cat_attr = cat.replace('"', "&quot;")
+            topic_attr = topic.replace('"', "&quot;")
             content: list[str] = [
                 f"# {cat} · {topic}",
                 "",
@@ -287,13 +289,15 @@ def build_topics(
                 + (f"，回忆不全 **{incomplete_cnt}** 道" if incomplete_cnt else "")
                 + "）。",
                 "",
-                "> 为保持极速浏览，本页仅展示题干、状态与知识点双链；点击任意题目「查看解答与拓展 →」即可懒加载完整多解法与拓展思考。",
+                "> 本页由轻量化动态组件按年份与分页按需渲染（每页 20 题），点击「查看解答与拓展 →」可跳转筛题页懒加载完整多解法。",
                 "",
                 "[← 返回按考点刷题总览](/topics/)",
                 "",
+                "<ClientOnly>",
+                f'  <TopicView category="{cat_attr}" topic="{topic_attr}" />',
+                "</ClientOnly>",
+                "",
             ]
-            for q in items_sorted:
-                content.append(format_question_block(q, sol_map.get(q["id"]), alias_to_canon, canon_to_subj))
 
             page_path.write_text("\n".join(content), encoding="utf-8")
             generated_pages += 1
