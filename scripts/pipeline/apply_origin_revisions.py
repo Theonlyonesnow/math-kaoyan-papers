@@ -17,8 +17,19 @@ Per question (from spec):
 防呆红线：
   - dry-run 默认，--apply 才写盘；
   - 每个 find 必须在目标文本中恰好出现一次，否则该题整体跳过并列入人工处理清单；
-  - papers 保持原文件行尾（CRLF/LF）；严禁触碰非目标题；
-  - 写库后调用 ds.rebuild_manifest()（内含 sync_question_flags 与 shard bytes 统计）。
+  - papers 保持原文件行尾（CRLF/LF）；严禁触碰非目标题。
+
+批处理收尾检查单（--apply 成功后必跑，缺一不可）：
+  1. python scripts/pipeline/build_pages.py        # 更新 archived/ 页 + topics/wiki 同步；
+                                                    # 归档有增删时必须跑，否则构建报死链
+  2. python scripts/pipeline/lint_papers.py --check-questions   # error=0 warn=0
+  3. python -m unittest discover -s scripts/tests  # 全过
+  4. KaTeX token 扫描（改动题的题干+解答 0 错误）
+  5. PowerShell 大写盘符 cwd 构建（NODE_OPTIONS=--max-old-space-size=8192），
+     实测 archived/<year> 无 {year} 残留、#<qid_lower> 锚点抽查命中
+  6. knowledge_points 有改动时加跑 sync_knowledge_tags.py --year <year>
+  7. 单独 commit；difficulty 若仍手工调过，确认 rebuild_manifest 已自动回存
+     （data_store 自 2027-01-02 起派生字段变化必落盘，无需人工自查）
 """
 
 from __future__ import annotations

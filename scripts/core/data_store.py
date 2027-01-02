@@ -412,7 +412,36 @@ def rebuild_manifest() -> dict:
             for qid in pm:
                 shard_by_qid[qid] = shard_id
 
+        # 根治 difficulty/has_* 派生字段不落盘问题：只要 sync_question_flags
+        # 改动了任何派生字段（difficulty、has_*、verified），就必然回存 questions.json，
+        # 不再依赖 shard 归属恰好变化，也不靠人工自查。
+        derived_before = json.dumps(
+            [
+                [
+                    q.get("difficulty"),
+                    q.get("has_solution"),
+                    q.get("has_human_solution"),
+                    q.get("has_ai_solution"),
+                    q.get("verified"),
+                ]
+                for q in qs
+            ],
+            sort_keys=True,
+        )
         sync_question_flags(qs, sol_flat)
+        derived_after = json.dumps(
+            [
+                [
+                    q.get("difficulty"),
+                    q.get("has_solution"),
+                    q.get("has_human_solution"),
+                    q.get("has_ai_solution"),
+                    q.get("verified"),
+                ]
+                for q in qs
+            ],
+            sort_keys=True,
+        )
         shard_metadata_changed = False
         for q in qs:
             shard_id = shard_by_qid.get(str(q.get("id", "")))
@@ -423,8 +452,12 @@ def rebuild_manifest() -> dict:
             elif "solution_shard" in q:
                 del q["solution_shard"]
                 shard_metadata_changed = True
-        if shard_metadata_changed:
+        if shard_metadata_changed or derived_before != derived_after:
             save_year_questions(year, qs)
+            if derived_before != derived_after:
+                print(
+                    f"[rebuild_manifest] {year}: 派生字段（difficulty/has_*/verified）有变化，已回存 questions.json"
+                )
 
         q_by_id = {str(q.get("id", "")): q for q in qs}
         shard_descriptors: list[dict] = []
