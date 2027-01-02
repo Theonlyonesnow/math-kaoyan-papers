@@ -163,7 +163,9 @@ def process() -> int:
     q_by_id = {q["id"]: q for q in questions}
 
     changed_shards: set[str] = set()
-    changed_papers: dict[str, tuple[str, str, bool]] = {}  # path -> (old_text, new_text, is_crlf)
+    # path -> (orig_text, latest_text, is_crlf)：同卷多题时基于内存 latest_text 累积，
+    # 避免逐题从磁盘重读导致前序题的 paper 改动被覆盖。
+    changed_papers: dict[str, tuple[str, str, bool]] = {}
     changed_questions = False
     done, skipped = [], []
 
@@ -176,10 +178,15 @@ def process() -> int:
             continue
         errors: list[str] = []
         paper_path = ROOT / str(q["source_path"]).replace("\\", "/")
-        paper_raw = paper_path.read_text(encoding="utf-8")
-        is_crlf = "\r\n" in paper_raw
-        paper = paper_raw.replace("\r\n", "\n")
-        old_stem, old_paper = q["stem"], paper
+        key = str(paper_path)
+        if key in changed_papers:
+            orig_paper, prev_paper, is_crlf = changed_papers[key]
+        else:
+            paper_raw = paper_path.read_text(encoding="utf-8")
+            is_crlf = "\r\n" in paper_raw
+            orig_paper = prev_paper = paper_raw.replace("\r\n", "\n")
+        paper = prev_paper
+        old_stem = q["stem"]
 
         # --- 题干 ---
         stem = q["stem"]
@@ -239,16 +246,15 @@ def process() -> int:
             q["archive_ref"] = f"archive/{year}_raw_issues.json#{qid}"
         changed_questions = True
 
-        changed_papers[str(paper_path)] = (old_paper, paper, is_crlf)
+        changed_papers[key] = (orig_paper, paper, is_crlf)
         done.append((qid, action, new_stem, old_stem, sol_desc))
 
-        # --- dry-run 输出 ---
+        # --- dry-run 输出（本题相对前序题的增量 diff） ---
         print(f"\n{'=' * 72}\n[{action.upper()}] {qid}  (shard={shard}, paper={paper_path.name})")
         if new_stem != old_stem:
             print(unified(old_stem, new_stem, "stem"))
-        old_p, new_p, _ = changed_papers[str(paper_path)]
-        if old_p != new_p:
-            print(unified(old_p, new_p, f"paper:{paper_path.name}", max_lines=60))
+        if prev_paper != paper:
+            print(unified(prev_paper, paper, f"paper:{paper_path.name}", max_lines=60))
         for d in sol_desc:
             print(f"  解答: {d}")
 
