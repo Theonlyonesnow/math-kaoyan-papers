@@ -1,0 +1,48 @@
+{
+  "generated_at": "2027-01-02T07:00:33+00:00",
+  "note": "Hidden archive of raw issue questions; not synced to the site, not in search.",
+  "years": [
+    {
+      "year": 2024,
+      "file": "archive/2024_raw_issues.json",
+      "issue_questions": 150,
+      "counts": {
+        "total_questions": 1293,
+        "issue_questions": 150,
+        "incomplete_flag": 63,
+        "回忆不全": 39,
+        "疑似有误": 105,
+        "题目缺失": 0,
+        "with_old_solution": 0
+      }
+    },
+    {
+      "year": 2025,
+      "file": "archive/2025_raw_issues.json",
+      "issue_questions": 55,
+      "counts": {
+        "total_questions": 508,
+        "issue_questions": 55,
+        "incomplete_flag": 17,
+        "回忆不全": 7,
+        "疑似有误": 44,
+        "题目缺失": 1,
+        "with_old_solution": 0
+      }
+    },
+    {
+      "year": 2026,
+      "file": "archive/2026_raw_issues.json",
+      "issue_questions": 158,
+      "counts": {
+        "total_questions": 1567,
+        "issue_questions": 158,
+        "incomplete_flag": 51,
+        "回忆不全": 34,
+        "疑似有误": 117,
+        "题目缺失": 0,
+        "with_old_solution": 107
+      }
+    }
+  ]
+}
