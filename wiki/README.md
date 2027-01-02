@@ -2,7 +2,7 @@
 
 > **当前状态：全部 125 个核心知识点已撰写 AI 初稿，未经完全人工核验；真题关联表将随解答生成持续自动填充。**
 >
-> 每个知识点页面保留人工正文，新增页面先生成大纲骨架；脚本重跑**不会覆盖**手写内容，仅刷新别名提示与真题反链。下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。
+> 每个知识点页面保留人工正文，新增页面先生成大纲骨架；脚本重跑**不会覆盖**手写内容，仅刷新别名提示与真题反链。下方 `AUTO-QUESTIONS` 区块由 `scripts/pipeline/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。
 
 - 预置核心知识点：**125** 个
 - 撰写状态：已人工核验 **0** 个 · AI 初稿 **125** 个 · 大纲骨架 **0** 个 · 待撰写 **0** 个
@@ -10,8 +10,8 @@
 
 ## 如何使用
 
-1. 运行 `scripts/solve_questions.py` 为单题生成 AI 参考解答与 `knowledge_points`；
-2. 运行 `scripts/build_pages.py` 自动刷新本目录真题关联表及单题知识点双链；
+1. 运行 `scripts/content/solve_questions.py` 为单题生成 AI 参考解答与 `knowledge_points`；
+2. 运行 `scripts/pipeline/build_pages.py` 自动刷新本目录真题关联表及单题知识点双链；
 3. 欢迎提交 PR 完善任意知识点的定义、定理证明与常见反例。
 
 ## 数学分析（69 个活跃知识点）
