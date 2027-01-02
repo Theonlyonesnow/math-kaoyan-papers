@@ -16,8 +16,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 
 WIKI_DIR = ROOT / "wiki"

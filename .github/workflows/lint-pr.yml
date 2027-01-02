@@ -40,7 +40,7 @@ jobs:
         run: python -m unittest discover -s scripts/tests -v
 
       - name: Run lint_papers.py --check-questions
-        run: python scripts/lint_papers.py --check-questions
+        run: python scripts/pipeline/lint_papers.py --check-questions
 
   build:
     name: VitePress build check

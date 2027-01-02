@@ -48,12 +48,12 @@ status: 人工初校
 
 ```powershell
 python -m unittest discover -s scripts/tests -v
-python scripts/lint_papers.py --check-questions
-python scripts/build_pages.py
-$env:NODE_OPTIONS='--max-old-space-size=4096'; npm run docs:build
+python scripts/pipeline/lint_papers.py --check-questions
+python scripts/pipeline/build_pages.py
+$env:NODE_OPTIONS='--max-old-space-size=6144'; npm run docs:build
 ```
 
-PR 工作流会对相关改动运行 31 项离线单测（v3 抽题/打标、章节标题回归 + Wiki 状态统计）、题库 lint 和 4096 MB 站点构建；合并到 main 后由 GitHub Pages 工作流部署（`npm ci` + npm 缓存）。
+PR 工作流会对相关改动运行 44 项离线单测（v3 抽题/打标、章节标题/说明句回归、Wiki 状态统计、长公式折行）、题库 lint 和 6144 MB 站点构建；合并到 main 后由 GitHub Pages 工作流部署（`npm ci` + npm 缓存）。
 
 题目数据采用 v3 结构：`data/<year>/questions.json` 存题干与元数据；每题的 `solution_shard` 指向 `data/<year>/solutions/<shard>.json`。`tag_questions.py` 与 `extract_questions.py` 均已适配 v3：`extract_questions.py --year <年份>` 按年抽取并增量合并（`--dry-run` 可预演；已有题的 `topics`/`difficulty`/`solution_shard` 等保护不覆盖；未知学校/科目需先补映射表），`tag_questions.py --year <年份>` 通过 `data_store.py` 只更新 `topics`（已有非占位标签默认受保护，写入后自动重建 `manifest.json`）。新增年份请先 `--dry-run` 预检。`build_pages.py` 会重建 `data/manifest.json` 并改写 `topics/`、`wiki/` 反链与年度试卷索引，**不得与 `solve_questions.py`、`repack_solutions.py`、`extract_questions.py` 等数据写入脚本并发运行**，请单独执行。
 
@@ -61,7 +61,7 @@ PR 工作流会对相关改动运行 31 项离线单测（v3 抽题/打标、章
 
 `wiki/<科目>/<知识点>.md` 分为上下两区：
 
-- **上方正文区**（核心概念/定理、常见题型与解题套路、易错点与反例）：可放心直接编辑，重跑 `scripts/build_pages.py` **不会覆盖**；
+- **上方正文区**（核心概念/定理、常见题型与解题套路、易错点与反例）：可放心直接编辑，重跑 `scripts/pipeline/build_pages.py` **不会覆盖**；
 - **下方 `<!-- AUTO-QUESTIONS-START -->` 区块**：由脚本自动汇总关联真题，请勿手动修改。
 
 完成人工校对后，可将页面顶部状态行改为：
@@ -70,7 +70,7 @@ PR 工作流会对相关改动运行 31 项离线单测（v3 抽题/打标、章
 > 所属科目：数学分析 · 状态：`已人工核验`
 ```
 
-重跑 `scripts/build_pages.py` 后，`wiki/README.md` 会自动扫描并更新状态统计。
+重跑 `scripts/pipeline/build_pages.py` 后，`wiki/README.md` 会自动扫描并更新状态统计。
 
 ## 4. 贡献人工校对解答
 
@@ -93,7 +93,7 @@ PR 工作流会对相关改动运行 31 项离线单测（v3 抽题/打标、章
 请运行并确认通过：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/lint_papers.py --check-questions
+.\.venv\Scripts\python.exe scripts/pipeline/lint_papers.py --check-questions
 ```
 
 同时对照 [PR 自检模板](./.github/PULL_REQUEST_TEMPLATE.md) 检查 diff，确认没有临时文件、私密资料或未经核验的版权内容。小型文字勘误也可通过网页编辑提交。

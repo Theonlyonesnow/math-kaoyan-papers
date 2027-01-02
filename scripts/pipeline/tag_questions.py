@@ -1,7 +1,7 @@
 """AI semantic tagging for ZiiMath v3 sharded data (single responsibility: topics only).
 
 Reads/writes:
-  data/<year>/questions.json   (via scripts/data_store.py)
+  data/<year>/questions.json   (via scripts/core/data_store.py)
   data/manifest.json           (rebuilt only after actual question writes)
   data/taxonomy.json           (strict label whitelist)
 
@@ -33,8 +33,12 @@ except ImportError:  # keep unit tests / CI runnable without python-dotenv insta
         return False
 
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[2]
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 
 PARSED_DIR = ROOT / "_parsed"
@@ -407,7 +411,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"写回阶段额外拦截受保护已有标签 {protected_at_apply} 题。")
     print(f"\n全部完成！累计修正 {changed_total} 道题的标签。")
     print(f"改动对照表：{c_path}")
-    print("请接着运行：.\\.venv\\Scripts\\python.exe scripts/build_pages.py")
+    print("请接着运行：.\\.venv\\Scripts\\python.exe scripts/pipeline/build_pages.py")
 
 
 if __name__ == "__main__":

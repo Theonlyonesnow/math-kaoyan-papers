@@ -21,14 +21,22 @@ __pycache__/
 venv/
 env/
 
-# Temporary & cache files
+# Temporary, backup & cache files
 *.tmp
 *.temp
 *.log
 *.swp
 *.swo
+*.bak
+*.orig
+*.rej
 .cache/
 tmp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
 
 # OS metadata
 .DS_Store
@@ -41,8 +49,17 @@ node_modules/
 .vitepress/dist/
 public/data/
 
+# Local AI proofreading output
 _ai_proofread/
 
-# Local handoff notes and archived scripts
+# Local handoff notes, AI/editor workspaces, and archived scripts
 _info_and_todo/
+.workbuddy/
+.vscode/
+.idea/
+.cursor/
+.claude/
+.gemini/
+.agent/
+*.code-workspace
 scripts/_legacy/

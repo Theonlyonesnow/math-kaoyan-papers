@@ -14,11 +14,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 KNOWLEDGE_PATH = DATA_DIR / "knowledge.json"
-DRAFT_PATH = ROOT / "_info_and_todo" / "knowledge_v2_draft.json"
-MAPPING_PATH = ROOT / "_info_and_todo" / "pending_mapping_draft.json"
+DRAFT_PATH = ROOT / "_info_and_todo" / "drafts" / "knowledge_v2_draft.json"
+MAPPING_PATH = ROOT / "_info_and_todo" / "drafts" / "pending_mapping_draft.json"
 
 
 def normalize(value: str) -> str:

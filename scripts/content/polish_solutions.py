@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOLUTION_DIR = ROOT / "data" / "2026" / "solutions"
 MAX_INLINE_MATH_CHARS = 45
 MAX_SAMPLES = 5

@@ -1,11 +1,11 @@
 """Normalize residual \\(...\\) / \\[...\\] delimiters inside solution ``brief`` fields.
 
-Only ``knowledge_points[].brief`` in ``data/2026/solutions/*.json`` is touched.
+Only ``knowledge_points[].brief`` in ``data/<year>/solutions/*.json`` is touched.
 Files are rewritten with ``indent=2``, UTF-8 and a trailing newline only when changed.
 
 Usage:
-    python scripts/clean_solution_briefs.py --dry-run
-    python scripts/clean_solution_briefs.py --write
+    python scripts/content/clean_solution_briefs.py --dry-run
+    python scripts/content/clean_solution_briefs.py --write
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "data" / "2026" / "solutions"
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = ROOT / "data"
 
 OLD_DELIM_RE = re.compile(r"\\\(|\\\)|\\\[|\\\]")
 
@@ -34,7 +34,7 @@ def main() -> int:
     args = parser.parse_args()
     write = bool(args.write)
 
-    shards = sorted(SOLUTIONS_DIR.glob("*.json"))
+    shards = sorted(p for p in DATA_DIR.glob("*/solutions/*.json"))
     changed_files = 0
     changed_fields = 0
     changed_delims = 0

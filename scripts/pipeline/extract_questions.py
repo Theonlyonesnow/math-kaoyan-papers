@@ -1,7 +1,7 @@
 """Extract single questions from papers/<year>/ into v3 sharded data/<year>/questions.json.
 
 Design highlights:
-- Writes through scripts/data_store.py, scoped by required `--year`.
+- Writes through scripts/core/data_store.py, scoped by required `--year`.
 - New questions use v3 fields: id / legacy_id / subject_code / school_code /
   solution_pack / has_solution flags; never writes legacy `ai_solution` or
   `knowledge_points` fields and never pre-creates solution shards.
@@ -25,8 +25,12 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[2]
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 from lint_papers import PURE_SECTION_HEADER_RE, RECALL_NOTE_RE, STUB_MISSING_RE  # noqa: E402
 
@@ -572,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.dry_run:
             raise SystemExit(
                 "存在未识别学校或科目，已中止且零写入。请先补充 data/schools.json 或 "
-                "scripts/data_store.py 的 SUBJECT_CODES 后重跑。"
+                "scripts/core/data_store.py 的 SUBJECT_CODES 后重跑。"
             )
 
     # ---- load existing year data (read-only) ----

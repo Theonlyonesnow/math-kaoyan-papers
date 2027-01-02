@@ -15,7 +15,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from mineru import MinerU
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_PDF_DIR = PROJECT_ROOT / "_raw_pdfs"
 PARSED_DIR = PROJECT_ROOT / "_parsed"
 ENV_FILE = PROJECT_ROOT / ".env"

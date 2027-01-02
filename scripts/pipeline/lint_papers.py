@@ -9,7 +9,11 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT

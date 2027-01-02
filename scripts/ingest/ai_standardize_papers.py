@@ -9,7 +9,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 PAPERS_DIR = ROOT / "papers"
 OUT_DIR = ROOT / "_ai_proofread"
 REPORT_PATH = OUT_DIR / "proofread_report.md"

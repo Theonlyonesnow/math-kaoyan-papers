@@ -13,8 +13,8 @@ Safety rules:
 - solutions JSON keeps indent=2 / UTF-8 and rebuilds manifest after writes
 
 Usage:
-  python scripts/wrap_long_formulas.py --dry-run
-  python scripts/wrap_long_formulas.py --apply
+  python scripts/content/wrap_long_formulas.py --dry-run
+  python scripts/content/wrap_long_formulas.py --apply
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 MARKER = "<!-- AUTO-QUESTIONS-START -->"
 SAFE_ENV_RE = re.compile(
     r"\\begin\{(?:aligned|align\*?|cases|pmatrix|bmatrix|vmatrix|array|gathered|split|multline)\}"
@@ -427,7 +427,7 @@ console.log(JSON.stringify({ total: items.length, errors }));
         text=True,
         encoding="utf-8",
         capture_output=True,
-        cwd=str(Path(__file__).resolve().parent.parent),
+        cwd=str(ROOT),
     )
     if proc.returncode != 0:
         raise RuntimeError(f"KaTeX validator failed: {proc.stderr[:1000]}")
@@ -676,7 +676,7 @@ def print_report(formulas: list[FormulaEdit], kind: str, total_scope: int):
 def write_tier3_report(wiki: list[FormulaEdit], sols: list[FormulaEdit]) -> Path:
     from collections import Counter
 
-    out_path = ROOT / "_info_and_todo" / "LONG_FORMULAS_TIER3.md"
+    out_path = ROOT / "_info_and_todo" / "active" / "LONG_FORMULAS_TIER3.md"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wiki_t3 = [f for f in wiki if not f.rows]
     sol_t3 = [f for f in sols if not f.rows]
@@ -794,7 +794,7 @@ def main(argv: list[str] | None = None) -> int:
             # solutions: replace blocks in content strings in memory
             changed_shards = apply_solution_edits(sol_shards, sol_formulas)
             if changed_shards:
-                sys.path.insert(0, str(ROOT / "scripts"))
+                sys.path.insert(0, str(ROOT / "scripts" / "core"))
                 import data_store
                 for rel in changed_shards:
                     data = sol_shards[rel]

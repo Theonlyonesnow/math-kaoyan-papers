@@ -7,8 +7,8 @@ code span whose content is exactly a QID is converted to a normal link (backtick
 removed).
 
 Usage:
-    python scripts/linkify_wiki_qids.py --dry-run
-    python scripts/linkify_wiki_qids.py --write
+    python scripts/content/linkify_wiki_qids.py --dry-run
+    python scripts/content/linkify_wiki_qids.py --write
 """
 
 from __future__ import annotations
@@ -19,9 +19,8 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 WIKI_DIR = ROOT / "wiki"
-QUESTIONS_PATH = ROOT / "data" / "2026" / "questions.json"
 AUTO_START = "<!-- AUTO-QUESTIONS-START -->"
 
 QID_RE = re.compile(
@@ -156,7 +155,9 @@ def main() -> int:
     args = parser.parse_args()
     write = bool(args.write)
 
-    questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+    questions: list[dict] = []
+    for qpath in sorted((ROOT / "data").glob("*/questions.json")):
+        questions.extend(json.loads(qpath.read_text(encoding="utf-8")))
     qmap = {str(q["id"]): q for q in questions}
 
     pages = sorted(

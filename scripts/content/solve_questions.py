@@ -26,7 +26,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT
@@ -611,7 +615,7 @@ def main() -> None:
     prefix = f"{stop_reason}！" if stop_reason else "处理完毕！"
     print(
         f"\n{prefix}本次共保存 {total_saved}/{len(candidates)} 题。"
-        "请接着运行：.\\.venv\\Scripts\\python.exe scripts/build_pages.py"
+        "请接着运行：.\\.venv\\Scripts\\python.exe scripts/pipeline/build_pages.py"
     )
 
 

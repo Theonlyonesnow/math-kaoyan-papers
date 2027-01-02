@@ -19,7 +19,11 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT
@@ -306,7 +310,7 @@ def build_topics(
     readme: list[str] = [
         "# 按考点刷题总览",
         "",
-        "本页由 `scripts/build_pages.py` 根据 ZiiMath v3 分片题库自动生成，支持按科目与考点浏览单题（一题可属于多个考点）。",
+        "本页由 `scripts/pipeline/build_pages.py` 根据 ZiiMath v3 分片题库自动生成，支持按科目与考点浏览单题（一题可属于多个考点）。",
         "",
         f"- 收录总题数：**{total_q}**",
         f"- 已标注考点：**{classified_q}**（{classified_q / total_q * 100:.1f}%）" if total_q else "- 已标注考点：**0**",
@@ -424,7 +428,7 @@ def _render_wiki_auto_block(q_rows: list[tuple[dict, str]]) -> str:
     if not q_rows:
         lines.extend(
             [
-                "> 暂无已生成解答的关联真题。随着 `scripts/solve_questions.py` 逐步运行，这里会自动汇总引用本知识点的真题年份、学校、题号与一句话用法。",
+                "> 暂无已生成解答的关联真题。随着 `scripts/content/solve_questions.py` 逐步运行，这里会自动汇总引用本知识点的真题年份、学校、题号与一句话用法。",
                 "",
                 AUTO_END,
             ]
@@ -656,7 +660,7 @@ def build_wiki(
         f"> **当前状态：{status_summary}**",
         ">",
         "> 每个知识点页面保留人工正文，新增页面先生成大纲骨架；脚本重跑**不会覆盖**手写内容，仅刷新别名提示与真题反链。"
-        "下方 `AUTO-QUESTIONS` 区块由 `scripts/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。",
+        "下方 `AUTO-QUESTIONS` 区块由 `scripts/pipeline/build_pages.py` 自动从 ZiiMath v3 分片题库汇总关联真题表。",
         "",
         f"- 预置核心知识点：**{total_kps}** 个",
         status_bullet,
@@ -664,8 +668,8 @@ def build_wiki(
         "",
         "## 如何使用",
         "",
-        "1. 运行 `scripts/solve_questions.py` 为单题生成 AI 参考解答与 `knowledge_points`；",
-        "2. 运行 `scripts/build_pages.py` 自动刷新本目录真题关联表及单题知识点双链；",
+        "1. 运行 `scripts/content/solve_questions.py` 为单题生成 AI 参考解答与 `knowledge_points`；",
+        "2. 运行 `scripts/pipeline/build_pages.py` 自动刷新本目录真题关联表及单题知识点双链；",
         "3. 欢迎提交 PR 完善任意知识点的定义、定理证明与常见反例。",
         "",
     ]

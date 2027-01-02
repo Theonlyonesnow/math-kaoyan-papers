@@ -21,8 +21,10 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = ROOT / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
+for _sub in ("core", "pipeline", "content"):
+    _p = str(SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import data_store as ds  # noqa: E402
 import extract_questions as eq  # noqa: E402

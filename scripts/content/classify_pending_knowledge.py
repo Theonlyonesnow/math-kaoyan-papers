@@ -1,7 +1,7 @@
 """Classify pending knowledge names against the private v2 taxonomy draft.
 
 This script never writes under data/. The only result target is
-_info_and_todo/pending_mapping_draft.json; resumable state lives under _parsed/.
+_info_and_todo/drafts/pending_mapping_draft.json; resumable state lives under _parsed/.
 By default it performs a local dry-run and makes no network request.
 """
 
@@ -16,14 +16,18 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 KNOWLEDGE_PATH = ROOT / "data" / "knowledge.json"
-TAXONOMY_PATH = ROOT / "_info_and_todo" / "knowledge_v2_draft.json"
+TAXONOMY_PATH = ROOT / "_info_and_todo" / "drafts" / "knowledge_v2_draft.json"
 AUDIT_PATH = ROOT / "_parsed" / "knowledge_audit.md"
 CHECKPOINT_PATH = ROOT / "_parsed" / "classify_pending_knowledge_checkpoint.json"
-OUTPUT_PATH = ROOT / "_info_and_todo" / "pending_mapping_draft.json"
+OUTPUT_PATH = ROOT / "_info_and_todo" / "drafts" / "pending_mapping_draft.json"
 DEFAULT_MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto"
 
 CLASSIFIER_SYSTEM_PROMPT = """你是考研数学知识词典的分类助手。只依据用户给出的封闭标准词表分类，不得新造 target。
@@ -236,7 +240,7 @@ def main() -> None:
         unresolved = [item["name"] for item in remaining if item["name"] not in completed]
         save_json(OUTPUT_PATH, {
             "source": "data/knowledge.json pending_knowledge",
-            "taxonomy": "_info_and_todo/knowledge_v2_draft.json",
+            "taxonomy": "_info_and_todo/drafts/knowledge_v2_draft.json",
             "model": model,
             "pending_total": len(pending),
             "auto_matched_count": len(auto),

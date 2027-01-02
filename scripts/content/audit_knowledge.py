@@ -7,7 +7,12 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-import data_store as ds
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1]
+for _sub in ("core", "pipeline", "content"):
+    _p = str(_SCRIPTS_DIR / _sub)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT
 KNOWLEDGE_PATH = ROOT / "data" / "knowledge.json"
@@ -136,7 +141,7 @@ def main() -> None:
     lines = [
         "# 全库知识点审计",
         "",
-        "> 由 `scripts/audit_knowledge.py` 本地生成；关联数按不同题目 ID 去重。",
+        "> 由 `scripts/content/audit_knowledge.py` 本地生成；关联数按不同题目 ID 去重。",
         f"> 正式知识点：{len(formal)}；pending：{len(pending)}；当前题目：{len(questions)}。",
         "",
         "## 正式知识点（按科目）",
