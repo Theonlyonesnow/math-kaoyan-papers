@@ -1,8 +1,9 @@
 """Apply origin revisions from a spec module (P3 主线一步骤 3).
 
 Usage:
-  python scripts/pipeline/apply_origin_revisions.py --spec revision_spec_2026_trial            # dry-run（默认）
+  python scripts/pipeline/apply_origin_revisions.py --spec revision_spec_2026_trial            # dry-run（默认，短名自动解析到 scripts/specs/）
   python scripts/pipeline/apply_origin_revisions.py --spec revision_spec_2026_trial --apply    # 正式写库
+  python scripts/pipeline/apply_origin_revisions.py --spec scripts/specs/revision_spec_2026_batch_d.py --apply  # 显式路径同样支持
 
 Per question (from spec):
   1. questions.json: 题干替换/剥离（保持纯净，不放方括号标注）+ origin_status /
@@ -53,6 +54,21 @@ ROOT = ds.ROOT
 
 MARKER_RE = re.compile(r"\s*\*\*\[(?:疑似有误|回忆不全|题目缺失)\]\*\*")
 NOTE_BLOCK_RE = re.compile(r"(?m)^[ \t]*>[^\n]*\[AI 校对说明\][^\n]*(?:\n[ \t]*>[^\n]*)*\n?")
+
+
+def resolve_spec_path(spec_arg: str) -> Path:
+    """Resolve --spec: explicit path first, then short name under scripts/specs/."""
+    given = Path(spec_arg)
+    if given.exists():
+        return given
+    name = given.name
+    if spec_arg == name and not given.suffix:
+        specs_dir = _SCRIPTS_DIR / "specs"
+        for suffix in (".py", ".json"):
+            cand = specs_dir / f"{name}{suffix}"
+            if cand.exists():
+                return cand
+    raise FileNotFoundError(f"未找到规格文件：{spec_arg}（显式路径或 scripts/specs/<name>.py）")
 
 
 def load_spec(path: Path) -> dict:
@@ -156,7 +172,7 @@ def process() -> int:
     parser.add_argument("--apply", action="store_true", help="正式写库（默认 dry-run）")
     args = parser.parse_args()
 
-    spec = load_spec(Path(args.spec))
+    spec = load_spec(resolve_spec_path(args.spec))
     year = int(spec["year"])
     questions = ds.load_year_questions(year)
     packs = ds.load_year_solutions(year)

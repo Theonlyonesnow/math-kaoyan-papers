@@ -53,7 +53,7 @@ python scripts/pipeline/build_pages.py
 $env:NODE_OPTIONS='--max-old-space-size=6144'; npm run docs:build
 ```
 
-PR 工作流会对相关改动运行 44 项离线单测（v3 抽题/打标、章节标题/说明句回归、Wiki 状态统计、长公式折行）、题库 lint 和 6144 MB 站点构建；合并到 main 后由 GitHub Pages 工作流部署（`npm ci` + npm 缓存）。
+PR 工作流会对相关改动运行 81 项离线单测（v3 抽题/打标、章节标题/说明句回归、Wiki 状态统计、长公式折行、归档导出、知识点打标与 origin 修订引擎）、题库 lint 和 6144 MB 站点构建；合并到 main 后由 GitHub Pages 工作流部署（`npm ci` + npm 缓存）。
 
 题目数据采用 v3 结构：`data/<year>/questions.json` 存题干与元数据；每题的 `solution_shard` 指向 `data/<year>/solutions/<shard>.json`。`tag_questions.py` 与 `extract_questions.py` 均已适配 v3：`extract_questions.py --year <年份>` 按年抽取并增量合并（`--dry-run` 可预演；已有题的 `topics`/`difficulty`/`solution_shard` 等保护不覆盖；未知学校/科目需先补映射表），`tag_questions.py --year <年份>` 通过 `data_store.py` 只更新 `topics`（已有非占位标签默认受保护，写入后自动重建 `manifest.json`）。新增年份请先 `--dry-run` 预检。`build_pages.py` 会重建 `data/manifest.json` 并改写 `topics/`、`wiki/` 反链与年度试卷索引，**不得与 `solve_questions.py`、`repack_solutions.py`、`extract_questions.py` 等数据写入脚本并发运行**，请单独执行。
 

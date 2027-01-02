@@ -48,6 +48,7 @@ class SamePaperMultiQuestionTests(unittest.TestCase):
                 mock.patch.object(ds, "save_year_questions"),
                 mock.patch.object(ds, "save_year_solutions"),
                 mock.patch.object(ds, "rebuild_manifest"),
+                mock.patch.object(aor, "resolve_spec_path", return_value=Path("dummy")),
                 mock.patch.object(aor, "load_spec", return_value=spec),
                 mock.patch.object(sys, "argv", ["apply_origin_revisions.py", "--spec", "dummy", "--apply"]),
             ]
@@ -116,6 +117,31 @@ class SamePaperMultiQuestionTests(unittest.TestCase):
         self.assertIn("2. （10 分） 第二题条件 $b=2$。", out)
         self.assertNotIn("[疑似有误]", out)
         self.assertNotIn("[AI 校对说明]", out)
+
+
+class SpecResolutionTests(unittest.TestCase):
+    """--spec 短名自动解析到 scripts/specs/，显式路径保持兼容。"""
+
+    def test_short_name_resolves_to_specs_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            specs = Path(tmp) / "specs"
+            specs.mkdir()
+            (specs / "revision_spec_2026_demo.py").write_text("YEAR = 2026\nQUESTIONS = []\n", encoding="utf-8")
+            with mock.patch.object(aor, "_SCRIPTS_DIR", Path(tmp)):
+                self.assertEqual(
+                    aor.resolve_spec_path("revision_spec_2026_demo"),
+                    specs / "revision_spec_2026_demo.py",
+                )
+
+    def test_explicit_path_takes_priority(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "custom.json"
+            path.write_text('{"year": 2026, "questions": []}', encoding="utf-8")
+            self.assertEqual(aor.resolve_spec_path(str(path)), path)
+
+    def test_missing_spec_raises(self):
+        with self.assertRaises(FileNotFoundError):
+            aor.resolve_spec_path("revision_spec_not_exist")
 
 
 if __name__ == "__main__":
