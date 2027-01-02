@@ -2023,7 +2023,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "6. （20 分）**[疑似有误]** 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上二阶可导，$f(0)=0$，$f\\left(\\frac{1}{2}\\right)=1$，$f(1)=0$，证明：存在 $\\xi\\in(0,1)$，满足 $f''(\\xi)=-4$。\n\n> **[AI 校对说明]** 原条件 $f(0)=0$、$f(1/2)=1$、$f(1)=0$ 与结论 $f''(\\xi)=-4$ 存在明显疑点：例如二次函数 $f(x)=4x(1-x)$ 满足给定三点，但 $f''(x)=-8$，故结论不成立。合理猜测原题可能为 $f(1/2)=1/2$ 或结论应为 $f''(\\xi)=-8$（或类似数值），此处保留原题干不擅自篡改。",
+    "stem": "6. （20 分） 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上二阶可导，$f(0)=0$，$f\\left(\\frac{1}{2}\\right)=1$，$f(1)=0$，证明：存在 $\\xi\\in(0,1)$，满足 $f''(\\xi)=-8$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -2034,7 +2034,11 @@
     "knowledge_tags": [
       "Rolle 定理",
       "Taylor 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题三点值下按字面结论不成立（$f(x)=4x(1-x)$ 满足三点而 $f''\\equiv-8$），按二阶差商 $4(f(1)-2f(\\frac12)+f(0))=-8$ 订正结论为 $f''(\\xi)=-8$（最小改动，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CSU-06"
   },
   {
     "id": "2026-MA-CSU-07",
@@ -2512,7 +2516,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "2. **[疑似有误]** 已知\n\n$$\np(x)=1-x+\\frac{x^2}{2}+\\cdots+(-1)^n\\frac{x^n}{n},\n$$\n\n证明：当 $n$ 为奇数时无实根，当 $n$ 为偶数时仅有一个实根。\n\n> **[AI 校对说明]** 原式中分母为 $n$ 时，$n=1$ 即 $p(x)=1-x$ 有实根，且奇次多项式必有实根，与结论矛盾；疑为阶乘、符号或奇偶结论抄录有误。保留原题干。",
+    "stem": "2. 已知\n\n$$\np(x)=1-x+\\frac{x^2}{2}+\\cdots+(-1)^n\\frac{x^n}{n},\n$$\n\n证明：当 $n$ 为奇数时有且仅有一个实根，当 $n$ 为偶数时无实根。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -2523,7 +2527,11 @@
     "knowledge_tags": [
       "函数单调性与极值",
       "介值定理与零点定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "按字面奇偶结论与 $n=1$（$p_1=1-x$ 有实根）、$n=2$（$p_2>0$ 无实根）矛盾，由导数符号分析订正为“$n$ 为奇数时有且仅有一个实根，$n$ 为偶数时无实根”（奇偶结论颠倒，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUG-02"
   },
   {
     "id": "2026-MA-CUG-03",
@@ -3048,7 +3056,7 @@
       "函数项级数与一致收敛",
       "函数极限与连续"
     ],
-    "stem": "6. **[疑似有误]** 解答如下问题：\n\n(1) 证明级数 $\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{x^n+\\frac{2^n}{n(n+1)}}$ 在 $(-\\infty,+\\infty)$ 上一致收敛。\n\n(2) 求 $\\lim_{x\\to0}\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{x^n+\\frac{2^n}{n(n+1)}}$。\n\n> **[AI 校对说明]** 第 6(1) 题原文标注“可能有误”：该级数在 $(-\\infty,+\\infty)$ 上一致收敛的结论疑似不成立，区间或分母中的 $x^n$ 可能抄录有误；此处保留原题。第 6(2) 题沿用第 6(1) 题的级数表达式。",
+    "stem": "6. 解答如下问题：\n\n(1) 证明级数 $\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{x^n+\\frac{2^n}{n(n+1)}}$ 在 $[-\\frac12,\\frac12]$ 上一致收敛。\n\n(2) 求 $\\lim_{x\\to0}\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{x^n+\\frac{2^n}{n(n+1)}}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -3059,7 +3067,11 @@
     "knowledge_tags": [
       "Weierstrass M 判别法",
       "逐项求导与逐项积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原级数在 $x=-1$ 及 $x_n\\to-2$ 等处分母为零，故 (1) 在 $(-\\infty,+\\infty)$ 上一致收敛不成立；按 (2) 极限所需将区间收窄为 $[-\\frac12,\\frac12]$，由 M 判别法可证（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-OUC-06"
   },
   {
     "id": "2026-MA-OUC-07",
@@ -3162,7 +3174,7 @@
     "topics": [
       "不定积分与定积分"
     ],
-    "stem": "3. **[疑似有误]** 变限积分 $f(x)=\\int_0^x t e^t\\,\\mathrm{d}t$，则 $f(x)=$（ ）\n\nA. $x e^x+e^x-1$\nB. $x e^x+e^x$\nC. $e^x$\nD. $0$\n\n> **[AI 校对说明]** 题干“则 $f(x)=$”与所给选项不匹配，疑似漏写导数符号或原题被抄错：若求 $f''(x)$ 可选 B（$f'(x)=xe^x$）；若求原变限积分应为 $(x-1)e^x+1$。此处按原文保留。",
+    "stem": "3. 变限积分 $f(x)=\\int_0^x t e^t\\,\\mathrm{d}t$，则 $f''(x)=$（ ）\n\nA. $x e^x+e^x-1$\nB. $x e^x+e^x$\nC. $e^x$\nD. $0$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -3172,7 +3184,11 @@
     "solution_shard": "MA-03",
     "knowledge_tags": [
       "定积分计算与应用"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "直接计算 $f(x)=(x-1)e^x+1$ 不在选项中，而 $f''(x)=(x+1)e^x=xe^x+e^x$ 恰为选项 B，故将题干“则 $f(x)=$”订正为“则 $f''(x)=$”（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUMT-03"
   },
   {
     "id": "2026-MA-CUMT-04",
@@ -3833,7 +3849,7 @@
     "topics": [
       "一致连续"
     ],
-    "stem": "2. 证明 $f(x)=e^x\\cos\\frac{1}{x}$ 在 $(0,1)$ 上的一致连续性。**[疑似有误]**\n\n> **[AI 校对说明]** $f(x)=e^x\\cos\\frac{1}{x}$ 在 $(0,1)$ 上振荡，并不一致连续；原题可能应为“证明不一致连续性”或函数/区间有误，此处保留原题干。",
+    "stem": "2. 证明 $f(x)=e^x\\cos\\frac{1}{x}$ 在 $(0,1)$ 上的不一致连续性。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -3843,7 +3859,11 @@
     "solution_shard": "MA-03",
     "knowledge_tags": [
       "一致连续与 Cantor 定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$f(x)=e^x\\cos\\frac1x$ 在 $(0,1)$ 上并不一致连续（取 $a_n=\\frac1{2n\\pi},b_n=\\frac1{(2n+1)\\pi}$），故将“证明一致连续性”订正为“证明不一致连续性”（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUMTB-02"
   },
   {
     "id": "2026-MA-CUMTB-03",
@@ -4004,7 +4024,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "8. **[疑似有误]** 设 $f(x)$ 在 $[0,1]$ 上连续，$I=\\int_0^1 f(x)\\,\\mathrm{d}x\\neq 0$，证明：在 $[0,1]$ 内存在两个不同的点 $x_1,x_2$，使得\n\n$$\n\\frac{1}{f(x_1)}+\\frac{1}{f(x_2)}=\\frac{2}{I}.\n$$\n\n> **[AI 校对说明]** 题干未说明 $f(x)\\neq 0$（或 $f$ 在 $[0,1]$ 上同号/恒正），否则所给分式可能无定义；此处保留原题干。",
+    "stem": "8. 设 $f(x)$ 在 $[0,1]$ 上连续且无零点，$I=\\int_0^1 f(x)\\,\\mathrm{d}x\\neq 0$，证明：在 $[0,1]$ 内存在两个不同的点 $x_1,x_2$，使得\n\n$$\n\\frac{1}{f(x_1)}+\\frac{1}{f(x_2)}=\\frac{2}{I}.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -4015,7 +4035,11 @@
     "knowledge_tags": [
       "积分中值定理",
       "介值定理与零点定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题仅设 $I=\\int_0^1f\\ne0$ 不能排除 $f$ 取零值，$\\frac1{f(x)}$ 可能无定义；补写“$f(x)$ 在 $[0,1]$ 上无零点”（由连续性即恒正或恒负）后命题成立（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUMTB-08"
   },
   {
     "id": "2026-MA-CUMTB-09",
@@ -4148,7 +4172,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "4. **[疑似有误]** 设 $y=f(x)$ 是 $e^x+xy=e$ 在 $(0,1)$ 点附近确定的隐函数，求 $f''(0)$。\n\n> **[AI 校对说明]** 题干为“$e^x+xy=e$ 在 $(0,1)$ 点附近……”，但 $(0,1)$ 代入 $e^x+xy$ 得 $1$ 而非 $e$；可能原题为 $e^y+xy=e$（代入成立）或点为 $(1,0)$，请人工核对。",
+    "stem": "4. 设 $y=f(x)$ 是 $e^y+xy=e$ 在 $(0,1)$ 点附近确定的隐函数，求 $f''(0)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -4159,7 +4183,11 @@
     "knowledge_tags": [
       "隐函数存在定理",
       "隐函数与参数方程求导"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$(0,1)$ 代入 $e^x+xy=e$ 得 $1\\ne e$，而备选 $(1,0)$ 与“求 $f''(0)$”不相容；订正方程为 $e^y+xy=e$，得 $f''(0)=\\frac1{e^2}$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-USTC-04"
   },
   {
     "id": "2026-MA-USTC-05",
@@ -20861,7 +20889,7 @@
     "topics": [
       "函数极限与连续"
     ],
-    "stem": "1. （15 分）**[疑似有误]** 求\n\n$$\n\\lim_{x \\to 1^{+}} (1-x^2)^{\\frac{1}{\\ln(1-x)}}.\n$$\n\n> **[AI 校对说明]** 当 $x \\to 1^{+}$ 时 $1-x<0$，$\\ln(1-x)$ 在实数范围内无意义；此处通常应为 $x \\to 1^{-}$，此时极限为 $e$。请核对原题。",
+    "stem": "1. （15 分） 求\n\n$$\n\\lim_{x \\to 1^{-}} (1-x^2)^{\\frac{1}{\\ln(1-x)}}.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -20871,7 +20899,11 @@
     "solution_shard": "MA-15",
     "knowledge_tags": [
       "重要极限与等价无穷小"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$x\\to1^+$ 时 $1-x<0$，$\\ln(1-x)$ 在实数范围内无意义；订正为 $x\\to1^-$，极限为 $e$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-USTS-01"
   },
   {
     "id": "2026-MA-USTS-02",
@@ -20889,7 +20921,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "2. （15 分）**[疑似有误]** 已知 $f(1)=f(0)$，$f(x)$ 在 $[0,1]$ 上连续，证明：存在 $\\xi\\in(0,1)$，使得\n\n$$\nf(\\xi)=f\\left(\\xi+\\frac{1}{2}\\right).\n$$\n\n> **[AI 校对说明]** 题干中 $\\xi\\in(0,1)$ 与 $f(\\xi+\\frac12)$ 的定义域不匹配；常见结论是存在 $\\xi\\in[0,\\frac12]$。开区间 $(0,\\frac12)$ 不一定成立，例如 $f(x)=\\sin 2\\pi x$。请核对原题。",
+    "stem": "2. （15 分） 已知 $f(1)=f(0)$，$f(x)$ 在 $[0,1]$ 上连续，证明：存在 $\\xi\\in[0,\\frac12]$，使得\n\n$$\nf(\\xi)=f\\left(\\xi+\\frac{1}{2}\\right).\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -20899,7 +20931,11 @@
     "solution_shard": "MA-15",
     "knowledge_tags": [
       "介值定理与零点定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 $\\xi\\in(0,1)$ 与 $f(\\xi+\\frac12)$ 定义域不匹配，且开区间 $(0,\\frac12)$ 有 $f(x)=\\sin2\\pi x$ 反例；订正结论为存在 $\\xi\\in[0,\\frac12]$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-USTS-02"
   },
   {
     "id": "2026-MA-USTS-03",
@@ -21266,7 +21302,7 @@
     "topics": [
       "数项级数"
     ],
-    "stem": "5. （15 分）**[疑似有误]** 求\n\n$$\n\\sum_{k=1}^{\\infty} \\left( \\frac{(-1)^k}{2n+1} + \\frac{1}{k(k+1)} \\right)\n$$\n\n> **[AI 校对说明]** 求和指标为 $k$，但第一项分母写作 $2n+1$，疑为 $2k+1$；按原式第一项与 $k$ 无关，级数可能发散。此处保留原式。",
+    "stem": "5. （15 分） 求\n\n$$\n\\sum_{k=1}^{\\infty} \\left( \\frac{(-1)^k}{2k+1} + \\frac{1}{k(k+1)} \\right)\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -21277,7 +21313,11 @@
     "knowledge_tags": [
       "数项级数基本性质",
       "Taylor 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "求和指标为 $k$，分母 $2n+1$ 为混用指标（原式通项不趋零、级数发散）；订正为 $2k+1$ 后由 $\\arctan1=\\frac\\pi4$ 与裂项 $=1$ 得和为 $\\frac\\pi4$（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NWU-05"
   },
   {
     "id": "2026-MA-NWU-06",
@@ -21388,7 +21428,7 @@
       "不定积分与定积分",
       "函数极限与连续"
     ],
-    "stem": "9. （15 分）**[疑似有误]** 已知黎曼函数\n\n```math\nR(x)=\n\\begin{cases}\n\\dfrac{1}{q}, & x=\\dfrac{p}{q}, \\\\\n0, & x \\text{ 为无理数}, \\\\\n1, & x=0,1.\n\\end{cases}\n```\n\n其中 $p,q$ 为正整数，且 $(p,q)=1$。讨论并说明 $R(x)$ 在 $[0,1]$ 上的可积性与连续性。\n\n> **[AI 校对说明]** 原题自注“可能有误，黎曼函数在端点处取值应为 0”。此处保留原定义（$x=0,1$ 时取 $1$）；通常黎曼函数在 $0,1$ 处取 $0$，请以教材定义复核。",
+    "stem": "9. （15 分） 已知黎曼函数\n\n```math\nR(x)=\n\\begin{cases}\n\\dfrac{1}{q}, & x=\\dfrac{p}{q}, \\\\\n0, & x \\text{ 为无理数}, \\\\\n1, & x=0,1.\n\\end{cases}\n```\n\n其中 $p,q$ 为正整数，且 $(p,q)=1$。讨论并说明 $R(x)$ 在 $[0,1]$ 上的可积性与连续性。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -21400,7 +21440,10 @@
       "Riemann 可积准则",
       "连续性与间断点",
       "实数集与确界原理"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：所给分段定义（$R(0)=R(1)=1$）自洽且解答完整——在 $[0,1]$ 上可积、连续点恰为 $(0,1)$ 内无理点；仅与教材常见端点取值 $0$ 的约定不同，不改变可积性，题干按原回忆保留并在 note 记录该约定差异。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-NWU-10",
@@ -26818,7 +26861,7 @@
     "topics": [
       "解析几何"
     ],
-    "stem": "1. （15 分）**[疑似有误]** 求通过直线\n\n```math\n\\begin{cases}\nx + 5y + z = 0 \\\\\nx - 2z + 4 = 0\n\\end{cases}\n```\n\n且与平面 $cx-4y+8z+12=0$ 成 $\\frac{\\pi}{4}$ 角的平面方程。\n\n> **[AI 校对说明]** 平面方程中参数 $c$ 未在题干说明，疑似 OCR 多识或原题漏条件；已按原样保留，请核对。",
+    "stem": "1. （15 分） 求通过直线\n\n```math\n\\begin{cases}\nx + 5y + z = 0 \\\\\nx - 2z + 4 = 0\n\\end{cases}\n```\n\n且与平面 $cx-4y+8z+12=0$（其中 $c$ 为给定实参数）成 $\\frac{\\pi}{4}$ 角的平面方程。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -26829,7 +26872,11 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "向量代数"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题中平面方程含参数 $c$ 而未说明，补写“其中 $c$ 为给定实参数”，按平面束给出参数化解与 $C_c=0$/$\\Delta_c\\ge0$ 存在性条件（非逐字原卷；若 $c$ 为 OCR 衍字则无法还原）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-GA-CUG-01"
   },
   {
     "id": "2026-GA-CUG-02",
@@ -26936,7 +26983,7 @@
       "矩阵",
       "行列式"
     ],
-    "stem": "5. （15 分）**[疑似有误]** 设 $A$ 是 $n$ 阶方阵，证明：\n\n$$\n(A^{*})^{k}=|A|^{n-2}A.\n$$\n\n> **[AI 校对说明]** 公式中的 $k$ 未定义，且常见恒等式为 $(A^{*})^{*}=|A|^{n-2}A$；原式疑似有误，已按原样保留。",
+    "stem": "5. （15 分） 设 $A$ 是 $n$ 阶方阵，证明：\n\n$$\n(A^{*})^{*}=|A|^{n-2}A.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -26946,7 +26993,11 @@
     "solution_shard": "MIX-02",
     "knowledge_tags": [
       "伴随矩阵与矩阵方程"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$(A^*)^k$ 中 $k$ 未定义且按幂理解一般不成立，订正为经典伴随恒等式 $(A^*)^*=|A|^{n-2}A$（$n\\ge2$，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-GA-CUG-05"
   },
   {
     "id": "2026-GA-CUG-06",
@@ -26965,7 +27016,7 @@
       "二次型",
       "矩阵"
     ],
-    "stem": "6. （15 分）**[疑似有误]** 设 $A$ 是一个 $n$ 阶实对称矩阵，证明：$A$ 半正定（或正定）的充要条件是：对任意实列向量 $x$，若 $x^{\\mathrm{T}}Ax=0$，则 $Ax=0$。\n\n> **[AI 校对说明]** 该条件通常刻画半正定；“（或正定）”疑似原题抄写有误，正定情形一般表述为对任意非零实列向量 $x$ 有 $x^{\\mathrm{T}}Ax>0$。已按原样保留。",
+    "stem": "6. （15 分） 设 $A$ 是一个 $n$ 阶实对称矩阵，证明：$A$ 半正定或半负定的充要条件是：对任意实列向量 $x$，若 $x^{\\mathrm{T}}Ax=0$，则 $Ax=0$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -26976,7 +27027,11 @@
     "knowledge_tags": [
       "正定矩阵与半正定矩阵",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "条件 $x^{\\mathrm T}Ax=0\\Rightarrow Ax=0$ 等价于非零特征值同号，即“半正定或半负定”（$A=-I_2$ 为反例证伪原结论）；结论由“半正定（或正定）”订正为“半正定或半负定”（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-GA-CUG-06"
   },
   {
     "id": "2026-GA-CUG-07",
@@ -27052,7 +27107,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "9. （15 分）**[疑似有误]** 已知线性方程组\n\n```math\n\\begin{cases}\nx_{1}+x_{2}+x_{3}+x_{4}=-1 \\\\\n4x_{1}+3x_{2}+5x_{3}-x_{4}=-1 \\\\\nax_{1}+x_{2}+3x_{3}+6x_{4}=1\n\\end{cases}\n```\n\n有三个线性无关的解。\n\n(1) 证明：方程组的系数矩阵 $A$ 满足 $r(A)=2$；\n\n(2) 求 $a,b$ 的值及通解。\n\n> **[AI 校对说明]** 题干仅出现参数 $a$，未出现 $b$，第 (2) 问却要求 $a,b$ 的值，疑似漏写含 $b$ 的方程或系数；已按原样保留。",
+    "stem": "9. （15 分） 已知线性方程组\n\n```math\n\\begin{cases}\nx_{1}+x_{2}+x_{3}+x_{4}=-1 \\\\\n4x_{1}+3x_{2}+5x_{3}-x_{4}=-1 \\\\\nax_{1}+x_{2}+3x_{3}+bx_{4}=1\n\\end{cases}\n```\n\n有三个线性无关的解。\n\n(1) 证明：方程组的系数矩阵 $A$ 满足 $r(A)=2$；\n\n(2) 求 $a,b$ 的值及通解。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -27063,7 +27118,11 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "矩阵的秩与 Sylvester 不等式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第三行末系数 $6$ 与 (1) 的 $r(A)=2$ 矛盾，且 (2) 要求 $a,b$；订正为 $bx_4$，由行线性组合得 $a=2,b=-3$ 及通解（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-GA-CUG-09"
   },
   {
     "id": "2026-GA-CUG-10",
@@ -28603,7 +28662,7 @@
     "topics": [
       "多项式"
     ],
-    "stem": "1. （15 分）**[疑似有误]** 设 $f(x),g(x),h(x)$ 为实系数多项式，试给出“存在实系数多项式 $u(x),v(x)$ 使得 $u(x)f(x)+v(x)g(x)=h(x)^{\\prime}$”的充要条件，并求出满足条件下的 $u(x),v(x)$ 的表达式。\n\n> **[AI 校对说明]** 题干中的 $h(x)^{\\prime}$ 疑为 $h(x)$ 的误排；若原意为导数，通常应写作 $h'(x)$。此处按回忆版原样保留。",
+    "stem": "1. （15 分） 设 $f(x),g(x),h(x)$ 为实系数多项式，试给出“存在实系数多项式 $u(x),v(x)$ 使得 $u(x)f(x)+v(x)g(x)=h(x)^{\\prime}$”的充要条件，并求出满足条件下的 $u(x),v(x)$ 的表达式。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -28613,7 +28672,10 @@
     "solution_shard": "HA-03",
     "knowledge_tags": [
       "多项式整除与最大公因式"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：“$h(x)^{\\prime}$”仅记号不规范，按 $h'(x)$ 或 $h(x)$ 读，充要条件分别为 $(f,g)\\mid h'$ / $(f,g)\\mid h$，通解形式同构（解答两读法均已覆盖），非数学错误，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-UCAS-02",
@@ -29218,7 +29280,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "4. **[疑似有误]** $n$ 阶矩阵 $A$ 的各行元素之和为 $0$，秩为 $n-1$，则 $AX=0$ 的通解为\n\n> **[AI 校对说明]** 原题标注“可能有误”。若条件确为“各行元素之和为 $0$”，则全 $1$ 列向量是 $AX=0$ 的解；结合秩为 $n-1$，通解可写为 $k(1,1,\\cdots,1)^{\\mathrm{T}}$。请核对原题条件。",
+    "stem": "4. $n$ 阶矩阵 $A$ 的各行元素之和为 $0$，秩为 $n-1$，则 $AX=0$ 的通解为",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -29229,7 +29291,10 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：“各行元素之和为 $0$”+“秩 $n-1$”已充分确定 $AX=0$ 通解 $k(1,\\dots,1)^{\\mathrm T}$，条件自洽、解答完整，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-YNU-05",
@@ -29334,7 +29399,7 @@
     "topics": [
       "二次型"
     ],
-    "stem": "8. **[疑似有误]** 二次型 $x_1^2+2x_2^2-2x_3^2+2b x_1 x_3$ 的矩阵记为 $A$，$A$ 的特征值之和为 $1$，积为 $-12$，求 $b$ 的值，并将二次型用正交线性替换化为标准形，写出正交变换矩阵。\n\n> **[AI 校对说明]** 原题标注“可能有误”。按所给二次型矩阵，迹恒为 $1$，行列式为 $-4-2b^2$；由特征值之积为 $-12$ 可得 $b=\\pm 2$。题面标注待核。",
+    "stem": "8. 二次型 $x_1^2+2x_2^2-2x_3^2+2b x_1 x_3$ 的矩阵记为 $A$，$A$ 的特征值之和为 $1$，积为 $-12$，求 $b$ 的值，并将二次型用正交线性替换化为标准形，写出正交变换矩阵。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -29346,7 +29411,10 @@
       "特征值与相似对角化",
       "正交变换与酉变换",
       "二次型与惯性定理"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：迹恒为 $1$（冗余但不矛盾），由 $\\det A=-4-2b^2=-12$ 得 $b=\\pm2$，解答对两支均给出正交标准形与正交矩阵；题面可解，无需另加 $b>0$，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-YNU-09",
@@ -30362,7 +30430,7 @@
     "topics": [
       "多项式"
     ],
-    "stem": "12. （15 分）**[疑似有误]** 设 $\\mathbb{C}$ 上全体 $n$ 阶矩阵构成的线性空间为 $M_n(\\mathbb{C})$，$\\mathbb{C}$ 为复数域，$\\sigma$ 为 $M_n(\\mathbb{C})$ 上的线性变换，满足 $\\sigma(AB)=\\sigma(BA)$，证明：存在 $\\lambda\\in\\mathbb{C}$，满足 $\\sigma(A)=\\lambda\\mathrm{tr}(A)$，$\\forall A\\in M_n(\\mathbb{C})$。\n\n> **[AI 校对说明]** 第 12 题题干称 $\\sigma$ 为 $M_n(\\mathbb{C})$ 上的线性变换，但结论右侧 $\\lambda\\mathrm{tr}(A)$ 为标量，量纲不一致；若按矩阵值线性变换理解，且仅给定 $\\sigma(AB)=\\sigma(BA)$，结论也可能不成立。可能原题为 $\\mathbb{C}$ 值线性函数，或结论应为 $\\lambda\\mathrm{tr}(A)I$ 并另有条件；已保留原文，待人工核对。",
+    "stem": "12. （15 分） 设 $\\mathbb{C}$ 上全体 $n$ 阶矩阵构成的线性空间为 $M_n(\\mathbb{C})$，$\\mathbb{C}$ 为复数域，$\\sigma$ 为 $M_n(\\mathbb{C})$ 上的 $\\mathbb{C}$ 值线性函数，满足 $\\sigma(AB)=\\sigma(BA)$，证明：存在 $\\lambda\\in\\mathbb{C}$，满足 $\\sigma(A)=\\lambda\\mathrm{tr}(A)$，$\\forall A\\in M_n(\\mathbb{C})$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -30373,7 +30441,11 @@
     "knowledge_tags": [
       "线性变换的核与像",
       "子空间与直和分解"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题称 $\\sigma$ 为矩阵值线性变换，而结论 $\\lambda\\mathrm{tr}(A)$ 为标量、量纲不一致；订正 $\\sigma$ 为 $M_n(\\mathbb C)$ 上的 $\\mathbb C$ 值线性函数（线性泛函），由 $E_{ij}$ 论证得证（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-BIT-12"
   },
   {
     "id": "2026-HA-BIT-13",
@@ -32266,7 +32338,7 @@
       "特征值与对角化",
       "二次型"
     ],
-    "stem": "6. 设 $A$ 为三阶可逆实对称矩阵，证明下面两个命题等价： **[疑似有误]**\n\n(1) $\\mathrm{tr}(A) \\neq 0$；\n\n(2) 对任意三阶实反对称矩阵 $S$，存在三阶实反对称矩阵 $B$，使得 $AB + BA = S$。\n\n> **[AI 校对说明]** 按现有题干，命题并不等价：取 $A = \\mathrm{diag}(1, -1, 2)$，则 $\\mathrm{tr}(A) = 2 \\neq 0$，但对角元 $a_1 + a_2 = 0$ 会使映射 $B \\mapsto AB + BA$ 奇异，(2) 不成立；反之取 $A = \\mathrm{diag}(1, 1, -2)$，则 $\\mathrm{tr}(A) = 0$，而三个两两特征值之和 $2, -1, -1$ 均非零，映射可逆，(2) 成立而 (1) 不成立。猜测原题的 (1) 条件应为「$A$ 的任意两个特征值之和不为 $0$」之类的表述，此处保留原题干，未作改动。",
+    "stem": "6. 设 $A$ 为三阶可逆实对称矩阵，证明下面两个命题等价：\n\n(1) $A$ 的任意两个不同下标的特征值之和不为 $0$（即对 $1\\le i<j\\le 3$ 有 $\\lambda_i+\\lambda_j\\ne 0$）；\n\n(2) 对任意三阶实反对称矩阵 $S$，存在三阶实反对称矩阵 $B$，使得 $AB + BA = S$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -32278,7 +32350,11 @@
       "特征值与相似对角化",
       "正交变换与酉变换",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$\\mathrm{tr}(A)\\ne0$ 与 (2) 不等价（双向反例 $\\mathrm{diag}(1,-1,2)$ 与 $\\mathrm{diag}(1,1,-2)$）；(1) 订正为“$A$ 的任意两个不同下标的特征值之和不为 $0$（对 $1\\le i<j\\le3$ 有 $\\lambda_i+\\lambda_j\\ne0$）”，与 $T_A(B)=AB+BA$ 在反对称矩阵空间上可逆等价（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-HUST-06"
   },
   {
     "id": "2026-HA-HUST-07",
@@ -32327,7 +32403,7 @@
       "特征值与对角化",
       "矩阵"
     ],
-    "stem": "8. 设 $A, B$ 为 2026 阶反对称矩阵，证明： **[疑似有误]**\n\n(1) $r(A)$ 为偶数；\n\n(2) $AB$ 的特征多项式至少有一个二重根。\n\n> **[AI 校对说明]** 原卷此处标注“可能有误”。事实上当 $A$ 可逆时 $\\det(\\lambda I - AB) = \\det A \\cdot \\det(\\lambda A^{-1} - B)$，而 $\\lambda A^{-1} - B$ 为偶数阶反对称矩阵，其行列式为 Pfaffian 的平方，故 $\\det(\\lambda I - AB)$ 是某个多项式的平方（即所有特征值均为偶数重根），原命题反而偏弱；若原意为「$AB$ 的特征多项式是某个多项式的平方」或「$AB$ 的每个特征值重数均为偶数」，则更贴切。此处保留原题干，未作改动。",
+    "stem": "8. 设 $A, B$ 为 2026 阶反对称矩阵，证明：\n\n(1) $r(A)$ 为偶数；\n\n(2) $AB$ 的特征多项式至少有一个二重根。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -32338,7 +32414,10 @@
     "knowledge_tags": [
       "二次型与惯性定理",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：题干已明确“$A,B$ 为 2026 阶反对称矩阵”（偶数阶），原命题 (2)“$AB$ 的特征多项式至少有一个二重根”成立且可加强——解答用 Pfaffian 与反对称可逆扰动证出每个特征值代数重数均为偶数；校对说明只是建议加强表述，题干按原回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-SCUT-01",
@@ -32559,7 +32638,7 @@
       "线性变换",
       "Jordan标准型与λ-矩阵"
     ],
-    "stem": "8. （20 分）**[疑似有误]** 设 $V$ 为 $\\mathbb{C}$ 上的 $n$ 维线性空间，$\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 为 $V$ 的一组基，且 $V$ 上线性变换 $\\sigma$ 在 $\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 下的矩阵表示为\n\n```math\nA = \\left(\n\\begin{array}{cccccc}\n\\lambda & 0 & 0 & \\dots & 0 & 0 \\\\\n1 & \\lambda & 0 & \\dots & 0 & 0 \\\\\n0 & 1 & \\lambda & \\dots & 0 & 0 \\\\\n\\vdots & \\vdots & \\vdots & & \\vdots & \\vdots \\\\\n0 & 0 & 0 & \\dots & \\lambda & 0 \\\\\n0 & 0 & 0 & \\dots & 1 & \\lambda\n\\end{array}\n\\right)\n```\n\n证明：\n\n(1) $V$ 是仅有的包含 $\\alpha_1$ 的 $\\sigma$ 不变子空间。\n\n(2) $\\sigma$ 的任意不变子空间必包含 $\\alpha_n$。（应该指明非零不变子空间）\n\n(3) 每个子空间 $V_i = L(\\alpha_{n-i+1},\\cdots,\\alpha_n)$（$i=1,2,\\cdots,n$）为 $\\sigma$ 的不变子空间，且 $\\alpha \\in V_i$ 当且仅当 $(\\sigma-\\lambda\\varepsilon)^i\\alpha = 0$，其中 $\\varepsilon$ 为恒等变换。\n\n> **[AI 校对说明]** 第 (2) 问原备注“应该指明非零不变子空间”。若不加“非零”，零子空间也是 $\\sigma$ 的不变子空间但不包含 $\\alpha_n$；建议人工核对是否应改为“任意非零不变子空间”。原题表述已保留。",
+    "stem": "8. （20 分） 设 $V$ 为 $\\mathbb{C}$ 上的 $n$ 维线性空间，$\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 为 $V$ 的一组基，且 $V$ 上线性变换 $\\sigma$ 在 $\\alpha_1,\\alpha_2,\\cdots,\\alpha_n$ 下的矩阵表示为\n\n```math\nA = \\left(\n\\begin{array}{cccccc}\n\\lambda & 0 & 0 & \\dots & 0 & 0 \\\\\n1 & \\lambda & 0 & \\dots & 0 & 0 \\\\\n0 & 1 & \\lambda & \\dots & 0 & 0 \\\\\n\\vdots & \\vdots & \\vdots & & \\vdots & \\vdots \\\\\n0 & 0 & 0 & \\dots & \\lambda & 0 \\\\\n0 & 0 & 0 & \\dots & 1 & \\lambda\n\\end{array}\n\\right)\n```\n\n证明：\n\n(1) $V$ 是仅有的包含 $\\alpha_1$ 的 $\\sigma$ 不变子空间。\n\n(2) $\\sigma$ 的任意非零不变子空间必包含 $\\alpha_n$。\n\n(3) 每个子空间 $V_i = L(\\alpha_{n-i+1},\\cdots,\\alpha_n)$（$i=1,2,\\cdots,n$）为 $\\sigma$ 的不变子空间，且 $\\alpha \\in V_i$ 当且仅当 $(\\sigma-\\lambda\\varepsilon)^i\\alpha = 0$，其中 $\\varepsilon$ 为恒等变换。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -32571,7 +32650,11 @@
       "不变子空间",
       "Jordan 标准型",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 (2) 括注已指出需指明“非零不变子空间”（零子空间亦为不变子空间但不包含 $\\alpha_n$）；补“非零”并删括注，解答现成（非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SCUT-08"
   },
   {
     "id": "2026-HA-NNU-01",
@@ -32695,7 +32778,7 @@
     "topics": [
       "特征值与对角化"
     ],
-    "stem": "6. 设 $A,B$ 为 $n$ 阶方阵，证明： **[疑似有误]**\n\n```math\n\\begin{pmatrix}\nA & 2B \\\\\n-4B & B\n\\end{pmatrix}\n```\n\n的特征多项式为\n\n$$\nf(\\lambda)=\\left|\\lambda E-(A+2B)\\right|\\left|\\lambda E-(A-2B)\\right|.\n$$\n\n> **[AI 校对说明]** 原题未说明 $A,B$ 可交换，且块矩阵中 $-4B$ 与结论中的 $A\\pm 2B$ 是否匹配存疑；这里保留原题，建议核对原题条件与符号。",
+    "stem": "6. 设 $A,B$ 为 $n$ 阶方阵，证明：\n\n```math\n\\begin{pmatrix}\nA & 2B \\\\\n2B & A\n\\end{pmatrix}\n```\n\n的特征多项式为\n\n$$\nf(\\lambda)=\\left|\\lambda E-(A+2B)\\right|\\left|\\lambda E-(A-2B)\\right|.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -32706,7 +32789,11 @@
     "knowledge_tags": [
       "分块矩阵与降阶公式",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "按原分块 $\\begin{pmatrix}A&2B\\\\-4B&B\\end{pmatrix}$ 命题不成立（$n=1,A=0,B=1$ 反例，补 $AB=BA$ 亦无效）；订正为 $\\begin{pmatrix}A&2B\\\\2B&A\\end{pmatrix}$，由 $P=\\begin{pmatrix}E&E\\\\E&-E\\end{pmatrix}$ 相似对角化得证（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-NNU-06"
   },
   {
     "id": "2026-HA-NNU-07",
@@ -33326,7 +33413,7 @@
       "矩阵",
       "二次型"
     ],
-    "stem": "5. **[疑似有误]** 解答如下问题：\n\n(1) $n$ 阶矩阵 $A$ 正定，证明：\n\n```math\nf(x_1,x_2,\\cdots,x_n)=\n\\begin{vmatrix}\nA & X\\\\\nX^{\\mathrm{T}} & 0\n\\end{vmatrix}\n```\n\n负定。\n\n(2) $\\alpha,\\beta$ 为 $n$ 维列向量，证明：$|A+\\alpha^{\\mathrm{T}}\\beta|=|A|+\\alpha^{\\mathrm{T}}A^*\\beta$。\n\n> **[AI 校对说明]** 第(1)问中 $X$ 未作说明，通常应为 $X=(x_1,\\ldots,x_n)^{\\mathrm{T}}$；第(2)问中 $\\alpha^{\\mathrm{T}}\\beta$ 为标量，$A+\\alpha^{\\mathrm{T}}\\beta$ 及行列式条件疑似有误，此处按原回忆保留。",
+    "stem": "5. 解答如下问题：\n\n(1) $n$ 阶矩阵 $A$ 正定，记 $X=(x_1,x_2,\\cdots,x_n)^{\\mathrm{T}}$，证明：\n\n```math\nf(x_1,x_2,\\cdots,x_n)=\n\\begin{vmatrix}\nA & X\\\\\nX^{\\mathrm{T}} & 0\n\\end{vmatrix}\n```\n\n负定。\n\n(2) $\\alpha,\\beta$ 为 $n$ 维列向量，证明：$|A+\\beta\\alpha^{\\mathrm{T}}|=|A|+\\alpha^{\\mathrm{T}}A^*\\beta$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -33338,7 +33425,11 @@
       "正定矩阵与半正定矩阵",
       "分块矩阵与降阶公式",
       "伴随矩阵与矩阵方程"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "(1) 补明 $X=(x_1,\\dots,x_n)^{\\mathrm T}$；(2) 原式 $\\alpha^{\\mathrm T}\\beta$ 为标量，与右端 $\\alpha^{\\mathrm T}A^*\\beta$ 不匹配（$n=2,A=I_2$ 反例），订正为 $|A+\\beta\\alpha^{\\mathrm T}|=|A|+\\alpha^{\\mathrm T}A^*\\beta$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-NUAA-05"
   },
   {
     "id": "2026-HA-NUAA-06",
