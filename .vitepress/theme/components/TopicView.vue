@@ -21,6 +21,10 @@ interface Question {
   topics?: string[]
   stem?: string
   incomplete?: boolean
+  origin_status?: 'recall' | 'ai_revised' | 'ai_generated'
+  origin_note?: string
+  origin_verified?: boolean
+  archive_ref?: string
   has_solution?: boolean
   has_human_solution?: boolean
   has_ai_solution?: boolean
@@ -177,6 +181,19 @@ function getPaperUrl(q: Question): string | null {
   if (!q.source_path) return null
   const clean = q.source_path.replace(/^\/+/, '').replace(/\.md$/i, '')
   return withBase('/' + clean)
+}
+
+function originStatusLabel(q: Question): string {
+  if (q.origin_status === 'ai_revised') return 'AI 修订'
+  if (q.origin_status === 'ai_generated') return 'AI 生成'
+  return ''
+}
+
+function getArchiveHref(q: Question): string {
+  if (!q.archive_ref) return ''
+  const m = /^archive\/(\d{4})_raw_issues\.json#(.+)$/.exec(q.archive_ref)
+  if (!m) return ''
+  return withBase(`/archived/${m[1]}#${m[2].toLowerCase()}`)
 }
 
 function getDifficultyMeta(
@@ -375,7 +392,14 @@ onMounted(loadData)
             <span v-if="q.qnum" class="zii-tv-badge">第 {{ q.qnum }} 题</span>
             <span v-if="q.score != null" class="zii-tv-badge">{{ q.score }} 分</span>
             <span v-if="q.incomplete" class="zii-tv-badge zii-tv-warn-pill">回忆不全</span>
-            <span v-else-if="hasSolution(q)" class="zii-tv-badge zii-tv-solved">已解答</span>
+            <span
+              v-if="originStatusLabel(q)"
+              class="zii-tv-badge zii-tv-origin-pill"
+              :title="q.origin_note || ''"
+            >
+              {{ originStatusLabel(q) }}
+            </span>
+            <span v-else-if="!q.incomplete && hasSolution(q)" class="zii-tv-badge zii-tv-solved">已解答</span>
             <span
               v-if="getDifficultyMeta(q.difficulty)"
               class="zii-diff-badge"
@@ -391,6 +415,9 @@ onMounted(loadData)
           <div class="zii-tv-footer">
             <a v-if="getPaperUrl(q)" :href="getPaperUrl(q)!" class="zii-tv-link">
               原整卷直达 →
+            </a>
+            <a v-if="getArchiveHref(q)" :href="getArchiveHref(q)!" class="zii-tv-link">
+              查看原回忆记录 →
             </a>
             <a :href="withBase(`/filter?id=${q.id}`)" class="zii-tv-link zii-tv-link-primary">
               {{ hasSolution(q) ? '查看解答与拓展 →' : '查看单题详情 →' }}
@@ -581,6 +608,12 @@ onMounted(loadData)
   color: var(--vp-c-warning-1);
   border-color: var(--vp-c-warning-2);
   background: var(--vp-c-warning-soft);
+}
+
+.zii-tv-origin-pill {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-brand-soft);
 }
 
 .zii-tv-stem {

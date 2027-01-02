@@ -422,6 +422,10 @@ export default defineConfig({
           if (rel.startsWith('topics/') && !rel.endsWith('README.md') && !rel.endsWith('index.md')) {
             return ''
           }
+          // Hidden raw-issue archive: reachable only via explicit archive_ref links.
+          if (rel.startsWith('archived/')) {
+            return ''
+          }
           const html = md.render(src, env)
           return html
             .replace(/<div class="math-block" v-html='([^']*)'><\/div>/g, (_m, escaped) => {

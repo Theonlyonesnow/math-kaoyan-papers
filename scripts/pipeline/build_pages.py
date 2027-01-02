@@ -32,6 +32,8 @@ KNOWLEDGE_PATH = ds.KNOWLEDGE_PATH
 PAPERS_ROOT = ROOT / "papers"
 TOPICS_DIR = ROOT / "topics"
 WIKI_DIR = ROOT / "wiki"
+ARCHIVE_DIR = ds.DATA_DIR / "archive"
+ARCHIVED_DIR = ROOT / "archived"
 
 AUTO_START = "<!-- AUTO-QUESTIONS-START -->"
 AUTO_END = "<!-- AUTO-QUESTIONS-END -->"
@@ -165,6 +167,11 @@ def format_question_block(
     badges: list[str] = []
     if q.get("incomplete"):
         badges.append("`回忆不全`")
+    origin_status = ds.effective_origin_status(q)
+    if origin_status == "ai_revised":
+        badges.append("`AI 修订`")
+    elif origin_status == "ai_generated":
+        badges.append("`AI 生成`")
     if ds.entry_has_human(sol_entry):
         badges.append("`人工已核验`")
     elif ds.entry_is_verified(sol_entry):
@@ -220,6 +227,11 @@ def format_question_block(
         lines.append(f"[查看解答与拓展 →](/filter?id={q['id']})")
     else:
         lines.append(f"[查看单题详情 →](/filter?id={q['id']}) · _暂无解答，欢迎在 GitHub 提交 PR 补充_")
+
+    archive_href = ds.archive_page_href(q.get("archive_ref"))
+    if archive_href:
+        lines.append("")
+        lines.append(f"[查看原回忆记录 →]({archive_href})")
 
     lines.extend(["", "---", ""])
     return "\n".join(lines)
@@ -682,6 +694,53 @@ def build_wiki(
     return updated_pages
 
 
+def build_archived_pages() -> int:
+    """Generate read-only archived/<year>.md pages from data/archive/<year>_raw_issues.json.
+
+    These pages are excluded from localSearch (config.mts `_render`) and from the
+    main sidebar; they are reachable only via explicit `archive_ref` links.
+    """
+    if not ARCHIVE_DIR.is_dir():
+        return 0
+    ARCHIVED_DIR.mkdir(parents=True, exist_ok=True)
+    written = 0
+    for path in sorted(ARCHIVE_DIR.glob("*_raw_issues.json")):
+        year = path.stem.split("_", 1)[0]
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        items = payload.get("items") or []
+        lines = [
+            "---",
+            f"title: {year} 年原回忆问题题归档",
+            "aside: false",
+            "pageClass: zii-archived-page",
+            "---",
+            "",
+            f"# {year} 年原回忆问题题归档",
+            "",
+            "> 本页为隐藏归档，仅用于追溯原回忆题干与 AI 校对说明；**不进入默认刷题库与搜索结果**。"
+            "完整旧解答快照见 `data/archive/{year}_raw_issues.json`。",
+            "",
+            f"共 **{len(items)}** 条原始记录。",
+            "",
+        ]
+        for item in items:
+            tags = "、".join(item.get("issue_tags") or []) or "incomplete"
+            lines.extend(
+                [
+                    f"## {item['id']}",
+                    "",
+                    f"- 来源：{item.get('year')} {item.get('school')} · {item.get('subject')} · 第 {item.get('qnum')} 题",
+                    f"- 标记：{tags}" + (" · 含旧解答快照" if item.get("old_solution") else ""),
+                ]
+            )
+            for note in item.get("proofread_notes") or []:
+                lines.append(f"- {note}")
+            lines.extend(["", str(item.get("stem") or "").strip(), "", "---", ""])
+        (ARCHIVED_DIR / f"{year}.md").write_text("\n".join(lines), encoding="utf-8")
+        written += 1
+    return written
+
+
 def main() -> None:
     taxonomy: dict[str, list[str]] = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
     knowledge: dict = (
@@ -696,10 +755,12 @@ def main() -> None:
     topic_pages = build_topics(taxonomy, questions, sol_map, alias_to_canon, canon_to_subj)
     years_updated = build_year_readmes(questions, sol_map)
     wiki_pages = build_wiki(knowledge, questions, sol_map, alias_to_canon)
+    archived_pages = build_archived_pages()
 
     print(f"已生成 topics/ 考点页：{topic_pages} 页 + topics/README.md（轻量化卡片模式）")
     print(f"已同步 papers/<year>/README.md：{years_updated} 个年份目录")
     print(f"已生成/更新 wiki/ 知识点页：{wiki_pages} 页 + wiki/README.md")
+    print(f"已生成/更新 archived/ 隐藏归档页：{archived_pages} 页")
 
 
 if __name__ == "__main__":

@@ -57,6 +57,10 @@ interface Question {
   topics?: string[]
   stem?: string
   incomplete?: boolean
+  origin_status?: 'recall' | 'ai_revised' | 'ai_generated'
+  origin_note?: string
+  origin_verified?: boolean
+  archive_ref?: string
   has_solution?: boolean
   has_human_solution?: boolean
   has_ai_solution?: boolean
@@ -1040,6 +1044,19 @@ function getPaperUrl(q: Question): string | null {
   return withBase('/' + clean)
 }
 
+function originStatusLabel(q: Question): string {
+  if (q.origin_status === 'ai_revised') return 'AI 修订'
+  if (q.origin_status === 'ai_generated') return 'AI 生成'
+  return ''
+}
+
+function getArchiveHref(q: Question): string {
+  if (!q.archive_ref) return ''
+  const m = /^archive\/(\d{4})_raw_issues\.json#(.+)$/.exec(q.archive_ref)
+  if (!m) return ''
+  return withBase(`/archived/${m[1]}#${m[2].toLowerCase()}`)
+}
+
 function goToPage(page: number) {
   const target = Math.min(Math.max(1, page), totalPages.value)
   currentPage.value = target
@@ -1704,6 +1721,13 @@ function formatAiTitle(sol: AiSolution): string {
             <span v-if="q.incomplete" class="zii-meta-pill zii-meta-warn">
               回忆不全
             </span>
+            <span
+              v-if="originStatusLabel(q)"
+              class="zii-meta-pill zii-meta-origin"
+              :title="q.origin_note || ''"
+            >
+              {{ originStatusLabel(q) }}
+            </span>
           </div>
 
           <div class="zii-q-stem" v-html="renderRichMath(q.stem)"></div>
@@ -1728,6 +1752,13 @@ function formatAiTitle(sol: AiSolution): string {
               class="zii-link-paper"
             >
               原整卷直达 →
+            </a>
+            <a
+              v-if="getArchiveHref(q)"
+              :href="getArchiveHref(q)!"
+              class="zii-link-archive"
+            >
+              查看原回忆记录 →
             </a>
             <button
               v-if="hasSolution(q)"
@@ -2348,6 +2379,12 @@ function formatAiTitle(sol: AiSolution): string {
   background: var(--vp-c-warning-soft);
 }
 
+.zii-meta-origin {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-2);
+  background: var(--vp-c-brand-soft);
+}
+
 .zii-meta-solved,
 .zii-meta-human {
   color: #15803d;
@@ -2511,6 +2548,17 @@ function formatAiTitle(sol: AiSolution): string {
   font-weight: 600;
   color: var(--vp-c-brand-1);
   text-decoration: none;
+}
+
+.zii-link-archive {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.zii-link-archive:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .zii-link-paper:hover {

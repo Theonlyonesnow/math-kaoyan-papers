@@ -202,6 +202,26 @@ def assign_solution_shard(
     return shard_id
 
 
+# P3 origin decoupling: independent provenance fields on questions.json.
+ORIGIN_STATUS_VALUES = ("recall", "ai_revised", "ai_generated")
+
+
+def effective_origin_status(question: dict) -> str:
+    """Return the question's origin status, defaulting to 'recall' in transition."""
+    status = question.get("origin_status")
+    return status if status in ORIGIN_STATUS_VALUES else "recall"
+
+
+def archive_page_href(archive_ref: str | None) -> str:
+    """Map `archive/<year>_raw_issues.json#<QID>` to the read-only archived page anchor."""
+    if not isinstance(archive_ref, str) or "#" not in archive_ref:
+        return ""
+    m = re.match(r"^archive/(\d{4})_raw_issues\.json#(.+)$", archive_ref.strip())
+    if not m:
+        return ""
+    return f"/archived/{m.group(1)}#{m.group(2).lower()}"
+
+
 def entry_has_human(entry: dict | None) -> bool:
     return bool(entry and entry.get("human_solutions"))
 
@@ -359,6 +379,8 @@ def rebuild_manifest() -> dict:
             "solved": 0,
             "human_solved": 0,
             "ai_solved": 0,
+            "ai_revised": 0,
+            "ai_generated": 0,
         }
     )
     papers_map: dict[str, dict] = {}
@@ -371,6 +393,8 @@ def rebuild_manifest() -> dict:
         "solved": 0,
         "human_solved": 0,
         "ai_solved": 0,
+        "ai_revised": 0,
+        "ai_generated": 0,
     }
 
     for year in years:
@@ -448,6 +472,8 @@ def rebuild_manifest() -> dict:
             "solved": 0,
             "human_solved": 0,
             "ai_solved": 0,
+            "ai_revised": 0,
+            "ai_generated": 0,
             "packs": [pack for pack in PACK_NAMES if pack in logical_packs],
             "solution_shards": shard_descriptors,
         }
@@ -476,6 +502,11 @@ def rebuild_manifest() -> dict:
                     bucket["human_solved"] += 1
                 if has_a:
                     bucket["ai_solved"] += 1
+                origin_status = effective_origin_status(q)
+                if origin_status == "ai_revised":
+                    bucket["ai_revised"] += 1
+                elif origin_status == "ai_generated":
+                    bucket["ai_generated"] += 1
 
             p_key = sp or f"{year}/{subj}/{school}"
             if p_key not in papers_map:
@@ -493,6 +524,8 @@ def rebuild_manifest() -> dict:
                     "solved": 0,
                     "human_solved": 0,
                     "ai_solved": 0,
+                    "ai_revised": 0,
+                    "ai_generated": 0,
                 }
             pm = papers_map[p_key]
             pm["total"] += 1
@@ -506,6 +539,11 @@ def rebuild_manifest() -> dict:
                 pm["human_solved"] += 1
             if has_a:
                 pm["ai_solved"] += 1
+            origin_status = effective_origin_status(q)
+            if origin_status == "ai_revised":
+                pm["ai_revised"] += 1
+            elif origin_status == "ai_generated":
+                pm["ai_generated"] += 1
 
         year_summaries.append(y_stat)
 

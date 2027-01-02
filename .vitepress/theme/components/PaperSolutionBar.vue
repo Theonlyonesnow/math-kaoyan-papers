@@ -16,6 +16,8 @@ interface ManifestPaper {
   solved: number
   human_solved: number
   ai_solved: number
+  ai_revised?: number
+  ai_generated?: number
 }
 
 interface Manifest {
@@ -68,6 +70,7 @@ const stats = computed(() => {
     complete: p.complete,
     incomplete: p.incomplete,
     humanSolved: p.human_solved,
+    originDerived: (p.ai_revised ?? 0) + (p.ai_generated ?? 0),
     year: String(frontmatter.value.year ?? p.year ?? ''),
     school: String(frontmatter.value.school ?? p.school ?? ''),
     subject: String(frontmatter.value.subject ?? p.subject ?? ''),
@@ -81,6 +84,7 @@ const stats = computed(() => {
 })
 
 const hasSolutions = computed(() => (stats.value?.solved ?? 0) > 0)
+const originDerivedCount = computed(() => stats.value?.originDerived ?? 0)
 
 const filterHref = computed(() => {
   if (!stats.value) return withBase('/filter')
@@ -106,6 +110,9 @@ const filterHref = computed(() => {
       </template>
       <span v-if="stats.incomplete > 0" class="zii-paper-bar-muted">
         （另 {{ stats.incomplete }} 题回忆不全）
+      </span>
+      <span v-if="originDerivedCount > 0" class="zii-paper-bar-muted">
+        （含 {{ originDerivedCount }} 题 AI 修订/生成）
       </span>
     </span>
     <a :href="filterHref" class="zii-paper-bar-link">

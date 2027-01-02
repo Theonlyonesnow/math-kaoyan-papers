@@ -272,6 +272,35 @@ def scan_questions_json(add_issue) -> int:
             if "ai_solution" in q:
                 add_issue("error", "q_unsharded_solution", rel, idx, f"{qid} 残留未分片的 ai_solution 字段")
 
+            # P3 origin_status provenance validation (fields optional during transition)
+            origin_status = q.get("origin_status")
+            if origin_status is not None and origin_status not in ds.ORIGIN_STATUS_VALUES:
+                add_issue(
+                    "error",
+                    "q_invalid_origin_status",
+                    rel,
+                    idx,
+                    f"{qid} origin_status={origin_status!r} 不在 {list(ds.ORIGIN_STATUS_VALUES)}",
+                )
+            if "origin_verified" in q and not isinstance(q["origin_verified"], bool):
+                add_issue("error", "q_invalid_origin_verified", rel, idx, f"{qid} origin_verified 必须为布尔值")
+            if "origin_note" in q and not isinstance(q["origin_note"], str):
+                add_issue("error", "q_invalid_origin_note", rel, idx, f"{qid} origin_note 必须为字符串")
+            archive_ref = q.get("archive_ref")
+            if archive_ref is not None:
+                if not isinstance(archive_ref, str) or not re.match(
+                    r"^archive/\d{4}_raw_issues\.json#.+$", archive_ref
+                ):
+                    add_issue(
+                        "error",
+                        "q_invalid_archive_ref",
+                        rel,
+                        idx,
+                        f"{qid} archive_ref={archive_ref!r} 格式应为 archive/<year>_raw_issues.json#<QID>",
+                    )
+                elif not ds.archive_page_href(archive_ref):
+                    add_issue("warn", "q_unlinked_archive_ref", rel, idx, f"{qid} archive_ref 无法生成归档页链接")
+
             actual_shard = solution_shards_by_qid.get(str(qid))
             declared_shard = q.get("solution_shard")
             if actual_shard and declared_shard != actual_shard:
