@@ -74,6 +74,8 @@ const stats = computed(() => {
   }
 })
 
+const hasSolutions = computed(() => (stats.value?.solved ?? 0) > 0)
+
 const filterHref = computed(() => {
   if (!stats.value) return withBase('/filter')
   const params = new URLSearchParams()
@@ -87,16 +89,21 @@ const filterHref = computed(() => {
 <template>
   <div v-if="stats" class="zii-paper-bar">
     <span class="zii-paper-bar-text">
-      本卷解答进度：<strong>已解答 {{ stats.solved }} / {{ stats.complete }} 题</strong>
-      <span v-if="stats.humanSolved > 0" class="zii-paper-bar-human">
-        （含 {{ stats.humanSolved }} 题人工解答）
-      </span>
+      <template v-if="hasSolutions">
+        本卷解答进度：<strong>已解答 {{ stats.solved }} / {{ stats.complete }} 题</strong>
+        <span v-if="stats.humanSolved > 0" class="zii-paper-bar-human">
+          （含 {{ stats.humanSolved }} 题人工解答）
+        </span>
+      </template>
+      <template v-else>
+        本卷暂无参考解答（完整题 {{ stats.complete }} 题，欢迎提交 PR 补充）
+      </template>
       <span v-if="stats.incomplete > 0" class="zii-paper-bar-muted">
         （另 {{ stats.incomplete }} 题回忆不全）
       </span>
     </span>
     <a :href="filterHref" class="zii-paper-bar-link">
-      查看本卷单题解析与知识点 →
+      {{ hasSolutions ? '查看本卷单题解析与知识点 →' : '查看本卷题目 →' }}
     </a>
   </div>
 </template>

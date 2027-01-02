@@ -12,6 +12,17 @@ const WIKI_DIR = path.join(ROOT_DIR, 'wiki')
 const DATA_DIR = path.join(ROOT_DIR, 'data')
 const PUBLIC_DATA_DIR = path.join(ROOT_DIR, 'public', 'data')
 
+function getPaperYears(): string[] {
+  if (!fs.existsSync(PAPERS_DIR)) return []
+  return fs
+    .readdirSync(PAPERS_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^\d{4}$/.test(d.name))
+    .map((d) => d.name)
+    .sort((a, b) => Number(b) - Number(a))
+}
+
+const LATEST_YEAR = getPaperYears()[0] ?? '2026'
+
 function copyIfChanged(src: string, dst: string): void {
   if (!fs.existsSync(src)) return
   fs.mkdirSync(path.dirname(dst), { recursive: true })
@@ -291,7 +302,7 @@ export default defineConfig({
   base: '/math-kaoyan-papers/',
   lang: 'zh-CN',
   title: 'ZiiMath · 数学系考研真题库',
-  description: '公益开源的数学系考研真题库（数学分析 / 高等代数），持续补全 2010–2026',
+  description: `公益开源的数学系考研真题库（数学分析 / 高等代数），持续补全 2010–${LATEST_YEAR}`,
   lastUpdated: true,
 
   head: [
@@ -360,8 +371,8 @@ export default defineConfig({
       { text: '按考点刷题', link: '/topics/' },
       { text: '筛题 / 抽题', link: '/filter' },
       { text: '知识点', link: '/wiki/' },
-      { text: '2026 数学分析', link: getFirstPaperLink('2026', '数学分析') },
-      { text: '2026 高等代数', link: getFirstPaperLink('2026', '高等代数') },
+      { text: `${LATEST_YEAR} 数学分析`, link: getFirstPaperLink(LATEST_YEAR, '数学分析') },
+      { text: `${LATEST_YEAR} 高等代数`, link: getFirstPaperLink(LATEST_YEAR, '高等代数') },
       {
         text: 'GitHub',
         link: 'https://github.com/Theonlyonesnow/math-kaoyan-papers',

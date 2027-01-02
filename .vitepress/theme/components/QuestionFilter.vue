@@ -112,7 +112,6 @@ interface KatexLike {
 }
 
 const loading = ref(true)
-const loadingExtraYears = ref(false)
 const error = ref('')
 const katexReady = ref(false)
 let katexLib: KatexLike | null = null
@@ -250,18 +249,6 @@ async function ensureYearLoaded(year: number): Promise<void> {
   rebuildQuestionsList()
 }
 
-async function ensureAllYearsLoaded(): Promise<void> {
-  const allYears = availableYears.value
-  const missing = allYears.filter((y) => !yearQuestionsCache.has(y))
-  if (missing.length === 0) return
-  loadingExtraYears.value = true
-  try {
-    await Promise.all(missing.map((y) => ensureYearLoaded(y)))
-  } finally {
-    loadingExtraYears.value = false
-  }
-}
-
 function normalizeWikiKey(name: string): string {
   return name.trim().replace(/\s+/g, '').toLowerCase()
 }
@@ -357,29 +344,23 @@ async function loadInitialData() {
       .map((y) => y.year)
       .sort((a, b) => b - a)
 
-    // Load only the target year on first paint (lazy-load others on demand)
-    let initialYears: number[] = []
-    if (targetQuestionId.value) {
-      const idYear = parseYearFromId(targetQuestionId.value)
-      if (idYear && years.includes(idYear)) {
-        initialYears = [idYear]
-      } else {
-        initialYears = years
-      }
-    } else if (selectedYear.value !== 'all' && years.includes(Number(selectedYear.value))) {
-      initialYears = [Number(selectedYear.value)]
-    } else if (years.length > 0) {
-      initialYears = [years[0]]
+    if (selectedYear.value !== 'all' && !years.includes(Number(selectedYear.value))) {
+      selectedYear.value = 'all'
     }
 
-    await Promise.all(initialYears.map((y) => ensureYearLoaded(y)))
+    // Load every year up front: the default view is "全部年份", and the
+    // subject/school/topic facets must cover 2024–2026 (not just the latest year).
+    await Promise.all(years.map((y) => ensureYearLoaded(y)))
 
-    // If ?school= came in as an alias or code (e.g. ?school=BNU), normalize to canonical name
+    // If ?school= came in as an alias or code (e.g. ?school=BNU), normalize to canonical name.
+    // Unknown/partial names fall back to fuzzy school search instead of an exact mismatch.
     if (selectedSchool.value) {
       const matched = resolveSchoolByAliasOrCode(selectedSchool.value)
       if (matched) {
         selectedSchool.value = matched.name
         schoolQuery.value = matched.name
+      } else {
+        selectedSchool.value = ''
       }
     }
 
@@ -392,6 +373,9 @@ async function loadInitialData() {
           openSolutions.value[found.id] = true
           await loadSolutionForQuestion(found)
         }
+      } else {
+        // Do not leave the page stuck on an empty pinned view for an invalid id.
+        clearTargetId()
       }
     }
   } catch (err) {
@@ -478,20 +462,37 @@ function schoolMatchesQuery(schoolName: string, rawQuery: string): boolean {
   return (entry.aliases || []).some((a) => a.toLowerCase().includes(kw))
 }
 
+const yearScopedQuestions = computed(() => {
+  const yr = selectedYear.value
+  if (yr === 'all') return questions.value
+  return questions.value.filter((q) => String(q.year) === yr)
+})
+
+const subjectScopedQuestions = computed(() => {
+  const subj = selectedSubject.value
+  if (subj === 'all') return yearScopedQuestions.value
+  return yearScopedQuestions.value.filter((q) => q.subject === subj)
+})
+
 const subjects = computed(() => {
   const counts = new Map<string, number>()
   for (const q of questions.value) {
+    if (q.subject && !counts.has(q.subject)) counts.set(q.subject, 0)
+  }
+  for (const q of yearScopedQuestions.value) {
     if (!q.subject) continue
     counts.set(q.subject, (counts.get(q.subject) || 0) + 1)
   }
+  const selected = selectedSubject.value
   return Array.from(counts.entries())
+    .filter(([name, count]) => count > 0 || name === selected)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
     .map(([name, count]) => ({ name, count }))
 })
 
 const schools = computed(() => {
   const set = new Set<string>()
-  for (const q of questions.value) {
+  for (const q of subjectScopedQuestions.value) {
     if (q.school) set.add(q.school)
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh-CN'))
@@ -504,24 +505,38 @@ const matchedSchools = computed(() => {
 })
 
 const groupedTopics = computed(() => {
-  const groups: Array<{ category: string; items: string[] }> = []
+  const counts = new Map<string, number>()
+  for (const q of subjectScopedQuestions.value) {
+    for (const t of q.topics || []) {
+      if (t) counts.set(t, (counts.get(t) || 0) + 1)
+    }
+  }
+  const selected = selectedTopic.value
+  const visible = (t: string) => (counts.get(t) || 0) > 0 || t === selected
+  const groups: Array<{ category: string; items: Array<{ name: string; count: number }> }> = []
   const used = new Set<string>()
   for (const [cat, list] of Object.entries(taxonomy.value)) {
-    if (Array.isArray(list) && list.length > 0) {
-      groups.push({ category: cat, items: list })
+    if (!Array.isArray(list)) continue
+    const items = list
+      .filter((t) => t && visible(t))
+      .map((t) => ({ name: t, count: counts.get(t) || 0 }))
+    if (items.length > 0) {
+      groups.push({ category: cat, items })
       for (const t of list) used.add(t)
     }
   }
   const extra = new Set<string>()
-  for (const q of questions.value) {
+  for (const q of subjectScopedQuestions.value) {
     for (const t of q.topics || []) {
-      if (t && !used.has(t)) extra.add(t)
+      if (t && !used.has(t) && visible(t)) extra.add(t)
     }
   }
   if (extra.size > 0) {
     groups.push({
       category: '其他标签',
-      items: Array.from(extra).sort((a, b) => a.localeCompare(b, 'zh-CN')),
+      items: Array.from(extra)
+        .sort((a, b) => a.localeCompare(b, 'zh-CN'))
+        .map((t) => ({ name: t, count: counts.get(t) || 0 })),
     })
   }
   return groups
@@ -629,23 +644,31 @@ const targetQuestionLabel = computed(() => {
   return parts.filter(Boolean).join(' · ')
 })
 
-// Lazy-load year shard when user switches selectedYear
-watch(selectedYear, async (yr) => {
+// When year/subject changes, drop dependent filters that no longer have any
+// matching questions so the selects never show a stale value with zero results.
+watch([selectedYear, selectedSubject, loading], () => {
   if (loading.value) return
-  if (yr === 'all') {
-    await ensureAllYearsLoaded()
-  } else {
-    const num = Number(yr)
-    if (!Number.isNaN(num)) {
-      loadingExtraYears.value = true
-      try {
-        await ensureYearLoaded(num)
-      } catch (err) {
-        error.value = err instanceof Error ? err.message : '加载年份数据失败'
-      } finally {
-        loadingExtraYears.value = false
-      }
-    }
+  const yearPool = yearScopedQuestions.value
+  if (
+    selectedSubject.value !== 'all' &&
+    !yearPool.some((q) => q.subject === selectedSubject.value)
+  ) {
+    selectedSubject.value = 'all'
+  }
+  const subjectPool = subjectScopedQuestions.value
+  if (
+    selectedTopic.value !== 'all' &&
+    !subjectPool.some((q) => (q.topics || []).includes(selectedTopic.value))
+  ) {
+    selectedTopic.value = 'all'
+  }
+  if (
+    selectedSchool.value &&
+    !subjectPool.some((q) => q.school === selectedSchool.value)
+  ) {
+    const previousSchool = selectedSchool.value
+    selectedSchool.value = ''
+    if (schoolQuery.value === previousSchool) schoolQuery.value = ''
   }
 })
 
@@ -1239,8 +1262,8 @@ function formatAiTitle(sol: AiSolution): string {
                 :key="grp.category"
                 :label="grp.category"
               >
-                <option v-for="t in grp.items" :key="t" :value="t">
-                  {{ t }}
+                <option v-for="t in grp.items" :key="t.name" :value="t.name">
+                  {{ t.name }}（{{ t.count }}）
                 </option>
               </optgroup>
             </select>
@@ -1291,7 +1314,6 @@ function formatAiTitle(sol: AiSolution): string {
           </label>
 
           <div class="zii-toolbar-right">
-            <span v-if="loadingExtraYears" class="zii-result-stat">加载中...</span>
             <span class="zii-result-stat">
               匹配 <strong>{{ filteredQuestions.length }}</strong> 题
               <template v-if="!hideIncomplete">

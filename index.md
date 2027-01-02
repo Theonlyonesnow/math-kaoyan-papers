@@ -4,7 +4,7 @@ layout: home
 hero:
   name: ZiiMath
   text: 数学系考研真题库
-  tagline: 公益免费 · 开源协作 · 覆盖数学分析与高等代数，持续补全 2010–2026 各高校真题
+  tagline: 公益免费 · 开源协作 · 已收录 2024–2026 共 311 份真题，持续补全 2010 年以来各高校真题
   actions:
     - theme: brand
       text: 筛题 / 随机抽题
@@ -32,8 +32,8 @@ features:
   - title: 按考点精准刷题
     details: 涵盖数学分析 12 类、高等代数 9 类及解析几何/微分方程/复变/实变/微分几何/抽象代数/概率论 7 大拓展科目，支持 Ctrl+K 全局搜题。
     link: /topics/
-  - title: 2026 整卷真题（137 份）
-    details: 收录 71 份数学分析与 66 份高等代数高校真题；试卷采用 Markdown + LaTeX，题目元数据与解答按 v3 分片存储，公式由 KaTeX 渲染。
+  - title: 三年整卷真题（311 份）
+    details: 收录 2026 年 137 份、2025 年 51 份、2024 年 123 份，共 311 份数学分析与高等代数高校真题；试卷采用 Markdown + LaTeX，题目元数据与解答按 v3 分片存储，公式由 KaTeX 渲染。
     link: /papers/2026/数学分析/上海交通大学
   - title: 知识点讲解 Wiki 2.0
     details: 126 条正式词典中有 125 篇活跃页面，125/125 已完成 AI 初稿；课堂式分节与例题卡片，正文尚待人工复核，页面关联真题自动更新。
@@ -49,10 +49,10 @@ features:
 <div class="zii-home-topics">
 
 <div class="zii-stats-bar">
-  <div class="zii-stat-item"><strong>137</strong><span>份高校整卷</span></div>
-  <div class="zii-stat-item"><strong>1,567</strong><span>道单题</span></div>
+  <div class="zii-stat-item"><strong>311</strong><span>份高校整卷</span></div>
+  <div class="zii-stat-item"><strong>3,368</strong><span>道单题</span></div>
   <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
-  <div class="zii-stat-item"><strong>100%</strong><span>AI 初稿解答覆盖率<br>1,516 / 1,516 完整题</span></div>
+  <div class="zii-stat-item"><strong>46.8%</strong><span>AI 初稿解答覆盖率<br>1,516 / 3,237 完整题</span></div>
 </div>
 
 ## 快速直达 · 考点索引
@@ -104,7 +104,7 @@ features:
 </div>
 
 <p class="zii-disclaimer">
-  AI 初稿解答覆盖率统计排除 51 道回忆不全题；AI 初稿尚未全部完成人工复核。内容仅供免费学习交流，如有权益问题请联系删除。
+  全库 3,368 题中回忆不全 131 题不计入解答覆盖率；2026 年完整题已 100% 有 AI 初稿，2025/2024 年解答待生成，AI 初稿尚未完成人工复核。内容仅供免费学习交流，如有权益问题请联系删除。
 </p>
 
 </div>
