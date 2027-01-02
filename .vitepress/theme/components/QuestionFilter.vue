@@ -113,6 +113,8 @@ interface KatexLike {
 
 const loading = ref(true)
 const error = ref('')
+const failedYears = ref<number[]>([])
+const retryingFailedYears = ref(false)
 const katexReady = ref(false)
 let katexLib: KatexLike | null = null
 
@@ -143,6 +145,8 @@ const selectedTopic = ref<string>('all')
 const solutionFilter = ref<'all' | 'solved' | 'unsolved'>('all')
 const difficultyFilter = ref<'all' | 'easy' | 'medium' | 'hard' | 'unrated'>('all')
 const hideIncomplete = ref<boolean>(true)
+const forcedShowIncompleteById = ref<boolean>(false)
+const isSchoolComposing = ref<boolean>(false)
 const keyword = ref<string>('')
 const targetQuestionId = ref<string>('')
 const idMap = ref<Record<string, string>>({})
@@ -306,8 +310,10 @@ function getDifficultyMeta(
 async function loadInitialData() {
   loading.value = true
   error.value = ''
+  failedYears.value = []
   try {
-    const [mRes, sRes, tRes, kRes, idMapRes] = await Promise.all([
+    const [, mRes, sRes, tRes, kRes, idMapRes] = await Promise.all([
+      loadKatex(),
       fetch(withBase('/data/manifest.json')),
       fetch(withBase('/data/schools.json')),
       fetch(withBase('/data/taxonomy.json')),
@@ -348,9 +354,20 @@ async function loadInitialData() {
       selectedYear.value = 'all'
     }
 
-    // Load every year up front: the default view is "全部年份", and the
-    // subject/school/topic facets must cover 2024–2026 (not just the latest year).
-    await Promise.all(years.map((y) => ensureYearLoaded(y)))
+    // Load every year up front with partial-failure tolerance so one bad
+    // network request does not take down the entire filter page.
+    const results = await Promise.allSettled(years.map((y) => ensureYearLoaded(y)))
+    const failed: number[] = []
+    results.forEach((result, idx) => {
+      if (result.status === 'rejected') {
+        console.warn(`[QuestionFilter] Year ${years[idx]} load failed:`, result.reason)
+        failed.push(years[idx])
+      }
+    })
+    failedYears.value = failed
+    if (years.length > 0 && failed.length === years.length) {
+      throw new Error('所有年份题干数据均加载失败，请检查网络后重试。')
+    }
 
     // If ?school= came in as an alias or code (e.g. ?school=BNU), normalize to canonical name.
     // Unknown/partial names fall back to fuzzy school search instead of an exact mismatch.
@@ -407,14 +424,34 @@ function applyUrlQuery() {
   }
   if (qid) {
     targetQuestionId.value = qid
-    hideIncomplete.value = false
+    if (hideIncomplete.value) {
+      hideIncomplete.value = false
+      forcedShowIncompleteById.value = true
+    }
+  }
+}
+
+async function retryFailedYears() {
+  if (retryingFailedYears.value || failedYears.value.length === 0) return
+  retryingFailedYears.value = true
+  try {
+    const targets = [...failedYears.value]
+    const results = await Promise.allSettled(targets.map((y) => ensureYearLoaded(y)))
+    const stillFailed: number[] = []
+    results.forEach((result, idx) => {
+      if (result.status === 'rejected') {
+        stillFailed.push(targets[idx])
+      }
+    })
+    failedYears.value = stillFailed
+  } finally {
+    retryingFailedYears.value = false
   }
 }
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
   applyUrlQuery()
-  loadKatex()
   loadInitialData().then(() => {
     if (targetQuestionId.value && typeof window !== 'undefined') {
       requestAnimationFrame(() => {
@@ -468,10 +505,15 @@ const yearScopedQuestions = computed(() => {
   return questions.value.filter((q) => String(q.year) === yr)
 })
 
+const visibleYearQuestions = computed(() => {
+  if (!hideIncomplete.value) return yearScopedQuestions.value
+  return yearScopedQuestions.value.filter((q) => !q.incomplete)
+})
+
 const subjectScopedQuestions = computed(() => {
   const subj = selectedSubject.value
-  if (subj === 'all') return yearScopedQuestions.value
-  return yearScopedQuestions.value.filter((q) => q.subject === subj)
+  if (subj === 'all') return visibleYearQuestions.value
+  return visibleYearQuestions.value.filter((q) => q.subject === subj)
 })
 
 const subjects = computed(() => {
@@ -479,7 +521,7 @@ const subjects = computed(() => {
   for (const q of questions.value) {
     if (q.subject && !counts.has(q.subject)) counts.set(q.subject, 0)
   }
-  for (const q of yearScopedQuestions.value) {
+  for (const q of visibleYearQuestions.value) {
     if (!q.subject) continue
     counts.set(q.subject, (counts.get(q.subject) || 0) + 1)
   }
@@ -543,7 +585,7 @@ const groupedTopics = computed(() => {
 })
 
 const totalIncompleteCount = computed(
-  () => questions.value.filter((q) => q.incomplete).length
+  () => yearScopedQuestions.value.filter((q) => q.incomplete).length
 )
 
 function hasSolution(q: Question): boolean {
@@ -701,10 +743,16 @@ function selectSchool(name: string) {
 }
 
 function onSchoolInput() {
+  if (isSchoolComposing.value) return
   if (selectedSchool.value && schoolQuery.value !== selectedSchool.value) {
     selectedSchool.value = ''
   }
   schoolDropdownOpen.value = true
+}
+
+function onSchoolCompositionEnd() {
+  isSchoolComposing.value = false
+  onSchoolInput()
 }
 
 function clearSchool() {
@@ -715,6 +763,10 @@ function clearSchool() {
 
 function clearTargetId() {
   targetQuestionId.value = ''
+  if (forcedShowIncompleteById.value) {
+    hideIncomplete.value = true
+    forcedShowIncompleteById.value = false
+  }
   if (typeof window !== 'undefined') {
     const url = new URL(window.location.href)
     url.searchParams.delete('id')
@@ -724,6 +776,7 @@ function clearTargetId() {
 
 function resetFilters() {
   targetQuestionId.value = ''
+  forcedShowIncompleteById.value = false
   selectedYear.value = 'all'
   selectedSubject.value = 'all'
   selectedSchool.value = ''
@@ -855,12 +908,15 @@ function formatPlainText(raw: string): string {
     /^(?:####|###)\s+(.+)$/gm,
     '<h4 class="zii-sol-heading">$1</h4>'
   )
+  // Simple unordered / ordered list items
+  out = out.replace(/^\s*[-*]\s+(.+)$/gm, '<div class="zii-sol-li">• $1</div>')
+  out = out.replace(/^\s*(\d+)\.\s+(.+)$/gm, '<div class="zii-sol-li">$1. $2</div>')
   // Inline code
   out = out.replace(/`([^`\n]+)`/g, '<code class="zii-inline-code">$1</code>')
   // Bold
   out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-  // Remove redundant blank lines right around rendered headings
-  out = out.replace(/(<\/h4>)\s*\r?\n+/g, '$1')
+  // Remove redundant blank lines right around rendered headings / list items
+  out = out.replace(/(<\/h4>|<\/div>)\s*\r?\n+/g, '$1')
   // Line breaks
   out = out.replace(/\r?\n{2,}/g, '<br><br>').replace(/\r?\n/g, '<br>')
   return out
@@ -992,6 +1048,20 @@ function formatAiTitle(sol: AiSolution): string {
     </div>
 
     <template v-else>
+      <section v-if="failedYears.length" class="zii-state-card zii-state-warn">
+        <p>
+          部分年份题干加载失败（{{ failedYears.join('、') }}），其余年份仍可正常筛选。
+        </p>
+        <button
+          type="button"
+          class="zii-btn zii-btn-sm zii-btn-secondary"
+          :disabled="retryingFailedYears"
+          @click="retryFailedYears"
+        >
+          {{ retryingFailedYears ? '正在重试...' : '重试加载失败年份' }}
+        </button>
+      </section>
+
       <!-- Random draw result panel -->
       <section v-if="randomEmptyMsg" class="zii-state-card zii-state-warn">
         <p>{{ randomEmptyMsg }}</p>
@@ -1093,8 +1163,16 @@ function formatAiTitle(sol: AiSolution): string {
           <div v-if="loadingSolutionFor[randomQuestion.id]" class="zii-sol-loading">
             正在按需加载解答分包...
           </div>
-          <div v-else-if="solutionLoadError[randomQuestion.id]" class="zii-sol-error">
-            {{ solutionLoadError[randomQuestion.id] }}
+          <div v-else-if="solutionLoadError[randomQuestion.id]" class="zii-sol-error" role="status" aria-live="polite">
+            <span>{{ solutionLoadError[randomQuestion.id] }}</span>
+            <button
+              type="button"
+              class="zii-sol-retry"
+              :disabled="loadingSolutionFor[randomQuestion.id]"
+              @click.stop="retrySolution(randomQuestion)"
+            >
+              重试
+            </button>
           </div>
           <template v-else-if="getCachedSolution(randomQuestion)">
             <!-- Human solutions FIRST -->
@@ -1213,6 +1291,8 @@ function formatAiTitle(sol: AiSolution): string {
                 autocomplete="off"
                 placeholder="如 北师 / BNU / FDU / ZZU"
                 @focus="schoolDropdownOpen = true"
+                @compositionstart="isSchoolComposing = true"
+                @compositionend="onSchoolCompositionEnd"
                 @input="onSchoolInput"
               />
               <button
@@ -1309,7 +1389,7 @@ function formatAiTitle(sol: AiSolution): string {
           <label class="zii-checkbox">
             <input v-model="hideIncomplete" type="checkbox" />
             <span>
-              隐藏回忆不全题（当前已加载 {{ totalIncompleteCount }} 道）
+              隐藏回忆不全题（{{ selectedYear === 'all' ? '已加载' : `${selectedYear} 年` }} {{ totalIncompleteCount }} 道）
             </span>
           </label>
 
@@ -2030,13 +2110,17 @@ function formatAiTitle(sol: AiSolution): string {
   font-size: 0.96rem;
   line-height: 1.75;
   color: var(--vp-c-text-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .zii-q-stem :deep(.zii-math-display),
 .zii-solution-body :deep(.zii-math-display) {
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   padding: 0.55rem 0.25rem;
   margin: 0.35rem 0;
   text-align: center;
@@ -2215,7 +2299,13 @@ function formatAiTitle(sol: AiSolution): string {
   font-size: 0.93rem;
   line-height: 1.75;
   color: var(--vp-c-text-1);
-  overflow-x: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.zii-solution-body :deep(.zii-sol-li) {
+  padding-left: 1em;
+  margin: 0.2rem 0;
 }
 
 .zii-solution-body :deep(p) {
@@ -2247,6 +2337,12 @@ function formatAiTitle(sol: AiSolution): string {
 }
 
 @media (max-width: 640px) {
+  /* Prevent iOS Safari auto-zoom on form field focus */
+  .zii-field input,
+  .zii-field select {
+    font-size: 16px;
+  }
+
   .zii-solution-box {
     padding: 12px;
   }

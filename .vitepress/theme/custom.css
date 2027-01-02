@@ -99,10 +99,12 @@
   background: rgba(248, 113, 113, 0.12);
 }
 
-/* ---- KaTeX SVG（根号等）显式使用文字色，避免暗色插件/强制配色隐藏 ---- */
+/* ---- KaTeX SVG（根号等）显式使用文字色，且避免被全局 svg 规则压扁 ---- */
 .katex svg {
   fill: currentColor;
   stroke: currentColor;
+  max-width: none;
+  height: inherit;
 }
 
 /* ---- Wiki 页面级阅读排版（仅作用于 transformPageData 注入的 zii-wiki-page） ---- */
