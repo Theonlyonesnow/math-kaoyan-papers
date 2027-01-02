@@ -10,6 +10,13 @@ interface Manifest {
   years?: ManifestYear[]
 }
 
+interface KnowledgeEntry {
+  name: string
+  chapter?: string
+}
+
+type KnowledgeJson = Record<string, KnowledgeEntry[]>
+
 interface Question {
   id: string
   year: number
@@ -18,7 +25,7 @@ interface Question {
   source_path?: string
   qnum?: string | number
   score?: number | null
-  topics?: string[]
+  knowledge_tags?: string[]
   stem?: string
   incomplete?: boolean
   origin_status?: 'recall' | 'ai_revised' | 'ai_generated'
@@ -40,14 +47,18 @@ interface KatexLike {
 }
 
 const props = defineProps<{
-  category: string
-  topic: string
+  subject?: string
+  chapter?: string
+  point?: string
+  untagged?: boolean | string
 }>()
 
 // Module-level session caches shared across SPA navigations between topic pages
 let cachedManifestPromise: Promise<Manifest | null> | null = null
+let cachedKnowledgePromise: Promise<KnowledgeJson | null> | null = null
 const yearCache = new Map<number, Promise<Question[]>>()
 let katexLib: KatexLike | null = null
+const knowledge = ref<KnowledgeJson | null>(null)
 
 function fetchManifest(): Promise<Manifest | null> {
   if (!cachedManifestPromise) {
@@ -56,6 +67,15 @@ function fetchManifest(): Promise<Manifest | null> {
       .catch(() => null)
   }
   return cachedManifestPromise
+}
+
+function fetchKnowledge(): Promise<KnowledgeJson | null> {
+  if (!cachedKnowledgePromise) {
+    cachedKnowledgePromise = fetch(withBase('/data/knowledge.json'))
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+  }
+  return cachedKnowledgePromise
 }
 
 function fetchYearQuestions(year: number): Promise<Question[]> {
@@ -96,31 +116,31 @@ const hideIncomplete = ref<boolean>(true)
 const pageSize = 20
 const currentPage = ref(1)
 
-function inferFallbackCategory(q: Question): string {
-  const sp = q.source_path || ''
-  if (sp.includes('/数学分析/')) return '数学分析'
-  if (sp.includes('/高等代数/')) return '高等代数'
-  if ((q.subject || '').includes('数学分析')) return '数学分析'
-  if ((q.subject || '').includes('高等代数') || (q.subject || '').includes('线性代数')) {
-    return '高等代数'
-  }
-  return '其他科目'
-}
+const isUntagged = computed(
+  () => props.untagged === true || props.untagged === 'true' || props.untagged === ''
+)
 
-const topicQuestions = computed(() => {
-  const target = props.topic
-  const cat = props.category
+const chapterPoints = computed(() => {
+  const points = new Set<string>()
+  if (!props.chapter || !knowledge.value) return points
+  for (const [subj, entries] of Object.entries(knowledge.value)) {
+    if (props.subject && subj !== props.subject) continue
+    if (!Array.isArray(entries)) continue
+    for (const entry of entries) {
+      if (entry && (entry.chapter || '未分章') === props.chapter) points.add(entry.name)
+    }
+  }
+  return points
+})
+
+const scopeQuestions = computed(() => {
   return allQuestions.value
     .filter((q) => {
-      const topics = q.topics || []
-      if (target === '待分类') {
-        if (topics.length === 0) return inferFallbackCategory(q) === cat
-        return topics.includes('待分类') && inferFallbackCategory(q) === cat
-      }
-      if (target === '其他') {
-        return topics.includes('其他') && inferFallbackCategory(q) === cat
-      }
-      return topics.includes(target)
+      const tags = q.knowledge_tags || []
+      if (isUntagged.value) return tags.length === 0
+      if (props.point) return tags.includes(props.point)
+      if (props.chapter) return tags.some((tag) => chapterPoints.value.has(tag))
+      return true
     })
     .sort((a, b) => {
       if (b.year !== a.year) return b.year - a.year
@@ -131,18 +151,18 @@ const topicQuestions = computed(() => {
 })
 
 const incompleteCount = computed(() =>
-  topicQuestions.value.filter((q) => q.incomplete).length
+  scopeQuestions.value.filter((q) => q.incomplete).length
 )
 
-const visibleTopicQuestions = computed(() =>
+const visibleScopeQuestions = computed(() =>
   hideIncomplete.value
-    ? topicQuestions.value.filter((q) => !q.incomplete)
-    : topicQuestions.value
+    ? scopeQuestions.value.filter((q) => !q.incomplete)
+    : scopeQuestions.value
 )
 
 const yearStats = computed(() => {
   const map = new Map<number, number>()
-  for (const q of visibleTopicQuestions.value) {
+  for (const q of visibleScopeQuestions.value) {
     map.set(q.year, (map.get(q.year) || 0) + 1)
   }
   return Array.from(map.entries())
@@ -151,8 +171,8 @@ const yearStats = computed(() => {
 })
 
 const filteredQuestions = computed(() => {
-  if (selectedYear.value === 'all') return visibleTopicQuestions.value
-  return visibleTopicQuestions.value.filter((q) => String(q.year) === selectedYear.value)
+  if (selectedYear.value === 'all') return visibleScopeQuestions.value
+  return visibleScopeQuestions.value.filter((q) => String(q.year) === selectedYear.value)
 })
 
 const totalPages = computed(() =>
@@ -166,9 +186,8 @@ const paginatedQuestions = computed(() => {
 
 const filterHref = computed(() => {
   const params = new URLSearchParams()
-  if (props.topic && props.topic !== '待分类' && props.topic !== '其他') {
-    params.set('topic', props.topic)
-  }
+  if (props.point) params.set('point', props.point)
+  else if (props.subject) params.set('section', props.subject)
   if (selectedYear.value !== 'all') params.set('year', selectedYear.value)
   return withBase(`/filter?${params.toString()}`)
 })
@@ -289,8 +308,13 @@ async function loadData() {
   error.value = ''
   failedYears.value = []
   try {
-    const [, manifest] = await Promise.all([ensureKatex(), fetchManifest()])
+    const [, manifest, kData] = await Promise.all([
+      ensureKatex(),
+      fetchManifest(),
+      fetchKnowledge(),
+    ])
     katexReady.value = Boolean(katexLib)
+    knowledge.value = kData
     if (!manifest?.years?.length) {
       throw new Error('无法读取题库索引 manifest.json')
     }
@@ -319,7 +343,7 @@ watch([selectedYear, hideIncomplete], () => {
 })
 
 watch(
-  () => [props.category, props.topic],
+  () => [props.subject, props.chapter, props.point, props.untagged],
   () => {
     selectedYear.value = 'all'
     currentPage.value = 1
@@ -331,7 +355,7 @@ onMounted(loadData)
 
 <template>
   <div class="zii-topic-view">
-    <div v-if="loading" class="zii-tv-state">正在按需加载考点题目...</div>
+    <div v-if="loading" class="zii-tv-state">正在按需加载知识点题目...</div>
     <div v-else-if="error" class="zii-tv-state zii-tv-error">
       <span>{{ error }}</span>
       <button type="button" class="zii-tv-btn" @click="loadData">重新加载</button>
@@ -349,7 +373,7 @@ onMounted(loadData)
             :class="{ active: selectedYear === 'all' }"
             @click="selectedYear = 'all'"
           >
-            全部（{{ visibleTopicQuestions.length }}）
+            全部（{{ visibleScopeQuestions.length }}）
           </button>
           <button
             v-for="ys in yearStats"
@@ -426,7 +450,7 @@ onMounted(loadData)
         </article>
       </div>
 
-      <nav v-if="totalPages > 1" class="zii-tv-pagination" aria-label="考点分页">
+      <nav v-if="totalPages > 1" class="zii-tv-pagination" aria-label="知识点分页">
         <button
           type="button"
           class="zii-tv-btn"

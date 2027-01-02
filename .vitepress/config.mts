@@ -52,7 +52,9 @@ function syncPublicData(): void {
   }
 
   // Small metadata includes id_map.json for legacy deep-link resolution.
-  for (const name of ['manifest.json', 'schools.json', 'taxonomy.json', 'knowledge.json', 'id_map.json']) {
+  // taxonomy.json is retained in data/ only for ingest/tag/solve pipelines; no
+  // front-end consumer remains, so it is no longer published to public/data/.
+  for (const name of ['manifest.json', 'schools.json', 'knowledge.json', 'id_map.json']) {
     syncFile(path.join(DATA_DIR, name), path.join(PUBLIC_DATA_DIR, name))
   }
 
@@ -156,59 +158,68 @@ function buildWikiSidebar(): DefaultTheme.SidebarItem[] {
 }
 
 function buildTopicsSidebar(): DefaultTheme.SidebarItem[] {
-  if (!fs.existsSync(TOPICS_DIR)) return []
+  if (!fs.existsSync(TOPICS_DIR) || !fs.existsSync(path.join(TOPICS_DIR, 'README.md'))) {
+    return []
+  }
 
-  const sidebar: DefaultTheme.SidebarItem[] = []
-  if (fs.existsSync(path.join(TOPICS_DIR, 'README.md'))) {
+  const sidebar: DefaultTheme.SidebarItem[] = [
+    { text: '按知识点刷题总览', link: '/topics/' },
+  ]
+
+  const knowledgePath = path.join(DATA_DIR, 'knowledge.json')
+  if (!fs.existsSync(knowledgePath)) return sidebar
+  let knowledge: Record<string, unknown>
+  try {
+    knowledge = JSON.parse(fs.readFileSync(knowledgePath, 'utf8')) as Record<string, unknown>
+  } catch (error) {
+    console.warn('[topics sidebar] Could not read data/knowledge.json:', error)
+    return sidebar
+  }
+
+  for (const [subject, rawEntries] of Object.entries(knowledge)) {
+    if (subject === 'pending_knowledge' || !Array.isArray(rawEntries)) continue
+    const groups = new Map<string, Array<{ name: string; order: number }>>()
+    for (const raw of rawEntries) {
+      if (!raw || typeof raw !== 'object') continue
+      const entry = raw as { name?: unknown; chapter?: unknown; order?: unknown }
+      if (typeof entry.name !== 'string') continue
+      const name = entry.name.trim()
+      const chapter = typeof entry.chapter === 'string' && entry.chapter.trim()
+        ? entry.chapter.trim()
+        : '未分章'
+      const pagePath = path.join(TOPICS_DIR, subject, chapter, `${name}.md`)
+      if (!name || !fs.existsSync(pagePath)) continue
+      const order = typeof entry.order === 'number' ? entry.order : Number.MAX_SAFE_INTEGER
+      const group = groups.get(chapter) || []
+      group.push({ name, order })
+      groups.set(chapter, group)
+    }
+    const chapterGroups = [...groups.entries()]
+      .map(([chapter, entries]) => ({
+        chapter,
+        entries: entries.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-CN')),
+        order: Math.min(...entries.map((entry) => entry.order)),
+      }))
+      .sort((a, b) => a.order - b.order || a.chapter.localeCompare(b.chapter, 'zh-CN'))
+    const total = chapterGroups.reduce((sum, group) => sum + group.entries.length, 0)
+    if (!total) continue
     sidebar.push({
-      text: '按考点刷题总览',
-      link: '/topics/',
+      text: `${subject}（${chapterGroups.length} 章 / ${total} 点）`,
+      collapsed: true,
+      items: chapterGroups.map((group) => ({
+        text: `${group.chapter}（${group.entries.length}）`,
+        link: `/topics/${subject}/${group.chapter}`,
+        collapsed: true,
+        items: group.entries.map(({ name }) => ({
+          text: name,
+          link: `/topics/${subject}/${group.chapter}/${name}`,
+        })),
+      })),
     })
   }
 
-  const preferredOrder = ['数学分析', '高等代数', '其他科目']
-  const categories = fs
-    .readdirSync(TOPICS_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
-    .map((d) => d.name)
-    .sort((a, b) => {
-      const ia = preferredOrder.indexOf(a)
-      const ib = preferredOrder.indexOf(b)
-      if (ia !== -1 && ib !== -1) return ia - ib
-      if (ia !== -1) return -1
-      if (ib !== -1) return 1
-      return a.localeCompare(b, 'zh-CN')
-    })
-
-  for (const cat of categories) {
-    const catPath = path.join(TOPICS_DIR, cat)
-    const files = fs
-      .readdirSync(catPath, { withFileTypes: true })
-      .filter(
-        (f) =>
-          f.isFile() &&
-          f.name.endsWith('.md') &&
-          f.name.toLowerCase() !== 'readme.md'
-      )
-      .map((f) => f.name.replace(/\.md$/, ''))
-      .sort((a, b) => {
-        if (a === '待分类') return 1
-        if (b === '待分类') return -1
-        if (a === '其他') return 1
-        if (b === '其他') return -1
-        return a.localeCompare(b, 'zh-CN')
-      })
-
-    if (files.length === 0) continue
-
-    sidebar.push({
-      text: `${cat}（${files.length}）`,
-      collapsed: false,
-      items: files.map((name) => ({
-        text: name,
-        link: `/topics/${cat}/${name}`,
-      })),
-    })
+  if (fs.existsSync(path.join(TOPICS_DIR, '未打标.md'))) {
+    sidebar.push({ text: '未打标（兜底桶）', link: '/topics/未打标' })
   }
 
   return sidebar
@@ -392,7 +403,7 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '按考点刷题', link: '/topics/' },
+      { text: '按知识点刷题', link: '/topics/' },
       { text: '筛题 / 抽题', link: '/filter' },
       { text: '知识点', link: '/wiki/' },
       {

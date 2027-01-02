@@ -19,8 +19,8 @@ scripts/
 ```text
 data/
 ├── manifest.json            # 轻量总目录：年份列表、各科题数、已解进度、每份试卷进度（含 ai_revised/ai_generated 计数）
-├── taxonomy.json            # 考点分类表（28 个粗粒度 topics；待前端切换 knowledge.json 后退场）
-├── knowledge.json           # 知识点词典：49 个一级章节 + 126 个细粒度知识点（+ 待审缓冲池 pending_knowledge）
+├── taxonomy.json            # 旧 28 类考点表：仅保留给 extract/tag/solve 入库流水线，前端与 build_pages.py 已退场、不再同步到 public/
+├── knowledge.json           # 知识点词典：11 学科 / 49 章 + 126 个细粒度知识点（+ 待审缓冲池 pending_knowledge）
 ├── schools.json             # 校名简称/英文缩写映射表（code/name/aliases）
 ├── id_map.json              # 旧中文 ID -> 新英文短 ID 兼容映射
 ├── archive/                 # 问题题原文归档（incomplete/回忆不全/疑似有误；不进站点与搜索）
@@ -130,5 +130,5 @@ PR 门禁还运行 `python scripts/pipeline/lint_papers.py --check-questions` �
 - `build_pages.py` 会重建 `data/manifest.json`，并重写 `topics/`、`wiki/` 的反链区块与 `papers/<year>/README.md`；**运行期间禁止与 `solve_questions.py`、`repack_solutions.py`、`extract_questions.py` 并发**，避免 manifest 与解答 shard 写入互相覆盖。确认没有其他数据任务在跑后再单独执行。
 - `.env`、`_raw_pdfs/`、`_parsed/`、`_ai_proofread/`、`_info_and_todo/`、`.workbuddy/`、`scripts/_legacy/` 与 `public/data/` 均已加入 `.gitignore`。
 - VitePress 构建前会自动通过 `syncPublicData()` 将 `data/` 分片同步到 `public/data/`。
-- `topics/` 考点页不再重复内嵌长解答正文，改为轻量化卡片并一键跳转 `/filter?id=<new_id>`，防止未来扩充多年题库时 SSR OOM。
+- `topics/` 已切换为「学科 → 49 章 → 126 知识点」三级轻量壳页（数据源 `data/knowledge.json` + `knowledge_tags`），不再内嵌长解答正文，按需跳转 `/filter?id=<new_id>` 或 `/filter?point=<知识点>`；底部保留「未打标」兜底桶。`build_wiki()` 的真题反链仍以解答 `knowledge_points` 为源。
 - `scripts/tests/` 存放离线单元测试（`python -m unittest discover -s scripts/tests`），只使用临时目录合成数据并 mock 外部 API，不读写真实 `data/`。

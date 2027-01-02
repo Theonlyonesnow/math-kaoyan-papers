@@ -1,12 +1,16 @@
 """Build all derived VitePress pages from ZiiMath v3 sharded data store.
 
 Generates / updates:
-1. topics/<分类>/<考点>.md + topics/README.md (lightweight cards: NO duplicated long
-   solution bodies in SSR! Links directly to `/filter?id=<new_id>` for lazy solutions.)
+1. topics/<学科>/<章>.md + topics/<学科>/<章>/<知识点>.md + topics/README.md
+   (学科 → 章 → 知识点三级轻量壳页，基于 data/knowledge.json 与 questions.json 的
+   `knowledge_tags`；NO duplicated long solution bodies in SSR! Links directly to
+   `/filter?id=<new_id>` for lazy solutions.)
 2. papers/<year>/README.md (real YAML frontmatter status + proofread_model + solution progress)
 3. wiki/<科目>/<知识点>.md + wiki/README.md
    - Preserves any manual/AI explanation above `<!-- AUTO-QUESTIONS-START -->`
-   - Auto-refreshes associated question table (year/school/qnum/brief/link)
+   - Auto-refreshes associated question table (year/school/qnum/brief/link, from
+     solution `knowledge_points`, independent of topics/)
+4. archived/<year>.md (hidden raw-issue archive, excluded from search/sidebar)
 """
 
 from __future__ import annotations
@@ -27,7 +31,6 @@ for _sub in ("core", "pipeline", "content"):
 import data_store as ds  # noqa: E402
 
 ROOT = ds.ROOT
-TAXONOMY_PATH = ds.TAXONOMY_PATH
 KNOWLEDGE_PATH = ds.KNOWLEDGE_PATH
 PAPERS_ROOT = ROOT / "papers"
 TOPICS_DIR = ROOT / "topics"
@@ -37,15 +40,6 @@ ARCHIVED_DIR = ROOT / "archived"
 
 AUTO_START = "<!-- AUTO-QUESTIONS-START -->"
 AUTO_END = "<!-- AUTO-QUESTIONS-END -->"
-
-
-def build_topic_to_category(taxonomy: dict[str, list[str]]) -> dict[str, str]:
-    mapping: dict[str, str] = {}
-    for cat, topics in taxonomy.items():
-        for t in topics:
-            if t != "其他":
-                mapping[t] = cat
-    return mapping
 
 
 def build_knowledge_index(knowledge: dict) -> tuple[dict[str, str], dict[str, str]]:
@@ -62,19 +56,6 @@ def build_knowledge_index(knowledge: dict) -> tuple[dict[str, str], dict[str, st
             for al in entry.get("aliases", []):
                 alias_to_canon[al.strip().lower()] = canon
     return alias_to_canon, canon_to_subj
-
-
-def infer_fallback_category(q: dict) -> str:
-    sp = q.get("source_path", "")
-    parts = Path(sp).parts
-    if len(parts) >= 3 and parts[2] in ("数学分析", "高等代数"):
-        return parts[2]
-    subj = str(q.get("subject", ""))
-    if "数学分析" in subj:
-        return "数学分析"
-    if "高等代数" in subj or "线性代数" in subj:
-        return "高等代数"
-    return "其他科目"
 
 
 def encode_md_url(url: str) -> str:
@@ -237,134 +218,232 @@ def format_question_block(
     return "\n".join(lines)
 
 
-def build_topics(
-    taxonomy: dict[str, list[str]],
-    questions: list[dict],
-    sol_map: dict[str, dict],
-    alias_to_canon: dict[str, str],
-    canon_to_subj: dict[str, str],
-) -> int:
-    topic_to_cat = build_topic_to_category(taxonomy)
-    buckets: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+def build_topics(knowledge: dict, questions: list[dict], sol_map: dict[str, dict]) -> int:
+    """Generate 学科 → 章 → 知识点 lightweight shell pages + topics/README.md.
 
-    for q in questions:
-        topics = q.get("topics") or []
-        if not topics:
-            buckets[infer_fallback_category(q)]["待分类"].append(q)
+    Driven by `data/knowledge.json` and `questions.json["knowledge_tags"]`;
+    `taxonomy.json` / `q["topics"]` are no longer consumed here.
+    """
+    def qsort(items: list[dict]) -> list[dict]:
+        return sorted(
+            items,
+            key=lambda x: (
+                -int(x["year"]) if str(x.get("year", "")).isdigit() else 0,
+                str(x.get("school", "")),
+                str(x.get("id", "")),
+            ),
+        )
+
+    def qstats(items: list[dict]) -> tuple[int, int, int, int]:
+        inc = sum(1 for x in items if x.get("incomplete"))
+        comp = len(items) - inc
+        solved = sum(
+            1 for x in items
+            if not x.get("incomplete") and ds.entry_has_any_solution(sol_map.get(x["id"]))
+        )
+        return len(items), solved, comp, inc
+
+    def attrs(**kwargs: str) -> str:
+        return " ".join(f'{k}="{str(v).replace(chr(34), "&quot;")}"' for k, v in kwargs.items())
+
+    def progress_str(items: list[dict]) -> str:
+        _, solved, comp, _ = qstats(items)
+        return f"{solved} / {comp}" if comp > 0 else "—"
+
+    # 11 学科 → 49 章 → 126 规范知识点（章名与知识点名全局唯一）
+    subject_groups: list[dict] = []
+    point_meta: dict[str, dict] = {}
+    for subj, raw_entries in knowledge.items():
+        if subj == "pending_knowledge" or not isinstance(raw_entries, list):
             continue
-        for t in topics:
-            if t in ("待分类", "其他"):
-                buckets[infer_fallback_category(q)][t].append(q)
-            else:
-                cat = topic_to_cat.get(t, infer_fallback_category(q))
-                buckets[cat][t].append(q)
+        chapters_map: dict[str, list[dict]] = defaultdict(list)
+        for entry in raw_entries:
+            if not isinstance(entry, dict):
+                continue
+            name = str(entry.get("name", "")).strip()
+            chapter = str(entry.get("chapter") or "未分章").strip()
+            if not name:
+                continue
+            order = entry.get("order")
+            order = int(order) if isinstance(order, (int, float)) else 10**9
+            chapters_map[chapter].append({"name": name, "order": order})
+            point_meta[name] = {"subject": subj, "chapter": chapter}
+        chapter_list = []
+        for chapter, pts in sorted(
+            chapters_map.items(),
+            key=lambda item: (min(p["order"] for p in item[1]), item[0]),
+        ):
+            pts.sort(key=lambda p: (p["order"], p["name"]))
+            chapter_list.append({"chapter": chapter, "points": [p["name"] for p in pts]})
+        subject_groups.append({"subject": subj, "chapters": chapter_list})
+
+    point_questions: dict[str, list[dict]] = defaultdict(list)
+    untagged_questions: list[dict] = []
+    for q in questions:
+        tags = [t for t in (q.get("knowledge_tags") or []) if t in point_meta]
+        if not tags:
+            untagged_questions.append(q)
+            continue
+        for tag in dict.fromkeys(tags):
+            point_questions[tag].append(q)
+
+    chapter_questions: dict[tuple[str, str], list[dict]] = {}
+    for group in subject_groups:
+        subj = group["subject"]
+        for ch in group["chapters"]:
+            seen: dict[str, dict] = {}
+            for point in ch["points"]:
+                for q in point_questions.get(point, []):
+                    seen[q["id"]] = q
+            chapter_questions[(subj, ch["chapter"])] = qsort(list(seen.values()))
 
     if TOPICS_DIR.exists():
         shutil.rmtree(TOPICS_DIR)
     TOPICS_DIR.mkdir(parents=True, exist_ok=True)
 
+    def render_shell(
+        path: Path,
+        title: str,
+        items: list[dict],
+        component_attrs: str,
+        backlinks: list[tuple[str, str]],
+        wiki_href: str | None = None,
+    ) -> None:
+        total, solved, comp, inc = qstats(items)
+        lines: list[str] = [
+            f"# {title}",
+            "",
+            f"共收录 **{total}** 道题（已解答 **{solved} / {comp}**"
+            + (f"，回忆不全 **{inc}** 道" if inc else "")
+            + "）。",
+            "",
+        ]
+        if wiki_href:
+            lines.extend([f"[📖 查看讲义 →]({wiki_href})", ""])
+        lines.extend([f"[{label}]({url})" for label, url in backlinks])
+        lines.extend([
+            "",
+            "> 本页由轻量化动态组件按年份与分页按需渲染（每页 20 题），点击「查看解答与拓展 →」可跳转筛题页懒加载完整多解法。",
+            "",
+            "<ClientOnly>",
+            f"  <TopicView {component_attrs} />",
+            "</ClientOnly>",
+            "",
+        ])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(lines), encoding="utf-8")
+
     generated_pages = 0
-    for cat in list(taxonomy.keys()):
-        topics_order = [t for t in taxonomy.get(cat, []) if t != "其他"]
-        for extra in ("其他", "待分类"):
-            if buckets.get(cat, {}).get(extra):
-                topics_order.append(extra)
-
-        for topic in topics_order:
-            items = buckets.get(cat, {}).get(topic, [])
-            if not items:
-                continue
-            items_sorted = sorted(
-                items,
-                key=lambda x: (
-                    -int(x["year"]) if str(x["year"]).isdigit() else 0,
-                    x["school"],
-                    x["id"],
-                ),
+    for group in subject_groups:
+        subj = group["subject"]
+        subject_url = encode_md_url(f"/topics/{subj}")
+        for ch in group["chapters"]:
+            chapter = ch["chapter"]
+            chapter_url = encode_md_url(f"/topics/{subj}/{chapter}")
+            chapter_items = chapter_questions[(subj, chapter)]
+            render_shell(
+                TOPICS_DIR / subj / f"{chapter}.md",
+                f"{subj} · {chapter}",
+                chapter_items,
+                attrs(subject=subj, chapter=chapter),
+                [("← 返回按知识点刷题总览", "/topics/")],
             )
-            incomplete_cnt = sum(1 for x in items_sorted if x.get("incomplete"))
-            solved_cnt = sum(
-                1 for x in items_sorted if not x.get("incomplete") and ds.entry_has_any_solution(sol_map.get(x["id"]))
-            )
-            comp_cnt = len(items_sorted) - incomplete_cnt
-            page_dir = TOPICS_DIR / cat
-            page_dir.mkdir(parents=True, exist_ok=True)
-            page_path = page_dir / f"{topic}.md"
-
-            cat_attr = cat.replace('"', "&quot;")
-            topic_attr = topic.replace('"', "&quot;")
-            content: list[str] = [
-                f"# {cat} · {topic}",
-                "",
-                f"共收录 **{len(items_sorted)}** 道题"
-                f"（已解答 **{solved_cnt} / {comp_cnt}**"
-                + (f"，回忆不全 **{incomplete_cnt}** 道" if incomplete_cnt else "")
-                + "）。",
-                "",
-                "> 本页由轻量化动态组件按年份与分页按需渲染（每页 20 题），点击「查看解答与拓展 →」可跳转筛题页懒加载完整多解法。",
-                "",
-                "[← 返回按考点刷题总览](/topics/)",
-                "",
-                "<ClientOnly>",
-                f'  <TopicView category="{cat_attr}" topic="{topic_attr}" />',
-                "</ClientOnly>",
-                "",
-            ]
-
-            page_path.write_text("\n".join(content), encoding="utf-8")
             generated_pages += 1
+            for point in ch["points"]:
+                wiki_path = WIKI_DIR / subj / f"{point}.md"
+                wiki_href = encode_md_url(f"/wiki/{subj}/{point}") if wiki_path.exists() else None
+                render_shell(
+                    TOPICS_DIR / subj / chapter / f"{point}.md",
+                    f"{subj} · {chapter} · {point}",
+                    qsort(point_questions.get(point, [])),
+                    attrs(subject=subj, chapter=chapter, point=point),
+                    [
+                        (f"← 返回「{chapter}」章节", chapter_url),
+                        ("← 返回按知识点刷题总览", "/topics/"),
+                    ],
+                    wiki_href=wiki_href,
+                )
+                generated_pages += 1
+
+    # 未打标兜底桶：保证「已标注 + 未打标 = 收录总题数」口径透明
+    untagged_sorted = qsort(untagged_questions)
+    render_shell(
+        TOPICS_DIR / "未打标.md",
+        "未打标题目",
+        untagged_sorted,
+        attrs(untagged="true"),
+        [("← 返回按知识点刷题总览", "/topics/")],
+    )
+    generated_pages += 1
 
     # Generate topics/README.md
     total_q = len(questions)
-    unclassified_q = sum(1 for q in questions if not q.get("topics") or "待分类" in q.get("topics", []))
-    classified_q = total_q - unclassified_q
+    tagged_q = total_q - len(untagged_questions)
+    total_chapters = sum(len(g["chapters"]) for g in subject_groups)
+    total_points = len(point_meta)
     incomplete_q = sum(1 for q in questions if q.get("incomplete"))
     solved_q = sum(
         1 for q in questions if not q.get("incomplete") and ds.entry_has_any_solution(sol_map.get(q["id"]))
     )
+    pct = f"{tagged_q / total_q * 100:.1f}%" if total_q else "0.0%"
 
     readme: list[str] = [
-        "# 按考点刷题总览",
+        "# 按知识点刷题总览",
         "",
-        "本页由 `scripts/pipeline/build_pages.py` 根据 ZiiMath v3 分片题库自动生成，支持按科目与考点浏览单题（一题可属于多个考点）。",
+        "本页由 `scripts/pipeline/build_pages.py` 根据 `data/knowledge.json` 与题库 `knowledge_tags` 自动生成，支持「学科 → 章 → 知识点」三级浏览单题（一题可对应 1–3 个知识点）。",
         "",
         f"- 收录总题数：**{total_q}**",
-        f"- 已标注考点：**{classified_q}**（{classified_q / total_q * 100:.1f}%）" if total_q else "- 已标注考点：**0**",
+        f"- 已标注知识点：**{tagged_q}**（{pct}）",
+        f"- 未打标：**{len(untagged_questions)}**（见底部「未打标」兜底桶）",
+        f"- 知识点体系：**{len(subject_groups)} 学科 / {total_chapters} 章 / {total_points} 知识点**",
         f"- 已解答进度：**{solved_q} / {total_q - incomplete_q}**",
-        f"- 待分类：**{unclassified_q}**",
         f"- 回忆不全：**{incomplete_q}**",
+        "",
+        "> 一题可对应多个知识点，因此下方各知识点题数之和大于去重后的已标注总数。",
         "",
     ]
 
-    for cat in list(taxonomy.keys()):
-        topics_order = [t for t in taxonomy.get(cat, []) if t != "其他"]
-        for extra in ("其他", "待分类"):
-            if buckets.get(cat, {}).get(extra):
-                topics_order.append(extra)
-
-        readme.extend(
-            [
-                f"## {cat}",
+    for group in subject_groups:
+        subj = group["subject"]
+        subj_items: dict[str, dict] = {}
+        for ch in group["chapters"]:
+            for q in chapter_questions[(subj, ch["chapter"])]:
+                subj_items[q["id"]] = q
+        readme.extend([
+            f"## {subj}（{len(group['chapters'])} 章 · {sum(len(ch['points']) for ch in group['chapters'])} 知识点 · {len(subj_items)} 题）",
+            "",
+        ])
+        for ch in group["chapters"]:
+            chapter = ch["chapter"]
+            chapter_url = encode_md_url(f"/topics/{subj}/{chapter}")
+            chapter_items = chapter_questions[(subj, chapter)]
+            _, ch_solved, ch_comp, ch_inc = qstats(chapter_items)
+            readme.extend([
+                f"### [{chapter}]({chapter_url})（{len(chapter_items)} 题 · 已解答 {ch_solved}/{ch_comp} · 回忆不全 {ch_inc}）",
                 "",
-                "| 考点 | 题数 | 解答进度 | 回忆不全 |",
+                "| 知识点 | 题数 | 解答进度 | 回忆不全 |",
                 "| :--- | ---: | :---: | ---: |",
-            ]
-        )
-        for topic in topics_order:
-            items = buckets.get(cat, {}).get(topic, [])
-            cnt = len(items)
-            inc = sum(1 for x in items if x.get("incomplete"))
-            comp = cnt - inc
-            solved = sum(
-                1 for x in items if not x.get("incomplete") and ds.entry_has_any_solution(sol_map.get(x["id"]))
-            )
-            progress = f"{solved} / {comp}" if comp > 0 else "—"
-            if cnt > 0:
-                topic_url = encode_md_url(f"/topics/{cat}/{topic}")
-                readme.append(f"| [{topic}]({topic_url}) | {cnt} | {progress} | {inc} |")
-            else:
-                readme.append(f"| {topic} | 0 | — | 0 |")
-        readme.append("")
+            ])
+            for point in ch["points"]:
+                items = point_questions.get(point, [])
+                cnt, p_solved, p_comp, p_inc = qstats(items)
+                progress = f"{p_solved} / {p_comp}" if p_comp > 0 else "—"
+                if cnt > 0:
+                    point_url = encode_md_url(f"/topics/{subj}/{chapter}/{point}")
+                    readme.append(f"| [{point}]({point_url}) | {cnt} | {progress} | {p_inc} |")
+                else:
+                    readme.append(f"| {point} | 0 | — | 0 |")
+            readme.append("")
+
+    _, u_solved, u_comp, u_inc = qstats(untagged_sorted)
+    readme.extend([
+        "## 未打标（兜底桶）",
+        "",
+        f"暂无 `knowledge_tags` 的题目单独收录，保证口径透明：**{tagged_q} 已标注 + {len(untagged_sorted)} 未打标 = {total_q} 收录总题数**。",
+        "",
+        f"- [未打标题目（{len(untagged_sorted)}）](/topics/未打标) | 已解答 {u_solved} / {u_comp} | 回忆不全 {u_inc} |",
+        "",
+    ])
 
     (TOPICS_DIR / "README.md").write_text("\n".join(readme), encoding="utf-8")
     return generated_pages
@@ -747,7 +826,6 @@ def build_archived_pages() -> int:
 
 
 def main() -> None:
-    taxonomy: dict[str, list[str]] = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
     knowledge: dict = (
         json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
         if KNOWLEDGE_PATH.exists()
@@ -755,14 +833,15 @@ def main() -> None:
     )
     ds.rebuild_manifest()
     questions, sol_map = ds.load_all_questions_and_solutions()
-    alias_to_canon, canon_to_subj = build_knowledge_index(knowledge)
+    alias_to_canon, _canon_to_subj = build_knowledge_index(knowledge)
 
-    topic_pages = build_topics(taxonomy, questions, sol_map, alias_to_canon, canon_to_subj)
-    years_updated = build_year_readmes(questions, sol_map)
+    # build_wiki 先于 build_topics，确保知识点页的「查看讲义 →」互链与当前 wiki/ 完全一致
     wiki_pages = build_wiki(knowledge, questions, sol_map, alias_to_canon)
+    years_updated = build_year_readmes(questions, sol_map)
+    topic_pages = build_topics(knowledge, questions, sol_map)
     archived_pages = build_archived_pages()
 
-    print(f"已生成 topics/ 考点页：{topic_pages} 页 + topics/README.md（轻量化卡片模式）")
+    print(f"已生成 topics/ 三级壳页：{topic_pages} 页 + topics/README.md（轻量化动态渲染）")
     print(f"已同步 papers/<year>/README.md：{years_updated} 个年份目录")
     print(f"已生成/更新 wiki/ 知识点页：{wiki_pages} 页 + wiki/README.md")
     print(f"已生成/更新 archived/ 隐藏归档页：{archived_pages} 页")

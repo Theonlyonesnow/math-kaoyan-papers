@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
-TAXONOMY_PATH = ROOT / "data" / "taxonomy.json"
+KNOWLEDGE_PATH = ROOT / "data" / "knowledge.json"
 INDEX_PATH = ROOT / "index.md"
 
 START_MARKER = "<!-- AUTO-STATS-START -->"
@@ -18,15 +18,19 @@ DISCLAIMER_START = "<!-- AUTO-DISCLAIMER-START -->"
 DISCLAIMER_END = "<!-- AUTO-DISCLAIMER-END -->"
 
 
-def count_taxonomy_topics() -> int:
-    if not TAXONOMY_PATH.exists():
+def count_knowledge_points() -> int:
+    """Count canonical knowledge points in data/knowledge.json (11 学科 / 49 章 / 126 点)."""
+    if not KNOWLEDGE_PATH.exists():
         return 0
-    taxonomy = json.loads(TAXONOMY_PATH.read_text(encoding="utf-8"))
-    total = 0
-    for items in taxonomy.values():
-        if isinstance(items, list):
-            total += sum(1 for item in items if item and item != "其他")
-    return total
+    knowledge = json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+    names: set[str] = set()
+    for subj, entries in knowledge.items():
+        if subj == "pending_knowledge" or not isinstance(entries, list):
+            continue
+        for entry in entries:
+            if isinstance(entry, dict) and entry.get("name"):
+                names.add(str(entry["name"]).strip())
+    return len(names)
 
 
 def build_stats_block(manifest: dict) -> str:
@@ -38,7 +42,7 @@ def build_stats_block(manifest: dict) -> str:
     total_q = int(totals.get("total", 0))
     complete_q = int(totals.get("complete", 0))
     solved_q = int(totals.get("solved", 0))
-    topic_count = count_taxonomy_topics()
+    point_count = count_knowledge_points()
     coverage = (solved_q / complete_q * 100.0) if complete_q else 0.0
 
     # Group paper counts per year
@@ -72,7 +76,7 @@ def build_stats_block(manifest: dict) -> str:
             '<div class="zii-stats-bar">',
             f'  <div class="zii-stat-item"><strong>{paper_count:,}</strong><span>份高校整卷</span></div>',
             f'  <div class="zii-stat-item"><strong>{total_q:,}</strong><span>道单题</span></div>',
-            f'  <div class="zii-stat-item"><strong>{topic_count}</strong><span>个细分考点</span></div>',
+            f'  <div class="zii-stat-item"><strong>{point_count}</strong><span>个细粒度知识点</span></div>',
             f'  <div class="zii-stat-item"><strong>{coverage:.1f}%</strong><span>AI 初稿解答覆盖率<br>{solved_q:,} / {complete_q:,} 完整题</span></div>',
             "</div>",
             "",

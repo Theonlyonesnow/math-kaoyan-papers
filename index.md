@@ -10,7 +10,7 @@ hero:
       text: 筛题 / 随机抽题
       link: /filter
     - theme: alt
-      text: 按考点刷题
+      text: 按知识点刷题
       link: /topics/
     - theme: alt
       text: 知识点讲解
@@ -32,8 +32,8 @@ features:
   - title: 交互式筛题与今日一练
     details: 支持按年份、科目、高校模糊搜索、考点标签与题干关键字组合筛选，一键随机抽 1 道完整真题练手，自动隐藏回忆不全题。
     link: /filter
-  - title: 按考点精准刷题
-    details: 涵盖数学分析 12 类、高等代数 9 类及解析几何/微分方程/复变/实变/微分几何/抽象代数/概率论 7 大拓展科目，支持 Ctrl+K 全局搜题。
+  - title: 按知识点精准刷题
+    details: 涵盖 11 学科 / 49 章 / 126 个细粒度知识点，按「学科 → 章 → 知识点」三级浏览，并与知识点讲义双链互通；支持 Ctrl+K 全局搜题。
     link: /topics/
   - title: 三年整卷真题（311 份）
     details: 收录 2026 年 137 份、2025 年 51 份、2024 年 123 份，共 311 份数学分析与高等代数高校真题；试卷采用 Markdown + LaTeX，题目元数据与解答按 v3 分片存储，公式由 KaTeX 渲染。
@@ -55,7 +55,7 @@ features:
 <div class="zii-stats-bar">
   <div class="zii-stat-item"><strong>311</strong><span>份高校整卷</span></div>
   <div class="zii-stat-item"><strong>3,368</strong><span>道单题</span></div>
-  <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
+  <div class="zii-stat-item"><strong>126</strong><span>个细粒度知识点</span></div>
   <div class="zii-stat-item"><strong>46.8%</strong><span>AI 初稿解答覆盖率<br>1,516 / 3,237 完整题</span></div>
 </div>
 
@@ -75,51 +75,48 @@ features:
 </div>
 <!-- AUTO-STATS-END -->
 
-## 快速直达 · 考点索引
+## 快速直达 · 高频知识点
 
 <div class="zii-topic-group">
-  <div class="zii-topic-label">数学分析（12 类）</div>
+  <div class="zii-topic-label">数学分析（69 知识点）</div>
   <div class="zii-topic-pills">
-    <a href="/math-kaoyan-papers/topics/数学分析/数列极限">数列极限</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/函数极限与连续">函数极限与连续</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/一致连续">一致连续</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/微分中值定理与导数应用">微分中值定理</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/不定积分与定积分">不定/定积分</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/反常积分">反常积分</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/数项级数">数项级数</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/函数项级数与一致收敛">函数项级数/一致收敛</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/傅里叶级数">傅里叶级数</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/多元函数微分">多元函数微分</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/重积分与含参变量积分">重积分/含参积分</a>
-    <a href="/math-kaoyan-papers/topics/数学分析/曲线与曲面积分">曲线与曲面积分</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/数列极限与函数极限/数列极限与函数极限定义">数列极限与函数极限定义</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/数列极限与函数极限/极限运算与夹逼准则">极限运算与夹逼准则</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/Taylor%20公式与局部展开/Taylor%20公式">Taylor 公式</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/数列极限与函数极限/重要极限与等价无穷小">重要极限与等价无穷小</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/一元函数连续性/一致连续与%20Cantor%20定理">一致连续与 Cantor 定理</a>
+    <a href="/math-kaoyan-papers/topics/数学分析/定积分与反常积分/定积分性质与%20Newton-Leibniz%20公式">定积分性质与 Newton-Leibniz 公式</a>
+    <a href="/math-kaoyan-papers/topics/">更多数学分析知识点 →</a>
   </div>
 </div>
 
 <div class="zii-topic-group">
-  <div class="zii-topic-label">高等代数（9 类）</div>
+  <div class="zii-topic-label">高等代数（37 知识点）</div>
   <div class="zii-topic-pills">
-    <a href="/math-kaoyan-papers/topics/高等代数/多项式">多项式</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/行列式">行列式</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/矩阵">矩阵</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/线性方程组与向量空间">方程组与向量空间</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/线性变换">线性变换</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/特征值与对角化">特征值与对角化</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/Jordan标准型与λ-矩阵">Jordan标准型与λ-矩阵</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/二次型">二次型</a>
-    <a href="/math-kaoyan-papers/topics/高等代数/欧氏空间与酉空间">欧氏/酉空间</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/特征值与相似对角化/特征值与相似对角化">特征值与相似对角化</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/线性空间/子空间与直和分解">子空间与直和分解</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/欧氏空间与酉空间/正交变换与酉变换">正交变换与酉变换</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/矩阵运算与初等变换/矩阵运算与特殊矩阵">矩阵运算与特殊矩阵</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/矩阵运算与初等变换/分块矩阵与降阶公式">分块矩阵与降阶公式</a>
+    <a href="/math-kaoyan-papers/topics/高等代数/线性空间/基、维数与坐标变换">基、维数与坐标变换</a>
+    <a href="/math-kaoyan-papers/topics/">更多高等代数知识点 →</a>
   </div>
 </div>
 
 <div class="zii-topic-group">
-  <div class="zii-topic-label">拓展科目（7 类）</div>
+  <div class="zii-topic-label">拓展科目（20 知识点）</div>
   <div class="zii-topic-pills">
-    <a href="/math-kaoyan-papers/topics/其他科目/解析几何">解析几何</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/常微分方程">常微分方程</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/近世代数（抽象代数）">近世代数（抽象代数）</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/概率论">概率论</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/复变函数">复变函数</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/实变函数">实变函数</a>
-    <a href="/math-kaoyan-papers/topics/其他科目/微分几何">微分几何</a>
+    <a href="/math-kaoyan-papers/topics/空间解析几何/空间平面与直线/空间平面与直线">空间平面与直线</a>
+    <a href="/math-kaoyan-papers/topics/空间解析几何/特殊曲面与二次曲面/特殊曲面与二次曲面">特殊曲面与二次曲面</a>
+    <a href="/math-kaoyan-papers/topics/常微分方程/一阶常微分方程/一阶常微分方程">一阶常微分方程</a>
+    <a href="/math-kaoyan-papers/topics/常微分方程/定性与稳定性理论/定性与稳定性理论">定性与稳定性理论</a>
+    <a href="/math-kaoyan-papers/topics/近世代数/群论基础/群论基础">群论基础</a>
+    <a href="/math-kaoyan-papers/topics/近世代数/环与域/环与域">环与域</a>
+    <a href="/math-kaoyan-papers/topics/概率论/随机变量及其分布/随机变量及其分布">随机变量及其分布</a>
+    <a href="/math-kaoyan-papers/topics/复变函数/解析函数基础/解析函数基础">解析函数基础</a>
+    <a href="/math-kaoyan-papers/topics/实变函数/测度与%20Lebesgue%20积分/测度与%20Lebesgue%20积分">测度与 Lebesgue 积分</a>
+    <a href="/math-kaoyan-papers/topics/微分几何/曲面局部几何/曲面局部几何">曲面局部几何</a>
+    <a href="/math-kaoyan-papers/topics/">全部三级目录 →</a>
   </div>
 </div>
 

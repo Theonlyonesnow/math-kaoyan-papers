@@ -54,7 +54,7 @@ interface Question {
   source_path?: string
   qnum?: string | number
   score?: number | null
-  topics?: string[]
+  knowledge_tags?: string[]
   stem?: string
   incomplete?: boolean
   origin_status?: 'recall' | 'ai_revised' | 'ai_generated'
@@ -105,7 +105,6 @@ interface KnowledgeEntry {
   syllabus_points?: string[]
 }
 
-type Taxonomy = Record<string, string[]>
 type KnowledgeJson = Record<string, KnowledgeEntry[] | unknown>
 
 interface KatexLike {
@@ -124,7 +123,7 @@ let katexLib: KatexLike | null = null
 
 const manifest = ref<Manifest | null>(null)
 const schoolsList = ref<SchoolEntry[]>([])
-const taxonomy = ref<Taxonomy>({})
+const knowledgeTree = ref<KnowledgeJson>({})
 const wikiMap = ref<Record<string, string>>({}) // canonical/alias lower -> '/wiki/<subj>/<name>'
 
 // Sharded caches (in-memory per browser session)
@@ -146,7 +145,7 @@ const selectedSection = ref<string>('all')
 const schoolQuery = ref<string>('')
 const selectedSchool = ref<string>('')
 const schoolDropdownOpen = ref(false)
-const selectedTopic = ref<string>('all')
+const selectedPoint = ref<string>('all')
 const solutionFilter = ref<'all' | 'solved' | 'unsolved'>('all')
 const difficultyFilter = ref<'all' | 'easy' | 'medium' | 'hard' | 'unrated'>('all')
 const hideIncomplete = ref<boolean>(true)
@@ -319,11 +318,10 @@ async function loadInitialData() {
   error.value = ''
   failedYears.value = []
   try {
-    const [, mRes, sRes, tRes, kRes, idMapRes] = await Promise.all([
+    const [, mRes, sRes, kRes, idMapRes] = await Promise.all([
       loadKatex(),
       fetch(withBase('/data/manifest.json')),
       fetch(withBase('/data/schools.json')),
-      fetch(withBase('/data/taxonomy.json')),
       fetch(withBase('/data/knowledge.json')).catch(() => null),
       targetQuestionId.value
         ? fetch(withBase('/data/id_map.json')).catch(() => null)
@@ -338,13 +336,16 @@ async function loadInitialData() {
       const sData = await sRes.json()
       schoolsList.value = Array.isArray(sData) ? sData : []
     }
-    if (tRes.ok) {
-      const tData = await tRes.json()
-      taxonomy.value = tData && typeof tData === 'object' ? tData : {}
-    }
     if (kRes && kRes.ok) {
       const kData = (await kRes.json()) as KnowledgeJson
-      if (kData && typeof kData === 'object') buildWikiLookup(kData)
+      if (kData && typeof kData === 'object') {
+        knowledgeTree.value = kData
+        buildWikiLookup(kData)
+        // 兼容旧 ?topic= 与未知 ?point=：查不到规范知识点时安全忽略
+        if (selectedPoint.value !== 'all' && !canonicalPoints.value.has(selectedPoint.value)) {
+          selectedPoint.value = 'all'
+        }
+      }
     }
     if (idMapRes && idMapRes.ok) {
       const imData = await idMapRes.json()
@@ -416,16 +417,27 @@ function getPaperCategory(q: Question): string {
   return '专业综合'
 }
 
-const topicToSection = computed(() => {
-  const map = new Map<string, string>()
-  for (const [cat, list] of Object.entries(taxonomy.value)) {
-    if (!Array.isArray(list)) continue
-    for (const item of list) {
-      if (!item) continue
-      if (cat === '其他科目') {
-        map.set(item, item)
-      } else {
-        map.set(item, cat)
+const canonicalPoints = computed(() => {
+  const names = new Set<string>()
+  for (const [subj, raw] of Object.entries(knowledgeTree.value)) {
+    if (subj === 'pending_knowledge' || !Array.isArray(raw)) continue
+    for (const entry of raw as KnowledgeEntry[]) {
+      if (entry?.name) names.add(entry.name.trim())
+    }
+  }
+  return names
+})
+
+const tagToKnowledge = computed(() => {
+  const map = new Map<string, { subject: string; chapter: string }>()
+  for (const [subj, raw] of Object.entries(knowledgeTree.value)) {
+    if (subj === 'pending_knowledge' || !Array.isArray(raw)) continue
+    for (const entry of raw as KnowledgeEntry[]) {
+      if (entry?.name) {
+        map.set(entry.name.trim(), {
+          subject: subj,
+          chapter: entry.chapter || '未分章',
+        })
       }
     }
   }
@@ -434,10 +446,9 @@ const topicToSection = computed(() => {
 
 function getQuestionSections(q: Question): string[] {
   const sections = new Set<string>()
-  const map = topicToSection.value
-  for (const t of q.topics || []) {
-    const sec = map.get(t)
-    if (sec) sections.add(sec)
+  for (const tag of q.knowledge_tags || []) {
+    const meta = tagToKnowledge.value.get(tag)
+    if (meta) sections.add(meta.subject)
   }
   if (sections.size === 0) {
     sections.add(getPaperCategory(q))
@@ -453,7 +464,8 @@ function applyUrlQuery() {
   const subj = params.get('subject')
   const sec = params.get('section')
   const sch = params.get('school')
-  const topic = params.get('topic')
+  const point = params.get('point')
+  const legacyTopic = params.get('topic')
   const solved = params.get('solved')
   const diff = params.get('difficulty')
   const kw = params.get('q')
@@ -472,7 +484,7 @@ function applyUrlQuery() {
     selectedSchool.value = sch
     schoolQuery.value = sch
   }
-  if (topic) selectedTopic.value = topic
+  if (point || legacyTopic) selectedPoint.value = point || legacyTopic || 'all'
   if (solved === 'solved' || solved === 'unsolved') {
     solutionFilter.value = solved
   }
@@ -498,7 +510,7 @@ function syncUrlQuery() {
   if (selectedSection.value !== 'all') params.set('section', selectedSection.value)
   const schoolVal = selectedSchool.value || schoolQuery.value.trim()
   if (schoolVal) params.set('school', schoolVal)
-  if (selectedTopic.value !== 'all') params.set('topic', selectedTopic.value)
+  if (selectedPoint.value !== 'all') params.set('point', selectedPoint.value)
   if (solutionFilter.value !== 'all') params.set('solved', solutionFilter.value)
   if (difficultyFilter.value !== 'all') params.set('difficulty', difficultyFilter.value)
   if (keyword.value.trim()) params.set('q', keyword.value.trim())
@@ -627,7 +639,10 @@ const sectionOptions = computed(() => {
     }
   }
   const selected = selectedSection.value
-  const preferred = ['数学分析', '高等代数', '解析几何', '常微分方程', '概率论', '近世代数（抽象代数）', '复变函数', '实变函数', '微分几何', '专业综合']
+  const preferred = [
+    '数学分析', '高等代数', '空间解析几何', '常微分方程', '微分几何',
+    '概率论', '数理统计', '复变函数', '实变函数', '近世代数', '初等数论', '专业综合',
+  ]
   return Array.from(counts.entries())
     .filter(([name, count]) => count > 0 || name === selected)
     .sort((a, b) => {
@@ -672,36 +687,50 @@ const matchedSchools = computed(() => {
   return schools.value.filter((s) => schoolMatchesQuery(s, kw))
 })
 
-const groupedTopics = computed(() => {
+const groupedPoints = computed(() => {
   const counts = new Map<string, number>()
   for (const q of sectionScopedQuestions.value) {
-    for (const t of q.topics || []) {
-      if (t) counts.set(t, (counts.get(t) || 0) + 1)
+    for (const tag of q.knowledge_tags || []) {
+      if (tag) counts.set(tag, (counts.get(tag) || 0) + 1)
     }
   }
-  const selected = selectedTopic.value
-  const visible = (t: string) => (counts.get(t) || 0) > 0 || t === selected
-  const groups: Array<{ category: string; items: Array<{ name: string; count: number }> }> = []
+  const visible = (name: string) => (counts.get(name) || 0) > 0 || name === selectedPoint.value
+  const groups: Array<{ key: string; label: string; items: Array<{ name: string; count: number }> }> = []
   const used = new Set<string>()
-  for (const [cat, list] of Object.entries(taxonomy.value)) {
-    if (!Array.isArray(list)) continue
-    const items = list
-      .filter((t) => t && visible(t))
-      .map((t) => ({ name: t, count: counts.get(t) || 0 }))
-    if (items.length > 0) {
-      groups.push({ category: cat, items })
-      for (const t of list) used.add(t)
+  for (const [subj, raw] of Object.entries(knowledgeTree.value)) {
+    if (subj === 'pending_knowledge' || !Array.isArray(raw)) continue
+    const byChapter = new Map<string, Array<{ name: string; order: number }>>()
+    for (const entry of raw as KnowledgeEntry[]) {
+      if (!entry?.name || used.has(entry.name.trim())) continue
+      const chapter = entry.chapter || '未分章'
+      const arr = byChapter.get(chapter) || []
+      arr.push({
+        name: entry.name.trim(),
+        order: typeof entry.order === 'number' ? entry.order : Number.MAX_SAFE_INTEGER,
+      })
+      byChapter.set(chapter, arr)
+    }
+    for (const [chapter, pts] of byChapter) {
+      const ordered = pts.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-CN'))
+      const items = ordered
+        .filter((p) => visible(p.name))
+        .map((p) => ({ name: p.name, count: counts.get(p.name) || 0 }))
+      if (items.length > 0) {
+        groups.push({ key: `${subj}/${chapter}`, label: `${subj} · ${chapter}`, items })
+        for (const p of ordered) used.add(p.name)
+      }
     }
   }
   const extra = new Set<string>()
   for (const q of sectionScopedQuestions.value) {
-    for (const t of q.topics || []) {
-      if (t && !used.has(t) && visible(t)) extra.add(t)
+    for (const tag of q.knowledge_tags || []) {
+      if (tag && !used.has(tag) && visible(tag)) extra.add(tag)
     }
   }
   if (extra.size > 0) {
     groups.push({
-      category: '其他标签',
+      key: '其他标签',
+      label: '其他标签',
       items: Array.from(extra)
         .sort((a, b) => a.localeCompare(b, 'zh-CN'))
         .map((t) => ({ name: t, count: counts.get(t) || 0 })),
@@ -732,7 +761,7 @@ const filteredQuestions = computed(() => {
   const sec = selectedSection.value
   const schoolExact = selectedSchool.value
   const schoolFuzzy = schoolQuery.value.trim()
-  const topic = selectedTopic.value
+  const point = selectedPoint.value
   const solFilter = solutionFilter.value
   const diffFilter = difficultyFilter.value
   const hideInc = hideIncomplete.value
@@ -747,8 +776,8 @@ const filteredQuestions = computed(() => {
     } else if (schoolFuzzy) {
       if (!q.school || !schoolMatchesQuery(q.school, schoolFuzzy)) return false
     }
-    if (topic !== 'all') {
-      if (!q.topics || !q.topics.includes(topic)) return false
+    if (point !== 'all') {
+      if (!q.knowledge_tags || !q.knowledge_tags.includes(point)) return false
     }
     if (solFilter === 'solved' && !hasSolution(q)) return false
     if (solFilter === 'unsolved' && hasSolution(q)) return false
@@ -773,7 +802,7 @@ const filteredQuestions = computed(() => {
         schEntry?.code || '',
         ...(schEntry?.aliases || []),
         q.subject || '',
-        (q.topics || []).join(' '),
+        (q.knowledge_tags || []).join(' '),
       ]
         .join(' ')
         .toLowerCase()
@@ -830,8 +859,8 @@ const activeChips = computed(() => {
   if (schoolVal) {
     chips.push({ key: 'school', label: `高校：${schoolVal}`, clear: clearSchool })
   }
-  if (selectedTopic.value !== 'all') {
-    chips.push({ key: 'topic', label: `考点：${selectedTopic.value}`, clear: () => { selectedTopic.value = 'all' } })
+  if (selectedPoint.value !== 'all') {
+    chips.push({ key: 'point', label: `知识点：${selectedPoint.value}`, clear: () => { selectedPoint.value = 'all' } })
   }
   if (solutionFilter.value !== 'all') {
     chips.push({
@@ -867,10 +896,10 @@ watch([selectedYear, selectedCategory, selectedSection, hideIncomplete, loading]
   }
   const secPool = sectionScopedQuestions.value
   if (
-    selectedTopic.value !== 'all' &&
-    !secPool.some((q) => (q.topics || []).includes(selectedTopic.value))
+    selectedPoint.value !== 'all' &&
+    !secPool.some((q) => (q.knowledge_tags || []).includes(selectedPoint.value))
   ) {
-    selectedTopic.value = 'all'
+    selectedPoint.value = 'all'
   }
   if (
     selectedSchool.value &&
@@ -889,7 +918,7 @@ watch(
     selectedSection,
     selectedSchool,
     schoolQuery,
-    selectedTopic,
+    selectedPoint,
     solutionFilter,
     difficultyFilter,
     hideIncomplete,
@@ -957,7 +986,7 @@ function resetFilters() {
   selectedSection.value = 'all'
   selectedSchool.value = ''
   schoolQuery.value = ''
-  selectedTopic.value = 'all'
+  selectedPoint.value = 'all'
   solutionFilter.value = 'all'
   difficultyFilter.value = 'all'
   hideIncomplete.value = true
@@ -1207,7 +1236,7 @@ function formatAiTitle(sol: AiSolution): string {
       <div class="zii-hero-main">
         <h1>交互式筛题与随机抽题</h1>
         <p class="zii-hero-desc">
-          按年份、科目、高校（支持简称与英文缩写如 <code>BNU</code> / <code>FDU</code> / <code>北师</code>）与考点精准筛选真题。题干与长解答分片存储，展开解答时按需加载。
+          按年份、科目、高校（支持简称与英文缩写如 <code>BNU</code> / <code>FDU</code> / <code>北师</code>）与知识点精准筛选真题。题干与长解答分片存储，展开解答时按需加载。
         </p>
       </div>
       <div class="zii-hero-actions">
@@ -1317,9 +1346,9 @@ function formatAiTitle(sol: AiSolution): string {
 
         <div class="zii-q-stem" v-html="renderRichMath(randomQuestion.stem)"></div>
 
-        <div v-if="randomQuestion.topics?.length" class="zii-q-topics">
+        <div v-if="randomQuestion.knowledge_tags?.length" class="zii-q-topics">
           <span
-            v-for="t in randomQuestion.topics"
+            v-for="t in randomQuestion.knowledge_tags"
             :key="t"
             class="zii-topic-tag"
           >
@@ -1526,18 +1555,18 @@ function formatAiTitle(sol: AiSolution): string {
               </select>
             </div>
 
-            <!-- Topic -->
+            <!-- Knowledge Point -->
             <div class="zii-field">
-              <label for="zii-topic">考点标签</label>
-              <select id="zii-topic" v-model="selectedTopic">
-                <option value="all">全部考点</option>
+              <label for="zii-point">知识点</label>
+              <select id="zii-point" v-model="selectedPoint">
+                <option value="all">全部知识点</option>
                 <optgroup
-                  v-for="grp in groupedTopics"
-                  :key="grp.category"
-                  :label="grp.category"
+                  v-for="grp in groupedPoints"
+                  :key="grp.key"
+                  :label="grp.label"
                 >
-                  <option v-for="t in grp.items" :key="t.name" :value="t.name">
-                    {{ t.name }}（{{ t.count }}）
+                  <option v-for="p in grp.items" :key="p.name" :value="p.name">
+                    {{ p.name }}（{{ p.count }}）
                   </option>
                 </optgroup>
               </select>
@@ -1732,14 +1761,14 @@ function formatAiTitle(sol: AiSolution): string {
 
           <div class="zii-q-stem" v-html="renderRichMath(q.stem)"></div>
 
-          <div v-if="q.topics?.length" class="zii-q-topics">
+          <div v-if="q.knowledge_tags?.length" class="zii-q-topics">
             <button
-              v-for="t in q.topics"
+              v-for="t in q.knowledge_tags"
               :key="t"
               type="button"
               class="zii-topic-tag zii-topic-btn"
-              :class="{ active: selectedTopic === t }"
-              @click="selectedTopic = selectedTopic === t ? 'all' : t"
+              :class="{ active: selectedPoint === t }"
+              @click="selectedPoint = selectedPoint === t ? 'all' : t"
             >
               {{ t }}
             </button>
