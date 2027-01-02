@@ -137,7 +137,8 @@ const questions = ref<Question[]>([])
 
 // Filter states
 const selectedYear = ref<string>('all')
-const selectedSubject = ref<string>('all')
+const selectedCategory = ref<string>('all')
+const selectedSection = ref<string>('all')
 const schoolQuery = ref<string>('')
 const selectedSchool = ref<string>('')
 const schoolDropdownOpen = ref(false)
@@ -147,9 +148,11 @@ const difficultyFilter = ref<'all' | 'easy' | 'medium' | 'hard' | 'unrated'>('al
 const hideIncomplete = ref<boolean>(true)
 const forcedShowIncompleteById = ref<boolean>(false)
 const isSchoolComposing = ref<boolean>(false)
+const mobileFilterOpen = ref<boolean>(false)
 const keyword = ref<string>('')
 const targetQuestionId = ref<string>('')
 const idMap = ref<Record<string, string>>({})
+let urlSyncTimer: ReturnType<typeof setTimeout> | null = null
 
 // Pagination
 const pageSize = 20
@@ -402,18 +405,65 @@ async function loadInitialData() {
   }
 }
 
+function getPaperCategory(q: Question): string {
+  const pack = getPackName(q)
+  if (pack === 'MA') return '数学分析'
+  if (pack === 'HA') return '高等代数'
+  return '专业综合'
+}
+
+const topicToSection = computed(() => {
+  const map = new Map<string, string>()
+  for (const [cat, list] of Object.entries(taxonomy.value)) {
+    if (!Array.isArray(list)) continue
+    for (const item of list) {
+      if (!item) continue
+      if (cat === '其他科目') {
+        map.set(item, item)
+      } else {
+        map.set(item, cat)
+      }
+    }
+  }
+  return map
+})
+
+function getQuestionSections(q: Question): string[] {
+  const sections = new Set<string>()
+  const map = topicToSection.value
+  for (const t of q.topics || []) {
+    const sec = map.get(t)
+    if (sec) sections.add(sec)
+  }
+  if (sections.size === 0) {
+    sections.add(getPaperCategory(q))
+  }
+  return Array.from(sections)
+}
+
 function applyUrlQuery() {
   if (typeof window === 'undefined') return
   const params = new URLSearchParams(window.location.search)
   const yr = params.get('year')
+  const cat = params.get('category')
   const subj = params.get('subject')
+  const sec = params.get('section')
   const sch = params.get('school')
   const topic = params.get('topic')
   const solved = params.get('solved')
+  const diff = params.get('difficulty')
+  const kw = params.get('q')
   const qid = params.get('id')
 
   if (yr) selectedYear.value = yr
-  if (subj) selectedSubject.value = subj
+  if (cat && ['数学分析', '高等代数', '专业综合'].includes(cat)) {
+    selectedCategory.value = cat
+  } else if (subj) {
+    if (subj === '数学分析') selectedCategory.value = '数学分析'
+    else if (subj === '高等代数') selectedCategory.value = '高等代数'
+    else selectedCategory.value = '专业综合'
+  }
+  if (sec) selectedSection.value = sec
   if (sch) {
     selectedSchool.value = sch
     schoolQuery.value = sch
@@ -422,6 +472,10 @@ function applyUrlQuery() {
   if (solved === 'solved' || solved === 'unsolved') {
     solutionFilter.value = solved
   }
+  if (diff && ['easy', 'medium', 'hard', 'unrated'].includes(diff)) {
+    difficultyFilter.value = diff as 'easy' | 'medium' | 'hard' | 'unrated'
+  }
+  if (kw) keyword.value = kw
   if (qid) {
     targetQuestionId.value = qid
     if (hideIncomplete.value) {
@@ -429,6 +483,33 @@ function applyUrlQuery() {
       forcedShowIncompleteById.value = true
     }
   }
+}
+
+function syncUrlQuery() {
+  if (typeof window === 'undefined' || loading.value || targetQuestionId.value) return
+  const url = new URL(window.location.href)
+  const params = new URLSearchParams()
+  if (selectedYear.value !== 'all') params.set('year', selectedYear.value)
+  if (selectedCategory.value !== 'all') params.set('category', selectedCategory.value)
+  if (selectedSection.value !== 'all') params.set('section', selectedSection.value)
+  const schoolVal = selectedSchool.value || schoolQuery.value.trim()
+  if (schoolVal) params.set('school', schoolVal)
+  if (selectedTopic.value !== 'all') params.set('topic', selectedTopic.value)
+  if (solutionFilter.value !== 'all') params.set('solved', solutionFilter.value)
+  if (difficultyFilter.value !== 'all') params.set('difficulty', difficultyFilter.value)
+  if (keyword.value.trim()) params.set('q', keyword.value.trim())
+  const nextSearch = params.toString()
+  if (url.search !== (nextSearch ? `?${nextSearch}` : '')) {
+    url.search = nextSearch
+    window.history.replaceState({}, '', url.toString())
+  }
+}
+
+function scheduleSyncUrl() {
+  if (urlSyncTimer) clearTimeout(urlSyncTimer)
+  urlSyncTimer = setTimeout(() => {
+    syncUrlQuery()
+  }, 300)
 }
 
 async function retryFailedYears() {
@@ -464,6 +545,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
+  if (urlSyncTimer) clearTimeout(urlSyncTimer)
 })
 
 const availableYears = computed(() => {
@@ -510,31 +592,71 @@ const visibleYearQuestions = computed(() => {
   return yearScopedQuestions.value.filter((q) => !q.incomplete)
 })
 
-const subjectScopedQuestions = computed(() => {
-  const subj = selectedSubject.value
-  if (subj === 'all') return visibleYearQuestions.value
-  return visibleYearQuestions.value.filter((q) => q.subject === subj)
+const categoryScopedQuestions = computed(() => {
+  const cat = selectedCategory.value
+  if (cat === 'all') return visibleYearQuestions.value
+  return visibleYearQuestions.value.filter((q) => getPaperCategory(q) === cat)
 })
 
-const subjects = computed(() => {
+const sectionScopedQuestions = computed(() => {
+  const sec = selectedSection.value
+  if (sec === 'all') return categoryScopedQuestions.value
+  return categoryScopedQuestions.value.filter((q) => getQuestionSections(q).includes(sec))
+})
+
+const paperCategories = computed(() => {
+  const order = ['数学分析', '高等代数', '专业综合']
   const counts = new Map<string, number>()
-  for (const q of questions.value) {
-    if (q.subject && !counts.has(q.subject)) counts.set(q.subject, 0)
-  }
+  for (const name of order) counts.set(name, 0)
   for (const q of visibleYearQuestions.value) {
-    if (!q.subject) continue
-    counts.set(q.subject, (counts.get(q.subject) || 0) + 1)
+    const cat = getPaperCategory(q)
+    counts.set(cat, (counts.get(cat) || 0) + 1)
   }
-  const selected = selectedSubject.value
+  return order.map((name) => ({ name, count: counts.get(name) || 0 }))
+})
+
+const sectionOptions = computed(() => {
+  const counts = new Map<string, number>()
+  for (const q of categoryScopedQuestions.value) {
+    for (const sec of getQuestionSections(q)) {
+      counts.set(sec, (counts.get(sec) || 0) + 1)
+    }
+  }
+  const selected = selectedSection.value
+  const preferred = ['数学分析', '高等代数', '解析几何', '常微分方程', '概率论', '近世代数（抽象代数）', '复变函数', '实变函数', '微分几何', '专业综合']
   return Array.from(counts.entries())
     .filter(([name, count]) => count > 0 || name === selected)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
+    .sort((a, b) => {
+      const ia = preferred.indexOf(a[0])
+      const ib = preferred.indexOf(b[0])
+      if (ia !== -1 && ib !== -1) return ia - ib
+      if (ia !== -1) return -1
+      if (ib !== -1) return 1
+      return b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN')
+    })
     .map(([name, count]) => ({ name, count }))
 })
 
+const recentYears = computed(() => availableYears.value.slice(0, 4))
+const olderYears = computed(() => availableYears.value.slice(4))
+
+const yearCounts = computed(() => {
+  const map = new Map<string, number>()
+  const pool = hideIncomplete.value ? questions.value.filter((q) => !q.incomplete) : questions.value
+  for (const q of pool) {
+    const k = String(q.year)
+    map.set(k, (map.get(k) || 0) + 1)
+  }
+  return map
+})
+
+const totalVisibleCount = computed(() =>
+  hideIncomplete.value ? questions.value.filter((q) => !q.incomplete).length : questions.value.length
+)
+
 const schools = computed(() => {
   const set = new Set<string>()
-  for (const q of subjectScopedQuestions.value) {
+  for (const q of sectionScopedQuestions.value) {
     if (q.school) set.add(q.school)
   }
   return Array.from(set).sort((a, b) => a.localeCompare(b, 'zh-CN'))
@@ -548,7 +670,7 @@ const matchedSchools = computed(() => {
 
 const groupedTopics = computed(() => {
   const counts = new Map<string, number>()
-  for (const q of subjectScopedQuestions.value) {
+  for (const q of sectionScopedQuestions.value) {
     for (const t of q.topics || []) {
       if (t) counts.set(t, (counts.get(t) || 0) + 1)
     }
@@ -568,7 +690,7 @@ const groupedTopics = computed(() => {
     }
   }
   const extra = new Set<string>()
-  for (const q of subjectScopedQuestions.value) {
+  for (const q of sectionScopedQuestions.value) {
     for (const t of q.topics || []) {
       if (t && !used.has(t) && visible(t)) extra.add(t)
     }
@@ -602,7 +724,8 @@ const filteredQuestions = computed(() => {
   }
 
   const yr = selectedYear.value
-  const subj = selectedSubject.value
+  const cat = selectedCategory.value
+  const sec = selectedSection.value
   const schoolExact = selectedSchool.value
   const schoolFuzzy = schoolQuery.value.trim()
   const topic = selectedTopic.value
@@ -613,7 +736,8 @@ const filteredQuestions = computed(() => {
 
   return questions.value.filter((q) => {
     if (yr !== 'all' && String(q.year) !== yr) return false
-    if (subj !== 'all' && q.subject !== subj) return false
+    if (cat !== 'all' && getPaperCategory(q) !== cat) return false
+    if (sec !== 'all' && !getQuestionSections(q).includes(sec)) return false
     if (schoolExact) {
       if (q.school !== schoolExact) return false
     } else if (schoolFuzzy) {
@@ -686,27 +810,67 @@ const targetQuestionLabel = computed(() => {
   return parts.filter(Boolean).join(' · ')
 })
 
-// When year/subject changes, drop dependent filters that no longer have any
-// matching questions so the selects never show a stale value with zero results.
-watch([selectedYear, selectedSubject, loading], () => {
-  if (loading.value) return
-  const yearPool = yearScopedQuestions.value
-  if (
-    selectedSubject.value !== 'all' &&
-    !yearPool.some((q) => q.subject === selectedSubject.value)
-  ) {
-    selectedSubject.value = 'all'
+// Active filter chips shown above results for one-click clearing
+const activeChips = computed(() => {
+  const chips: Array<{ key: string; label: string; clear: () => void }> = []
+  if (selectedYear.value !== 'all') {
+    chips.push({ key: 'year', label: `年份：${selectedYear.value}`, clear: () => { selectedYear.value = 'all' } })
   }
-  const subjectPool = subjectScopedQuestions.value
+  if (selectedCategory.value !== 'all') {
+    chips.push({ key: 'category', label: `类别：${selectedCategory.value}`, clear: () => { selectedCategory.value = 'all' } })
+  }
+  if (selectedSection.value !== 'all') {
+    chips.push({ key: 'section', label: `板块：${selectedSection.value}`, clear: () => { selectedSection.value = 'all' } })
+  }
+  const schoolVal = selectedSchool.value || schoolQuery.value.trim()
+  if (schoolVal) {
+    chips.push({ key: 'school', label: `高校：${schoolVal}`, clear: clearSchool })
+  }
+  if (selectedTopic.value !== 'all') {
+    chips.push({ key: 'topic', label: `考点：${selectedTopic.value}`, clear: () => { selectedTopic.value = 'all' } })
+  }
+  if (solutionFilter.value !== 'all') {
+    chips.push({
+      key: 'solved',
+      label: solutionFilter.value === 'solved' ? '状态：已解答' : '状态：未解答',
+      clear: () => { solutionFilter.value = 'all' },
+    })
+  }
+  if (difficultyFilter.value !== 'all') {
+    const labelMap: Record<string, string> = { easy: '基础', medium: '中等', hard: '拔高', unrated: '未评估' }
+    chips.push({
+      key: 'difficulty',
+      label: `难度：${labelMap[difficultyFilter.value] || difficultyFilter.value}`,
+      clear: () => { difficultyFilter.value = 'all' },
+    })
+  }
+  if (keyword.value.trim()) {
+    chips.push({ key: 'keyword', label: `关键词：${keyword.value.trim()}`, clear: () => { keyword.value = '' } })
+  }
+  return chips
+})
+
+// When year/category/section changes, drop dependent filters that no longer have any
+// matching questions so the selects never show a stale value with zero results.
+watch([selectedYear, selectedCategory, selectedSection, hideIncomplete, loading], () => {
+  if (loading.value) return
+  const catPool = categoryScopedQuestions.value
+  if (
+    selectedSection.value !== 'all' &&
+    !catPool.some((q) => getQuestionSections(q).includes(selectedSection.value))
+  ) {
+    selectedSection.value = 'all'
+  }
+  const secPool = sectionScopedQuestions.value
   if (
     selectedTopic.value !== 'all' &&
-    !subjectPool.some((q) => (q.topics || []).includes(selectedTopic.value))
+    !secPool.some((q) => (q.topics || []).includes(selectedTopic.value))
   ) {
     selectedTopic.value = 'all'
   }
   if (
     selectedSchool.value &&
-    !subjectPool.some((q) => q.school === selectedSchool.value)
+    !secPool.some((q) => q.school === selectedSchool.value)
   ) {
     const previousSchool = selectedSchool.value
     selectedSchool.value = ''
@@ -717,20 +881,27 @@ watch([selectedYear, selectedSubject, loading], () => {
 watch(
   [
     selectedYear,
-    selectedSubject,
+    selectedCategory,
+    selectedSection,
     selectedSchool,
     schoolQuery,
     selectedTopic,
     solutionFilter,
     difficultyFilter,
     hideIncomplete,
-    keyword,
   ],
   () => {
     currentPage.value = 1
     randomEmptyMsg.value = ''
+    syncUrlQuery()
   }
 )
+
+watch(keyword, () => {
+  currentPage.value = 1
+  randomEmptyMsg.value = ''
+  scheduleSyncUrl()
+})
 
 watch(totalPages, (maxPage) => {
   if (currentPage.value > maxPage) currentPage.value = maxPage
@@ -778,7 +949,8 @@ function resetFilters() {
   targetQuestionId.value = ''
   forcedShowIncompleteById.value = false
   selectedYear.value = 'all'
-  selectedSubject.value = 'all'
+  selectedCategory.value = 'all'
+  selectedSection.value = 'all'
   selectedSchool.value = ''
   schoolQuery.value = ''
   selectedTopic.value = 'all'
@@ -1244,162 +1416,198 @@ function formatAiTitle(sol: AiSolution): string {
         </div>
       </section>
 
-      <!-- Filter Panel -->
-      <section class="zii-filter-panel" aria-label="筛选条件">
-        <div class="zii-filter-grid">
-          <!-- Keyword -->
-          <div class="zii-field zii-field-wide">
-            <label for="zii-kw">题干关键字</label>
-            <input
-              id="zii-kw"
-              v-model="keyword"
-              type="search"
-              placeholder="输入题干关键词、定理名或公式片段（如 一致收敛 / Jordan / 黎曼）"
-            />
-          </div>
+      <!-- Dual-column workspace: sticky filter sidebar (desktop) / collapsible drawer (mobile) -->
+      <div class="zii-workspace">
+        <!-- Mobile filter toggle -->
+        <div class="zii-mobile-filter-bar">
+          <button
+            type="button"
+            class="zii-btn zii-btn-secondary zii-mobile-filter-toggle"
+            @click="mobileFilterOpen = !mobileFilterOpen"
+          >
+            {{ mobileFilterOpen ? '收起筛选条件' : `筛选条件${activeChips.length ? `（${activeChips.length}）` : ''}` }}
+          </button>
+          <span class="zii-result-stat">
+            匹配 <strong>{{ filteredQuestions.length }}</strong> 题
+          </span>
+        </div>
 
-          <!-- Year -->
-          <div class="zii-field">
+        <aside
+          class="zii-filter-panel"
+          :class="{ 'is-open': mobileFilterOpen }"
+          aria-label="筛选条件"
+        >
+          <!-- Year quick buttons + full select (scales to 20+ sparse years) -->
+          <div class="zii-field zii-year-group">
             <label for="zii-year">年份</label>
-            <select id="zii-year" v-model="selectedYear">
-              <option value="all">全部年份</option>
-              <option v-for="y in availableYears" :key="y" :value="String(y)">
-                {{ y }} 年
-              </option>
-            </select>
-          </div>
-
-          <!-- Subject -->
-          <div class="zii-field">
-            <label for="zii-subject">科目</label>
-            <select id="zii-subject" v-model="selectedSubject">
-              <option value="all">全部科目</option>
-              <option v-for="s in subjects" :key="s.name" :value="s.name">
-                {{ s.name }}（{{ s.count }}）
-              </option>
-            </select>
-          </div>
-
-          <!-- School with fuzzy alias/code search -->
-          <div ref="schoolBoxRef" class="zii-field zii-school-field">
-            <label for="zii-school">学校（支持简称 / 英文缩写）</label>
-            <div class="zii-school-input-wrap">
-              <input
-                id="zii-school"
-                v-model="schoolQuery"
-                type="text"
-                autocomplete="off"
-                placeholder="如 北师 / BNU / FDU / ZZU"
-                @focus="schoolDropdownOpen = true"
-                @compositionstart="isSchoolComposing = true"
-                @compositionend="onSchoolCompositionEnd"
-                @input="onSchoolInput"
-              />
+            <div class="zii-year-pills" role="group" aria-label="快捷年份">
               <button
-                v-if="schoolQuery || selectedSchool"
                 type="button"
-                class="zii-clear-icon"
-                aria-label="清空学校筛选"
-                @click="clearSchool"
+                class="zii-year-pill"
+                :class="{ active: selectedYear === 'all' }"
+                @click="selectedYear = 'all'"
               >
-                ×
+                全部({{ totalVisibleCount }})
+              </button>
+              <button
+                v-for="y in recentYears"
+                :key="y"
+                type="button"
+                class="zii-year-pill"
+                :class="{ active: selectedYear === String(y) }"
+                @click="selectedYear = String(y)"
+              >
+                {{ y }}({{ yearCounts.get(String(y)) || 0 }})
               </button>
             </div>
-            <ul
-              v-if="schoolDropdownOpen && matchedSchools.length > 0"
-              class="zii-school-dropdown"
-              role="listbox"
-            >
-              <li
-                class="zii-school-option"
-                :class="{ active: !selectedSchool && !schoolQuery }"
-                @mousedown.prevent="clearSchool"
-              >
-                全部高校（{{ schools.length }}）
-              </li>
-              <li
-                v-for="sch in matchedSchools"
-                :key="sch"
-                class="zii-school-option"
-                :class="{ active: selectedSchool === sch }"
-                @mousedown.prevent="selectSchool(sch)"
-              >
-                <span>{{ sch }}</span>
-                <span v-if="schoolByName.get(sch)?.code" class="zii-school-code">
-                  {{ schoolByName.get(sch)?.code }}
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Topic -->
-          <div class="zii-field">
-            <label for="zii-topic">考点标签</label>
-            <select id="zii-topic" v-model="selectedTopic">
-              <option value="all">全部考点</option>
-              <optgroup
-                v-for="grp in groupedTopics"
-                :key="grp.category"
-                :label="grp.category"
-              >
-                <option v-for="t in grp.items" :key="t.name" :value="t.name">
-                  {{ t.name }}（{{ t.count }}）
+            <select v-if="olderYears.length" id="zii-year" v-model="selectedYear">
+              <option value="all">全部年份</option>
+              <optgroup label="近几年">
+                <option v-for="y in recentYears" :key="`r-${y}`" :value="String(y)">
+                  {{ y }} 年（{{ yearCounts.get(String(y)) || 0 }}）
+                </option>
+              </optgroup>
+              <optgroup label="早期归档">
+                <option v-for="y in olderYears" :key="`o-${y}`" :value="String(y)">
+                  {{ y }} 年（{{ yearCounts.get(String(y)) || 0 }}）
                 </option>
               </optgroup>
             </select>
           </div>
 
-          <!-- Solution status -->
-          <div class="zii-field">
-            <label for="zii-solved">解答状态</label>
-            <select id="zii-solved" v-model="solutionFilter">
-              <option value="all">全部</option>
-              <option value="solved">仅看已解答</option>
-              <option value="unsolved">仅看未解答</option>
-            </select>
+          <div class="zii-filter-grid">
+            <!-- Keyword -->
+            <div class="zii-field">
+              <label for="zii-kw">题干关键字</label>
+              <input
+                id="zii-kw"
+                v-model="keyword"
+                type="search"
+                placeholder="如 一致收敛 / Jordan / 黎曼"
+              />
+            </div>
+
+            <!-- Paper Category (MA / HA / 专业综合) -->
+            <div class="zii-field">
+              <label for="zii-category">试卷类别</label>
+              <select id="zii-category" v-model="selectedCategory">
+                <option value="all">全部类别</option>
+                <option v-for="c in paperCategories" :key="c.name" :value="c.name">
+                  {{ c.name }}（{{ c.count }}）
+                </option>
+              </select>
+            </div>
+
+            <!-- Section (question-level plate) -->
+            <div class="zii-field">
+              <label for="zii-section">学科板块</label>
+              <select id="zii-section" v-model="selectedSection">
+                <option value="all">全部板块</option>
+                <option v-for="s in sectionOptions" :key="s.name" :value="s.name">
+                  {{ s.name }}（{{ s.count }}）
+                </option>
+              </select>
+            </div>
+
+            <!-- Topic -->
+            <div class="zii-field">
+              <label for="zii-topic">考点标签</label>
+              <select id="zii-topic" v-model="selectedTopic">
+                <option value="all">全部考点</option>
+                <optgroup
+                  v-for="grp in groupedTopics"
+                  :key="grp.category"
+                  :label="grp.category"
+                >
+                  <option v-for="t in grp.items" :key="t.name" :value="t.name">
+                    {{ t.name }}（{{ t.count }}）
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- School with fuzzy alias/code search -->
+            <div ref="schoolBoxRef" class="zii-field zii-school-field">
+              <label for="zii-school">学校（简称 / 缩写）</label>
+              <div class="zii-school-input-wrap">
+                <input
+                  id="zii-school"
+                  v-model="schoolQuery"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="如 北师 / BNU / FDU"
+                  @focus="schoolDropdownOpen = true"
+                  @compositionstart="isSchoolComposing = true"
+                  @compositionend="onSchoolCompositionEnd"
+                  @input="onSchoolInput"
+                />
+                <button
+                  v-if="schoolQuery || selectedSchool"
+                  type="button"
+                  class="zii-clear-icon"
+                  aria-label="清空学校筛选"
+                  @click="clearSchool"
+                >
+                  ×
+                </button>
+              </div>
+              <ul
+                v-if="schoolDropdownOpen && matchedSchools.length > 0"
+                class="zii-school-dropdown"
+                role="listbox"
+              >
+                <li
+                  class="zii-school-option"
+                  :class="{ active: !selectedSchool && !schoolQuery }"
+                  @mousedown.prevent="clearSchool"
+                >
+                  全部高校（{{ schools.length }}）
+                </li>
+                <li
+                  v-for="sch in matchedSchools"
+                  :key="sch"
+                  class="zii-school-option"
+                  :class="{ active: selectedSchool === sch }"
+                  @mousedown.prevent="selectSchool(sch)"
+                >
+                  <span>{{ sch }}</span>
+                  <span v-if="schoolByName.get(sch)?.code" class="zii-school-code">
+                    {{ schoolByName.get(sch)?.code }}
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Solution status -->
+            <div class="zii-field">
+              <label for="zii-solved">解答状态</label>
+              <select id="zii-solved" v-model="solutionFilter">
+                <option value="all">全部</option>
+                <option value="solved">仅看已解答</option>
+                <option value="unsolved">仅看未解答</option>
+              </select>
+            </div>
+
+            <!-- Difficulty -->
+            <div class="zii-field">
+              <label for="zii-difficulty">难度</label>
+              <select id="zii-difficulty" v-model="difficultyFilter">
+                <option value="all">全部难度</option>
+                <option value="easy">基础 (1-2)</option>
+                <option value="medium">中等 (3)</option>
+                <option value="hard">拔高 (4-5)</option>
+                <option value="unrated">未评估</option>
+              </select>
+            </div>
           </div>
 
-          <!-- Difficulty -->
-          <div class="zii-field">
-            <label for="zii-difficulty">难度</label>
-            <select id="zii-difficulty" v-model="difficultyFilter">
-              <option value="all">全部难度</option>
-              <option value="easy">基础 (1-2)</option>
-              <option value="medium">中等 (3)</option>
-              <option value="hard">拔高 (4-5)</option>
-              <option value="unrated">未评估</option>
-            </select>
-          </div>
-        </div>
-
-        <div v-if="targetQuestionId" class="zii-pin-banner">
-          <span>
-            当前正在精确定位单题<template v-if="targetQuestionLabel">：<strong>{{ targetQuestionLabel }}</strong></template>
-          </span>
-          <button
-            type="button"
-            class="zii-btn zii-btn-sm zii-btn-secondary"
-            @click="clearTargetId"
-          >
-            显示全部筛选结果
-          </button>
-        </div>
-
-        <div class="zii-filter-toolbar">
-          <label class="zii-checkbox">
-            <input v-model="hideIncomplete" type="checkbox" />
-            <span>
-              隐藏回忆不全题（{{ selectedYear === 'all' ? '已加载' : `${selectedYear} 年` }} {{ totalIncompleteCount }} 道）
-            </span>
-          </label>
-
-          <div class="zii-toolbar-right">
-            <span class="zii-result-stat">
-              匹配 <strong>{{ filteredQuestions.length }}</strong> 题
-              <template v-if="!hideIncomplete">
-                （完整 {{ completeFilteredCount }} 题）
-              </template>
-            </span>
+          <div class="zii-filter-toolbar">
+            <label class="zii-checkbox">
+              <input v-model="hideIncomplete" type="checkbox" />
+              <span>
+                隐藏回忆不全题（{{ selectedYear === 'all' ? '已加载' : `${selectedYear} 年` }} {{ totalIncompleteCount }} 道）
+              </span>
+            </label>
             <button
               type="button"
               class="zii-btn zii-btn-sm zii-btn-secondary"
@@ -1408,20 +1616,53 @@ function formatAiTitle(sol: AiSolution): string {
               重置筛选
             </button>
           </div>
-        </div>
-      </section>
+        </aside>
 
-      <!-- Results List -->
-      <div class="zii-list-anchor"></div>
+        <div class="zii-results-col">
+          <div v-if="targetQuestionId" class="zii-pin-banner">
+            <span>
+              当前正在精确定位单题<template v-if="targetQuestionLabel">：<strong>{{ targetQuestionLabel }}</strong></template>
+            </span>
+            <button
+              type="button"
+              class="zii-btn zii-btn-sm zii-btn-secondary"
+              @click="clearTargetId"
+            >
+              显示全部筛选结果
+            </button>
+          </div>
 
-      <div v-if="filteredQuestions.length === 0" class="zii-state-card">
-        <p>没有找到符合条件的题目，试试清空关键词或放宽筛选条件。</p>
-        <button type="button" class="zii-btn zii-btn-secondary" @click="resetFilters">
-          重置筛选条件
-        </button>
-      </div>
+          <div class="zii-results-bar">
+            <span class="zii-result-stat">
+              匹配 <strong>{{ filteredQuestions.length }}</strong> 题
+              <template v-if="!hideIncomplete">
+                （完整 {{ completeFilteredCount }} 题）
+              </template>
+            </span>
+            <div v-if="activeChips.length" class="zii-chips">
+              <button
+                v-for="chip in activeChips"
+                :key="chip.key"
+                type="button"
+                class="zii-chip"
+                @click="chip.clear"
+              >
+                {{ chip.label }} <span aria-hidden="true">×</span>
+              </button>
+            </div>
+          </div>
 
-      <section v-else class="zii-q-list" aria-label="筛选结果">
+          <!-- Results List -->
+          <div class="zii-list-anchor"></div>
+
+          <div v-if="filteredQuestions.length === 0" class="zii-state-card">
+            <p>没有找到符合条件的题目，试试清空关键词或放宽筛选条件。</p>
+            <button type="button" class="zii-btn zii-btn-secondary" @click="resetFilters">
+              重置筛选条件
+            </button>
+          </div>
+
+          <section v-else class="zii-q-list" aria-label="筛选结果">
         <div v-if="visibleSolvedQuestions.length" class="zii-page-solution-actions">
           <span>本页 {{ visibleSolvedQuestions.length }} 道题有解答</span>
           <button
@@ -1616,13 +1857,15 @@ function formatAiTitle(sol: AiSolution): string {
           下一页
         </button>
       </nav>
+        </div>
+      </div>
     </template>
   </div>
 </template>
 
 <style scoped>
 .zii-filter-page {
-  max-width: 1080px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 28px 20px 64px;
 }
@@ -1799,29 +2042,104 @@ function formatAiTitle(sol: AiSolution): string {
   gap: 8px;
 }
 
+/* Dual-column workspace */
+.zii-workspace {
+  display: grid;
+  grid-template-columns: 296px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.zii-mobile-filter-bar {
+  display: none;
+}
+
+.zii-results-col {
+  min-width: 0;
+}
+
+.zii-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.zii-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zii-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zii-chip:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
 /* Filter panel */
 .zii-filter-panel {
-  padding: 18px 20px;
-  margin-bottom: 20px;
+  position: sticky;
+  top: calc(var(--vp-nav-height, 64px) + 16px);
+  padding: 16px;
   border-radius: 14px;
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
 }
 
+.zii-year-group {
+  margin-bottom: 12px;
+}
+
+.zii-year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zii-year-pill {
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.zii-year-pill:hover,
+.zii-year-pill.active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
 .zii-filter-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .zii-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.zii-field-wide {
-  grid-column: span 4;
+  min-width: 0;
 }
 
 .zii-field label {
@@ -2430,13 +2748,27 @@ function formatAiTitle(sol: AiSolution): string {
   color: var(--vp-c-text-1);
 }
 
-/* Mobile responsiveness */
-@media (max-width: 820px) {
+/* Responsive: collapse filter sidebar into toggleable panel below 960px */
+@media (max-width: 959px) {
+  .zii-workspace {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .zii-mobile-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .zii-filter-panel {
+    position: static;
+    display: none;
+  }
+  .zii-filter-panel.is-open {
+    display: block;
+  }
   .zii-filter-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .zii-field-wide {
-    grid-column: span 2;
   }
 }
 
@@ -2453,9 +2785,6 @@ function formatAiTitle(sol: AiSolution): string {
   }
   .zii-filter-grid {
     grid-template-columns: 1fr;
-  }
-  .zii-field-wide {
-    grid-column: span 1;
   }
   .zii-q-card,
   .zii-daily-card,

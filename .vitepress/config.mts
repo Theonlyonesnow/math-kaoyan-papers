@@ -298,6 +298,30 @@ function getFirstPaperLink(year: string, subject: string): string {
     : `/papers/${year}/README`
 }
 
+function buildPapersNavItems(): DefaultTheme.NavItemWithLink[] | DefaultTheme.NavItemWithChildren[] {
+  const years = getPaperYears()
+  // Show recent complete years directly in the dropdown; keep older/sparse years compact.
+  const recentYears = years.slice(0, 5)
+  const items: DefaultTheme.NavItemWithChildren[] = recentYears.map((year) => ({
+    text: `${year} 年真题`,
+    items: [
+      { text: `${year} 总览`, link: `/papers/${year}/README` },
+      { text: `${year} 数学分析`, link: getFirstPaperLink(year, '数学分析') },
+      { text: `${year} 高等代数`, link: getFirstPaperLink(year, '高等代数') },
+    ],
+  }))
+  if (years.length > 5) {
+    items.push({
+      text: `早期归档（${years[years.length - 1]}–${years[5]}）`,
+      items: years.slice(5).map((year) => ({
+        text: `${year} 年总览`,
+        link: `/papers/${year}/README`,
+      })),
+    })
+  }
+  return items
+}
+
 export default defineConfig({
   base: '/math-kaoyan-papers/',
   lang: 'zh-CN',
@@ -371,8 +395,10 @@ export default defineConfig({
       { text: '按考点刷题', link: '/topics/' },
       { text: '筛题 / 抽题', link: '/filter' },
       { text: '知识点', link: '/wiki/' },
-      { text: `${LATEST_YEAR} 数学分析`, link: getFirstPaperLink(LATEST_YEAR, '数学分析') },
-      { text: `${LATEST_YEAR} 高等代数`, link: getFirstPaperLink(LATEST_YEAR, '高等代数') },
+      {
+        text: '真题',
+        items: buildPapersNavItems(),
+      },
       {
         text: 'GitHub',
         link: 'https://github.com/Theonlyonesnow/math-kaoyan-papers',

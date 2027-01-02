@@ -16,11 +16,14 @@ hero:
       text: 知识点讲解
       link: /wiki/
     - theme: alt
-      text: 2026 数学分析
-      link: /papers/2026/数学分析/上海交通大学
+      text: 数学分析筛选
+      link: /filter?category=数学分析
     - theme: alt
-      text: 2026 高等代数
-      link: /papers/2026/高等代数/上海交通大学
+      text: 高等代数筛选
+      link: /filter?category=高等代数
+    - theme: alt
+      text: 专业综合卷
+      link: /filter?category=专业综合
     - theme: alt
       text: GitHub 勘误 / 贡献
       link: https://github.com/Theonlyonesnow/math-kaoyan-papers
@@ -48,12 +51,29 @@ features:
 
 <div class="zii-home-topics">
 
+<!-- AUTO-STATS-START -->
 <div class="zii-stats-bar">
   <div class="zii-stat-item"><strong>311</strong><span>份高校整卷</span></div>
   <div class="zii-stat-item"><strong>3,368</strong><span>道单题</span></div>
   <div class="zii-stat-item"><strong>28</strong><span>个细分考点</span></div>
   <div class="zii-stat-item"><strong>46.8%</strong><span>AI 初稿解答覆盖率<br>1,516 / 3,237 完整题</span></div>
 </div>
+
+<div class="zii-year-cards">
+  <a href="/math-kaoyan-papers/papers/2026/README" class="zii-year-card">
+    <div class="zii-year-title">2026 年真题</div>
+    <div class="zii-year-meta">137 卷 · 1,567 题 · 解答 100%</div>
+  </a>
+  <a href="/math-kaoyan-papers/papers/2025/README" class="zii-year-card">
+    <div class="zii-year-title">2025 年真题</div>
+    <div class="zii-year-meta">51 卷 · 508 题 · 解答待补</div>
+  </a>
+  <a href="/math-kaoyan-papers/papers/2024/README" class="zii-year-card">
+    <div class="zii-year-title">2024 年真题</div>
+    <div class="zii-year-meta">123 卷 · 1,293 题 · 解答待补</div>
+  </a>
+</div>
+<!-- AUTO-STATS-END -->
 
 ## 快速直达 · 考点索引
 
@@ -103,9 +123,11 @@ features:
   </div>
 </div>
 
+<!-- AUTO-DISCLAIMER-START -->
 <p class="zii-disclaimer">
-  全库 3,368 题中回忆不全 131 题不计入解答覆盖率；2026 年完整题已 100% 有 AI 初稿，2025/2024 年解答待生成，AI 初稿尚未完成人工复核。内容仅供免费学习交流，如有权益问题请联系删除。
+  全库 3,368 题中回忆不全 131 题不计入解答覆盖率；2026 年完整题已有 AI 初稿；2025/2024 年解答待生成，AI 初稿尚未完成人工复核。内容仅供免费学习交流，如有权益问题请联系删除。
 </p>
+<!-- AUTO-DISCLAIMER-END -->
 
 </div>
 
@@ -146,6 +168,40 @@ features:
   .zii-stats-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .zii-year-cards {
+    grid-template-columns: 1fr;
+  }
+}
+.zii-year-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.zii-year-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  text-decoration: none;
+  color: var(--vp-c-text-1);
+  transition: border-color 0.2s, transform 0.15s;
+}
+.zii-year-card:hover {
+  border-color: var(--vp-c-brand-1);
+  transform: translateY(-1px);
+}
+.zii-year-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+.zii-year-meta {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
 }
 .zii-home-topics h2 {
   text-align: center;

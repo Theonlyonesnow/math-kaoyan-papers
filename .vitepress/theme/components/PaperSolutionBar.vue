@@ -71,6 +71,12 @@ const stats = computed(() => {
     year: String(frontmatter.value.year ?? p.year ?? ''),
     school: String(frontmatter.value.school ?? p.school ?? ''),
     subject: String(frontmatter.value.subject ?? p.subject ?? ''),
+    category:
+      p.solution_pack === 'MA'
+        ? '数学分析'
+        : p.solution_pack === 'HA'
+          ? '高等代数'
+          : '专业综合',
   }
 })
 
@@ -81,7 +87,7 @@ const filterHref = computed(() => {
   const params = new URLSearchParams()
   if (stats.value.year) params.set('year', stats.value.year)
   if (stats.value.school) params.set('school', stats.value.school)
-  if (stats.value.subject) params.set('subject', stats.value.subject)
+  if (stats.value.category) params.set('category', stats.value.category)
   return withBase(`/filter?${params.toString()}`)
 })
 </script>
