@@ -8422,7 +8422,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "点集拓扑基础",
+      "实数完备性基本定理"
+    ]
   },
   {
     "id": "2024-MA-XMU-06",
@@ -8952,7 +8956,8 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": []
   },
   {
     "id": "2024-MA-JLU-06",
@@ -15311,7 +15316,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2024-MA-UESTC-06",
@@ -16960,7 +16969,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "点集拓扑基础",
+      "实数完备性基本定理"
+    ]
   },
   {
     "id": "2024-MA-SWU-01",
@@ -17939,7 +17952,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "极限运算与夹逼准则",
+      "定积分计算与应用",
+      "第二型曲面积分"
+    ]
   },
   {
     "id": "2024-MA-XDU-02",
@@ -17964,7 +17982,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数项级数基本性质",
+      "函数列一致收敛",
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2024-MA-XDU-03",
@@ -19157,7 +19180,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "连续性与间断点",
+      "Riemann 可积准则"
+    ]
   },
   {
     "id": "2024-MA-CNU-01",
@@ -21824,7 +21851,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-CUMT-06",
@@ -21848,7 +21879,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-CUMT-07",
@@ -21873,7 +21908,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-CUMT-08",
@@ -21898,7 +21937,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-CUMT-09",
@@ -21922,7 +21965,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-CUMT-10",
@@ -21946,7 +21993,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-CUMT-11",
@@ -21971,7 +22021,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2024-HA-CUMT-12",
@@ -21995,7 +22049,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-CUMT-13",
@@ -22019,7 +22077,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-CUMT-14",
@@ -22043,7 +22106,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-CUMT-15",
@@ -22068,7 +22135,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "数域与一元多项式",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-CUMT-16",
@@ -22092,7 +22164,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-CUMT-17",
@@ -22118,7 +22194,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-01",
@@ -22142,7 +22222,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "Vandermonde 行列式"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-02",
@@ -22166,7 +22250,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-03",
@@ -22190,7 +22278,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-04",
@@ -22214,7 +22306,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-05",
@@ -22238,7 +22334,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-06",
@@ -22262,7 +22362,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-07",
@@ -22287,7 +22391,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-08",
@@ -22311,7 +22420,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-09",
@@ -22335,7 +22448,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-CUMTB-10",
@@ -22360,7 +22477,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性变换的核与像",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-USTC-01",
@@ -22384,7 +22506,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量代数",
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2024-HA-USTC-02",
@@ -22408,7 +22534,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2024-HA-USTC-03",
@@ -22432,7 +22561,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2024-HA-USTC-04",
@@ -22456,7 +22589,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-USTC-05",
@@ -22480,7 +22617,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-USTC-06",
@@ -22505,7 +22646,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2024-HA-USTC-07",
@@ -22529,7 +22674,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-USTC-08",
@@ -22554,7 +22703,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-USTC-09",
@@ -22579,7 +22732,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵的秩与 Sylvester 不等式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-USTC-10",
@@ -22603,7 +22761,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2024-HA-USTC-11",
@@ -22628,7 +22790,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-USTC-12",
@@ -22652,7 +22818,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-YNU-01",
@@ -22678,7 +22848,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "二次型与惯性定理",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-YNU-02",
@@ -22702,7 +22877,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-YNU-03",
@@ -22726,7 +22905,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-YNU-04",
@@ -22750,7 +22932,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-YNU-05",
@@ -22774,7 +22960,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-YNU-06",
@@ -22798,7 +22988,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-YNU-07",
@@ -22823,7 +23017,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-YNU-08",
@@ -22848,7 +23046,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-YNU-09",
@@ -22873,7 +23075,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "线性变换的核与像",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-BJUT-01",
@@ -22898,7 +23105,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-BJUT-02",
@@ -22922,7 +23133,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-BJUT-03",
@@ -22947,7 +23162,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-BJUT-04",
@@ -22971,7 +23190,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-BJUT-05",
@@ -22997,7 +23220,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "不变子空间",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-BJUT-06",
@@ -23023,7 +23251,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-BJUT-07",
@@ -23048,7 +23281,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-BNU-01",
@@ -23072,7 +23309,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-BNU-02",
@@ -23096,7 +23337,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-BNU-03",
@@ -23120,7 +23364,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-BNU-04",
@@ -23144,7 +23392,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-BNU-05",
@@ -23168,7 +23420,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-BNU-06",
@@ -23192,7 +23448,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-BNU-07",
@@ -23216,7 +23476,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "坐标变换与一般二次曲线（面）",
+      "空间平面与直线",
+      "向量代数"
+    ]
   },
   {
     "id": "2024-HA-BNU-08",
@@ -23240,7 +23505,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2024-HA-BNU-09",
@@ -23264,7 +23532,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2024-HA-BNU-10",
@@ -23288,7 +23560,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "坐标变换与一般二次曲线（面）",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2024-HA-USTB-01",
@@ -23312,7 +23588,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-USTB-02",
@@ -23336,7 +23615,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-USTB-03",
@@ -23360,7 +23643,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-USTB-04",
@@ -23384,7 +23671,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-USTB-05",
@@ -23408,7 +23699,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "内积与度量矩阵",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-USTB-06",
@@ -23432,7 +23728,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-USTB-07",
@@ -23456,7 +23756,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2024-HA-USTB-08",
@@ -23480,7 +23784,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-USTB-09",
@@ -23505,7 +23813,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-BUPT-01",
@@ -23529,7 +23841,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-BUPT-02",
@@ -23553,7 +23869,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Hamilton-Cayley 定理",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-BUPT-03",
@@ -23577,7 +23897,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-BUPT-04",
@@ -23601,7 +23925,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-BUPT-05",
@@ -23625,7 +23953,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-BUPT-06",
@@ -23651,7 +23984,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-BUPT-07",
@@ -23676,7 +24013,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-BUPT-08",
@@ -23701,7 +24043,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "特征值与相似对角化",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-BUPT-09",
@@ -23725,7 +24072,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-BUPT-10",
@@ -23749,7 +24100,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-ECNU-01",
@@ -23773,7 +24129,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-ECNU-02",
@@ -23797,7 +24157,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-ECNU-03",
@@ -23821,7 +24184,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-ECNU-04",
@@ -23846,7 +24213,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2024-HA-ECNU-05",
@@ -23870,7 +24241,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量代数"
+    ]
   },
   {
     "id": "2024-HA-ECNU-06",
@@ -23894,7 +24269,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-ECNU-07",
@@ -23918,7 +24296,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-ECNU-08",
@@ -23942,7 +24324,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "群论基础",
+      "排列与行列式定义"
+    ]
   },
   {
     "id": "2024-HA-ECNU-09",
@@ -23966,7 +24352,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-ECNU-10",
@@ -23990,7 +24380,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-ECNU-11",
@@ -24015,7 +24409,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-ECNU-12",
@@ -24040,7 +24439,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-ECNU-13",
@@ -24064,7 +24468,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-ECNU-14",
@@ -24089,7 +24497,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-ECNU-15",
@@ -24114,7 +24527,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-ECUST-01",
@@ -24138,7 +24556,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-ECUST-02",
@@ -24162,7 +24584,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-ECUST-03",
@@ -24186,7 +24612,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "Laplace 展开定理"
+    ]
   },
   {
     "id": "2024-HA-ECUST-04",
@@ -24210,7 +24640,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-ECUST-05",
@@ -24234,7 +24668,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-ECUST-06",
@@ -24258,7 +24696,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-ECUST-07",
@@ -24283,7 +24726,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-ECUST-08",
@@ -24308,7 +24755,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-ECUST-09",
@@ -24333,7 +24784,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-ECUST-10",
@@ -24358,7 +24814,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "子空间与直和分解",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-CCNU-01",
@@ -24384,7 +24845,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵多项式计算",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-CCNU-02",
@@ -24408,7 +24874,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-CCNU-03",
@@ -24432,7 +24902,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-CCNU-04",
@@ -24456,7 +24930,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2024-HA-CCNU-05",
@@ -24480,7 +24958,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-CCNU-06",
@@ -24504,7 +24986,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-CCNU-07",
@@ -24528,7 +25014,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HUST-01",
@@ -24552,7 +25042,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HUST-02",
@@ -24576,7 +25069,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-HUST-03",
@@ -24600,7 +25097,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HUST-04",
@@ -24624,7 +25125,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-HUST-05",
@@ -24648,7 +25153,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HUST-06",
@@ -24673,7 +25182,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HUST-07",
@@ -24698,7 +25211,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量代数",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-HUST-08",
@@ -24722,7 +25239,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SCNU-01",
@@ -24746,7 +25267,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-SCNU-02",
@@ -24770,7 +25295,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "排列与行列式定义"
+    ]
   },
   {
     "id": "2024-HA-SCNU-03",
@@ -24794,7 +25323,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-SCNU-04",
@@ -24818,7 +25351,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-SCNU-05",
@@ -24843,7 +25380,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gram-Schmidt 正交化",
+      "奇异值分解与极分解"
+    ]
   },
   {
     "id": "2024-HA-SCNU-06",
@@ -24867,7 +25408,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-SCNU-07",
@@ -24893,7 +25438,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "子空间与直和分解",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SCUT-01",
@@ -24917,7 +25467,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-SCUT-02",
@@ -24941,7 +25495,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-SCUT-03",
@@ -24965,7 +25522,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-SCUT-04",
@@ -24989,7 +25550,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "最小多项式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-SCUT-05",
@@ -25013,7 +25579,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-SCUT-06",
@@ -25038,7 +25608,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SCUT-07",
@@ -25062,7 +25636,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-SCUT-08",
@@ -25087,7 +25665,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "双线性型与辛空间",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-NNU-01",
@@ -25111,7 +25693,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-NNU-02",
@@ -25135,7 +25721,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2024-HA-NNU-03",
@@ -25159,7 +25748,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NNU-04",
@@ -25183,7 +25776,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-NNU-05",
@@ -25207,7 +25804,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-NNU-06",
@@ -25231,7 +25832,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-NNU-07",
@@ -25255,7 +25860,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-NNU-08",
@@ -25280,7 +25889,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-NJUST-01",
@@ -25306,7 +25920,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "行列式性质与递推",
+      "线性函数与对偶空间"
+    ]
   },
   {
     "id": "2024-HA-NJUST-02",
@@ -25330,7 +25949,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-NJUST-03",
@@ -25355,7 +25977,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NJUST-04",
@@ -25379,7 +26005,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-NJUST-05",
@@ -25403,7 +26033,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-NJUST-06",
@@ -25427,7 +26061,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-NJUST-07",
@@ -25451,7 +26089,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "双线性型与辛空间"
+    ]
   },
   {
     "id": "2024-HA-NJUST-08",
@@ -25475,7 +26117,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-NJUST-09",
@@ -25499,7 +26145,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-NUAA-01",
@@ -25525,7 +26176,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-NUAA-02",
@@ -25549,7 +26205,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-NUAA-03",
@@ -25574,7 +26234,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "线性映射与矩阵表示",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-NUAA-04",
@@ -25598,7 +26263,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "正定矩阵与半正定矩阵",
+      "奇异值分解与极分解"
+    ]
   },
   {
     "id": "2024-HA-NUAA-05",
@@ -25622,7 +26292,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-NUAA-06",
@@ -25646,7 +26320,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-NUAA-07",
@@ -25670,7 +26348,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-NUAA-08",
@@ -25695,7 +26377,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-NKU-01",
@@ -25719,7 +26406,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-NKU-02",
@@ -25743,7 +26433,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NKU-03",
@@ -25767,7 +26460,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-NKU-04",
@@ -25792,7 +26489,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "线性映射与矩阵表示",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-NKU-05",
@@ -25816,7 +26518,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-NKU-06",
@@ -25840,7 +26546,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-NKU-07",
@@ -25864,7 +26574,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NKU-08",
@@ -25889,7 +26603,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-NCU-01",
@@ -25913,7 +26632,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-NCU-02",
@@ -25937,7 +26660,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NCU-03",
@@ -25961,7 +26687,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-NCU-04",
@@ -25985,7 +26715,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-NCU-05",
@@ -26009,7 +26743,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-NCU-06",
@@ -26033,7 +26772,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-NCU-07",
@@ -26059,7 +26802,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "最小多项式",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-NCU-08",
@@ -26084,7 +26832,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-NCU-09",
@@ -26109,7 +26861,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "Jordan 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-NCU-10",
@@ -26134,7 +26891,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "正交变换与酉变换",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HFUT-01",
@@ -26158,7 +26920,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HFUT-02",
@@ -26182,7 +26947,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-HFUT-03",
@@ -26206,7 +26975,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-HFUT-04",
@@ -26230,7 +27002,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "矩阵的秩与 Sylvester 不等式",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-HFUT-05",
@@ -26256,7 +27033,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HFUT-06",
@@ -26280,7 +27062,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "Gram-Schmidt 正交化",
+      "奇异值分解与极分解"
+    ]
   },
   {
     "id": "2024-HA-HFUT-07",
@@ -26304,7 +27091,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HFUT-08",
@@ -26330,7 +27121,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "特征值与相似对角化",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HFUT-09",
@@ -26354,7 +27150,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-HFUT-10",
@@ -26378,7 +27178,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-HFUT-11",
@@ -26404,7 +27209,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-JLU-01",
@@ -26428,7 +27237,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-JLU-02",
@@ -26453,7 +27266,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "线性变换的核与像",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-JLU-03",
@@ -26477,7 +27295,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-JLU-04",
@@ -26501,7 +27323,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-JLU-05",
@@ -26526,7 +27352,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-JLU-06",
@@ -26551,7 +27381,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量代数"
+    ]
   },
   {
     "id": "2024-HA-JLU-07",
@@ -26575,7 +27408,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线",
+      "向量代数"
+    ]
   },
   {
     "id": "2024-HA-JLU-08",
@@ -26599,7 +27436,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特殊曲面与二次曲面",
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2024-HA-HIT-01",
@@ -26623,7 +27464,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2024-HA-HIT-02",
@@ -26647,7 +27492,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-HIT-03",
@@ -26671,7 +27520,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HIT-04",
@@ -26695,7 +27548,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-HIT-05",
@@ -26719,7 +27576,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HIT-06",
@@ -26743,7 +27604,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-HIT-07",
@@ -26767,7 +27632,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HIT-08",
@@ -26792,7 +27661,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-HIT-09",
@@ -26818,7 +27691,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "特征值与相似对角化",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-HIT-10",
@@ -26842,7 +27720,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-HEU-01",
@@ -26866,7 +27748,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HEU-02",
@@ -26890,7 +27775,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-HEU-03",
@@ -26914,7 +27803,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-HEU-04",
@@ -26938,7 +27831,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-HEU-05",
@@ -26962,7 +27860,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "二次型与惯性定理",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HEU-06",
@@ -26986,7 +27889,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HEU-07",
@@ -27010,7 +27917,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HEU-08",
@@ -27034,7 +27946,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-HEU-09",
@@ -27058,7 +27974,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HEU-10",
@@ -27084,7 +28004,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-HEU-11",
@@ -27108,7 +28033,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-HEU-12",
@@ -27134,7 +28063,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-HEU-13",
@@ -27158,7 +28092,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "环与域",
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2024-HA-HEU-14",
@@ -27183,7 +28121,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-DLUT-01",
@@ -27207,7 +28149,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-DLUT-02",
@@ -27231,7 +28177,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2024-HA-DLUT-03",
@@ -27256,7 +28206,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-DLUT-04",
@@ -27280,7 +28234,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-DLUT-05",
@@ -27304,7 +28261,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-DLUT-06",
@@ -27328,7 +28289,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-DLUT-07",
@@ -27352,7 +28317,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-DLUT-08",
@@ -27376,7 +28344,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵",
+      "奇异值分解与极分解"
+    ]
   },
   {
     "id": "2024-HA-DLUT-09",
@@ -27400,7 +28373,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-DLUT-10",
@@ -27425,7 +28403,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-DLUT-11",
@@ -27451,7 +28433,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-DLUT-12",
@@ -27476,7 +28463,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-DLUT-13",
@@ -27501,7 +28493,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-TIJU-01",
@@ -27525,7 +28522,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-TIJU-02",
@@ -27549,7 +28550,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-TIJU-03",
@@ -27573,7 +28578,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "Jordan 标准型",
+      "极限运算与夹逼准则"
+    ]
   },
   {
     "id": "2024-HA-TIJU-04",
@@ -27597,7 +28607,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-TIJU-05",
@@ -27622,7 +28635,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "内积与度量矩阵",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-TIJU-06",
@@ -27646,7 +28664,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-TIJU-07",
@@ -27670,7 +28692,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-TIJU-08",
@@ -27694,7 +28721,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性函数与对偶空间",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-TYUT-01",
@@ -27718,7 +28749,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-TYUT-02",
@@ -27742,7 +28776,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-TYUT-03",
@@ -27766,7 +28804,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-TYUT-04",
@@ -27790,7 +28831,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-TYUT-05",
@@ -27814,7 +28859,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-TYUT-06",
@@ -27838,7 +28887,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-TYUT-07",
@@ -27862,7 +28915,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-TYUT-08",
@@ -27887,7 +28944,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-AHU-01",
@@ -27911,7 +28973,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-AHU-02",
@@ -27935,7 +29001,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-AHU-03",
@@ -27960,7 +29030,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-AHU-04",
@@ -27985,7 +29059,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-AHU-05",
@@ -28009,7 +29087,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gram-Schmidt 正交化",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-AHU-06",
@@ -28033,7 +29115,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2024-HA-AHU-07",
@@ -28057,7 +29142,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2024-HA-AHU-08",
@@ -28083,7 +29171,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-AHU-09",
@@ -28108,7 +29200,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-AHU-10",
@@ -28132,7 +29228,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2024-HA-AHU-11",
@@ -28156,7 +29255,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "Vandermonde 行列式"
+    ]
   },
   {
     "id": "2024-HA-AHU-12",
@@ -28180,7 +29283,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-AHU-13",
@@ -28204,7 +29310,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-AHU-14",
@@ -28228,7 +29338,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-AHU-15",
@@ -28252,7 +29366,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-AHU-16",
@@ -28276,7 +29394,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-AHU-17",
@@ -28300,7 +29422,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-AHU-18",
@@ -28325,7 +29450,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-AHU-19",
@@ -28350,7 +29479,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "矩阵的秩与 Sylvester 不等式",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-LO-SDU-01",
@@ -28374,7 +29508,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-LO-SDU-02",
@@ -28398,7 +29536,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-LO-SDU-03",
@@ -28422,7 +29564,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-LO-SDU-04",
@@ -28447,7 +29593,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-LO-SDU-05",
@@ -28471,7 +29621,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-LO-SDU-06",
@@ -28496,7 +29650,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-LO-SDU-07",
@@ -28520,7 +29678,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2024-LO-SDU-08",
@@ -28544,7 +29705,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2024-LO-SDU-09",
@@ -28568,7 +29732,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程",
+      "定性与稳定性理论"
+    ]
   },
   {
     "id": "2024-LO-SDU-10",
@@ -28592,7 +29760,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程",
+      "高阶线性常微分方程"
+    ]
   },
   {
     "id": "2024-LO-SDU-11",
@@ -28616,7 +29788,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "高阶线性常微分方程",
+      "定性与稳定性理论"
+    ]
   },
   {
     "id": "2024-HA-GXU-01",
@@ -28640,7 +29816,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-GXU-02",
@@ -28664,7 +29843,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-GXU-03",
@@ -28688,7 +29871,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-GXU-04",
@@ -28712,7 +29899,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-GXU-05",
@@ -28737,7 +29928,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-GXU-06",
@@ -28761,7 +29956,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-GXU-07",
@@ -28785,7 +29984,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-GXU-08",
@@ -28809,7 +30012,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-GXU-09",
@@ -28833,7 +30040,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-GXU-10",
@@ -28857,7 +30067,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-GXU-11",
@@ -28881,7 +30095,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-GXU-12",
@@ -28906,7 +30124,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-GXU-13",
@@ -28930,7 +30152,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-GXU-14",
@@ -28954,7 +30180,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-GXU-15",
@@ -28979,7 +30209,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-YZU-01",
@@ -29003,7 +30237,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-YZU-02",
@@ -29027,7 +30265,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-YZU-03",
@@ -29051,7 +30292,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-YZU-04",
@@ -29075,7 +30320,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-YZU-05",
@@ -29099,7 +30348,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-YZU-06",
@@ -29123,7 +30376,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-YZU-07",
@@ -29149,7 +30406,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-YZU-08",
@@ -29173,7 +30435,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-YZU-09",
@@ -29198,7 +30464,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-YZU-10",
@@ -29223,7 +30493,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "不变子空间",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-XJU-01",
@@ -29247,7 +30522,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-XJU-02",
@@ -29271,7 +30550,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-XJU-03",
@@ -29295,7 +30578,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-XJU-04",
@@ -29319,7 +30605,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-XJU-05",
@@ -29343,7 +30633,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-XJU-06",
@@ -29368,7 +30662,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-XJU-07",
@@ -29392,7 +30691,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-XJU-08",
@@ -29416,7 +30719,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-XJU-09",
@@ -29441,7 +30748,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化",
+      "Hamilton-Cayley 定理"
+    ]
   },
   {
     "id": "2024-HA-XJU-10",
@@ -29465,7 +30777,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-XJU-11",
@@ -29490,7 +30806,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-WHU-01",
@@ -29515,7 +30836,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-WHU-02",
@@ -29539,7 +30864,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-WHU-03",
@@ -29564,7 +30894,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "内积与度量矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-WHU-04",
@@ -29588,7 +30923,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-WHU-05",
@@ -29612,7 +30951,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "不变子空间"
+    ]
   },
   {
     "id": "2024-HA-WHU-06",
@@ -29636,7 +30979,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-WHU-07",
@@ -29660,7 +31007,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-WHU-08",
@@ -29684,7 +31035,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-WHUT-01",
@@ -29708,7 +31064,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-WHUT-02",
@@ -29732,7 +31091,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-WHUT-03",
@@ -29756,7 +31119,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-WHUT-04",
@@ -29780,7 +31148,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-WHUT-05",
@@ -29805,7 +31177,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化",
+      "线性函数与对偶空间"
+    ]
   },
   {
     "id": "2024-HA-WHUT-06",
@@ -29829,7 +31206,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-WHUT-07",
@@ -29853,7 +31235,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-WHUT-08",
@@ -29877,7 +31263,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "奇异值分解与极分解",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-WHUT-09",
@@ -29901,7 +31291,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-01",
@@ -29925,7 +31319,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-02",
@@ -29949,7 +31347,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-03",
@@ -29973,7 +31374,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-04",
@@ -29998,7 +31403,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-05",
@@ -30022,7 +31431,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-06",
@@ -30046,7 +31459,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-07",
@@ -30070,7 +31488,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性映射与矩阵表示",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-08",
@@ -30095,7 +31518,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-HEBUT-09",
@@ -30119,7 +31546,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵的秩与 Sylvester 不等式",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-ZJU-01",
@@ -30143,7 +31575,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-ZJU-02",
@@ -30167,7 +31603,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-ZJU-03",
@@ -30192,7 +31632,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "行列式性质与递推",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-ZJU-04",
@@ -30217,7 +31662,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-ZJU-05",
@@ -30241,7 +31691,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-ZJU-06",
@@ -30265,7 +31719,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-ZJU-07",
@@ -30290,7 +31747,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-ZJU-08",
@@ -30314,7 +31775,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-ZJU-09",
@@ -30339,7 +31804,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-ZJU-10",
@@ -30363,7 +31832,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-HNU-01",
@@ -30387,7 +31860,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式函数与根",
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2024-HA-HNU-02",
@@ -30412,7 +31890,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "不可约多项式与 Eisenstein 判别法",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HNU-03",
@@ -30436,7 +31919,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-HNU-04",
@@ -30460,7 +31947,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-HNU-05",
@@ -30484,7 +31975,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HNU-06",
@@ -30508,7 +32004,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-HNU-07",
@@ -30532,7 +32032,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-HNU-08",
@@ -30556,7 +32060,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-01",
@@ -30580,7 +32088,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-02",
@@ -30604,7 +32116,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-03",
@@ -30629,7 +32145,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "不变子空间",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-04",
@@ -30653,7 +32174,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-05",
@@ -30677,7 +32202,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-06",
@@ -30701,7 +32230,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-07",
@@ -30725,7 +32258,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-08",
@@ -30749,7 +32285,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-09",
@@ -30773,7 +32313,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "多项式函数与根",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-10",
@@ -30798,7 +32343,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-11",
@@ -30823,7 +32372,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-12",
@@ -30848,7 +32401,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "多项式函数与根",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-HUNNU-13",
@@ -30873,7 +32431,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-XTU-01",
@@ -30897,7 +32459,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-XTU-02",
@@ -30921,7 +32486,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-XTU-03",
@@ -30945,7 +32514,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-XTU-04",
@@ -30969,7 +32542,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-XTU-05",
@@ -30993,7 +32570,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-XTU-06",
@@ -31017,7 +32598,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2024-HA-XTU-07",
@@ -31041,7 +32626,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-XTU-08",
@@ -31066,7 +32655,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-XTU-09",
@@ -31090,7 +32683,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-XTU-10",
@@ -31116,7 +32713,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-UESTC-01",
@@ -31140,7 +32742,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-UESTC-02",
@@ -31165,7 +32771,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-UESTC-03",
@@ -31189,7 +32799,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-UESTC-04",
@@ -31213,7 +32827,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-UESTC-05",
@@ -31238,7 +32856,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "内积与度量矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-UESTC-06",
@@ -31263,7 +32886,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-UESTC-07",
@@ -31289,7 +32916,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-UESTC-08",
@@ -31313,7 +32945,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-UESTC-09",
@@ -31339,7 +32975,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "特征值与相似对角化",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-UESTC-10",
@@ -31363,7 +33004,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-UESTC-11",
@@ -31388,7 +33034,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "正交变换与酉变换",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-UESTC-12",
@@ -31412,7 +33063,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-UESTC-13",
@@ -31436,7 +33091,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-FZU-01",
@@ -31460,7 +33119,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-FZU-02",
@@ -31485,7 +33148,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-FZU-03",
@@ -31509,7 +33176,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-FZU-04",
@@ -31533,7 +33203,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-FZU-05",
@@ -31557,7 +33231,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2024-HA-FZU-06",
@@ -31582,7 +33260,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-FZU-07",
@@ -31606,7 +33288,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-FZU-08",
@@ -31630,7 +33316,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-FZU-09",
@@ -31654,7 +33343,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-FZU-10",
@@ -31678,7 +33371,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-FZU-11",
@@ -31702,7 +33399,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "子空间与直和分解",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-FZU-12",
@@ -31726,7 +33428,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-FZU-13",
@@ -31751,7 +33457,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-FZU-14",
@@ -31775,7 +33485,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "多项式整除与最大公因式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-FZU-15",
@@ -31799,7 +33514,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "正定矩阵与半正定矩阵",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-FZU-16",
@@ -31824,7 +33544,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "多项式整除与最大公因式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-FZU-17",
@@ -31848,7 +33573,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "正定矩阵与半正定矩阵",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-SUDA-01",
@@ -31872,7 +33602,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "线性映射与矩阵表示",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SUDA-02",
@@ -31897,7 +33632,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-SUDA-03",
@@ -31921,7 +33660,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SUDA-04",
@@ -31947,7 +33690,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SUDA-05",
@@ -31971,7 +33719,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2024-HA-SUDA-06",
@@ -31995,7 +33747,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-SUDA-07",
@@ -32019,7 +33775,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-NWPU-01",
@@ -32043,7 +33803,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-NWPU-02",
@@ -32067,7 +33831,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-NWPU-03",
@@ -32091,7 +33859,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-NWPU-04",
@@ -32115,7 +33887,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-NWPU-05",
@@ -32139,7 +33915,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-NWPU-06",
@@ -32163,7 +33943,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-NWPU-07",
@@ -32189,7 +33973,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2024-HA-NWPU-08",
@@ -32213,7 +34001,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-NWPU-09",
@@ -32239,7 +34031,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算",
+      "不变子空间"
+    ]
   },
   {
     "id": "2024-HA-NWPU-10",
@@ -32263,7 +34060,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-01",
@@ -32288,7 +34089,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-02",
@@ -32312,7 +34117,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-03",
@@ -32337,7 +34146,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-04",
@@ -32361,7 +34174,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-05",
@@ -32385,7 +34201,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-06",
@@ -32409,7 +34229,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-07",
@@ -32433,7 +34257,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-08",
@@ -32457,7 +34285,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵多项式计算",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-09",
@@ -32481,7 +34314,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gram-Schmidt 正交化",
+      "内积与度量矩阵",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-10",
@@ -32505,7 +34343,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-SWJTU-11",
@@ -32529,7 +34371,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "线性映射与矩阵表示",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-SWU-01",
@@ -32553,7 +34400,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-SWU-02",
@@ -32578,7 +34429,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-SWU-03",
@@ -32602,7 +34457,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-SWU-04",
@@ -32626,7 +34485,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-SWU-05",
@@ -32650,7 +34513,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-SWU-06",
@@ -32674,7 +34541,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-SWU-07",
@@ -32698,7 +34569,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-SWU-08",
@@ -32722,7 +34598,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-01",
@@ -32746,7 +34626,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-02",
@@ -32770,7 +34653,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-03",
@@ -32794,7 +34681,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-04",
@@ -32818,7 +34708,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-05",
@@ -32842,7 +34736,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-06",
@@ -32866,7 +34764,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2024-HA-SWUFE-07",
@@ -32890,7 +34792,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-XDU-01",
@@ -32914,7 +34821,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-XDU-02",
@@ -32938,7 +34850,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-XDU-03",
@@ -32962,7 +34879,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性方程组解的结构",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-XDU-04",
@@ -32986,7 +34908,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-XDU-05",
@@ -33011,7 +34937,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "二次型矩阵表示与合同标准形",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-XDU-06",
@@ -33036,7 +34967,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2024-HA-XDU-07",
@@ -33060,7 +34995,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-XDU-08",
@@ -33085,7 +35024,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-XDU-09",
@@ -33110,7 +35053,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-XDU-10",
@@ -33134,7 +35081,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "基、维数与坐标变换",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-XDU-11",
@@ -33158,7 +35110,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gram-Schmidt 正交化",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-ZZU-01",
@@ -33182,7 +35138,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-ZZU-02",
@@ -33206,7 +35165,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-ZZU-03",
@@ -33230,7 +35193,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-ZZU-04",
@@ -33254,7 +35221,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2024-HA-ZZU-05",
@@ -33278,7 +35249,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-ZZU-06",
@@ -33304,7 +35279,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-ZZU-07",
@@ -33328,7 +35307,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数域与一元多项式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2024-HA-ZZU-08",
@@ -33353,7 +35336,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-ZZU-09",
@@ -33378,7 +35365,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-ZZU-10",
@@ -33402,7 +35393,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-ZZU-11",
@@ -33426,7 +35422,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-ZZU-12",
@@ -33450,7 +35450,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-ZZU-13",
@@ -33474,7 +35478,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "子空间与直和分解",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-ZZU-14",
@@ -33499,7 +35508,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-CQU-01",
@@ -33525,7 +35539,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "行列式性质与递推",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-CQU-02",
@@ -33549,7 +35568,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-CQU-03",
@@ -33573,7 +35596,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-CQU-04",
@@ -33597,7 +35624,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "伴随矩阵与矩阵方程",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-CQU-05",
@@ -33621,7 +35653,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-CQU-06",
@@ -33645,7 +35681,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2024-HA-CQU-07",
@@ -33669,7 +35709,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2024-HA-CQU-08",
@@ -33693,7 +35737,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵的秩与 Sylvester 不等式",
+      "最小多项式"
+    ]
   },
   {
     "id": "2024-HA-CQU-09",
@@ -33718,7 +35767,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-CHD-01",
@@ -33743,7 +35797,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "行列式性质与递推",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2024-HA-CHD-02",
@@ -33767,7 +35826,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2024-HA-CHD-03",
@@ -33791,7 +35854,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-CHD-04",
@@ -33815,7 +35882,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-CHD-05",
@@ -33839,7 +35909,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-CHD-06",
@@ -33863,7 +35937,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Hamilton-Cayley 定理",
+      "矩阵多项式计算",
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2024-HA-CHD-07",
@@ -33888,7 +35967,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "Hamilton-Cayley 定理",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-CHD-08",
@@ -33912,7 +35996,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2024-HA-CHD-09",
@@ -33937,7 +36025,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2024-HA-SNNU-01",
@@ -33961,7 +36054,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2024-HA-SNNU-02",
@@ -33985,7 +36082,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2024-HA-SNNU-03",
@@ -34009,7 +36110,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "向量组线性相关与极大无关组",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-SNNU-04",
@@ -34033,7 +36139,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵的秩与 Sylvester 不等式",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-SNNU-05",
@@ -34057,7 +36168,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2024-HA-SNNU-06",
@@ -34081,7 +36197,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2024-HA-SNNU-07",
@@ -34106,7 +36227,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2024-HA-SNNU-08",
@@ -34131,7 +36256,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-SNNU-09",
@@ -34155,7 +36284,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2024-HA-CNU-01",
@@ -34179,7 +36312,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-CNU-02",
@@ -34203,7 +36339,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "整除与同余"
+    ]
   },
   {
     "id": "2024-HA-CNU-03",
@@ -34227,7 +36367,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2024-HA-CNU-04",
@@ -34252,7 +36396,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2024-HA-CNU-05",
@@ -34277,7 +36425,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "子空间与直和分解",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2024-HA-CNU-06",
@@ -34302,7 +36455,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-CNU-07",
@@ -34326,7 +36483,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2024-HA-CNU-08",
@@ -34352,7 +36513,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "最小多项式",
+      "不变子空间",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2024-HA-CNU-09",
@@ -34377,7 +36543,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2024-HA-CNU-10",
@@ -34402,6 +36573,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   }
 ]

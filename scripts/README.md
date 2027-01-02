@@ -35,7 +35,7 @@ data/
 ├── 2025/
 │   └── questions.json       # 已抽取并标注 topics + knowledge_tags；暂无 solutions/（AI 解答待生成）
 └── 2024/
-    └── questions.json       # 已抽取；knowledge_tags 已写库 768/1293（断点 774 条，待续跑）；暂无 solutions/（AI 解答待生成）
+    └── questions.json       # 已抽取；knowledge_tags 1292/1293（断点 1293/1293，1 题 OCR 乱码无标签）；暂无 solutions/（AI 解答待生成）
 ```
 
 新题目 ID 规则：`<YEAR>-<SUBJ_CODE>-<SCHOOL_CODE>-<QNUM_2DIGIT>`（如 `2026-MA-SJTU-06`），同时保留 `legacy_id` 兼容旧链接。
