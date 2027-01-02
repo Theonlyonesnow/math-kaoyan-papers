@@ -262,7 +262,7 @@
           "pack": "HA",
           "path": "solutions/HA-13.json",
           "count": 47,
-          "bytes": 118006,
+          "bytes": 117874,
           "schools": [
             "CHD",
             "CNU",
@@ -606,7 +606,7 @@
           "pack": "MIX",
           "path": "solutions/MIX-01.json",
           "count": 40,
-          "bytes": 99494,
+          "bytes": 99495,
           "schools": [
             "FDU",
             "NENU",
