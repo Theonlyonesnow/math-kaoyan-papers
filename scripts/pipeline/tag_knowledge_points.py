@@ -58,6 +58,22 @@ JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.I)
 VALIDITY_VALUES = ("ok", "truncated", "phantom", "garbled", "not_math")
 MAX_TAGS = 3
 
+
+class QuotaExhaustedError(RuntimeError):
+    """Raised when the provider reports an unrecoverable quota/billing problem."""
+
+
+QUOTA_HINTS = (
+    "insufficient",
+    "quota",
+    "balance",
+    "arrears",
+    "欠费",
+    "余额",
+    "额度",
+    "配额",
+)
+
 SYSTEM_PROMPT = """你是数学系考研真题的「细粒度知识点打标 + 题目有效性审核」专家。对每道题完成两件事：
 
 一、知识点打标：
@@ -179,6 +195,10 @@ def call_modelscope(api_key: str, model: str, prompt: str, max_retries: int = 4)
             return content
         except Exception as e:
             msg = str(e)
+            low = msg.lower()
+            if any(h in low or h in msg for h in QUOTA_HINTS):
+                # Billing/quota problems never recover by retrying: fail fast.
+                raise QuotaExhaustedError(msg) from e
             if attempt == max_retries:
                 raise
             wait = 15 if ("429" in msg or "503" in msg or "Too many requests" in msg) else 8
@@ -310,6 +330,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", default="", help="覆盖默认模型")
     parser.add_argument("--batch-size", type=int, default=25, help="每批题目数（每批一次 API 请求）")
     parser.add_argument("--max-batches", type=int, default=0, help="本次最多执行的批次数（0=不限，控制当日魔粒消耗）")
+    parser.add_argument(
+        "--max-consecutive-failures",
+        type=int,
+        default=2,
+        help="连续失败批次数达到该值即截断本次运行（防止额度耗尽后空转重试）",
+    )
     parser.add_argument("--overwrite-existing", action="store_true", help="覆盖已有非空 knowledge_tags")
     parser.add_argument("--apply-only", action="store_true", help="不调 API：仅把断点中的结果合并写回 questions.json")
     parser.add_argument("--dry-run", action="store_true", help="纯本地预演：不调 API、不写盘")
@@ -381,25 +407,50 @@ def main(argv: list[str] | None = None) -> int:
 
     results = dict(done)
     total_calls = 0
+    consecutive_failures = 0
+    failed_batches = 0
+    abort_reason = ""
+    checkpoint_qids_before = len(results)
     for idx, batch in enumerate(run_batches, 1):
         prompt = build_batch_prompt(batch, vocab_text)
         print(f"[{idx}/{len(run_batches)}] 标注 {len(batch)} 题（累计请求 {total_calls + 1}）...")
         try:
             text = caller(api_key, model, prompt)
+        except QuotaExhaustedError as e:
+            abort_reason = f"额度/配额错误（{str(e)[:120]}）"
+            break
         except Exception as e:
-            # Never crash the whole run on rate limits / provider errors:
+            consecutive_failures += 1
+            failed_batches += 1
+            # Never crash the whole run on transient rate limits / provider errors:
             # the checkpoint is already saved, failed batches rerun on next invocation.
             print(f"  ⚠ 本批调用失败（{str(e)[:120]}），跳过本批（重跑自动续传）。")
+            if consecutive_failures >= args.max_consecutive_failures:
+                abort_reason = (
+                    f"连续 {consecutive_failures} 批调用失败（疑似额度耗尽或持续限流）"
+                )
+                break
             time.sleep(30)
             continue
         total_calls += 1
+        consecutive_failures = 0
         try:
             parsed = parse_json_array(text)
         except (json.JSONDecodeError, ValueError) as e:
+            consecutive_failures += 1
+            failed_batches += 1
             print(f"  ⚠ 本批输出无法解析为 JSON（{e}），跳过本批（可重跑续传）。")
+            if consecutive_failures >= args.max_consecutive_failures:
+                abort_reason = f"连续 {consecutive_failures} 批输出无法解析"
+                break
             continue
         if not isinstance(parsed, list):
+            consecutive_failures += 1
+            failed_batches += 1
             print("  ⚠ 本批输出不是 JSON 数组，跳过本批。")
+            if consecutive_failures >= args.max_consecutive_failures:
+                abort_reason = f"连续 {consecutive_failures} 批输出不是 JSON 数组"
+                break
             continue
 
         batch_ids = {str(q.get("id", "")) for q in batch}
@@ -438,8 +489,18 @@ def main(argv: list[str] | None = None) -> int:
 
     write_validity_report(year, results)
     flagged = sum(1 for r in results.values() if r.get("validity") != "ok")
+    new_results = len(results) - checkpoint_qids_before
+    if abort_reason:
+        remaining = len(pending) - new_results
+        print(
+            f"\n⛔ 本次运行已截断：{abort_reason}。\n"
+            f"  断点已保存：{len(results)} 题（本次新增 {new_results}，跳过失败批 {failed_batches}）。\n"
+            f"  剩余待处理约 {remaining} 题，未消耗任何已保存进度。\n"
+            f"  额度恢复或限流缓解后直接重跑同一命令即可续传；断点写回可用 --apply-only。"
+        )
+        return 2
     print(
-        f"收尾：断点 {len(results)} 题 | 非ok标记 {flagged} 题 | 报告：{report_path(year).name}"
+        f"收尾：断点 {len(results)} 题（本次新增 {new_results}） | 非ok标记 {flagged} 题 | 报告：{report_path(year).name}"
         f"\n如本次提前结束（--max-batches），明天直接重跑即可续传；断点写回可用 --apply-only。"
     )
     return 0

@@ -239,6 +239,45 @@ class TagKnowledgePointsTests(unittest.TestCase):
         self.assertEqual(qs[Q_OK["id"]]["knowledge_tags"], ["定积分"])  # 未被覆盖
         self.assertEqual(qs[Q_TRUNCATED["id"]]["knowledge_tags"], ["数列极限"])
 
+    # ---------- quota / persistent-failure abort ----------
+
+    def test_quota_error_aborts_immediately(self):
+        with mock.patch.object(tkp, "call_modelscope", side_effect=tkp.QuotaExhaustedError("insufficient balance")) as m, \
+             mock.patch.object(tkp.time, "sleep"):
+            argv = ["tkp", "--year", "2025", "--batch-size", "1", "--sleep", "0"]
+            with mock.patch.object(sys, "argv", argv):
+                code = tkp.main()
+        self.assertEqual(code, 2)  # 截断退出码
+        self.assertEqual(m.call_count, 1)  # 额度错误不重试、不继续下一批
+        # 未完成任何批：断点不应存在（或为空），questions.json 未写入
+        results_file = self.parsed / "kp_tag_results_2025.json"
+        self.assertFalse(results_file.exists() and json.loads(results_file.read_text(encoding="utf-8")))
+        self.assertEqual(self._load_questions(), QUESTIONS)
+
+    def test_consecutive_failures_truncate_run(self):
+        with mock.patch.object(tkp, "call_modelscope", side_effect=RuntimeError("Error code: 429 - Too many requests")) as m, \
+             mock.patch.object(tkp.time, "sleep"):
+            argv = ["tkp", "--year", "2025", "--batch-size", "1", "--sleep", "0"]
+            with mock.patch.object(sys, "argv", argv):
+                code = tkp.main()
+        self.assertEqual(code, 2)
+        self.assertEqual(m.call_count, 2)  # 默认阈值 2：连续 2 批失败即截断
+
+    def test_single_transient_failure_continues(self):
+        responses = [
+            RuntimeError("Error code: 429 - Too many requests"),          # 第 1 批（2 题）失败
+            json.dumps([MODEL_BATCH1[2]], ensure_ascii=False),            # 第 2 批（1 题）成功
+        ]
+        with mock.patch.object(tkp, "call_modelscope", side_effect=responses) as m, \
+             mock.patch.object(tkp.time, "sleep"):
+            argv = ["tkp", "--year", "2025", "--batch-size", "2", "--sleep", "0"]
+            with mock.patch.object(sys, "argv", argv):
+                code = tkp.main()
+        self.assertEqual(code, 0)
+        self.assertEqual(m.call_count, 2)  # 单次瞬时失败后继续下一批
+        checkpoint = json.loads((self.parsed / "kp_tag_results_2025.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(checkpoint), {Q_PHANTOM["id"]})  # 第 2 批结果已入断点
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -106,7 +106,7 @@ data/
 
 ## P3 知识点打标与问题题归档（`scripts/pipeline/`，2027-01-02 新增）
 
-- `tag_knowledge_points.py`：细粒度知识点打标（对齐 `data/knowledge.json` 的 49 章 / 126 点，别名自动归一）+ 题目有效性审核（`ok / truncated / phantom / garbled / not_math`）合并为同一 API 请求（零额外费用）。逐题断点存于 `_parsed/kp_tag_results_<year>.json`，有效性报告 `_parsed/kp_validity_<year>.md`；支持 `--dry-run` / `--max-batches`（控制当日魔粒）/ `--apply-only`（断点写回）。计费口径：魔搭按次扣费，DeepSeek-V4.1-Flash 旗舰 2 魔粒/次（当前易 429），Qwen3.8-Flash-Next 主流 1 魔粒/次（当前稳定）；默认每批 25 题。
+- `tag_knowledge_points.py`：细粒度知识点打标（对齐 `data/knowledge.json` 的 49 章 / 126 点，别名自动归一）+ 题目有效性审核（`ok / truncated / phantom / garbled / not_math`）合并为同一 API 请求（零额外费用）。逐题断点存于 `_parsed/kp_tag_results_<year>.json`，有效性报告 `_parsed/kp_validity_<year>.md`；支持 `--dry-run` / `--max-batches`（控制当日魔粒）/ `--apply-only`（断点写回）。**额度/持续限流自动截断**：连续 `--max-consecutive-failures`（默认 2）批失败即终止本次运行（退出码 2），额度类错误（欠费/余额不足）直接终止不重试，并打印剩余题数与续传提示。计费口径：魔搭按次扣费，DeepSeek-V4.1-Flash 旗舰 2 魔粒/次（当前易 429），Qwen3.8-Flash-Next 主流 1 魔粒/次（当前稳定）；默认每批 25 题。
 - `sync_knowledge_tags.py`：一次性迁移，把 `data/<year>/solutions/` 的 canonical `knowledge_points[].name` 冗余写入 `questions.json` 的 `knowledge_tags`（2026 已完成 1,509/1,567）；新年份直接用 `tag_knowledge_points.py`，无需先有解答。
 - `export_issue_archive.py`：只读扫描三年题库，把 `incomplete: true` 与题干含 `[回忆不全]` / `[疑似有误]` / `[题目缺失]` 的题完整导出到 `data/archive/<year>_raw_issues.json`（含原题干、AI 校对说明、旧解答快照与 `archive_ref`），并生成 `_index.json`；`data/archive/` 不被 `syncPublicData()` 同步、不进 lint 与搜索。
 - `build_pages.py` 会从 `data/archive/` 生成只读隐藏页 `archived/<year>.md`（已从 localSearch 与侧边栏排除），供前端「查看原回忆记录 →」链接跳转。
