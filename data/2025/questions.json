@@ -22,7 +22,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "极限运算与夹逼准则",
+      "数项级数基本性质",
+      "第一型曲面积分"
+    ]
   },
   {
     "id": "2025-MA-SJTU-02",
@@ -47,7 +52,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "交错级数与绝对收敛"
+    ]
   },
   {
     "id": "2025-MA-SJTU-03",
@@ -71,7 +80,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "积分中值定理"
+    ]
   },
   {
     "id": "2025-MA-SJTU-04",
@@ -95,7 +108,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "闭区间连续函数性质",
+      "介值定理与零点定理"
+    ]
   },
   {
     "id": "2025-MA-SJTU-05",
@@ -119,7 +136,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-SJTU-06",
@@ -144,7 +165,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-NEU-01",
@@ -169,7 +194,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-NEU-02",
@@ -193,7 +222,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用",
+      "二重积分变量代换"
+    ]
   },
   {
     "id": "2025-MA-NEU-03",
@@ -217,7 +250,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "逐项求导与逐项积分",
+      "幂级数收敛半径与收敛域"
+    ]
   },
   {
     "id": "2025-MA-NEU-04",
@@ -241,7 +278,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-NEU-05",
@@ -266,7 +306,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "积分中值定理"
+    ]
   },
   {
     "id": "2025-MA-NEU-06",
@@ -290,7 +334,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "凸函数与 Jensen 不等式"
+    ]
   },
   {
     "id": "2025-MA-NEU-07",
@@ -314,7 +362,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛"
+    ]
   },
   {
     "id": "2025-MA-NEU-08",
@@ -338,7 +389,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-NEU-09",
@@ -362,7 +417,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-NEU-10",
@@ -386,7 +444,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-SEU-01",
@@ -410,7 +471,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线",
+      "隐函数存在定理"
+    ]
   },
   {
     "id": "2025-MA-SEU-02",
@@ -435,7 +500,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-SEU-03",
@@ -459,7 +528,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-SEU-04",
@@ -483,7 +556,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Rolle 定理"
+    ]
   },
   {
     "id": "2025-MA-SEU-05",
@@ -507,7 +583,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Green 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-SEU-06",
@@ -531,7 +611,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 乘数法"
+    ]
   },
   {
     "id": "2025-MA-SEU-07",
@@ -555,7 +638,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-SEU-08",
@@ -580,7 +666,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2025-MA-SEU-09",
@@ -604,7 +694,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-SEU-10",
@@ -628,7 +721,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲面积分",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2025-MA-SEU-11",
@@ -653,7 +750,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "正项级数判别法",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-SEU-12",
@@ -677,7 +779,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "介值定理与零点定理",
+      "连续性与间断点"
+    ]
   },
   {
     "id": "2025-MA-CSU-01",
@@ -701,7 +807,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "Taylor 公式",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-CSU-02",
@@ -725,7 +836,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-CSU-03",
@@ -749,7 +864,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-CSU-04",
@@ -773,7 +892,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲线积分",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-CSU-05",
@@ -797,7 +920,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "隐函数与参数方程求导",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-CSU-06",
@@ -821,7 +948,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元复合函数求导",
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-CSU-07",
@@ -845,7 +976,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "连续性与间断点"
+    ]
   },
   {
     "id": "2025-MA-CSU-08",
@@ -870,7 +1005,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-RUC-01",
@@ -895,7 +1034,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-RUC-02",
@@ -919,7 +1062,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "压缩映射原理",
+      "Cauchy 收敛准则"
+    ]
   },
   {
     "id": "2025-MA-RUC-03",
@@ -943,7 +1090,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理",
+      "Darboux 导函数介值定理"
+    ]
   },
   {
     "id": "2025-MA-RUC-04",
@@ -967,7 +1118,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "逐项求导与逐项积分",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-RUC-05",
@@ -991,7 +1146,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数无约束极值"
+    ]
   },
   {
     "id": "2025-MA-RUC-06",
@@ -1015,7 +1173,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-RUC-07",
@@ -1039,7 +1200,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Green 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-RUC-08",
@@ -1063,7 +1228,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲面积分",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2025-MA-RUC-09",
@@ -1087,7 +1256,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "Dini 定理"
+    ]
   },
   {
     "id": "2025-MA-RUC-10",
@@ -1111,7 +1284,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法",
+      "Dirichlet 与 Abel 判别法"
+    ]
   },
   {
     "id": "2025-MA-OUC-01",
@@ -1135,7 +1312,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-OUC-02",
@@ -1160,7 +1341,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "反常积分及判别法",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2025-MA-OUC-03",
@@ -1184,7 +1370,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2025-MA-OUC-04",
@@ -1208,7 +1398,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "隐函数与参数方程求导",
+      "曲线凹凸性与函数作图",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-OUC-05",
@@ -1232,7 +1427,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数完备性基本定理",
+      "介值定理与零点定理"
+    ]
   },
   {
     "id": "2025-MA-OUC-06",
@@ -1256,7 +1455,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gauss 与 Stokes 公式",
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-OUC-07",
@@ -1280,7 +1483,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-OUC-08",
@@ -1304,7 +1511,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-USTC-01",
@@ -1328,7 +1538,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "隐函数与参数方程求导",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-USTC-02",
@@ -1352,7 +1567,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系",
+      "Fourier 级数收敛定理",
+      "Parseval 等式"
+    ]
   },
   {
     "id": "2025-MA-USTC-03",
@@ -1376,7 +1596,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gauss 与 Stokes 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-USTC-04",
@@ -1400,7 +1624,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-USTC-05",
@@ -1425,7 +1653,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-USTC-06",
@@ -1449,7 +1680,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛"
+    ]
   },
   {
     "id": "2025-MA-USTC-07",
@@ -1473,7 +1707,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-USTC-08",
@@ -1497,7 +1735,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数概念与初等函数",
+      "实数集与确界原理"
+    ]
   },
   {
     "id": "2025-MA-UCAS-01",
@@ -1521,7 +1763,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-UCAS-02",
@@ -1545,7 +1791,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数完备性基本定理"
+    ]
   },
   {
     "id": "2025-MA-UCAS-03",
@@ -1569,7 +1818,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-UCAS-04",
@@ -1593,7 +1846,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分变量代换"
+    ]
   },
   {
     "id": "2025-MA-UCAS-05",
@@ -1618,7 +1874,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-UCAS-06",
@@ -1643,7 +1903,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系"
+    ]
   },
   {
     "id": "2025-MA-UCAS-07",
@@ -1667,7 +1930,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Parseval 等式",
+      "Fourier 展开与正交函数系"
+    ]
   },
   {
     "id": "2025-MA-UCAS-08",
@@ -1691,7 +1958,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "Stolz 定理"
+    ]
   },
   {
     "id": "2025-MA-UCAS-09",
@@ -1716,7 +1987,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Dirichlet 与 Abel 判别法",
+      "函数列一致收敛"
+    ]
   },
   {
     "id": "2025-MA-UCAS-10",
@@ -1740,7 +2015,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-SYSU-01",
@@ -1766,7 +2045,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义",
+      "第二型曲线积分",
+      "幂级数收敛半径与收敛域"
+    ]
   },
   {
     "id": "2025-MA-SYSU-02",
@@ -1790,7 +2074,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理"
+    ]
   },
   {
     "id": "2025-MA-SYSU-03",
@@ -1814,7 +2101,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理",
+      "极限运算与夹逼准则"
+    ]
   },
   {
     "id": "2025-MA-SYSU-04",
@@ -1838,7 +2129,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "积分中值定理",
+      "Rolle 定理"
+    ]
   },
   {
     "id": "2025-MA-SYSU-05",
@@ -1862,7 +2157,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系",
+      "Parseval 等式"
+    ]
   },
   {
     "id": "2025-MA-SYSU-06",
@@ -1886,7 +2185,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "闭区间连续函数性质"
+    ]
   },
   {
     "id": "2025-MA-SYSU-07",
@@ -1910,7 +2213,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "函数列一致收敛",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-BNU-01",
@@ -1934,7 +2242,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理"
+    ]
   },
   {
     "id": "2025-MA-BNU-02",
@@ -1958,7 +2269,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Riemann 可积准则",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-BNU-03",
@@ -1982,7 +2297,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-BNU-04",
@@ -2006,7 +2324,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "逐项求导与逐项积分",
+      "幂级数展开与逼近"
+    ]
   },
   {
     "id": "2025-MA-BNU-05",
@@ -2030,7 +2352,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-BNU-06",
@@ -2054,7 +2380,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法",
+      "Dirichlet 与 Abel 判别法"
+    ]
   },
   {
     "id": "2025-MA-BNU-07",
@@ -2078,7 +2408,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数无约束极值",
+      "Lagrange 乘数法"
+    ]
   },
   {
     "id": "2025-MA-BNU-08",
@@ -2102,7 +2436,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-BNU-09",
@@ -2127,7 +2465,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gauss 与 Stokes 公式",
+      "第二型曲面积分"
+    ]
   },
   {
     "id": "2025-MA-BNU-10",
@@ -2151,7 +2493,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-ECNU-01",
@@ -2175,7 +2520,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义",
+      "Stolz 定理"
+    ]
   },
   {
     "id": "2025-MA-ECNU-02",
@@ -2199,7 +2548,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-ECNU-03",
@@ -2223,7 +2575,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-ECNU-04",
@@ -2248,7 +2603,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系"
+    ]
   },
   {
     "id": "2025-MA-ECNU-05",
@@ -2272,7 +2630,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "逐项求导与逐项积分",
+      "幂级数展开与逼近"
+    ]
   },
   {
     "id": "2025-MA-ECNU-06",
@@ -2296,7 +2658,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲线积分",
+      "第一型曲面积分"
+    ]
   },
   {
     "id": "2025-MA-ECNU-07",
@@ -2321,7 +2687,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-ECNU-08",
@@ -2345,7 +2715,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "Cauchy 收敛准则"
+    ]
   },
   {
     "id": "2025-MA-ECNU-09",
@@ -2369,7 +2743,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "导数与微分"
+    ]
   },
   {
     "id": "2025-MA-ECNU-10",
@@ -2395,7 +2773,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛"
+    ]
   },
   {
     "id": "2025-MA-ECNU-11",
@@ -2419,7 +2800,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量广义积分一致收敛",
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-ECNU-12",
@@ -2443,7 +2828,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数项级数基本性质",
+      "交错级数与绝对收敛"
+    ]
   },
   {
     "id": "2025-MA-ECNU-13",
@@ -2467,7 +2856,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元复合函数求导"
+    ]
   },
   {
     "id": "2025-MA-HUST-01",
@@ -2491,7 +2884,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-HUST-02",
@@ -2515,7 +2912,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正项级数判别法",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-HUST-03",
@@ -2539,7 +2940,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法",
+      "Euler 积分（Gamma 与 Beta 函数）"
+    ]
   },
   {
     "id": "2025-MA-HUST-04",
@@ -2563,7 +2968,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理",
+      "极限运算与夹逼准则"
+    ]
   },
   {
     "id": "2025-MA-HUST-05",
@@ -2587,7 +2996,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-HUST-06",
@@ -2611,7 +3024,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分",
+      "Green 公式"
+    ]
   },
   {
     "id": "2025-MA-HUST-07",
@@ -2636,7 +3053,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-HUST-08",
@@ -2660,7 +3081,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HUST-09",
@@ -2684,7 +3108,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HUST-10",
@@ -2708,7 +3136,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "隐函数与参数方程求导",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-HUST-11",
@@ -2733,7 +3165,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分与累次积分",
+      "Green 公式"
+    ]
   },
   {
     "id": "2025-MA-SCUT-01",
@@ -2757,7 +3193,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理",
+      "Stolz 定理"
+    ]
   },
   {
     "id": "2025-MA-SCUT-02",
@@ -2781,7 +3221,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-SCUT-03",
@@ -2805,7 +3248,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-SCUT-04",
@@ -2829,7 +3275,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-SCUT-05",
@@ -2853,7 +3303,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Cauchy 中值定理",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-SCUT-06",
@@ -2877,7 +3331,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Riemann 可积准则",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-SCUT-07",
@@ -2902,7 +3360,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-SCUT-08",
@@ -2927,7 +3389,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲面积分",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-SCUT-09",
@@ -2951,7 +3417,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-SCUT-10",
@@ -2975,7 +3444,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-SCUT-11",
@@ -2999,7 +3472,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元复合函数求导"
+    ]
   },
   {
     "id": "2025-MA-SCUT-12",
@@ -3023,7 +3499,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-NKU-01",
@@ -3047,7 +3527,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-NKU-02",
@@ -3071,7 +3555,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-NKU-03",
@@ -3095,7 +3583,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Riemann 可积准则",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-NKU-04",
@@ -3119,7 +3611,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "压缩映射原理",
+      "Cauchy 收敛准则"
+    ]
   },
   {
     "id": "2025-MA-NKU-05",
@@ -3143,7 +3639,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-NKU-06",
@@ -3167,7 +3667,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理",
+      "Taylor 公式",
+      "正项级数判别法"
+    ]
   },
   {
     "id": "2025-MA-NKU-07",
@@ -3191,7 +3696,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分与累次积分",
+      "二重积分变量代换"
+    ]
   },
   {
     "id": "2025-MA-XMU-01",
@@ -3215,7 +3724,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正项级数判别法"
+    ]
   },
   {
     "id": "2025-MA-XMU-02",
@@ -3239,7 +3751,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-XMU-03",
@@ -3263,7 +3779,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-XMU-04",
@@ -3287,7 +3807,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-XMU-05",
@@ -3311,7 +3835,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数完备性基本定理",
+      "点集拓扑基础"
+    ]
   },
   {
     "id": "2025-MA-XMU-06",
@@ -3335,7 +3863,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-XMU-07",
@@ -3360,7 +3891,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-XMU-08",
@@ -3385,7 +3920,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系",
+      "Fourier 级数收敛定理",
+      "Parseval 等式"
+    ]
   },
   {
     "id": "2025-MA-JLU-01",
@@ -3411,7 +3951,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "三重积分计算与应用",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-JLU-02",
@@ -3435,7 +3980,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-JLU-03",
@@ -3459,7 +4008,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正项级数判别法",
+      "交错级数与绝对收敛"
+    ]
   },
   {
     "id": "2025-MA-JLU-04",
@@ -3483,7 +4036,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "闭区间连续函数性质",
+      "函数概念与初等函数"
+    ]
   },
   {
     "id": "2025-MA-JLU-05",
@@ -3507,7 +4064,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-JLU-06",
@@ -3532,7 +4092,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分",
+      "二重积分变量代换",
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-JLU-07",
@@ -3556,7 +4121,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "导数与微分",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-TJU-01",
@@ -3580,7 +4150,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-TJU-02",
@@ -3604,7 +4178,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "函数概念与初等函数"
+    ]
   },
   {
     "id": "2025-MA-TJU-03",
@@ -3628,7 +4206,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-TJU-04",
@@ -3652,7 +4234,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-TJU-05",
@@ -3676,7 +4262,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-TJU-06",
@@ -3700,7 +4290,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-TJU-07",
@@ -3724,7 +4318,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法",
+      "二重积分与累次积分"
+    ]
   },
   {
     "id": "2025-MA-TJU-08",
@@ -3748,7 +4346,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-TJU-09",
@@ -3773,7 +4374,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数展开与逼近",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-TJU-10",
@@ -3797,7 +4402,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Green 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-HIT-01",
@@ -3821,7 +4430,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "连续性与间断点",
+      "多元函数极限与连续性",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HIT-02",
@@ -3845,7 +4459,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "函数概念与初等函数"
+    ]
   },
   {
     "id": "2025-MA-HIT-03",
@@ -3869,7 +4487,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数极限与连续性",
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-HIT-04",
@@ -3894,7 +4516,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数单调性与极值",
+      "Taylor 公式",
+      "凸函数与 Jensen 不等式"
+    ]
   },
   {
     "id": "2025-MA-HIT-05",
@@ -3919,7 +4546,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "凸函数与 Jensen 不等式",
+      "曲线凹凸性与函数作图"
+    ]
   },
   {
     "id": "2025-MA-HIT-06",
@@ -3943,7 +4574,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义",
+      "实数完备性基本定理"
+    ]
   },
   {
     "id": "2025-MA-HIT-07",
@@ -3967,7 +4602,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正项级数判别法",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2025-MA-HIT-08",
@@ -3992,7 +4631,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "Weierstrass M 判别法"
+    ]
   },
   {
     "id": "2025-MA-HIT-09",
@@ -4016,7 +4659,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量广义积分一致收敛",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-HIT-10",
@@ -4041,7 +4688,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分",
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-DLUT-01",
@@ -4065,7 +4717,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "方向导数与多元 Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-DLUT-02",
@@ -4089,7 +4745,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-DLUT-03",
@@ -4113,7 +4773,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "逐项求导与逐项积分",
+      "函数列一致收敛"
+    ]
   },
   {
     "id": "2025-MA-DLUT-04",
@@ -4137,7 +4801,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "交错级数与绝对收敛",
+      "正项级数判别法"
+    ]
   },
   {
     "id": "2025-MA-DLUT-05",
@@ -4161,7 +4829,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Cauchy 收敛准则"
+    ]
   },
   {
     "id": "2025-MA-DLUT-06",
@@ -4185,7 +4856,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-DLUT-07",
@@ -4209,7 +4883,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-DLUT-08",
@@ -4233,7 +4910,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Rolle 定理"
+    ]
   },
   {
     "id": "2025-MA-DLUT-09",
@@ -4257,7 +4937,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-DLUT-10",
@@ -4281,7 +4965,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-DLUT-11",
@@ -4305,7 +4992,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分",
+      "Green 公式"
+    ]
   },
   {
     "id": "2025-MA-DLUT-12",
@@ -4329,7 +5020,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-DLUT-13",
@@ -4353,7 +5047,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-DLUT-14",
@@ -4378,7 +5075,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-DLUT-15",
@@ -4402,7 +5103,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-DLUT-16",
@@ -4426,7 +5131,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "隐函数存在定理",
+      "多元函数无约束极值"
+    ]
   },
   {
     "id": "2025-MA-DLUT-17",
@@ -4450,7 +5159,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "上下极限",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-DLUT-18",
@@ -4474,7 +5187,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-TIJU-01",
@@ -4498,7 +5215,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-TIJU-02",
@@ -4522,7 +5242,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "分部积分法"
+    ]
   },
   {
     "id": "2025-MA-TIJU-03",
@@ -4546,7 +5270,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数概念与初等函数",
+      "点集拓扑基础"
+    ]
   },
   {
     "id": "2025-MA-TIJU-04",
@@ -4570,7 +5298,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-TIJU-05",
@@ -4594,7 +5326,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数无约束极值"
+    ]
   },
   {
     "id": "2025-MA-TIJU-06",
@@ -4618,7 +5353,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Stolz 定理"
+    ]
   },
   {
     "id": "2025-MA-TIJU-07",
@@ -4642,7 +5380,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-TIJU-08",
@@ -4666,7 +5408,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "度量与赋范空间基础",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-TIJU-09",
@@ -4690,7 +5436,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数无约束极值",
+      "方向导数与多元 Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-TIJU-10",
@@ -4714,7 +5464,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gauss 与 Stokes 公式",
+      "方向导数与多元 Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-SDU-01",
@@ -4738,7 +5492,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-SDU-02",
@@ -4762,7 +5520,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "换元积分法"
+    ]
   },
   {
     "id": "2025-MA-SDU-03",
@@ -4786,7 +5548,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "三重积分计算与应用",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-SDU-04",
@@ -4810,7 +5576,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 中值定理",
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-SDU-05",
@@ -4834,7 +5604,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-SDU-06",
@@ -4858,7 +5632,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "凸函数与 Jensen 不等式",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-SDU-07",
@@ -4882,7 +5660,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-SDU-08",
@@ -4907,7 +5689,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "逐项求导与逐项积分"
+    ]
   },
   {
     "id": "2025-MA-SDU-09",
@@ -4932,7 +5718,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲面积分",
+      "方向导数与多元 Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-WHU-01",
@@ -4956,7 +5746,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "极限运算与夹逼准则",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-WHU-02",
@@ -4980,7 +5774,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "隐函数与参数方程求导"
+    ]
   },
   {
     "id": "2025-MA-WHU-03",
@@ -5004,7 +5801,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "幂级数展开与逼近"
+    ]
   },
   {
     "id": "2025-MA-WHU-04",
@@ -5028,7 +5829,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分与累次积分"
+    ]
   },
   {
     "id": "2025-MA-WHU-05",
@@ -5053,7 +5857,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分"
+    ]
   },
   {
     "id": "2025-MA-WHU-06",
@@ -5078,7 +5885,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-WHU-07",
@@ -5102,7 +5912,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "凸函数与 Jensen 不等式"
+    ]
   },
   {
     "id": "2025-MA-WHU-08",
@@ -5126,7 +5939,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "Lagrange 中值定理"
+    ]
   },
   {
     "id": "2025-MA-WHU-09",
@@ -5150,7 +5967,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "介值定理与零点定理"
+    ]
   },
   {
     "id": "2025-MA-WHU-10",
@@ -5175,7 +5996,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "Weierstrass M 判别法"
+    ]
   },
   {
     "id": "2025-MA-WHU-11",
@@ -5199,7 +6024,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "方向导数与多元 Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-WHU-12",
@@ -5223,7 +6052,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Lagrange 乘数法"
+    ]
   },
   {
     "id": "2025-MA-ZJU-01",
@@ -5248,7 +6080,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "多元复合函数求导",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-ZJU-02",
@@ -5272,7 +6109,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Cauchy 收敛准则",
+      "正项级数判别法"
+    ]
   },
   {
     "id": "2025-MA-ZJU-03",
@@ -5296,7 +6137,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "导数与微分",
+      "函数单调性与极值"
+    ]
   },
   {
     "id": "2025-MA-ZJU-04",
@@ -5320,7 +6165,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数完备性基本定理",
+      "闭区间连续函数性质"
+    ]
   },
   {
     "id": "2025-MA-ZJU-05",
@@ -5344,7 +6193,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分",
+      "多元函数极限与连续性"
+    ]
   },
   {
     "id": "2025-MA-ZJU-06",
@@ -5369,7 +6222,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "Weierstrass M 判别法"
+    ]
   },
   {
     "id": "2025-MA-ZJU-07",
@@ -5393,7 +6250,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-ZJU-08",
@@ -5417,7 +6277,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "连续性与间断点",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2025-MA-ZJU-09",
@@ -5441,7 +6305,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量积分",
+      "反常积分及判别法"
+    ]
   },
   {
     "id": "2025-MA-HNU-01",
@@ -5465,7 +6333,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HNU-02",
@@ -5489,7 +6361,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数完备性基本定理",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HNU-03",
@@ -5513,7 +6389,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "闭区间连续函数性质",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HNU-04",
@@ -5537,7 +6417,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-HNU-05",
@@ -5561,7 +6444,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Dirichlet 与 Abel 判别法",
+      "交错级数与绝对收敛"
+    ]
   },
   {
     "id": "2025-MA-HNU-06",
@@ -5585,7 +6472,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Darboux 导函数介值定理"
+    ]
   },
   {
     "id": "2025-MA-HNU-07",
@@ -5609,7 +6499,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-HNU-08",
@@ -5633,7 +6527,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "数列极限与函数极限定义"
+    ]
   },
   {
     "id": "2025-MA-HNU-09",
@@ -5657,7 +6555,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分",
+      "Gauss 与 Stokes 公式"
+    ]
   },
   {
     "id": "2025-MA-UESTC-01",
@@ -5681,7 +6583,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小",
+      "Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-UESTC-02",
@@ -5706,7 +6612,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "幂级数收敛半径与收敛域"
+    ]
   },
   {
     "id": "2025-MA-UESTC-03",
@@ -5730,7 +6639,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 展开与正交函数系"
+    ]
   },
   {
     "id": "2025-MA-UESTC-04",
@@ -5754,7 +6666,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-UESTC-05",
@@ -5778,7 +6693,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第一型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-UESTC-06",
@@ -5802,7 +6720,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-UESTC-07",
@@ -5826,7 +6748,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "上下极限"
+    ]
   },
   {
     "id": "2025-MA-UESTC-08",
@@ -5850,7 +6775,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用",
+      "定积分性质与 Newton-Leibniz 公式"
+    ]
   },
   {
     "id": "2025-MA-UESTC-09",
@@ -5874,7 +6803,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分与累次积分",
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-UESTC-10",
@@ -5898,7 +6831,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲线积分",
+      "Green 公式"
+    ]
   },
   {
     "id": "2025-MA-UESTC-11",
@@ -5923,7 +6860,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "第二型曲面积分"
+    ]
   },
   {
     "id": "2025-MA-UESTC-12",
@@ -5947,7 +6887,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "实数集与确界原理"
+    ]
   },
   {
     "id": "2025-MA-UESTC-13",
@@ -5971,7 +6914,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Dirichlet 与 Abel 判别法",
+      "正项级数判别法"
+    ]
   },
   {
     "id": "2025-MA-UESTC-14",
@@ -5995,7 +6942,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-UESTC-15",
@@ -6020,7 +6970,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "交错级数与绝对收敛"
+    ]
   },
   {
     "id": "2025-MA-UESTC-16",
@@ -6044,7 +6998,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "函数列一致收敛",
+      "Weierstrass M 判别法",
+      "Riemann 可积准则"
+    ]
   },
   {
     "id": "2025-MA-UESTC-17",
@@ -6068,7 +7027,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数项级数基本性质",
+      "极限运算与夹逼准则"
+    ]
   },
   {
     "id": "2025-MA-XJTU-01",
@@ -6092,7 +7055,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "极限运算与夹逼准则",
+      "Stolz 定理"
+    ]
   },
   {
     "id": "2025-MA-XJTU-02",
@@ -6116,7 +7083,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "高阶导数与 Leibniz 公式",
+      "Taylor 公式"
+    ]
   },
   {
     "id": "2025-MA-XJTU-03",
@@ -6140,7 +7111,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-XJTU-04",
@@ -6164,7 +7138,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分计算与应用"
+    ]
   },
   {
     "id": "2025-MA-XJTU-05",
@@ -6188,7 +7165,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数无约束极值"
+    ]
   },
   {
     "id": "2025-MA-XJTU-06",
@@ -6212,7 +7192,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-XJTU-07",
@@ -6236,7 +7219,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元复合函数求导"
+    ]
   },
   {
     "id": "2025-MA-XJTU-08",
@@ -6260,7 +7246,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "点集拓扑基础"
+    ]
   },
   {
     "id": "2025-MA-XJTU-09",
@@ -6284,7 +7273,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二重积分与累次积分"
+    ]
   },
   {
     "id": "2025-MA-XJTU-10",
@@ -6308,7 +7300,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Green 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-XJTU-11",
@@ -6332,7 +7328,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-XJTU-12",
@@ -6357,7 +7356,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正项级数判别法",
+      "数项级数基本性质"
+    ]
   },
   {
     "id": "2025-MA-XJTU-13",
@@ -6381,7 +7384,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "单调有界定理",
+      "极限运算与夹逼准则"
+    ]
   },
   {
     "id": "2025-MA-XJTU-14",
@@ -6405,7 +7412,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Euler 积分（Gamma 与 Beta 函数）",
+      "凸函数与 Jensen 不等式"
+    ]
   },
   {
     "id": "2025-MA-XJTU-15",
@@ -6429,7 +7440,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元复合函数求导",
+      "偏导数与全微分"
+    ]
   },
   {
     "id": "2025-MA-XJTU-16",
@@ -6453,7 +7468,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多元函数极限与连续性",
+      "点集拓扑基础"
+    ]
   },
   {
     "id": "2025-MA-CQU-01",
@@ -6477,7 +7496,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Taylor 公式",
+      "重要极限与等价无穷小"
+    ]
   },
   {
     "id": "2025-MA-CQU-02",
@@ -6502,7 +7525,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gauss 与 Stokes 公式",
+      "第二型曲面积分",
+      "Lagrange 乘数法"
+    ]
   },
   {
     "id": "2025-MA-CQU-03",
@@ -6526,7 +7554,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "压缩映射原理",
+      "Cauchy 收敛准则"
+    ]
   },
   {
     "id": "2025-MA-CQU-04",
@@ -6550,7 +7582,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "定积分性质与 Newton-Leibniz 公式",
+      "积分中值定理"
+    ]
   },
   {
     "id": "2025-MA-CQU-05",
@@ -6576,7 +7612,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Dirichlet 与 Abel 判别法",
+      "函数列一致收敛",
+      "一致连续与 Cantor 定理"
+    ]
   },
   {
     "id": "2025-MA-CQU-06",
@@ -6602,7 +7643,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "含参变量广义积分一致收敛",
+      "含参变量积分"
+    ]
   },
   {
     "id": "2025-MA-CQU-07",
@@ -6627,7 +7672,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Green 公式",
+      "第二型曲线积分"
+    ]
   },
   {
     "id": "2025-MA-CQU-08",
@@ -6651,7 +7700,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Fourier 级数收敛定理",
+      "Parseval 等式",
+      "Riemann 可积准则"
+    ]
   },
   {
     "id": "2025-HA-SJTU-01",
@@ -6675,7 +7729,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2025-HA-SJTU-02",
@@ -6699,7 +7756,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-SJTU-03",
@@ -6724,7 +7786,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2025-HA-SJTU-04",
@@ -6748,7 +7814,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-SJTU-05",
@@ -6773,7 +7842,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-SJTU-06",
@@ -6799,7 +7872,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-SJTU-07",
@@ -6823,7 +7900,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-SJTU-08",
@@ -6847,7 +7928,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性函数与对偶空间",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-SJTU-09",
@@ -6871,7 +7956,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-NEU-01",
@@ -6895,7 +7983,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-NEU-02",
@@ -6919,7 +8010,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-NEU-03",
@@ -6943,7 +8038,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2025-HA-NEU-04",
@@ -6967,7 +8066,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2025-HA-NEU-05",
@@ -6993,7 +8096,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-NEU-06",
@@ -7017,7 +8124,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2025-HA-NEU-07",
@@ -7041,7 +8152,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2025-HA-NEU-08",
@@ -7066,7 +8181,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-NEU-09",
@@ -7092,7 +8210,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-NEU-10",
@@ -7116,7 +8239,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "子空间与直和分解",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-SEU-01",
@@ -7140,7 +8268,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-SEU-02",
@@ -7164,7 +8296,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "多项式整除与最大公因式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-SEU-03",
@@ -7189,7 +8326,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2025-HA-SEU-04",
@@ -7213,7 +8354,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-SEU-05",
@@ -7238,7 +8383,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-SEU-06",
@@ -7263,7 +8412,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-SEU-07",
@@ -7288,7 +8441,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-SEU-08",
@@ -7312,7 +8470,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-SEU-09",
@@ -7360,7 +8522,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-CSU-02",
@@ -7384,7 +8550,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "Vandermonde 行列式"
+    ]
   },
   {
     "id": "2025-HA-CSU-03",
@@ -7408,7 +8578,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "数域与一元多项式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-CSU-04",
@@ -7432,7 +8606,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-CSU-05",
@@ -7456,7 +8634,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "有理标准型",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-CSU-06",
@@ -7481,7 +8663,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "多项式整除与最大公因式",
+      "不变子空间"
+    ]
   },
   {
     "id": "2025-HA-CSU-07",
@@ -7506,7 +8693,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "不变子空间"
+    ]
   },
   {
     "id": "2025-HA-CSU-08",
@@ -7531,7 +8722,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-CSU-09",
@@ -7555,7 +8750,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-RUC-01",
@@ -7579,7 +8778,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2025-HA-RUC-02",
@@ -7603,7 +8805,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2025-HA-RUC-03",
@@ -7627,7 +8832,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-RUC-04",
@@ -7651,7 +8860,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2025-HA-RUC-05",
@@ -7675,7 +8887,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-RUC-06",
@@ -7699,7 +8915,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "整除与同余"
+    ]
   },
   {
     "id": "2025-HA-USTC-01",
@@ -7723,7 +8942,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线",
+      "向量代数"
+    ]
   },
   {
     "id": "2025-HA-USTC-02",
@@ -7747,7 +8970,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2025-HA-USTC-03",
@@ -7771,7 +8997,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-USTC-04",
@@ -7795,7 +9025,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-USTC-05",
@@ -7819,7 +9053,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2025-HA-USTC-06",
@@ -7843,7 +9080,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2025-HA-USTC-07",
@@ -7867,7 +9107,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-USTC-08",
@@ -7891,7 +9135,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-USTC-09",
@@ -7915,7 +9163,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-USTC-10",
@@ -7939,7 +9191,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-USTC-11",
@@ -7963,7 +9219,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-USTC-12",
@@ -7988,7 +9248,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-USTC-13",
@@ -8013,7 +9277,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2025-HA-UCAS-02",
@@ -8038,7 +9306,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-UCAS-03",
@@ -8062,7 +9334,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2025-HA-UCAS-04",
@@ -8086,7 +9362,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-UCAS-05",
@@ -8110,7 +9390,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2025-HA-UCAS-06",
@@ -8135,7 +9419,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-UCAS-07",
@@ -8159,7 +9447,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "最小多项式"
+    ]
   },
   {
     "id": "2025-HA-UCAS-08",
@@ -8183,7 +9475,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-UCAS-09",
@@ -8207,7 +9503,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-SYSU-01",
@@ -8231,7 +9531,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-SYSU-02",
@@ -8255,7 +9558,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩"
+    ]
   },
   {
     "id": "2025-HA-SYSU-03",
@@ -8280,7 +9586,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-SYSU-04",
@@ -8304,7 +9615,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-SYSU-05",
@@ -8330,7 +9644,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2025-HA-SYSU-06",
@@ -8354,7 +9672,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2025-HA-SYSU-07",
@@ -8378,7 +9699,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-SYSU-08",
@@ -8403,7 +9728,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "最小多项式"
+    ]
   },
   {
     "id": "2025-HA-SYSU-09",
@@ -8427,7 +9756,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-SYSU-10",
@@ -8451,7 +9784,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-BNU-01",
@@ -8475,7 +9812,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-BNU-02",
@@ -8499,7 +9839,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-BNU-03",
@@ -8523,7 +9866,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-BNU-04",
@@ -8547,7 +9894,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-BNU-05",
@@ -8571,7 +9922,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-BNU-06",
@@ -8596,7 +9951,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-BNU-07",
@@ -8620,7 +9979,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量代数",
+      "空间平面与直线",
+      "坐标变换与一般二次曲线（面）"
+    ]
   },
   {
     "id": "2025-HA-BNU-08",
@@ -8644,7 +10008,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特殊曲面与二次曲面",
+      "向量代数"
+    ]
   },
   {
     "id": "2025-HA-BNU-09",
@@ -8668,7 +10036,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特殊曲面与二次曲面",
+      "空间平面与直线"
+    ]
   },
   {
     "id": "2025-HA-BNU-10",
@@ -8692,7 +10064,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "坐标变换与一般二次曲线（面）",
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2025-HA-ECNU-01",
@@ -8716,7 +10092,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2025-HA-ECNU-02",
@@ -8740,7 +10120,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2025-HA-ECNU-03",
@@ -8764,7 +10148,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2025-HA-ECNU-04",
@@ -8789,7 +10176,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2025-HA-ECNU-05",
@@ -8813,7 +10204,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-ECNU-06",
@@ -8837,7 +10231,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-ECNU-07",
@@ -8861,7 +10259,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-ECNU-08",
@@ -8885,7 +10287,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "群论基础"
+    ]
   },
   {
     "id": "2025-HA-ECNU-09",
@@ -8909,7 +10314,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-ECNU-10",
@@ -8934,7 +10343,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-ECNU-11",
@@ -8958,7 +10371,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2025-HA-ECNU-12",
@@ -8982,7 +10399,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-ECNU-13",
@@ -9006,7 +10426,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-ECNU-14",
@@ -9030,7 +10453,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "双线性型与辛空间",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2025-HA-ECNU-15",
@@ -9056,7 +10483,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HUST-01",
@@ -9080,7 +10511,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-HUST-02",
@@ -9104,7 +10539,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-HUST-03",
@@ -9128,7 +10567,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-HUST-04",
@@ -9153,7 +10596,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-HUST-05",
@@ -9177,7 +10624,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "最小多项式"
+    ]
   },
   {
     "id": "2025-HA-HUST-06",
@@ -9201,7 +10652,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-HUST-07",
@@ -9226,7 +10681,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-HUST-08",
@@ -9251,7 +10710,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "特征值与相似对角化",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-SCUT-01",
@@ -9275,7 +10739,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-SCUT-02",
@@ -9299,7 +10767,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-SCUT-03",
@@ -9323,7 +10795,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-SCUT-04",
@@ -9347,7 +10823,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-SCUT-05",
@@ -9371,7 +10851,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-SCUT-06",
@@ -9396,7 +10880,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-SCUT-07",
@@ -9420,7 +10907,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2025-HA-SCUT-08",
@@ -9445,7 +10936,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2025-HA-NKU-01",
@@ -9469,7 +10965,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-NKU-02",
@@ -9493,7 +10992,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-NKU-03",
@@ -9517,7 +11019,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型"
+    ]
   },
   {
     "id": "2025-HA-NKU-04",
@@ -9541,7 +11046,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-NKU-05",
@@ -9565,7 +11074,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-NKU-06",
@@ -9589,7 +11101,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-NKU-07",
@@ -9613,7 +11129,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性函数与对偶空间"
+    ]
   },
   {
     "id": "2025-HA-NKU-08",
@@ -9637,7 +11156,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2025-HA-XMU-01",
@@ -9663,7 +11186,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2025-HA-XMU-02",
@@ -9687,7 +11215,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-XMU-03",
@@ -9712,7 +11244,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-XMU-04",
@@ -9736,7 +11271,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Hamilton-Cayley 定理",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-XMU-05",
@@ -9761,7 +11300,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-XMU-06",
@@ -9786,7 +11329,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-XMU-07",
@@ -9810,7 +11357,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-XMU-08",
@@ -9834,7 +11385,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-JLU-01",
@@ -9858,7 +11413,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式"
+    ]
   },
   {
     "id": "2025-HA-JLU-02",
@@ -9882,7 +11441,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "基、维数与坐标变换"
+    ]
   },
   {
     "id": "2025-HA-JLU-03",
@@ -9906,7 +11469,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型与惯性定理"
+    ]
   },
   {
     "id": "2025-HA-JLU-04",
@@ -9932,7 +11499,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-JLU-05",
@@ -9982,7 +11552,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量代数"
+    ]
   },
   {
     "id": "2025-HA-JLU-07",
@@ -10006,7 +11579,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特殊曲面与二次曲面"
+    ]
   },
   {
     "id": "2025-HA-JLU-08",
@@ -10030,7 +11606,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特殊曲面与二次曲面",
+      "坐标变换与一般二次曲线（面）"
+    ]
   },
   {
     "id": "2025-HA-HIT-01",
@@ -10054,7 +11634,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-HIT-02",
@@ -10078,7 +11662,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-HIT-03",
@@ -10102,7 +11690,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法",
+      "多项式整除与最大公因式"
+    ]
   },
   {
     "id": "2025-HA-HIT-04",
@@ -10126,7 +11718,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-HIT-05",
@@ -10150,7 +11745,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-HIT-06",
@@ -10175,7 +11774,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HIT-07",
@@ -10199,7 +11802,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HIT-08",
@@ -10224,7 +11830,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-HIT-09",
@@ -10250,7 +11860,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HIT-10",
@@ -10275,7 +11889,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-DLUT-01",
@@ -10299,7 +11916,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-DLUT-02",
@@ -10323,7 +11943,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-DLUT-03",
@@ -10347,7 +11971,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2025-HA-DLUT-04",
@@ -10371,7 +11999,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "唯一因式分解与重因式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-DLUT-05",
@@ -10395,7 +12028,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-DLUT-06",
@@ -10419,7 +12056,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-DLUT-07",
@@ -10443,7 +12084,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-DLUT-08",
@@ -10467,7 +12112,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "分块矩阵与降阶公式"
+    ]
   },
   {
     "id": "2025-HA-DLUT-09",
@@ -10493,7 +12142,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2025-HA-DLUT-10",
@@ -10517,7 +12170,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-DLUT-11",
@@ -10541,7 +12198,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-DLUT-12",
@@ -10565,7 +12226,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-DLUT-13",
@@ -10589,7 +12255,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "线性变换的核与像",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-TIJU-01",
@@ -10613,7 +12284,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-TIJU-02",
@@ -10637,7 +12311,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-TIJU-03",
@@ -10662,7 +12339,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-TIJU-04",
@@ -10686,7 +12367,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-TIJU-05",
@@ -10710,7 +12394,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2025-HA-TIJU-06",
@@ -10734,7 +12422,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2025-HA-TIJU-07",
@@ -10759,7 +12451,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "内积与度量矩阵"
+    ]
   },
   {
     "id": "2025-HA-TIJU-08",
@@ -10783,7 +12479,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-TIJU-09",
@@ -10808,7 +12508,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性映射与矩阵表示",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-SDU-01",
@@ -10833,7 +12537,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "Laplace 展开定理"
+    ]
   },
   {
     "id": "2025-HA-SDU-02",
@@ -10857,7 +12565,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-SDU-03",
@@ -10881,7 +12593,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2025-HA-SDU-04",
@@ -10905,7 +12620,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-SDU-05",
@@ -10930,7 +12649,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "Jordan 标准型",
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2025-HA-SDU-06",
@@ -10955,7 +12679,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-SDU-07",
@@ -10979,7 +12707,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2025-HA-SDU-08",
@@ -11003,7 +12734,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2025-HA-SDU-09",
@@ -11027,7 +12761,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "一阶常微分方程"
+    ]
   },
   {
     "id": "2025-HA-SDU-10",
@@ -11051,7 +12788,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "高阶线性常微分方程"
+    ]
   },
   {
     "id": "2025-HA-WHU-01",
@@ -11076,7 +12816,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-WHU-02",
@@ -11100,7 +12844,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "线性函数与对偶空间"
+    ]
   },
   {
     "id": "2025-HA-WHU-03",
@@ -11124,7 +12872,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性变换的核与像",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-WHU-04",
@@ -11148,7 +12900,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-WHU-05",
@@ -11173,7 +12929,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-WHU-06",
@@ -11197,7 +12956,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-WHU-07",
@@ -11223,7 +12986,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-WHU-08",
@@ -11247,7 +13014,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵运算与特殊矩阵",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-ZJU-01",
@@ -11271,7 +13042,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "唯一因式分解与重因式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-ZJU-02",
@@ -11295,7 +13070,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "整除与同余"
+    ]
   },
   {
     "id": "2025-HA-ZJU-03",
@@ -11320,7 +13099,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-ZJU-04",
@@ -11344,7 +13127,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "初等变换与求逆求秩",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-ZJU-05",
@@ -11368,7 +13155,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-ZJU-06",
@@ -11393,7 +13184,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-ZJU-07",
@@ -11417,7 +13212,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型"
+    ]
   },
   {
     "id": "2025-HA-ZJU-08",
@@ -11441,7 +13239,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2025-HA-ZJU-09",
@@ -11465,7 +13266,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性函数与对偶空间",
+      "线性变换的核与像"
+    ]
   },
   {
     "id": "2025-HA-ZJU-10",
@@ -11489,7 +13294,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HNU-01",
@@ -11513,7 +13322,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "数域与一元多项式"
+    ]
   },
   {
     "id": "2025-HA-HNU-02",
@@ -11537,7 +13350,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-HNU-03",
@@ -11561,7 +13378,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解",
+      "向量组线性相关与极大无关组"
+    ]
   },
   {
     "id": "2025-HA-HNU-04",
@@ -11585,7 +13406,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型与惯性定理",
+      "正定矩阵与半正定矩阵"
+    ]
   },
   {
     "id": "2025-HA-HNU-05",
@@ -11610,7 +13435,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-HNU-06",
@@ -11634,7 +13463,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-HNU-07",
@@ -11659,7 +13492,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "不变子空间"
+    ]
   },
   {
     "id": "2025-HA-HNU-08",
@@ -11683,7 +13520,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-HNU-09",
@@ -11708,7 +13549,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不变子空间",
+      "线性变换的核与像",
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-UESTC-01",
@@ -11732,7 +13578,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-UESTC-02",
@@ -11756,7 +13605,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-UESTC-03",
@@ -11780,7 +13633,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "伴随矩阵与矩阵方程"
+    ]
   },
   {
     "id": "2025-HA-UESTC-04",
@@ -11804,7 +13661,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式整除与最大公因式",
+      "多项式函数与根"
+    ]
   },
   {
     "id": "2025-HA-UESTC-05",
@@ -11828,7 +13689,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "二次型矩阵表示与合同标准形",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2025-HA-UESTC-06",
@@ -11853,7 +13718,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "λ-矩阵与 Smith 标准型",
+      "最小多项式"
+    ]
   },
   {
     "id": "2025-HA-UESTC-07",
@@ -11877,7 +13746,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-UESTC-08",
@@ -11902,7 +13775,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "多项式函数与根",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-UESTC-09",
@@ -11927,7 +13804,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "线性映射与矩阵表示"
+    ]
   },
   {
     "id": "2025-HA-UESTC-10",
@@ -11952,7 +13833,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "内积与度量矩阵",
+      "Gram-Schmidt 正交化"
+    ]
   },
   {
     "id": "2025-HA-UESTC-11",
@@ -11976,7 +13861,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "子空间与直和分解"
+    ]
   },
   {
     "id": "2025-HA-UESTC-12",
@@ -12000,7 +13888,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "不可约多项式与 Eisenstein 判别法"
+    ]
   },
   {
     "id": "2025-HA-UESTC-13",
@@ -12025,7 +13916,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "线性方程组解的结构",
+      "特征值与相似对角化"
+    ]
   },
   {
     "id": "2025-HA-UESTC-14",
@@ -12049,7 +13944,10 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "双线性型与辛空间"
+    ]
   },
   {
     "id": "2025-HA-UESTC-15",
@@ -12073,7 +13971,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "线性方程组解的结构"
+    ]
   },
   {
     "id": "2025-HA-XJTU-01",
@@ -12097,7 +13999,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Vandermonde 行列式",
+      "行列式性质与递推",
+      "矩阵的秩与 Sylvester 不等式"
+    ]
   },
   {
     "id": "2025-HA-XJTU-02",
@@ -12121,7 +14028,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "向量组线性相关与极大无关组",
+      "正交变换与酉变换"
+    ]
   },
   {
     "id": "2025-HA-XJTU-03",
@@ -12145,7 +14056,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵的秩与 Sylvester 不等式",
+      "伴随矩阵与矩阵方程",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-XJTU-04",
@@ -12169,7 +14085,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "分块矩阵与降阶公式",
+      "正定矩阵与半正定矩阵",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-XJTU-05",
@@ -12194,7 +14115,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "Jordan 标准型",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-XJTU-06",
@@ -12218,7 +14143,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "基、维数与坐标变换",
+      "线性变换的核与像",
+      "矩阵运算与特殊矩阵"
+    ]
   },
   {
     "id": "2025-HA-XJTU-07",
@@ -12243,7 +14173,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "正定矩阵与半正定矩阵",
+      "二次型矩阵表示与合同标准形"
+    ]
   },
   {
     "id": "2025-HA-XJTU-08",
@@ -12267,7 +14201,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "行列式性质与递推",
+      "特征值与相似对角化",
+      "矩阵多项式计算"
+    ]
   },
   {
     "id": "2025-HA-XJTU-09",
@@ -12292,7 +14231,12 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "特征值与相似对角化",
+      "矩阵运算与特殊矩阵",
+      "行列式性质与递推"
+    ]
   },
   {
     "id": "2025-HA-XJTU-10",
@@ -12317,6 +14261,11 @@
     "has_human_solution": false,
     "has_ai_solution": false,
     "verified": false,
-    "difficulty": null
+    "difficulty": null,
+    "knowledge_tags": [
+      "矩阵多项式计算",
+      "特征值与相似对角化",
+      "行列式性质与递推"
+    ]
   }
 ]
