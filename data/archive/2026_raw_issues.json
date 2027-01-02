@@ -12,12 +12,13 @@
   },
   "counts": {
     "total_questions": 1567,
-    "issue_questions": 158,
+    "issue_questions": 170,
     "incomplete_flag": 51,
     "回忆不全": 34,
     "疑似有误": 117,
     "题目缺失": 0,
-    "with_old_solution": 107
+    "with_old_solution": 119,
+    "appended_manually": 12
   },
   "unexpected_stem_markers": {
     "AI 校对说明": 150
@@ -69,6 +70,56 @@
         ],
         "difficulty": 4
       }
+    },
+    {
+      "id": "2026-AG-BNU-07-03",
+      "year": 2026,
+      "school": "北京师范大学",
+      "school_code": "BNU",
+      "subject": "高等代数与解析几何",
+      "subject_code": "AG",
+      "qnum": "7-(3)",
+      "score": 5,
+      "source_path": "papers/2026/高等代数/北京师范大学_高等代数与解析几何.md",
+      "source_type": "整卷",
+      "topics": [
+        "解析几何"
+      ],
+      "difficulty": 2,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MIX-02",
+      "solution_pack": "MIX",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-AG-BNU-07-03",
+      "stem": "填空题。每题 5 分。\n\n平面曲线 $3x^2+4xy+5y^2-7x-8y-3=0$ 在点 $(1,1)$ 的切线方程为 $\\underline{\\qquad}$。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-29T20:28:32+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n记\n\\[\nF(x,y)=3x^2+4xy+5y^2-7x-8y-3.\n\\]\n首先检验题设点是否在曲线上：\n\\[\nF(1,1)=3+4+5-7-8-3=-6\\neq0.\n\\]\n因此严格按原题所给方程，点 $(1,1)$ 不在曲线上，曲线在该点处的切线不存在。\n\n若题目的本意是“曲线过点 $(1,1)$ 处的切线”，则曲线方程中的常数项应为 $+3$，此时 $F(1,1)=0$。求偏导：\n\\[\nF_x=6x+4y-7,\\qquad F_y=4x+10y-8.\n\\]\n在 $(1,1)$ 处，\n\\[\nF_x(1,1)=6+4-7=3,\\qquad\nF_y(1,1)=4+10-8=6.\n\\]\n故切线方程可写为\n\\[\nF_x(1,1)(x-1)+F_y(1,1)(y-1)=0,\n\\]\n即\n\\[\n3(x-1)+6(y-1)=0.\n\\]\n化简得\n\\[\nx+2y-3=0.\n\\]\n\n按命题常见意图，应填：\n\\[\n\\boxed{x+2y-3=0}.\n\\]\n但需注意：按原题常数项 $-3$ 严格计算，该点不在曲线上，切线不存在。\n\n#### 拓展与思考\n\n对于二次曲线 $F(x,y)=0$，在曲线上的点 $(x_0,y_0)$ 处，切线法向量为 $\\bigl(F_x(x_0,y_0),F_y(x_0,y_0)\\bigr)$。解题时必须先检验 $F(x_0,y_0)=0$，否则容易把“过某点的直线”误当作“曲线在该点的切线”。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "坐标变换与一般二次曲线（面）",
+            "brief": "利用曲线方程在点处的偏导数确定切线法向量"
+          },
+          {
+            "name": "隐函数与参数方程求导",
+            "brief": "由二元方程所确定的曲线切线斜率公式"
+          }
+        ],
+        "difficulty": 2
+      },
+      "appended_manually": true
     },
     {
       "id": "2026-AG-JLU-02",
@@ -2974,6 +3025,111 @@
       "old_solution": null
     },
     {
+      "id": "2026-HA-UESTC-08",
+      "year": 2026,
+      "school": "电子科技大学",
+      "school_code": "UESTC",
+      "subject": "高等代数",
+      "subject_code": "HA",
+      "qnum": "二-8",
+      "score": 15,
+      "source_path": "papers/2026/高等代数/电子科技大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "线性方程组与向量空间"
+      ],
+      "difficulty": 4,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "HA-10",
+      "solution_pack": "HA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-HA-UESTC-08",
+      "stem": "8. 已知 $\\beta=(2,1,7)^{\\mathrm{T}}$ 可表示为 $\\alpha_1=(1,-2,4c)^{\\mathrm{T}}$，$\\alpha_2=(2,c,10)^{\\mathrm{T}}$，$\\alpha_3=(3,2,0)^{\\mathrm{T}}$ 的两种不同系数的线性组合。\n\n(1) 求 $c$ 的值。\n\n(2) 求方程组\n\n```math\n\\begin{cases}\nx_1+x_2+x_3=6 \\\\\nc x_1+2x_2-x_3=5 \\\\\n3x_1+5x_2+(12-c)x_3=7\n\\end{cases}\n```\n\n的通解。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T18:50:09+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n(1) 设\n$$\nA=(\\alpha_1,\\alpha_2,\\alpha_3)=\n\\begin{pmatrix}\n1&2&3\\\\\n-2&c&2\\\\\n4c&10&0\n\\end{pmatrix},\n\\qquad\n\\beta=\\begin{pmatrix}2\\\\1\\\\7\\end{pmatrix}.\n$$\n$\\beta$ 有两组不同系数的表示，等价于线性方程组 $Ax=\\beta$ 至少有两个解，因而\n$$\n\\mathrm{rank} A=\\mathrm{rank}(A,\\beta)<3,\n$$\n特别必须有 $\\det A=0$。\n\n计算\n$$\n\\det A\n=4c(4-3c)-10(2+6)\n=-12c^2+16c-80\n=-4(3c^2-4c+20).\n$$\n而\n$$\n3c^2-4c+20\n=3\\left(c-\\frac23\\right)^2+\\frac{56}{3}>0,\n$$\n故对任意实数 $c$ 均有 $\\det A\\ne 0$。于是 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关，任何可表出的 $\\beta$ 的表示系数都唯一，不可能出现“两种不同系数”。\n\n因此按题面实数域理解，满足条件的 $c$ 不存在。进一步，即使允许复数，$\\det A=0$ 给出\n$$\nc=\\frac{2\\pm 2\\sqrt{14}\\,\\mathrm i}{3},\n$$\n但由 $\\mathrm{rank} A<3$ 且 $\\beta$ 可表出还必须有\n$$\n\\det(\\beta,\\alpha_2,\\alpha_3)=0.\n$$\n直接计算\n$$\n\\det(\\beta,\\alpha_2,\\alpha_3)\n=\n\\begin{vmatrix}\n2&2&3\\\\\n1&c&2\\\\\n7&10&0\n\\end{vmatrix}\n=18-21c,\n$$\n它要求 $c=\\frac67$，与上面的复数根矛盾。故题设条件在复数域中也不能同时成立。\n\n(2) 尽管由 (1) 知满足原题条件的 $c$ 不存在，仍可对方程组本身作参数讨论。原方程组消去 $x_3$ 得\n$$\n\\begin{cases}\nx_1+x_2+x_3=6,\\\\\n(c+1)x_1+3x_2=11,\\\\\n(c-9)x_1+(c-7)x_2=6c-65.\n\\end{cases}\n$$\n其系数行列式为\n$$\n\\Delta=(c+1)(c-7)-3(c-9)\n=c^2-9c+20=(c-4)(c-5).\n$$\n当 $c\\ne 4,5$ 时，方程组有唯一解：\n$$\nx_1=\\frac{118-7c}{(c-4)(c-5)},\\qquad\nx_2=\\frac{6c^2-70c+34}{(c-4)(c-5)},\\qquad\nx_3=6-x_1-x_2=\\frac{23c-32}{(c-4)(c-5)}.\n$$\n所以其全部解为\n$$\n\\left(\n\\frac{118-7c}{(c-4)(c-5)},\n\\frac{6c^2-70c+34}{(c-4)(c-5)},\n\\frac{23c-32}{(c-4)(c-5)}\n\\right)^{\\mathrm T},\\qquad c\\ne 4,5.\n$$\n当 $c=4$ 时，消元后同时出现\n$$\n5x_1+3x_2=11,\\qquad 5x_1+3x_2=41,\n$$\n矛盾，无解；当 $c=5$ 时，同时出现\n$$\n2x_1+x_2=\\frac{11}{3},\\qquad 2x_1+x_2=\\frac{35}{2},\n$$\n也矛盾，无解。\n\n综上，按原题条件，$c$ 无解；若仅讨论第二问的方程组，则 $c\\ne4,5$ 时解唯一如上式，$c=4,5$ 时无解。\n\n#### 拓展与思考\n“同一向量有两组不同表示”在代数上等价于表示向量组线性相关，并等价于系数矩阵奇异且方程相容。做题时应先写齐次相关条件，再检查相容性；若只验证 $\\det A=0$ 而忽略 $\\mathrm{rank} A=\\mathrm{rank}(A,\\beta)$，容易漏解。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "线性方程组解的结构",
+            "brief": "由同一向量有两组不同表示推出系数矩阵奇异且方程相容"
+          },
+          {
+            "name": "矩阵的秩与 Sylvester 不等式",
+            "brief": "用系数矩阵与增广矩阵同秩且秩小于未知数个数刻画非唯一表示"
+          },
+          {
+            "name": "分块矩阵与降阶公式",
+            "brief": "通过行列式条件判断向量组线性相关性"
+          }
+        ],
+        "difficulty": 4
+      },
+      "appended_manually": true
+    },
+    {
+      "id": "2026-HA-UESTC-11",
+      "year": 2026,
+      "school": "电子科技大学",
+      "school_code": "UESTC",
+      "subject": "高等代数",
+      "subject_code": "HA",
+      "qnum": "三-11",
+      "score": 15,
+      "source_path": "papers/2026/高等代数/电子科技大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "线性方程组与向量空间",
+        "矩阵"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "HA-10",
+      "solution_pack": "HA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-HA-UESTC-11",
+      "stem": "11. 令 $A,B$ 为 $12$ 阶矩阵，记 $V_A=\\lbrace X \\mid AX=0\\rbrace$，$V_B=\\lbrace X \\mid BX=0\\rbrace$，$V_{A+B}=\\lbrace X \\mid (A+B)X=0\\rbrace$，$V_{AB}=\\lbrace X \\mid ABX=0\\rbrace$。已知 $\\dim V_A=4$，$\\dim V_B=5$，$\\dim V_{A+B}=6$。\n\n(1) 求 $\\dim V_{AB}$ 的最小值。\n\n(2) 证明：$\\mathrm{rank}(AB)\\ge \\mathrm{rank}(A)+\\mathrm{rank}(B)-\\mathrm{rank}(A+B)$。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T18:51:27+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n由解空间维数公式\n\n$$\n\\dim V_A=12-\\mathrm{rank}A,\\quad\n\\dim V_B=12-\\mathrm{rank}B,\\quad\n\\dim V_{A+B}=12-\\mathrm{rank}(A+B)\n$$\n\n得到\n\n$$\n\\mathrm{rank}A=8,\\qquad\n\\mathrm{rank}B=7,\\qquad\n\\mathrm{rank}(A+B)=6.\n$$\n\n**(1)** 若 $BX=0$，则 $ABX=A(BX)=0$，故\n\n$$\nV_B\\subseteq V_{AB}.\n$$\n\n因此\n\n$$\n\\dim V_{AB}\\ge \\dim V_B=5.\n$$\n\n下面说明等号可以达到。取\n\n$$\nA=\\mathrm{diag}(0,0,0,0,1,1,1,1,1,1,1,1),\n$$\n\n$$\nB=\\mathrm{diag}(0,0,0,0,0,-1,-1,1,1,1,1,1).\n$$\n\n则 $\\mathrm{rank}A=8,\\mathrm{rank}B=7$，且\n\n$$\nA+B=\\mathrm{diag}(0,0,0,0,1,0,0,2,2,2,2,2),\n$$\n\n故 $\\mathrm{rank}(A+B)=6$，从而\n\n$$\n\\dim V_A=4,\\qquad \\dim V_B=5,\\qquad \\dim V_{A+B}=6.\n$$\n\n又\n\n$$\nAB=\\mathrm{diag}(0,0,0,0,0,-1,-1,1,1,1,1,1),\n$$\n\n故 $\\mathrm{rank}(AB)=7$，于是\n\n$$\n\\dim V_{AB}=12-7=5.\n$$\n\n所以 $\\dim V_{AB}$ 的最小值为\n\n$$\n\\boxed{5}.\n$$\n\n**(2) 关于题面结论的说明。** 按题面所写，应证明\n\n$$\n\\mathrm{rank}(AB)\\ge \\mathrm{rank}A+\\mathrm{rank}B-\\mathrm{rank}(A+B).\n$$\n\n但由题设数据，右边等于\n\n$$\n8+7-6=9.\n$$\n\n而另一方面，矩阵乘积必有\n\n$$\n\\mathrm{rank}(AB)\\le \\mathrm{rank}B=7,\n$$\n\n故题面不等式不可能成立。甚至上面的显式构造满足全部题设条件，却有\n\n$$\n\\mathrm{rank}(AB)=7<9.\n$$\n\n因此题面第 (2) 问的不等式按字面是假命题，疑有笔误。\n\n若原意是常见的 Sylvester 秩不等式\n\n$$\n\\mathrm{rank}(AB)\\ge \\mathrm{rank}A+\\mathrm{rank}B-n,\n$$\n\n则其证明为：把 $A$ 看成线性映射，限制在 $\\mathrm{Im}B$ 上，有\n\n$$\n\\dim A(\\mathrm{Im}B)\\ge \\dim\\mathrm{Im}B-\\dim\\ker A.\n$$\n\n而 $\\mathrm{Im}(AB)=A(\\mathrm{Im}B)$，故\n\n$$\n\\mathrm{rank}(AB)\\ge \\mathrm{rank}B-(n-\\mathrm{rank}A)\n=\\mathrm{rank}A+\\mathrm{rank}B-n.\n$$\n\n代入本题数据得 $\\mathrm{rank}(AB)\\ge 3$。\n\n#### 拓展与思考\n核心关系是 $V_B\\subseteq V_{AB}$，它给出 $\\dim V_{AB}\\ge \\dim V_B$，而通过构造对角矩阵可判断该下界常可达到。矩阵乘积秩的通用下界是 Sylvester 不等式 $\\mathrm{rank}(AB)\\ge \\mathrm{rank}A+\\mathrm{rank}B-n$；涉及 $A+B$ 时并不能得到题面所写的乘积秩下界。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "线性方程组解的结构",
+            "brief": "把 $V_A$ 等解空间维数转化为矩阵的秩。"
+          },
+          {
+            "name": "矩阵的秩与 Sylvester 不等式",
+            "brief": "利用核空间包含关系及矩阵乘积秩的标准估计处理极值。"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
+    },
+    {
       "id": "2026-HA-USTS-08",
       "year": 2026,
       "school": "苏州科技大学",
@@ -3052,6 +3208,53 @@
         ],
         "difficulty": 3
       }
+    },
+    {
+      "id": "2026-HA-XDU-02",
+      "year": 2026,
+      "school": "西安电子科技大学",
+      "school_code": "XDU",
+      "subject": "高等代数",
+      "subject_code": "HA",
+      "qnum": "2",
+      "score": 15,
+      "source_path": "papers/2026/高等代数/西安电子科技大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "多项式",
+        "线性方程组与向量空间"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "HA-12",
+      "solution_pack": "HA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-HA-XDU-02",
+      "stem": "2. （15 分）已知 $n(n \\ge 2)$ 个实系数多项式 $f_i(x)$ 的次数 $d_i$ $(i = 1, 2, \\cdots, n)$ 满足 $\\sum_{i=1}^{n} d_i < \\dfrac{n(n-1)}{2}$，证明：$f_1(x), f_2(x), \\cdots, f_n(x)$ 在 $\\mathbb{R}$ 上线性无关。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-v4.1-flash-1214",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T17:36:10+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n先指出题面结论有误：按所给条件应能推出 $f_1,\\ldots,f_n$ **线性相关**，而不是线性无关。\n\n反例：取 $n=2$，$f_1(x)=1$，$f_2(x)=2$。二者次数均为 $0$，次数和 $0+0=0<\\dfrac{2\\cdot1}{2}=1$，但 $f_1,f_2$ 显然线性相关。因此题面结论“线性无关”不成立；正确命题应为“线性相关”。\n\n下面证明修正后的结论。\n\n若某个 $f_i(x)$ 是零多项式，则结论显然成立。以下设每个 $f_i$ 均为非零多项式，其次数为 $d_i$。\n\n反设 $f_1,f_2,\\ldots,f_n$ 线性无关。对这组多项式反复作如下操作：若其中有两个多项式次数相同，则用较低次数者消去较高次数者的最高次项，并以所得的非零多项式替换原来那个较高次数多项式。因为原组线性无关，所得多项式不可能为零；每次替换后，该多项式的次数严格降低，而整组仍张成同一线性空间且保持线性无关。经过有限次操作，可得到 $n$ 个线性无关且次数两两不同的多项式，记其次数为\n\n$$\n0\\le e_1<e_2<\\cdots<e_n.\n$$\n\n每次消去最高次项都不会使次数和增大，故\n\n$$\n\\sum_{i=1}^n d_i\\ge e_1+e_2+\\cdots+e_n.\n$$\n\n而 $e_i$ 是互不相同的非负整数，因此\n\n$$\ne_i\\ge i-1,\\qquad i=1,2,\\ldots,n,\n$$\n\n从而\n\n$$\n\\sum_{i=1}^n d_i\\ge\\sum_{i=1}^n(e_i)\\ge 0+1+\\cdots+(n-1)=\\frac{n(n-1)}2,\n$$\n\n这与题设\n\n$$\n\\sum_{i=1}^n d_i<\\frac{n(n-1)}2\n$$\n\n矛盾。故 $f_1,f_2,\\ldots,f_n$ 必线性相关。\n\n#### 拓展与思考\n\n一般结论是：$n$ 个线性无关的多项式，其次数之和至少为\n\n$$\n0+1+\\cdots+(n-1)=\\frac{n(n-1)}2.\n$$\n\n其本质是：次数空间 $\\mathbb R[x]_{\\le m}$ 的维数为 $m+1$，线性无关组可经消元化为次数严格递增的“阶梯形”多项式组。若题目确实要求证明线性无关，则还需附加“次数两两不同且最小次数和达到下界”等条件；原题条件不足。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "数域与一元多项式",
+            "brief": "通过消去同次数多项式的最高次项，得到互异次数基，从而得到线性无关时次数和的下界。"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
     },
     {
       "id": "2026-HA-XDU-03",
@@ -4094,6 +4297,56 @@
       "old_solution": null
     },
     {
+      "id": "2026-MA-CUG-06",
+      "year": 2026,
+      "school": "中国地质大学（武汉）",
+      "school_code": "CUG",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "一-6",
+      "score": null,
+      "source_path": "papers/2026/数学分析/中国地质大学（武汉）.md",
+      "source_type": "整卷",
+      "topics": [
+        "多元函数微分"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-02",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUG-06",
+      "stem": "6. 已知函数 $u=u(x,y,z)$ 满足\n\n$$\n\\frac{x^2}{a^2+u}+\\frac{y^2}{b^2+u}+\\frac{z^2}{c^2+u}=1,\n$$\n\n证明：\n\n$$\n(u_x+u_y+u_z)^2=xu_x+yu_y+zu_z.\n$$",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-29T21:33:23+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n先说明：题面所给等式按字面并不恒成立。取 \\(a=b=c=1\\)，则方程化为\n\\[\n\\frac{x^2+y^2+z^2}{1+u}=1,\n\\]\n即\n\\[\nu=x^2+y^2+z^2-1.\n\\]\n于是 \\(u_x=2x,\\ u_y=2y,\\ u_z=2z\\)。取 \\((x,y,z)=(1,1,1)\\)，则 \\(u_x=u_y=u_z=2\\)，从而\n\\[\n(u_x+u_y+u_z)^2=6^2=36,\n\\]\n而\n\\[\nxu_x+yu_y+zu_z=2+2+2=6.\n\\]\n故原等式不成立。本题常见且正确的恒等式应为\n\\[\nu_x^2+u_y^2+u_z^2=2(xu_x+yu_y+zu_z).\n\\]\n下面证明这一修正命题；同时给出原题各偏导数的完整计算。\n\n记\n\\[\nF(x,y,z,u)=\\frac{x^2}{a^2+u}+\\frac{y^2}{b^2+u}+\\frac{z^2}{c^2+u}-1=0.\n\\]\n为简便记\n\\[\nA=a^2+u,\\qquad B=b^2+u,\\qquad C=c^2+u,\n\\]\n并记\n\\[\nD=\\frac{x^2}{A^2}+\\frac{y^2}{B^2}+\\frac{z^2}{C^2}.\n\\]\n在曲面所考虑的局部区域内 \\(D>0\\)。方程两边分别对 \\(x,y,z\\) 求偏导。对 \\(x\\) 求导得\n\\[\n\\frac{2x}{A}\n-\\left(\\frac{x^2}{A^2}+\\frac{y^2}{B^2}+\\frac{z^2}{C^2}\\right)u_x=0,\n\\]\n故\n\\[\nu_x=\\frac{2x}{AD}.\n\\]\n同理，\n\\[\nu_y=\\frac{2y}{BD},\\qquad\nu_z=\\frac{2z}{CD}.\n\\]\n于是\n\\[\nu_x^2+u_y^2+u_z^2\n=\\frac{4}{D^2}\n\\left(\\frac{x^2}{A^2}+\\frac{y^2}{B^2}+\\frac{z^2}{C^2}\\right)\n=\\frac{4D}{D^2}\n=\\frac4D.\n\\]\n另一方面，\n\\[\n\\begin{aligned}\nxu_x+yu_y+zu_z\n&=\\frac{2}{D}\n\\left(\\frac{x^2}{A}+\\frac{y^2}{B}+\\frac{z^2}{C}\\right)\\\\\n&=\\frac{2}{D}\\cdot 1\n=\\frac{2}{D},\n\\end{aligned}\n\\]\n其中最后一步使用了原约束方程。因此\n\\[\nu_x^2+u_y^2+u_z^2\n=\\frac4D\n=2\\cdot \\frac{2}{D}\n=2(xu_x+yu_y+zu_z).\n\\]\n这就证明了修正后的恒等式。\n\n#### 拓展与思考\n\n本题的标准套路是：先把参数 \\(u\\) 视为 \\(x,y,z\\) 的隐函数，对约束等式分别求偏导，统一引入分母平方和\n\\[\nD=\\frac{x^2}{(a^2+u)^2}+\\frac{y^2}{(b^2+u)^2}+\\frac{z^2}{(c^2+u)^2},\n\\]\n再用原约束消去一次分母和。若题面写成 \\((u_x+u_y+u_z)^2\\)，则多出交叉项 \\(2(u_xu_y+u_yu_z+u_zu_x)\\)，一般不能消去。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "隐函数存在定理",
+            "brief": "由隐式方程确定 u=u(x,y,z) 并计算一阶偏导数"
+          },
+          {
+            "name": "多元复合函数求导",
+            "brief": "对方程两边分别关于 x,y,z 求偏导并整理恒等式"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
+    },
+    {
       "id": "2026-MA-CUG-07",
       "year": 2026,
       "school": "中国地质大学（武汉）",
@@ -4661,6 +4914,61 @@
       "archive_ref": "archive/2026_raw_issues.json#2026-MA-FZU-07",
       "stem": "7. （25 分）讨论函数\n\n$$\nI(\\alpha) = \\int_0^{+\\infty} \\frac{\\cos x^2}{x^{\\alpha}} \\,\\mathrm{d}x\n$$\n\n在 $\\alpha \\in (-1, 1)$ 的连续性。\n\n> **[AI 校对说明]** 第 6 题原文“流过曲面 的流量”中曲面积分符号缺失，此处按上下文补为 $\\Sigma$（原稿中的 $\\sum$ 应为 $\\Sigma$ 的 OCR 误识）。第 7 题原稿积分式末尾缺少微元，此处补为 $\\mathrm{d}x$；被积函数及积分区间均未改动。",
       "old_solution": null
+    },
+    {
+      "id": "2026-MA-HHU-15",
+      "year": 2026,
+      "school": "河海大学",
+      "school_code": "HHU",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "四-15",
+      "score": 15,
+      "source_path": "papers/2026/数学分析/河海大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "反常积分",
+        "重积分与含参变量积分"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-12",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-HHU-15",
+      "stem": "15. 设 $\\alpha>0$。\n\n(1) 证明：反常积分 $\\int_{1}^{+\\infty}\\frac{\\mathrm{d}x}{(1+x^2y^2)x^{\\alpha}}$ 关于 $y$ 在 $(0,+\\infty)$ 上内闭一致收敛。\n\n(2) 证明：$I(y)=\\int_{1}^{+\\infty}\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\,\\mathrm{d}x$ 是 $(0,+\\infty)$ 上的可导函数，且满足方程\n\n$$\nI'(y)-\\alpha I(y)+\\arctan y=0.\n$$",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T10:35:51+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n（1）任取内闭区间 $[\\delta,M]\\subset(0,+\\infty)$，其中 $0<\\delta\\le M<+\\infty$。当 $y\\in[\\delta,M]$ 时，有\n\\[\n1+x^2y^2\\ge 1+x^2\\delta^2\\ge \\delta^2x^2.\n\\]\n因此\n\\[\n0<\\frac1{(1+x^2y^2)x^{\\alpha}}\n\\le \\frac1{\\delta^2x^{\\alpha+2}},\\qquad x\\ge1.\n\\]\n而 $\\alpha>0$，故\n\\[\n\\int_1^{+\\infty}\\frac{\\mathrm dx}{x^{\\alpha+2}}\n\\]\n收敛。由 Weierstrass $M$ 判别法，\n\\[\n\\int_1^{+\\infty}\\frac{\\mathrm dx}{(1+x^2y^2)x^{\\alpha}}\n\\]\n在 $[\\delta,M]$ 上一致收敛。由于 $[\\delta,M]$ 是 $(0,+\\infty)$ 中任意内闭区间，故该反常积分关于 $y$ 在 $(0,+\\infty)$ 上内闭一致收敛。\n\n（2）记\n\\[\nI(y)=\\int_1^{+\\infty}\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\,\\mathrm dx.\n\\]\n先证其可导性。任取 $[\\delta,M]\\subset(0,+\\infty)$。对 $x\\ge1$，有\n\\[\n\\left|\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\right|\n\\le \\frac{\\pi}{2x^{\\alpha+1}},\n\\qquad y\\in[\\delta,M],\n\\]\n而 $\\alpha+1>1$，故原积分在 $[\\delta,M]$ 上一致收敛。形式上对 $y$ 求导得\n\\[\n\\frac{\\partial}{\\partial y}\n\\left(\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\right)\n=\\frac{x}{(1+x^2y^2)x^{\\alpha+1}}\n=\\frac1{(1+x^2y^2)x^{\\alpha}}.\n\\]\n由第（1）问，该导数积分在 $[\\delta,M]$ 上一致收敛。因此含参变量反常积分可逐项求导，且\n\\[\nI'(y)=\\int_1^{+\\infty}\\frac{\\mathrm dx}{(1+x^2y^2)x^{\\alpha}},\n\\qquad y>0.\n\\]\n所以 $I(y)$ 在 $(0,+\\infty)$ 上可导。\n\n下面确定 $I$ 与 $I'$ 的关系。作换元 $u=xy$，则当 $x=1$ 时 $u=y$，且 $\\mathrm dx=\\dfrac{\\mathrm du}{y}$，$x^{\\alpha+1}=u^{\\alpha+1}/y^{\\alpha+1}$。于是\n\\[\nI(y)\n=\\int_y^{+\\infty}\\frac{\\arctan u}{(u/y)^{\\alpha+1}}\\frac{\\mathrm du}{y}\n=y^{\\alpha}\\int_y^{+\\infty}\\frac{\\arctan u}{u^{\\alpha+1}}\\,\\mathrm du.\n\\]\n对上式关于 $y$ 求导，得\n\\[\nI'(y)\n=\\alpha y^{\\alpha-1}\\int_y^{+\\infty}\\frac{\\arctan u}{u^{\\alpha+1}}\\,\\mathrm du\n-y^{\\alpha}\\frac{\\arctan y}{y^{\\alpha+1}}.\n\\]\n利用 $I(y)$ 的换元表达式，可化为\n\\[\nI'(y)=\\frac{\\alpha}{y}I(y)-\\frac{\\arctan y}{y},\n\\]\n即\n\\[\ny I'(y)-\\alpha I(y)+\\arctan y=0.\n\\]\n\n需要指出：按题面所写方程\n\\[\nI'(y)-\\alpha I(y)+\\arctan y=0,\n\\]\n由上式可知其左端等于\n\\[\nI'(y)-\\alpha I(y)+\\arctan y\n=(1-y)\\,I'(y),\n\\]\n一般并不为零。例如取任意 $y\\ne1$，由于\n\\[\nI'(y)=\\int_1^{+\\infty}\\frac{\\mathrm dx}{(1+x^2y^2)x^{\\alpha}}>0,\n\\]\n题面方程不成立。因此题面方程应为\n\\[\n\\boxed{\\,yI'(y)-\\alpha I(y)+\\arctan y=0\\,},\n\\]\n等价地，\n\\[\nI'(y)-\\frac{\\alpha}{y}I(y)+\\frac{\\arctan y}{y}=0.\n\\]\n在通常的命题表述中，原题此处应是漏写了因子 $y$。\n\n#### 拓展与思考\n第（1）问的关键是内闭区间上 $y$ 有正下界，从而获得可积控制函数；在 $y\\to0^{+}$ 或 $y\\to+\\infty$ 时一般不能得到全局一致收敛。第（2）问还可直接分部积分得到\n\\[\n\\alpha I(y)=\\arctan y+yI'(y),\n\\]\n这正是推导修正后微分方程的快捷途径。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "含参变量积分",
+            "brief": "研究含参变量反常积分的一致收敛、连续性与可导性。"
+          },
+          {
+            "name": "Weierstrass M 判别法",
+            "brief": "在任意内闭区间上用统一可积控制函数证明一致收敛。"
+          },
+          {
+            "name": "含参变量广义积分一致收敛",
+            "brief": "由导数积分内闭一致收敛，得到 $I'(y)$ 的积分表达式。"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
     },
     {
       "id": "2026-MA-HIT-10",
@@ -5707,6 +6015,62 @@
       }
     },
     {
+      "id": "2026-MA-NWU-06",
+      "year": 2026,
+      "school": "西北大学",
+      "school_code": "NWU",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "6",
+      "score": 15,
+      "source_path": "papers/2026/数学分析/西北大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "曲线与曲面积分"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-15",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-NWU-06",
+      "stem": "6. （15 分）求第二型曲面积分\n\n$$\n\\iint_S (y+z)\\,\\mathrm{d}y\\mathrm{d}z+(x^2+z^2)y\\,\\mathrm{d}z\\mathrm{d}x+(x+y)\\,\\mathrm{d}x\\mathrm{d}y.\n$$\n\n另一个版本为\n\n$$\n\\iint_S yz\\,\\mathrm{d}y\\mathrm{d}z+(x^2+z^2)y\\,\\mathrm{d}z\\mathrm{d}x+xy\\,\\mathrm{d}x\\mathrm{d}y.\n$$\n\n其中 $S:4-y=x^2+z^2\\ (y\\ge 0)$ 的右侧。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T14:01:32+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n曲面为\n\n$$\nS:\\quad y=4-x^2-z^2,\\qquad x^2+z^2\\le 4,\n$$\n\n即\n\n$$\ny=4-r^2,\\qquad r^2=x^2+z^2.\n$$\n\n“右侧”取法向量与 $y$ 轴正向成锐角的一侧。对曲面 $y=f(x,z)=4-x^2-z^2$，其有向面积向量为\n\n$$\n\\boldsymbol n\\,\\mathrm dS=(2x,1,2z)\\,\\mathrm dx\\,\\mathrm dz.\n$$\n\n令 $D=\\{(x,z):x^2+z^2\\le 4\\}$。若记\n\n$$\nP=(\\text{第一项系数}),\\qquad Q=(\\text{第二项系数}),\\qquad R=(\\text{第三项系数}),\n$$\n\n则\n\n$$\nI=\\iint_S P\\,\\mathrm dy\\mathrm dz+Q\\,\\mathrm dz\\mathrm dx+R\\,\\mathrm dx\\mathrm dy\n=\\iint_D\\left(2xP+Q+2zR\\right)\\mathrm dx\\,\\mathrm dz.\n$$\n\n若采用题目第一个版本\n\n$$\nP=y+z,\\qquad Q=(x^2+z^2)y=r^2y,\\qquad R=x+y,\n$$\n\n代入 $y=4-r^2$，得\n\n```math\n\\begin{aligned}\n2xP+Q+2zR\n&=2x(y+z)+r^2y+2z(x+y)\\\\\n&=2(x+z)(4-r^2)+4xz+r^2(4-r^2).\n\\end{aligned}\n```\n\n其中 $2(x+z)(4-r^2)$ 与 $4xz$ 均为圆盘 $D$ 上的奇函数（或关于 $x,z$ 为奇），积分为零，故\n\n$$\nI=\\iint_D\\left[r^2(4-r^2)\\right]\\mathrm dx\\,\\mathrm dz.\n$$\n\n用极坐标 $x=r\\cos\\theta,\\ z=r\\sin\\theta$，$0\\le r\\le 2$，$0\\le\\theta\\le 2\\pi$，则\n\n```math\n\\begin{aligned}\nI\n&=\\int_0^{2\\pi}\\int_0^2\\left(4r^2-r^4\\right)r\\,\\mathrm dr\\,\\mathrm d\\theta\\\\\n&=2\\pi\\int_0^2\\left(4r^3-r^5\\right)\\mathrm dr\\\\\n&=2\\pi\\left[r^4-\\frac{r^6}{6}\\right]_0^2\n=2\\pi\\left(16-\\frac{32}{3}\\right)\n=\\frac{32\\pi}{3}.\n\\end{aligned}\n```\n\n若采用题目第二个版本\n\n$$\nP=yz,\\qquad Q=r^2y,\\qquad R=xy,\n$$\n\n则\n\n```math\n\\begin{aligned}\n2xP+Q+2zR\n&=2xyz+r^2y+2xyz\\\\\n&=4xyz+r^2(4-r^2).\n\\end{aligned}\n```\n\n其中 $4xyz=4xz(4-r^2)$ 关于 $x$ 或 $z$ 为奇函数，在圆盘 $D$ 上积分为零，余下仍是 $r^2(4-r^2)$，故同样得到\n\n$$\nI=\\frac{32\\pi}{3}.\n$$\n\n因此两个版本结果相同：\n\n$$\n\\boxed{I=\\frac{32\\pi}{3}}.\n$$\n\n若曲面取相反定向，则结果变号，为 $-\\frac{32\\pi}{3}$。\n\n#### 拓展与思考\n\n第二型曲面积分的关键是正确写出有向面积元，先判断法向方向，再化为投影区域上的二重积分。圆盘区域具有旋转对称性，含 $x$、$z$ 的一次奇次项可直接利用对称性消去。若曲面与另一曲面组成封闭曲面，也可考虑用 Gauss 公式转化为三重积分。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "第二型曲面积分",
+            "brief": "把曲面积分化为关于有向面积元的通量积分。；曲面写成 $y=4-x^2-z^2$，投影到 $xOz$ 平面计算。"
+          },
+          {
+            "name": "二重积分变量代换",
+            "brief": "最后化为 $\\iint_D(4r^2-r^4)\\,dx\\,dz$ 并用极坐标计算。"
+          }
+        ],
+        "difficulty": 3,
+        "method_tags": [
+          {
+            "name": "对称性",
+            "brief": "圆盘区域上关于 $x$ 或 $z$ 的奇函数积分为零。"
+          }
+        ]
+      },
+      "appended_manually": true
+    },
+    {
       "id": "2026-MA-NWU-09",
       "year": 2026,
       "school": "西北大学",
@@ -6330,6 +6694,61 @@
       "old_solution": null
     },
     {
+      "id": "2026-MA-SYSU-13",
+      "year": 2026,
+      "school": "中山大学",
+      "school_code": "SYSU",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "一-13",
+      "score": 15,
+      "source_path": "papers/2026/数学分析/中山大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "函数极限与连续",
+        "微分中值定理与导数应用"
+      ],
+      "difficulty": 4,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-04",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-SYSU-13",
+      "stem": "13. （15 分）设 $f(x)$ 在 $(0,1)$ 上有定义，$f(x)\\tan x$ 单调递增，$\\tan(f(x))$ 单调递减，证明：$f(x)$ 在 $(0,1)$ 上连续。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-v4.1-flash-1214",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T16:43:32+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n先指出：**按题面原条件，结论并不成立**。反例可以跨越 $\\tan$ 的渐近线 $\\pi/2$ 产生跳跃。\n\n令\n\n```math\nf(x)=\n\\begin{cases}\n\\dfrac32-\\dfrac{x}{20},&0<x\\le \\dfrac12,\\\\[4pt]\n2-\\dfrac{x}{20},&\\dfrac12<x<1.\n\\end{cases}\n```\n\n则当 $0<x\\le \\frac12$ 时 $f(x)\\in(1.4,1.5]$，当 $\\frac12<x<1$ 时 $f(x)\\in(1.95,1.975)$，故 $f$ 在 $x=\\frac12$ 处不连续。\n\n在 $(0,\\frac12]$ 与 $(\\frac12,1)$ 上分别考察：\n\n- $\\tan x>0$ 且 $\\tan x$ 递增，而 $f$ 仅缓慢递减，故 $(f(x)\\tan x)'=f'(x)\\tan x+f(x)\\sec^2x>0$，乘积递增；\n- 左段 $f$ 位于 $(0,\\pi/2)$，右段 $f$ 位于 $(\\pi/2,\\pi)$，且 $f$ 递减，故两段内 $\\tan(f(x))$ 均递减；\n- 跨越 $x=\\frac12$ 时，$\\tan(f(x))$ 由正数跳为负数，整体仍递减，而 $f(x)\\tan x$ 由约 $0.806$ 跳增至约 $1.079$，整体仍递增。\n\n故该 $f$ 满足题设两个单调性条件，却不连续。因此原题按字面条件存在漏洞。\n\n原题命题本意应隐含 $f$ 的取值始终位于 $\\tan$ 的同一单调分支，例如\n\n$$\n\n-\\frac{\\pi}{2}+k\\pi<f(x)<\\frac{\\pi}{2}+k\\pi.\n\n$$\n\n在此补充条件下证明如下。\n\n此时 $\\tan$ 在该分支严格递增，由 $\\tan(f(x))$ 单调递减可得 $f(x)$ 单调递减。任取 $x_0\\in(0,1)$。由单调有界定理，左右极限存在：\n\n$$\n\na=\\lim_{x\\to x_0^-}f(x),\\qquad b=\\lim_{x\\to x_0^+}f(x),\n\n$$\n\n且 $a\\ge b$。又对任意 $x<x_0<y$，由 $f(x)\\tan x$ 单调递增，有\n\n$$\n\nf(x)\\tan x\\le f(y)\\tan y.\n\n$$\n\n令 $x\\to x_0^-$、$y\\to x_0^+$，得\n\n$$\n\na\\tan x_0\\le b\\tan x_0.\n\n$$\n\n因为 $x_0\\in(0,1)\\subset(0,\\pi/2)$，所以 $\\tan x_0>0$，从而 $a\\le b$。于是 $a=b$。再由 $f$ 单调递减，\n\n$$\n\nb\\le f(x_0)\\le a,\n\n$$\n\n故 $f(x_0)=a=b$，即 $f$ 在 $x_0$ 连续。由 $x_0$ 的任意性，$f$ 在 $(0,1)$ 上连续。\n\n#### 拓展与思考\n\n关键是单调函数只可能发生跳跃间断；乘积 $f(x)\\tan x$ 递增会排除同一正切分支内的向下跳跃。若 $f$ 跨越 $\\tan$ 的渐近线，则 $f$ 向上跳跃时 $\\tan(f)$ 恰由正变负，两个单调性可同时满足，这正是原题条件不足之处。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "单调有界定理",
+            "brief": "单调函数的单侧极限存在，用于定位可能的跳跃间断点"
+          },
+          {
+            "name": "介值定理与零点定理",
+            "brief": "在同一正切分支上利用反函数连续性，结合单调性排除跳跃"
+          },
+          {
+            "name": "连续性与间断点",
+            "brief": "反例表明跨越正切渐近线时条件不足；补充同一分支条件后结论成立"
+          }
+        ],
+        "difficulty": 4
+      },
+      "appended_manually": true
+    },
+    {
       "id": "2026-MA-TIJU-09",
       "year": 2026,
       "school": "天津大学",
@@ -6526,6 +6945,102 @@
         ],
         "difficulty": 3
       }
+    },
+    {
+      "id": "2026-MA-UCAS-08",
+      "year": 2026,
+      "school": "中国科学院大学",
+      "school_code": "UCAS",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "8",
+      "score": null,
+      "source_path": "papers/2026/数学分析/中国科学院大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "不定积分与定积分"
+      ],
+      "difficulty": 4,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-03",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-UCAS-08",
+      "stem": "8. 已知 $F_n=\\int_{a}^{\\pi}\\left(\\frac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}}\\right)^n\\,\\mathrm{d}x$，其中 $0<a<\\pi$，证明：\n\n$$\nF_n=\\frac{2\\sin a}{n-1}F_{n-1}-F_{n-2}.\n$$",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T18:48:51+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n先指出：按题面所给等式，结论并不成立。取\n\\[\na=\\frac{\\pi}{2},\\qquad n=2.\n\\]\n此时令\n\\[\nt=\\frac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}},\n\\]\n可算得\n\\[\nF_0=\\frac{\\pi}{2},\\qquad\nF_1=\\ln2,\\qquad\nF_2=2-\\frac{\\pi}{2}.\n\\]\n而题面等式给出的值应为\n\\[\n\\frac{2\\sin a}{2-1}F_1-F_0=2\\ln2-\\frac{\\pi}{2}<0,\n\\]\n这与 $F_2=2-\\dfrac{\\pi}{2}>0$ 矛盾。因此原题等式有误；正确的递推式应为\n\\[\nF_n=2\\cos a\\,F_{n-1}-F_{n-2}+\\frac{2\\sin a}{n-1}\\qquad(n\\ge2).\n\\]\n\n下面证明修正后的公式。记\n\\[\nu=\\frac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}}.\n\\]\n当 $0<a<\\pi$ 且 $x\\in[a,\\pi]$ 时，$u$ 从 $0$ 严格增加到 $1$。由\n\\[\nu=\\cos a-\\cot\\frac{x+a}{2}\\sin a\n\\]\n以及三角恒等式可得\n\\[\n\\frac{\\mathrm du}{\\mathrm dx}\n=\\frac{u^2-2u\\cos a+1}{2\\sin a},\n\\]\n从而\n\\[\n\\mathrm dx=\\frac{2\\sin a}{u^2-2u\\cos a+1}\\,\\mathrm du.\n\\]\n于是\n\\[\nF_n=2\\sin a\\int_0^1\\frac{u^n}{u^2-2u\\cos a+1}\\,\\mathrm du.\n\\]\n记 $c=\\cos a,\\ s=\\sin a$，并令\n\\[\nJ_n=\\int_0^1\\frac{u^n}{u^2-2cu+1}\\,\\mathrm du,\n\\]\n则 $F_n=2sJ_n$。对 $n\\ge2$，\n\\[\n\\begin{aligned}\nJ_n+J_{n-2}\n&=\\int_0^1\\frac{u^{n-2}(u^2+1)}{u^2-2cu+1}\\,\\mathrm du\\\\\n&=\\int_0^1\\frac{u^{n-2}\\big[(u^2-2cu+1)+2cu\\big]}\n{u^2-2cu+1}\\,\\mathrm du\\\\\n&=\\int_0^1u^{n-2}\\,\\mathrm du\n+2c\\int_0^1\\frac{u^{n-1}}{u^2-2cu+1}\\,\\mathrm du\\\\\n&=\\frac1{n-1}+2cJ_{n-1}.\n\\end{aligned}\n\\]\n两边乘以 $2s$，利用 $F_n=2sJ_n$，得\n\\[\nF_n+F_{n-2}=\\frac{2\\sin a}{n-1}+2\\cos a\\,F_{n-1},\n\\]\n即\n\\[\nF_n=2\\cos a\\,F_{n-1}-F_{n-2}+\\frac{2\\sin a}{n-1}.\n\\]\n这就是正确的递推关系。\n\n#### 拓展与思考\n\n该积分的核心代换是 $t=\\dfrac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}}$，它把三角积分化成二次分母的有理积分。递推中出现的是 $\\cos a$ 的齐次项与 $\\sin a$ 的常数项；若题面只写 $\\frac{2\\sin a}{n-1}F_{n-1}$，则把 $F_{n-1}$ 错置到了系数中，数值上已可否定。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "定积分计算与应用",
+            "brief": "令比值 t 为新变量，将三角型积分化为有理函数积分。；利用分母的二次恒等变形建立相邻三项的递推公式。"
+          }
+        ],
+        "difficulty": 4
+      },
+      "appended_manually": true
+    },
+    {
+      "id": "2026-MA-UCAS-09",
+      "year": 2026,
+      "school": "中国科学院大学",
+      "school_code": "UCAS",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "9",
+      "score": null,
+      "source_path": "papers/2026/数学分析/中国科学院大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "重积分与含参变量积分"
+      ],
+      "difficulty": 4,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-03",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-UCAS-09",
+      "stem": "9. 证明：\n\n$$\n\\iint_D f(m\\sin\\theta\\cos\\varphi+n\\sin\\theta\\sin\\varphi+p\\cos\\theta)\\sin\\theta\\,\\mathrm{d}\\theta\\mathrm{d}\\varphi\n=2\\pi\\int_0^1 f(u\\sqrt{m^2+n^2+p^2})\\,\\mathrm{d}u.\n$$\n\n其中 $D:\\theta\\in[0,\\pi],\\ \\varphi\\in[0,2\\pi]$。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T18:48:51+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n先指出：按题面所给等式，结论不成立。取常函数 $f\\equiv1$，则左边为球面面积\n\\[\n\\iint_D \\sin\\theta\\,\\mathrm d\\theta\\mathrm d\\varphi\n=4\\pi,\n\\]\n而右边为\n\\[\n2\\pi\\int_0^1 1\\,\\mathrm du=2\\pi,\n\\]\n二者不相等。因此题面右端只能理解为“半个球面”或应补上另一项。正确的一般公式为\n\\[\n\\iint_D f(m\\sin\\theta\\cos\\varphi+n\\sin\\theta\\sin\\varphi+p\\cos\\theta)\\sin\\theta\\,\\mathrm d\\theta\\mathrm d\\varphi\n=2\\pi\\int_{-1}^1\nf\\!\\left(u\\sqrt{m^2+n^2+p^2}\\right)\\mathrm du.\n\\]\n\n下面证明该修正公式。记\n\\[\n\\boldsymbol v=(m,n,p),\\qquad R=\\|\\boldsymbol v\\|\n=\\sqrt{m^2+n^2+p^2}.\n\\]\n当 $R=0$ 时，被积函数恒为 $f(0)$，左边为 $4\\pi f(0)$，右边同样为\n\\[\n2\\pi\\int_{-1}^1 f(0)\\,\\mathrm du=4\\pi f(0),\n\\]\n公式成立。\n\n当 $R>0$ 时，取单位向量 $\\boldsymbol e=\\dfrac{\\boldsymbol v}{R}$。由于积分区域为单位球面，作正交变换将 $\\boldsymbol e$ 转到 $z$ 轴，球面面积元不变。于是原积分化为\n\\[\n\\iint_{S^2} f(R\\omega_3)\\,\\mathrm dS(\\omega),\n\\]\n其中 $\\omega=(\\omega_1,\\omega_2,\\omega_3)$。取以 $z$ 轴为极轴的球面坐标\n\\[\n\\omega_3=\\cos\\gamma,\\qquad 0\\le\\gamma\\le\\pi,\n\\]\n则球带面积元为\n\\[\n\\mathrm dS=2\\pi\\sin\\gamma\\,\\mathrm d\\gamma.\n\\]\n因此\n\\[\n\\begin{aligned}\n\\iint_D f(m\\sin\\theta\\cos\\varphi+n\\sin\\theta\\sin\\varphi+p\\cos\\theta)\n\\sin\\theta\\,\\mathrm d\\theta\\mathrm d\\varphi\n&=2\\pi\\int_0^\\pi f(R\\cos\\gamma)\\sin\\gamma\\,\\mathrm d\\gamma\\\\\n&=2\\pi\\int_{-1}^1 f(Rt)\\,\\mathrm dt.\n\\end{aligned}\n\\]\n这就证明了修正后的球面平均公式。它也等价于\n\\[\n2\\pi\\int_0^1\\big[f(Ru)+f(-Ru)\\big]\\,\\mathrm du.\n\\]\n所以题面若坚持右端只有 $2\\pi\\int_0^1 f(Ru)\\,\\mathrm du$，还必须附加条件，例如积分区域改为以 $\\boldsymbol v$ 为轴的正半球面；对整个球面而言，仅有 $f$ 为偶函数时也只能得到\n\\[\n4\\pi\\int_0^1 f(Ru)\\,\\mathrm du,\n\\]\n仍不是题面所写的 $2\\pi\\int_0^1 f(Ru)\\,\\mathrm du$。\n\n#### 拓展与思考\n\n球面积分的关键是旋转不变性：被积函数只通过 $\\boldsymbol v\\cdot\\omega$ 依赖方向，因此积分只与 $\\|\\boldsymbol v\\|$ 有关。标准结果可记为\n\\[\n\\int_{S^2}f(\\boldsymbol v\\cdot\\omega)\\,\\mathrm dS\n=2\\pi\\int_{-1}^1 f(\\|\\boldsymbol v\\|t)\\,\\mathrm dt.\n\\]\n处理含常数项或非偶函数时，不能把 $\\int_{-1}^1$ 直接改成两倍的 $\\int_0^1$。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "正交变换与酉变换",
+            "brief": "将向量 (m,n,p) 旋转到坐标轴方向而不改变球面面积元。"
+          },
+          {
+            "name": "三重积分计算与应用",
+            "brief": "球面被积函数只依赖内积，化为对 cosθ 的一元积分。"
+          }
+        ],
+        "difficulty": 4
+      },
+      "appended_manually": true
     },
     {
       "id": "2026-MA-UCAS-10",
@@ -6908,6 +7423,52 @@
       }
     },
     {
+      "id": "2026-MA-ZJUT-01",
+      "year": 2026,
+      "school": "浙江工业大学",
+      "school_code": "ZJUT",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "1",
+      "score": 15,
+      "source_path": "papers/2026/数学分析/浙江工业大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "一致连续"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-13",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-ZJUT-01",
+      "stem": "1. （15 分）用定义证明：\n\n$$\nf(x) = \\frac{1}{\\sqrt{1+x}}\n$$\n\n在 $(1, 2)$ 上不一致连续。",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T19:01:34+08:00",
+            "verified": false,
+            "content": "先指出：按题面函数\n$$f(x)=\\frac1{\\sqrt{1+x}},$$\n它在 $(1,2)$ 上其实是**一致连续**的，因此“证明在 $(1,2)$ 上不一致连续”这一命题不成立。原因是 $f$ 可连续延拓到闭区间 $[1,2]$ 上；由 Cantor 定理，闭区间上的连续函数必一致连续，其限制在 $(1,2)$ 上仍一致连续。下面直接用定义验证。\n\n#### 解法一（按原题函数直接验证一致连续）\n\n对任意 $x,y\\in(1,2)$，有\n$$\\left|f(x)-f(y)\\right|\n=\\left|\\frac1{\\sqrt{1+x}}-\\frac1{\\sqrt{1+y}}\\right|\n=\\frac{|x-y|}{\\sqrt{1+x}\\sqrt{1+y}\\left(\\sqrt{1+x}+\\sqrt{1+y}\\right)}.$$\n由于 $x,y>1$，故\n$$\\sqrt{1+x}>\\sqrt2,\\qquad \\sqrt{1+y}>\\sqrt2,\\qquad\n\\sqrt{1+x}+\\sqrt{1+y}>2\\sqrt2.$$\n所以\n$$\\left|f(x)-f(y)\\right|\n<\\frac{|x-y|}{4\\sqrt2}.$$\n任给 $\\varepsilon>0$，取 $\\delta=4\\sqrt2\\,\\varepsilon$。当 $x,y\\in(1,2)$ 且 $|x-y|<\\delta$ 时，\n$$\\left|f(x)-f(y)\\right|<\\varepsilon.$$\n按定义，$f$ 在 $(1,2)$ 上一致连续。故原题结论有误。\n\n#### 解法二（若原题应为 $f(x)=1/\\sqrt{x-1}$：证明不一致连续）\n\n若题面函数本意是\n$$f(x)=\\frac1{\\sqrt{x-1}},\\qquad x\\in(1,2),$$\n则该函数在 $(1,2)$ 上确实不一致连续。取\n$$x_n=1+\\frac1{n^2},\\qquad y_n=1+\\frac4{n^2}.$$\n当 $n\\ge3$ 时，$x_n,y_n\\in(1,2)$，且\n$$|x_n-y_n|=\\frac3{n^2}\\to0.$$\n但\n$$f(x_n)=n,\\qquad f(y_n)=\\frac n2,$$\n从而 $\\left|f(x_n)-f(y_n)\\right|=\\frac n2\\to\\infty$.\n于是存在 $\\varepsilon_0=1$，对任意 $\\delta>0$，可取充分大的 $n$ 使 $|x_n-y_n|<\\delta$，而\n$$\\left|f(x_n)-f(y_n)\\right|\\ge1.$$\n故 $f$ 在 $(1,2)$ 上不一致连续。\n\n#### 拓展与思考\n\n一致连续关注的是函数在区间端点附近是否“变陡”；闭区间上的连续函数必有界且一致连续。开区间上不一致连续的典型来源是端点为奇点，如 $1/\\sqrt{x-1}$；而题面 $1/\\sqrt{1+x}$ 在 $(1,2)$ 上导数有界，必为 Lipschitz 连续，更是一致连续。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "一致连续与 Cantor 定理",
+            "brief": "闭区间连续函数一致连续；题面函数可延拓到 [1,2]，故在 (1,2) 上其实一致连续；按 ε-δ 定义估计函数值差，指出题面要求证明的结论不成立"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
+    },
+    {
       "id": "2026-MA-ZJUT-03",
       "year": 2026,
       "school": "浙江工业大学",
@@ -6957,6 +7518,56 @@
         ],
         "difficulty": 4
       }
+    },
+    {
+      "id": "2026-MA-ZJUT-04",
+      "year": 2026,
+      "school": "浙江工业大学",
+      "school_code": "ZJUT",
+      "subject": "数学分析",
+      "subject_code": "MA",
+      "qnum": "4",
+      "score": 20,
+      "source_path": "papers/2026/数学分析/浙江工业大学.md",
+      "source_type": "整卷",
+      "topics": [
+        "不定积分与定积分"
+      ],
+      "difficulty": 3,
+      "verified": false,
+      "incomplete": false,
+      "solution_shard": "MA-13",
+      "solution_pack": "MA",
+      "issue_tags": [
+        "漏标补录"
+      ],
+      "proofread_notes": [],
+      "archive_ref": "archive/2026_raw_issues.json#2026-MA-ZJUT-04",
+      "stem": "4. （20 分）\n\n$$\n\\int \\frac{1}{(1 + x^{n})^{n} \\sqrt{1 + x^{n}}} \\, dx.\n$$",
+      "old_solution": {
+        "human_solutions": [],
+        "ai_solutions": [
+          {
+            "model": "deepseek-flash",
+            "author": "DeepSeek V4.1 Flash",
+            "solved_at": "2026-12-30T19:02:28+08:00",
+            "verified": false,
+            "content": "#### 参考解答\n\n题面指数记作 $n$；由 Chebyshev 可积判别，对一般正整数 $n$，该积分不是初等积分。本题实际对应 $n=2$，即\n$$I=\\int \\frac{dx}{(1+x^{2})^{2}\\sqrt{1+x^{2}}}.$$\n\n令 $x=\\tan t$，则 $dx=\\sec^{2}t\\,dt$，且\n$$\\sqrt{1+x^{2}}=\\sec t,\\qquad (1+x^{2})^{2}=\\sec^{4}t.$$\n\n于是\n$$I=\\int \\frac{\\sec^{2}t}{\\sec^{5}t}\\,dt=\\int \\cos^{3}t\\,dt.$$\n\n由\n$$\\cos^{3}t=(1-\\sin^{2}t)\\cos t$$\n可积得\n$$I=\\sin t-\\frac{1}{3}\\sin^{3}t+C.$$\n\n回代 $\\sin t=\\dfrac{x}{\\sqrt{1+x^{2}}}$，得到\n$$I=\\frac{x}{\\sqrt{1+x^{2}}}-\\frac{x^{3}}{3(1+x^{2})^{3/2}}+C.$$\n\n#### 拓展与思考\n\n遇到 $(1+x^2)^{3/2}$ 类分母，优先用 $x=\\tan t$ 化为三角函数幂的积分。一般地，$\\int (1+x^{n})^{-n-1/2}dx$ 对任意正整数 $n$ 并非初等积分；按 Chebyshev 判别，只有 $n=2$ 等极少数情形可初等表示。"
+          }
+        ],
+        "knowledge_points": [
+          {
+            "name": "换元积分法",
+            "brief": "令 x=tan t 化简含 (1+x^2)^(3/2) 的根式积分"
+          },
+          {
+            "name": "有理函数与初等积分",
+            "brief": "说明一般 n 下该积分并非初等积分，题面应取 n=2"
+          }
+        ],
+        "difficulty": 3
+      },
+      "appended_manually": true
     },
     {
       "id": "2026-MA-ZJUT-05",
@@ -7016,6 +7627,25 @@
       "archive_ref": "archive/2026_raw_issues.json#2026-MA-ZJUT-08",
       "stem": "8. （20 分）**[回忆不全]** 设 $x^{2} + y^{2} + z^{2} \\le 1$，$\\Delta f = \\frac{\\partial^{2} f}{\\partial x^{2}} + \\frac{\\partial^{2} f}{\\partial y^{2}} + \\frac{\\partial^{2} f}{\\partial z^{2}} = 0$，证明：\n\n$$\n\\frac{1}{4\\pi r^{2}} \\iint_{\\Sigma} f(x, y, z) \\, ds.\n$$\n\n> **[AI 校对说明]** 题干只给出了条件和一个积分表达式，缺少待证结论的等号右侧（依调和函数平均值公式，通常为 $f(0,0,0)$ 或球心处的函数值）；曲面 $\\Sigma$ 未明确给出（猜测为以原点为心、半径为 $r$ 的球面），且 $r$ 未定义，与条件 $x^{2}+y^{2}+z^{2} \\le 1$ 中的半径 1 也不一致。",
       "old_solution": null
+    }
+  ],
+  "appended_log": [
+    {
+      "ids": [
+        "2026-MA-HHU-15",
+        "2026-MA-SYSU-13",
+        "2026-HA-UESTC-08",
+        "2026-HA-UESTC-11",
+        "2026-HA-XDU-02",
+        "2026-MA-CUG-06",
+        "2026-MA-UCAS-08",
+        "2026-MA-UCAS-09",
+        "2026-MA-ZJUT-01",
+        "2026-MA-ZJUT-04",
+        "2026-MA-NWU-06",
+        "2026-AG-BNU-07-03"
+      ],
+      "appended_at": "2027-01-02T10:39:46+00:00"
     }
   ]
 }

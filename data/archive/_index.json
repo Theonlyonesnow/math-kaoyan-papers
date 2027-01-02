@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T07:00:33+00:00",
+  "generated_at": "2027-01-02T10:39:46+00:00",
   "note": "Hidden archive of raw issue questions; not synced to the site, not in search.",
   "years": [
     {
@@ -33,15 +33,16 @@
     {
       "year": 2026,
       "file": "archive/2026_raw_issues.json",
-      "issue_questions": 158,
+      "issue_questions": 170,
       "counts": {
         "total_questions": 1567,
-        "issue_questions": 158,
+        "issue_questions": 170,
         "incomplete_flag": 51,
         "回忆不全": 34,
         "疑似有误": 117,
         "题目缺失": 0,
-        "with_old_solution": 107
+        "with_old_solution": 119,
+        "appended_manually": 12
       }
     }
   ]

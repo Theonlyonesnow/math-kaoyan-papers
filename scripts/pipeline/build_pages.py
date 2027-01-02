@@ -718,15 +718,20 @@ def build_archived_pages() -> int:
             f"# {year} 年原回忆问题题归档",
             "",
             "> 本页为隐藏归档，仅用于追溯原回忆题干与 AI 校对说明；**不进入默认刷题库与搜索结果**。"
-            "完整旧解答快照见 `data/archive/{year}_raw_issues.json`。",
+            f"完整旧解答快照见 `data/archive/{year}_raw_issues.json`。",
             "",
             f"共 **{len(items)}** 条原始记录。",
             "",
         ]
         for item in items:
             tags = "、".join(item.get("issue_tags") or []) or "incomplete"
+            qid_lower = str(item["id"]).lower()
             lines.extend(
                 [
+                    # VitePress 会给数字开头的标题 slug 加 "_" 前缀（id="_2026-…"），
+                    # 与 archive_page_href 的 `#<qid_lower>` 不匹配；注入显式锚点保证跳转。
+                    f'<a id="{qid_lower}"></a>',
+                    "",
                     f"## {item['id']}",
                     "",
                     f"- 来源：{item.get('year')} {item.get('school')} · {item.get('subject')} · 第 {item.get('qnum')} 题",

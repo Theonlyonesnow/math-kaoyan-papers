@@ -190,6 +190,102 @@ def write_archive(year: int, payload: dict, archive_dir: Path) -> Path:
     return out
 
 
+UNFLAGGED_TAG = "漏标补录"  # for manually appended questions whose stems carry no bracket markers
+
+
+def build_append_entry(question: dict, sol_map: dict[str, dict[str, dict]], year: int) -> dict:
+    """Build an archive entry for a manually appended (漏标) question.
+
+    Mirrors build_year_archive() field layout so downstream consumers
+    (archived pages, archive_ref links) treat both kinds identically.
+    """
+    entry = {field: copy.deepcopy(question.get(field)) for field in ITEM_FIELDS}
+    qid = question["id"]
+    entry["issue_tags"] = [UNFLAGGED_TAG]
+    entry["proofread_notes"] = extract_proofread_notes(question.get("stem") or "")
+    entry["archive_ref"] = f"archive/{year}_raw_issues.json#{qid}"
+    entry["stem"] = question.get("stem") or ""
+    shard = question.get("solution_shard")
+    old = sol_map.get(shard, {}).get(qid) if shard else None
+    entry["old_solution"] = copy.deepcopy(old) if old else None
+    return entry
+
+
+def append_ids(year: int, qids: list[str], archive_dir: Path, dry_run: bool) -> int:
+    """Incrementally append manually-specified questions to an existing archive.
+
+    防覆盖红线：existing items are never rewritten; existing file is never
+    regenerated from a fresh scan. Ids already archived are skipped (idempotent).
+    """
+    out = archive_dir / f"{year}_raw_issues.json"
+    if not out.exists():
+        print(f"[append] 错误：{out.relative_to(ROOT)} 不存在；append 模式不新建归档（请先全量导出）")
+        return 1
+    payload = json.loads(out.read_text(encoding="utf-8"))
+    items: list[dict] = payload.get("items") or []
+    existing = {it.get("id") for it in items}
+
+    questions = {q["id"]: q for q in ds.load_year_questions(year)}
+    sol_map = ds.load_year_solutions(year)
+
+    missing = [qid for qid in qids if qid not in questions]
+    if missing:
+        print(f"[append] 错误：以下 QID 不在 data/{year}/questions.json 中，中止零写入：{missing}")
+        return 1
+    already = [qid for qid in qids if qid in existing]
+    to_add = [qid for qid in qids if qid not in existing]
+
+    for qid in to_add:
+        entry = build_append_entry(questions[qid], sol_map, year)
+        entry["appended_manually"] = True
+        items.append(entry)
+    items.sort(key=lambda e: e["id"])
+
+    counts = payload.setdefault("counts", {})
+    counts["issue_questions"] = len(items)
+    counts["with_old_solution"] = sum(1 for it in items if it.get("old_solution"))
+    appended_counter = counts.get("appended_manually", 0) + len(to_add)
+    counts["appended_manually"] = appended_counter
+    payload["appended_log"] = (payload.get("appended_log") or []) + [
+        {"ids": to_add, "appended_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        if to_add
+        else {}
+    ]
+    payload["appended_log"] = [e for e in payload["appended_log"] if e]
+
+    print(
+        f"[append {year}] 请求 {len(qids)} 条：新增 {len(to_add)}，已存在跳过 {len(already)}"
+        + (f" {already}" if already else "")
+    )
+    for qid in to_add:
+        q = questions[qid]
+        has_old = "含旧解答快照" if q.get("solution_shard") else "无解答"
+        print(f"  + {qid}（{q.get('school')} {q.get('subject')} 第 {q.get('qnum')} 题，{has_old}）")
+    if dry_run:
+        print("[append] dry-run：未写入任何文件")
+        return 0
+
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"  -> 写入 {out.relative_to(ROOT)}（共 {len(items)} 条）")
+
+    idx_path = archive_dir / "_index.json"
+    if idx_path.exists():
+        index = json.loads(idx_path.read_text(encoding="utf-8"))
+        year_entry = next((e for e in index.get("years", []) if e.get("year") == year), None)
+        if year_entry is None:
+            index.setdefault("years", []).append(
+                {"year": year, "file": f"archive/{year}_raw_issues.json",
+                 "issue_questions": len(items), "counts": counts}
+            )
+        else:
+            year_entry["issue_questions"] = len(items)
+            year_entry["counts"] = counts
+        index["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"  -> 更新 {idx_path.relative_to(ROOT)}")
+    return 0
+
+
 def write_index(entries: list[dict], archive_dir: Path) -> Path:
     index = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -215,7 +311,27 @@ def main() -> int:
         help="归档输出目录（默认 data/archive/）",
     )
     parser.add_argument("--dry-run", action="store_true", help="只扫描打印摘要，不写任何文件")
+    parser.add_argument(
+        "--append-ids",
+        default="",
+        help="增量补录模式：逗号分隔 QID，把漏标题（原题干+旧解答快照）补入既有归档；严禁覆写已有条目",
+    )
+    parser.add_argument(
+        "--append-year",
+        default="",
+        help="append 模式的目标年份（必填当 --append-ids 给出时）",
+    )
     args = parser.parse_args()
+
+    if args.append_ids.strip():
+        if not args.append_year.strip():
+            print("append 模式必须同时给出 --append-year")
+            return 1
+        qids = [q.strip() for q in args.append_ids.split(",") if q.strip()]
+        if not qids:
+            print("append 模式需要至少一个 QID")
+            return 1
+        return append_ids(int(args.append_year), qids, Path(args.archive_dir), args.dry_run)
 
     if args.years.strip():
         years = [int(y.strip()) for y in args.years.split(",") if y.strip()]

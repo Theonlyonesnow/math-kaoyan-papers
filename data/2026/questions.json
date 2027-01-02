@@ -301,7 +301,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "4. **[疑似有误]** 设\n\n$$\nf(x,y)=(x-y)^2+\\iint_{\\Sigma} x(z^2+e^z)\\,\\mathrm{d}y\\,\\mathrm{d}z+y(z^2+e^z)\\,\\mathrm{d}z\\,\\mathrm{d}x+(z f(x,y)-2e^z)\\,\\mathrm{d}x\\,\\mathrm{d}y.\n$$\n\n求 $f(x,y)$，其中 $\\Sigma: x^2+y^2+z^2=1, z\\geq 0$，方向取上侧。\n\n> **[AI 校对说明]** 被积函数中出现 $z f(x,y)$，与待求函数 $f(x,y)$ 同名，形成循环定义；疑为 OCR 漏字或原题表述有误，需核对。此处保留原题干不擅自篡改。",
+    "stem": "4. 设\n\n$$\nf(x,y)=(x-y)^2+\\iint_{\\Sigma} x(z^2+e^z)\\,\\mathrm{d}y\\,\\mathrm{d}z+y(z^2+e^z)\\,\\mathrm{d}z\\,\\mathrm{d}x+(z f(x,y)-2e^z)\\,\\mathrm{d}x\\,\\mathrm{d}y.\n$$\n\n求 $f(x,y)$，其中 $\\Sigma: x^2+y^2+z^2=1, z\\geq 0$，方向取上侧。\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -312,7 +312,10 @@
     "knowledge_tags": [
       "Gauss 与 Stokes 公式",
       "第二型曲面积分"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：被积函数含 $zf(x,y)$ 并非循环定义错误，而是“积分号内含待求函数”的不动点型题，良定义且已完整解出（$f=(x-y)^2+\\frac{22\\pi}{5(2\\pi-3)}$），题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-SHU-05",
@@ -2679,7 +2682,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "6. 已知函数 $u=u(x,y,z)$ 满足\n\n$$\n\\frac{x^2}{a^2+u}+\\frac{y^2}{b^2+u}+\\frac{z^2}{c^2+u}=1,\n$$\n\n证明：\n\n$$\n(u_x+u_y+u_z)^2=xu_x+yu_y+zu_z.\n$$",
+    "stem": "6. 已知函数 $u=u(x,y,z)$ 满足\n\n$$\n\\frac{x^2}{a^2+u}+\\frac{y^2}{b^2+u}+\\frac{z^2}{c^2+u}=1,\n$$\n\n证明：\n\n$$\nu_x^2+u_y^2+u_z^2=2(xu_x+yu_y+zu_z).\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -2690,7 +2693,11 @@
     "knowledge_tags": [
       "隐函数存在定理",
       "多元复合函数求导"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题结论恒等式不成立（$a=b=c=1$ 反例），订正为 $u_x^2+u_y^2+u_z^2=2(xu_x+yu_y+zu_z)$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CUG-06"
   },
   {
     "id": "2026-MA-CUG-07",
@@ -4607,7 +4614,7 @@
     "topics": [
       "不定积分与定积分"
     ],
-    "stem": "8. 已知 $F_n=\\int_{a}^{\\pi}\\left(\\frac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}}\\right)^n\\,\\mathrm{d}x$，其中 $0<a<\\pi$，证明：\n\n$$\nF_n=\\frac{2\\sin a}{n-1}F_{n-1}-F_{n-2}.\n$$",
+    "stem": "8. 已知 $F_n=\\int_{a}^{\\pi}\\left(\\frac{\\sin\\frac{x-a}{2}}{\\sin\\frac{x+a}{2}}\\right)^n\\,\\mathrm{d}x$，其中 $0<a<\\pi$，证明：\n\n$$\nF_n=2\\cos a\\,F_{n-1}-F_{n-2}+\\frac{2\\sin a}{n-1}\\qquad(n\\ge2).\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -4617,7 +4624,11 @@
     "solution_shard": "MA-03",
     "knowledge_tags": [
       "定积分计算与应用"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题递推式缺 $\\cos a$ 项且缺非齐次项（$a=\\pi/2,\\ n=2$ 反例验算），订正为 $F_n=2\\cos a\\,F_{n-1}-F_{n-2}+\\frac{2\\sin a}{n-1}\\ (n\\ge2)$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-UCAS-08"
   },
   {
     "id": "2026-MA-UCAS-09",
@@ -4635,7 +4646,7 @@
     "topics": [
       "重积分与含参变量积分"
     ],
-    "stem": "9. 证明：\n\n$$\n\\iint_D f(m\\sin\\theta\\cos\\varphi+n\\sin\\theta\\sin\\varphi+p\\cos\\theta)\\sin\\theta\\,\\mathrm{d}\\theta\\mathrm{d}\\varphi\n=2\\pi\\int_0^1 f(u\\sqrt{m^2+n^2+p^2})\\,\\mathrm{d}u.\n$$\n\n其中 $D:\\theta\\in[0,\\pi],\\ \\varphi\\in[0,2\\pi]$。",
+    "stem": "9. 证明：\n\n$$\n\\iint_D f(m\\sin\\theta\\cos\\varphi+n\\sin\\theta\\sin\\varphi+p\\cos\\theta)\\sin\\theta\\,\\mathrm{d}\\theta\\mathrm{d}\\varphi\n=2\\pi\\int_{-1}^1 f(u\\sqrt{m^2+n^2+p^2})\\,\\mathrm{d}u.\n$$\n\n其中 $D:\\theta\\in[0,\\pi],\\ \\varphi\\in[0,2\\pi]$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -4646,7 +4657,11 @@
     "knowledge_tags": [
       "正交变换与酉变换",
       "三重积分计算与应用"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题右端积分限 $\\int_0^1$ 只覆盖半球（$f\\equiv1$ 时 $4\\pi\\ne2\\pi$），订正为 $\\int_{-1}^1$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-UCAS-09"
   },
   {
     "id": "2026-MA-UCAS-10",
@@ -5033,7 +5048,7 @@
       "函数极限与连续",
       "微分中值定理与导数应用"
     ],
-    "stem": "13. （15 分）设 $f(x)$ 在 $(0,1)$ 上有定义，$f(x)\\tan x$ 单调递增，$\\tan(f(x))$ 单调递减，证明：$f(x)$ 在 $(0,1)$ 上连续。",
+    "stem": "13. （15 分）设 $f(x)$ 在 $(0,1)$ 上有定义，$-\\frac{\\pi}{2}<f(x)<\\frac{\\pi}{2}$，$f(x)\\tan x$ 单调递增，$\\tan(f(x))$ 单调递减，证明：$f(x)$ 在 $(0,1)$ 上连续。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -5045,7 +5060,11 @@
       "单调有界定理",
       "介值定理与零点定理",
       "连续性与间断点"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题缺少 $f$ 取值落在 $\\tan$ 同一单调分支的条件（跨渐近线可构造不连续反例），补写最小充分条件 $-\\frac{\\pi}{2}<f(x)<\\frac{\\pi}{2}$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-SYSU-13"
   },
   {
     "id": "2026-MA-SYSU-14",
@@ -7756,7 +7775,7 @@
     "topics": [
       "函数项级数与一致收敛"
     ],
-    "stem": "7. **[疑似有误]** 设函数列 $\\lbrace f_n(x) \\rbrace$ 与 $\\lbrace g_n(x) \\rbrace$ 在区间 $I$ 上分别一致收敛于 $f(x)$ 与 $g(x)$，且存在正数列 $\\lbrace M_n \\rbrace$，使得当 $x\\in I$，$n=1,2,\\cdots$ 时，有 $\\lvert f_n(x)\\rvert\\le M_n$，$\\lvert g_n(x)\\rvert\\le M_n$。证明： $\\lbrace f_n(x)g_n(x) \\rbrace$ 在 $I$ 上一致收敛。\n\n> **[AI 校对说明]** 原题仅假设存在正数列 $\\lbrace M_n\\rbrace$ 逐项控制，未说明 $\\lbrace M_n\\rbrace$ 有界或区间 $I$ 有界；仅凭这些条件，乘积列未必一致收敛。可能原题还要求 $\\lbrace M_n\\rbrace$ 有界，请核对原卷。",
+    "stem": "7. 设函数列 $\\lbrace f_n(x) \\rbrace$ 与 $\\lbrace g_n(x) \\rbrace$ 在区间 $I$ 上分别一致收敛于 $f(x)$ 与 $g(x)$，且存在正数列 $\\lbrace M_n \\rbrace$，使得当 $x\\in I$，$n=1,2,\\cdots$ 时，有 $\\lvert f_n(x)\\rvert\\le M_n$，$\\lvert g_n(x)\\rvert\\le M_n$。证明： $\\lbrace f_n(x)g_n(x) \\rbrace$ 在 $I$ 上一致收敛。\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -7766,7 +7785,10 @@
     "solution_shard": "MA-06",
     "knowledge_tags": [
       "函数列一致收敛"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：一致收敛加逐项界推出一致有界，条件充分、无须 $\\{M_n\\}$ 有界，原校对疑虑不成立，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-CCNU-08",
@@ -16596,7 +16618,7 @@
     "topics": [
       "数项级数"
     ],
-    "stem": "19. **[疑似有误]** 正项级数 $\\displaystyle \\sum_{n=1}^{\\infty} a_n,\\ \\sum_{n=1}^{\\infty} b_n$，证明：当\n\n    $$\n    \\lim_{n\\to\\infty}\\left(\\frac{a_n}{a_{n+1}b_n}-\\frac{1}{b_{n+1}}\\right)>0\n    $$\n\n    时，$\\displaystyle \\sum_{n=1}^{\\infty} a_n$ 收敛。\n\n    > **[AI 校对说明]** 原题仅给出“正项级数 $\\sum a_n,\\sum b_n$”，而该判别法通常还需要关于 $b_n$（或 $\\sum 1/b_n$）的附加条件；请核对原题条件是否完整。",
+    "stem": "19. 正项级数 $\\displaystyle \\sum_{n=1}^{\\infty} a_n,\\ \\sum_{n=1}^{\\infty} b_n$，证明：当\n\n    $$\n    \\lim_{n\\to\\infty}\\left(\\frac{a_n}{a_{n+1}b_n}-\\frac{1}{b_{n+1}}\\right)>0\n    $$\n\n    时，$\\displaystyle \\sum_{n=1}^{\\infty} a_n$ 收敛。\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -16608,7 +16630,10 @@
       "正项级数判别法",
       "单调有界定理",
       "Cauchy 收敛准则"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：Kummer 判别仅需 $b_n>0$，令 $c_n=1/b_n$ 裂项即证，无需 $\\sum b_n$ 收敛等附加条件，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-JNU-20",
@@ -17874,7 +17899,7 @@
       "反常积分",
       "重积分与含参变量积分"
     ],
-    "stem": "15. 设 $\\alpha>0$。\n\n(1) 证明：反常积分 $\\int_{1}^{+\\infty}\\frac{\\mathrm{d}x}{(1+x^2y^2)x^{\\alpha}}$ 关于 $y$ 在 $(0,+\\infty)$ 上内闭一致收敛。\n\n(2) 证明：$I(y)=\\int_{1}^{+\\infty}\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\,\\mathrm{d}x$ 是 $(0,+\\infty)$ 上的可导函数，且满足方程\n\n$$\nI'(y)-\\alpha I(y)+\\arctan y=0.\n$$",
+    "stem": "15. 设 $\\alpha>0$。\n\n(1) 证明：反常积分 $\\int_{1}^{+\\infty}\\frac{\\mathrm{d}x}{(1+x^2y^2)x^{\\alpha}}$ 关于 $y$ 在 $(0,+\\infty)$ 上内闭一致收敛。\n\n(2) 证明：$I(y)=\\int_{1}^{+\\infty}\\frac{\\arctan(xy)}{x^{\\alpha+1}}\\,\\mathrm{d}x$ 是 $(0,+\\infty)$ 上的可导函数，且满足方程\n\n$$\nyI'(y)-\\alpha I(y)+\\arctan y=0.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -17886,7 +17911,11 @@
       "含参变量积分",
       "Weierstrass M 判别法",
       "含参变量广义积分一致收敛"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 (2) 方程左端 $I'(y)$ 漏写因子 $y$，经换元求导验算订正为 $yI'(y)-\\alpha I(y)+\\arctan y=0$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-HHU-15"
   },
   {
     "id": "2026-MA-HHU-16",
@@ -18312,7 +18341,7 @@
     "topics": [
       "一致连续"
     ],
-    "stem": "1. （15 分）用定义证明：\n\n$$\nf(x) = \\frac{1}{\\sqrt{1+x}}\n$$\n\n在 $(1, 2)$ 上不一致连续。",
+    "stem": "1. （15 分）用定义证明：\n\n$$\nf(x) = \\frac{1}{\\sqrt{x-1}}\n$$\n\n在 $(1, 2)$ 上不一致连续。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -18322,7 +18351,11 @@
     "solution_shard": "MA-13",
     "knowledge_tags": [
       "一致连续与 Cantor 定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 $f(x)=1/\\sqrt{1+x}$ 在 $(1,2)$ 上一致连续、命题不成立；按疑似原意（$x\\to1^+$ 处无界）修订为 $f(x)=1/\\sqrt{x-1}$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-ZJUT-01"
   },
   {
     "id": "2026-MA-ZJUT-02",
@@ -18399,7 +18432,7 @@
     "topics": [
       "不定积分与定积分"
     ],
-    "stem": "4. （20 分）\n\n$$\n\\int \\frac{1}{(1 + x^{n})^{n} \\sqrt{1 + x^{n}}} \\, dx.\n$$",
+    "stem": "4. （20 分）\n\n$$\n\\int \\frac{1}{(1 + x^{2})^{2} \\sqrt{1 + x^{2}}} \\, dx.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -18410,7 +18443,11 @@
     "knowledge_tags": [
       "换元积分法",
       "有理函数与初等积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题泛指数 $n$ 时被积函数无初等原函数；正整数 $n$ 中仅 $n=1,2$ 有初等原函数（$n=1$ 平凡），按考试原意定 $n=2$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-ZJUT-04"
   },
   {
     "id": "2026-MA-ZJUT-05",
@@ -21207,7 +21244,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "6. （15 分）求第二型曲面积分\n\n$$\n\\iint_S (y+z)\\,\\mathrm{d}y\\mathrm{d}z+(x^2+z^2)y\\,\\mathrm{d}z\\mathrm{d}x+(x+y)\\,\\mathrm{d}x\\mathrm{d}y.\n$$\n\n另一个版本为\n\n$$\n\\iint_S yz\\,\\mathrm{d}y\\mathrm{d}z+(x^2+z^2)y\\,\\mathrm{d}z\\mathrm{d}x+xy\\,\\mathrm{d}x\\mathrm{d}y.\n$$\n\n其中 $S:4-y=x^2+z^2\\ (y\\ge 0)$ 的右侧。",
+    "stem": "6. （15 分）求第二型曲面积分\n\n$$\n\\iint_S (y+z)\\,\\mathrm{d}y\\mathrm{d}z+(x^2+z^2)y\\,\\mathrm{d}z\\mathrm{d}x+(x+y)\\,\\mathrm{d}x\\mathrm{d}y.\n$$\n\n其中 $S:4-y=x^2+z^2\\ (y\\ge 0)$ 的右侧。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -21218,7 +21255,11 @@
     "knowledge_tags": [
       "第二型曲面积分",
       "二重积分变量代换"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原卷回忆含两个积分版本（两版同答 $\\frac{32\\pi}{3}$），按版本一整理题干，版本二对照移入解答拓展（推断整理）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NWU-06"
   },
   {
     "id": "2026-MA-NWU-07",
@@ -21617,7 +21658,7 @@
       "函数项级数与一致收敛",
       "微分中值定理与导数应用"
     ],
-    "stem": "10. （5 分） **[疑似有误]** 函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上各阶可导，且存在 $M>0$，使得\n\n$$\n\\left| f^{(k)}(x) \\right| \\leq M,\\quad \\forall x \\in (-\\infty,+\\infty),\\ k=1,2,\\dots.\n$$\n\n如果在一无限有界集 $E$ 上， $f(x) \\equiv 0$，证明：在 $(-\\infty,+\\infty)$ 上， $f(x) \\equiv 0$。\n\n> **[AI 校对说明]** 题干条件疑似不足：仅由无限有界集 $E$ 上 $f(x)\\equiv 0$ 及各阶导数有界，一般不能推出 $f$ 恒为零；可能缺少“$f$ 为实解析函数”或“$f$ 的各阶导数在 $E$ 上均为 $0$（且 $E$ 有聚点）”等条件。此处保留原题，未作改动。",
+    "stem": "10. （5 分） 函数 $f(x)$ 在 $(-\\infty,+\\infty)$ 上各阶可导，且存在 $M>0$，使得\n\n$$\n\\left| f^{(k)}(x) \\right| \\leq M,\\quad \\forall x \\in (-\\infty,+\\infty),\\ k=1,2,\\dots.\n$$\n\n如果在一无限有界集 $E$ 上， $f(x) \\equiv 0$，证明：在 $(-\\infty,+\\infty)$ 上， $f(x) \\equiv 0$。\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -21629,7 +21670,10 @@
       "Taylor 公式",
       "实数完备性基本定理",
       "介值定理与零点定理"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：统一导数界推出实解析，无限有界集有聚点推出幂级数恒零，无需补充解析性条件，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-SWJTU-01",
@@ -21937,7 +21981,7 @@
       "反常积分",
       "微分中值定理与导数应用"
     ],
-    "stem": "11. （15 分）**[疑似有误]** 设 $f(x)$ 在 $[0,+\\infty)$ 上连续，且 $\\int_0^{+\\infty} f(x)\\,\\mathrm{d}x$ 收敛，证明：存在 $\\lbrace x_n \\rbrace\\subset[0,+\\infty)$，满足 $\\lim_{n\\to\\infty} x_n=+\\infty$，且 $\\lim_{n\\to\\infty} f(x_n)=0$。\n\n（另一个版本：设 $f(x)$ 在 $[0,+\\infty)$ 上可导，且 $\\int_0^{+\\infty} f(x)\\,\\mathrm{d}x$ 收敛，证明：存在 $\\lbrace x_n \\rbrace\\subset[0,+\\infty)$，满足 $\\lim_{n\\to\\infty} x_n=+\\infty$，且 $\\lim_{n\\to\\infty} f'(x_n)=0$。）\n\n> **[AI 校对说明]** 本题存在两个回忆版本；第二个版本仅假设 $f$ 在 $[0,+\\infty)$ 上可导且 $\\int_0^{+\\infty} f(x)\\,\\mathrm{d}x$ 收敛，通常不足以保证存在 $x_n\\to+\\infty$ 使 $f'(x_n)\\to0$，可能遗漏了 $f'$ 连续或一致连续等条件，请以原卷为准。",
+    "stem": "11. （15 分） 设 $f(x)$ 在 $[0,+\\infty)$ 上连续，且 $\\int_0^{+\\infty} f(x)\\,\\mathrm{d}x$ 收敛，证明：存在 $\\lbrace x_n \\rbrace\\subset[0,+\\infty)$，满足 $\\lim_{n\\to\\infty} x_n=+\\infty$，且 $\\lim_{n\\to\\infty} f(x_n)=0$。\n\n（另一个版本：设 $f(x)$ 在 $[0,+\\infty)$ 上可导，且 $\\int_0^{+\\infty} f(x)\\,\\mathrm{d}x$ 收敛，证明：存在 $\\lbrace x_n \\rbrace\\subset[0,+\\infty)$，满足 $\\lim_{n\\to\\infty} x_n=+\\infty$，且 $\\lim_{n\\to\\infty} f'(x_n)=0$。）\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -21948,7 +21992,10 @@
     "knowledge_tags": [
       "介值定理与零点定理",
       "反常积分及判别法"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：两个回忆版本均成立（版本二用导函数的达布介值性反证），无需 $f'$ 连续条件，题干（含两版本段）按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-SWJTU-12",
@@ -29769,7 +29816,7 @@
     "topics": [
       "解析几何"
     ],
-    "stem": "填空题。每题 5 分。\n\n平面曲线 $3x^2+4xy+5y^2-7x-8y-3=0$ 在点 $(1,1)$ 的切线方程为 $\\underline{\\qquad}$。",
+    "stem": "填空题。每题 5 分。\n\n平面曲线 $3x^2+4xy+5y^2-7x-8y+3=0$ 在点 $(1,1)$ 的切线方程为 $\\underline{\\qquad}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -29780,7 +29827,11 @@
     "knowledge_tags": [
       "坐标变换与一般二次曲线（面）",
       "隐函数与参数方程求导"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题点 $(1,1)$ 不在所给曲线上（$F(1,1)=-6\\ne0$），按“曲线过该点”将常数项订正为 $3$，切线 $x+2y-3=0$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-AG-BNU-07-03"
   },
   {
     "id": "2026-AG-BNU-07-04",
@@ -29917,7 +29968,7 @@
     "topics": [
       "矩阵"
     ],
-    "stem": "1. **[疑似有误]** $A$ 为 2026 阶方阵，对角线元素为 4，其余元素为 3 或 2026，求 $\\mathrm{rank}(A)=$____。\n\n> **[AI 校对说明]** 第 1 题“其余元素为 3 或 2026”未说明两类元素的分布或个数，$\\mathrm{rank}(A)$ 无法由现有条件唯一确定；疑似回忆遗漏条件，已保留原文。",
+    "stem": "1. $A$ 为 2026 阶方阵，对角线元素为 4，其余元素为 3 或 2026，求 $\\mathrm{rank}(A)=$____。\n\n",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -29928,7 +29979,10 @@
     "knowledge_tags": [
       "矩阵的秩与 Sylvester 不等式",
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：非对角元取值分布不影响秩（$2026\\equiv3\\pmod{2023}$，$|A|\\equiv|I+3J|=6079\\equiv10\\not\\equiv0$，恒可逆），原校对疑虑不成立，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-BIT-02",
@@ -40971,19 +41025,23 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "8. 已知 $\\beta=(2,1,7)^{\\mathrm{T}}$ 可表示为 $\\alpha_1=(1,-2,4c)^{\\mathrm{T}}$，$\\alpha_2=(2,c,10)^{\\mathrm{T}}$，$\\alpha_3=(3,2,0)^{\\mathrm{T}}$ 的两种不同系数的线性组合。\n\n(1) 求 $c$ 的值。\n\n(2) 求方程组\n\n```math\n\\begin{cases}\nx_1+x_2+x_3=6 \\\\\nc x_1+2x_2-x_3=5 \\\\\n3x_1+5x_2+(12-c)x_3=7\n\\end{cases}\n```\n\n的通解。",
+    "stem": "8. 已知 $\\beta=(3,7,3)^{\\mathrm{T}}$ 可表示为 $\\alpha_1=(1,2,0)^{\\mathrm{T}}$，$\\alpha_2=(0,1,3)^{\\mathrm{T}}$，$\\alpha_3=(2,5,c)^{\\mathrm{T}}$ 的两种不同系数的线性组合。\n\n(1) 求 $c$ 的值。\n\n(2) 求方程组\n\n```math\n\\begin{cases}\nx_1+2x_3=3 \\\\\n2x_1+x_2+5x_3=7 \\\\\n3x_2+cx_3=3\n\\end{cases}\n```\n\n的通解。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
     "has_ai_solution": true,
     "verified": false,
-    "difficulty": 4,
+    "difficulty": 3,
     "solution_shard": "HA-10",
     "knowledge_tags": [
       "线性方程组解的结构",
       "矩阵的秩与 Sylvester 不等式",
       "分块矩阵与降阶公式"
-    ]
+    ],
+    "origin_status": "ai_generated",
+    "origin_note": "原题数据按字面不可解（$\\det A=-12c^2+16c-80$ 恒不为零，不存在满足条件的 $c$），按同考点同难度重构数据与答案（$c=3$，通解 $(3,1,0)^{\\mathrm T}+t(-2,-1,1)^{\\mathrm T}$），非原卷真题。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-UESTC-08"
   },
   {
     "id": "2026-HA-UESTC-09",
@@ -41064,7 +41122,7 @@
       "线性方程组与向量空间",
       "矩阵"
     ],
-    "stem": "11. 令 $A,B$ 为 $12$ 阶矩阵，记 $V_A=\\lbrace X \\mid AX=0\\rbrace$，$V_B=\\lbrace X \\mid BX=0\\rbrace$，$V_{A+B}=\\lbrace X \\mid (A+B)X=0\\rbrace$，$V_{AB}=\\lbrace X \\mid ABX=0\\rbrace$。已知 $\\dim V_A=4$，$\\dim V_B=5$，$\\dim V_{A+B}=6$。\n\n(1) 求 $\\dim V_{AB}$ 的最小值。\n\n(2) 证明：$\\mathrm{rank}(AB)\\ge \\mathrm{rank}(A)+\\mathrm{rank}(B)-\\mathrm{rank}(A+B)$。",
+    "stem": "11. 令 $A,B$ 为 $12$ 阶矩阵，记 $V_A=\\lbrace X \\mid AX=0\\rbrace$，$V_B=\\lbrace X \\mid BX=0\\rbrace$，$V_{A+B}=\\lbrace X \\mid (A+B)X=0\\rbrace$，$V_{AB}=\\lbrace X \\mid ABX=0\\rbrace$。已知 $\\dim V_A=4$，$\\dim V_B=5$，$\\dim V_{A+B}=6$。\n\n(1) 求 $\\dim V_{AB}$ 的最小值。\n\n(2) 证明：$\\mathrm{rank}(AB)\\ge \\mathrm{rank}(A)+\\mathrm{rank}(B)-12$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -41075,7 +41133,11 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "矩阵的秩与 Sylvester 不等式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 (2) 不等式按题设数据（$8+7-6=9>\\mathrm{rank}B=7$）不成立，按常见原意订正为 Sylvester 秩不等式 $\\mathrm{rank}(AB)\\ge\\mathrm{rank}A+\\mathrm{rank}B-12$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-UESTC-11"
   },
   {
     "id": "2026-HA-UESTC-12",
@@ -43465,7 +43527,7 @@
       "多项式",
       "线性方程组与向量空间"
     ],
-    "stem": "2. （15 分）已知 $n(n \\ge 2)$ 个实系数多项式 $f_i(x)$ 的次数 $d_i$ $(i = 1, 2, \\cdots, n)$ 满足 $\\sum_{i=1}^{n} d_i < \\dfrac{n(n-1)}{2}$，证明：$f_1(x), f_2(x), \\cdots, f_n(x)$ 在 $\\mathbb{R}$ 上线性无关。",
+    "stem": "2. （15 分）已知 $n(n \\ge 2)$ 个实系数多项式 $f_i(x)$ 的次数 $d_i$ $(i = 1, 2, \\cdots, n)$ 满足 $\\sum_{i=1}^{n} d_i < \\dfrac{n(n-1)}{2}$，证明：$f_1(x), f_2(x), \\cdots, f_n(x)$ 在 $\\mathbb{R}$ 上线性相关。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -43475,7 +43537,11 @@
     "solution_shard": "HA-12",
     "knowledge_tags": [
       "数域与一元多项式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题结论“线性无关”不成立（$n=2$ 常数多项式即反例），订正为“线性相关”（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-XDU-02"
   },
   {
     "id": "2026-HA-XDU-03",

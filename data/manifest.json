@@ -9,6 +9,8 @@
       "solved": 1516,
       "human_solved": 0,
       "ai_solved": 1516,
+      "ai_revised": 11,
+      "ai_generated": 1,
       "packs": [
         "MA",
         "HA",
@@ -62,7 +64,7 @@
           "pack": "HA",
           "path": "solutions/HA-03.json",
           "count": 49,
-          "bytes": 113123,
+          "bytes": 111837,
           "schools": [
             "BIT",
             "BJUT",
@@ -201,7 +203,7 @@
           "pack": "HA",
           "path": "solutions/HA-10.json",
           "count": 50,
-          "bytes": 120365,
+          "bytes": 117947,
           "schools": [
             "HNU",
             "HUNNU",
@@ -243,7 +245,7 @@
           "pack": "HA",
           "path": "solutions/HA-12.json",
           "count": 45,
-          "bytes": 106014,
+          "bytes": 105626,
           "schools": [
             "SWJTU",
             "SWUFE",
@@ -302,7 +304,7 @@
           "pack": "MA",
           "path": "solutions/MA-02.json",
           "count": 50,
-          "bytes": 117512,
+          "bytes": 116982,
           "schools": [
             "CSU",
             "CUG",
@@ -323,7 +325,7 @@
           "pack": "MA",
           "path": "solutions/MA-03.json",
           "count": 51,
-          "bytes": 116267,
+          "bytes": 115087,
           "schools": [
             "CUMT",
             "CUMTB",
@@ -342,7 +344,7 @@
           "pack": "MA",
           "path": "solutions/MA-04.json",
           "count": 49,
-          "bytes": 122233,
+          "bytes": 121187,
           "schools": [
             "BJTU",
             "BJUT",
@@ -494,7 +496,7 @@
           "pack": "MA",
           "path": "solutions/MA-12.json",
           "count": 45,
-          "bytes": 106786,
+          "bytes": 105162,
           "schools": [
             "HHU",
             "JSNU",
@@ -511,7 +513,7 @@
           "pack": "MA",
           "path": "solutions/MA-13.json",
           "count": 52,
-          "bytes": 122450,
+          "bytes": 120368,
           "schools": [
             "HNU",
             "HUNNU",
@@ -551,7 +553,7 @@
           "pack": "MA",
           "path": "solutions/MA-15.json",
           "count": 50,
-          "bytes": 118145,
+          "bytes": 116749,
           "schools": [
             "NWPU",
             "NWU",
@@ -623,7 +625,7 @@
           "pack": "MIX",
           "path": "solutions/MIX-02.json",
           "count": 49,
-          "bytes": 121274,
+          "bytes": 120873,
           "schools": [
             "BNU",
             "BUPT",
@@ -662,6 +664,8 @@
       "solved": 0,
       "human_solved": 0,
       "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0,
       "packs": [],
       "solution_shards": []
     },
@@ -673,6 +677,8 @@
       "solved": 0,
       "human_solved": 0,
       "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0,
       "packs": [],
       "solution_shards": []
     }
@@ -683,7 +689,9 @@
     "incomplete": 131,
     "solved": 1516,
     "human_solved": 0,
-    "ai_solved": 1516
+    "ai_solved": 1516,
+    "ai_revised": 11,
+    "ai_generated": 1
   },
   "subjects": {
     "分析与代数": {
@@ -692,7 +700,9 @@
       "incomplete": 1,
       "solved": 24,
       "human_solved": 0,
-      "ai_solved": 24
+      "ai_solved": 24,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "数学分析": {
       "total": 1774,
@@ -700,7 +710,9 @@
       "incomplete": 61,
       "solved": 791,
       "human_solved": 0,
-      "ai_solved": 791
+      "ai_solved": 791,
+      "ai_revised": 8,
+      "ai_generated": 0
     },
     "数学分析与高等代数": {
       "total": 9,
@@ -708,7 +720,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "线性代数与常微分方程": {
       "total": 22,
@@ -716,7 +730,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "线性代数与解析几何": {
       "total": 16,
@@ -724,7 +740,9 @@
       "incomplete": 0,
       "solved": 16,
       "human_solved": 0,
-      "ai_solved": 16
+      "ai_solved": 16,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "解析几何与高等代数": {
       "total": 10,
@@ -732,7 +750,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "高等代数": {
       "total": 1465,
@@ -740,7 +760,9 @@
       "incomplete": 67,
       "solved": 617,
       "human_solved": 0,
-      "ai_solved": 617
+      "ai_solved": 617,
+      "ai_revised": 2,
+      "ai_generated": 1
     },
     "高等代数与概率论": {
       "total": 10,
@@ -748,7 +770,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     "高等代数与解析几何": {
       "total": 30,
@@ -756,7 +780,9 @@
       "incomplete": 2,
       "solved": 28,
       "human_solved": 0,
-      "ai_solved": 28
+      "ai_solved": 28,
+      "ai_revised": 1,
+      "ai_generated": 0
     }
   },
   "papers": [
@@ -773,7 +799,9 @@
       "incomplete": 0,
       "solved": 24,
       "human_solved": 0,
-      "ai_solved": 24
+      "ai_solved": 24,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -788,7 +816,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -803,7 +833,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -818,7 +850,9 @@
       "incomplete": 2,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -833,7 +867,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -848,7 +884,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -863,7 +901,9 @@
       "incomplete": 0,
       "solved": 20,
       "human_solved": 0,
-      "ai_solved": 20
+      "ai_solved": 20,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -878,7 +918,9 @@
       "incomplete": 1,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -893,7 +935,9 @@
       "incomplete": 0,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -908,7 +952,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -923,7 +969,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -938,7 +986,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -953,7 +1003,9 @@
       "incomplete": 1,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -968,7 +1020,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -983,7 +1037,9 @@
       "incomplete": 1,
       "solved": 16,
       "human_solved": 0,
-      "ai_solved": 16
+      "ai_solved": 16,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -998,7 +1054,9 @@
       "incomplete": 1,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1013,7 +1071,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1028,7 +1088,9 @@
       "incomplete": 1,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1043,7 +1105,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1058,7 +1122,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1073,7 +1139,9 @@
       "incomplete": 2,
       "solved": 16,
       "human_solved": 0,
-      "ai_solved": 16
+      "ai_solved": 16,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1088,7 +1156,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1103,7 +1173,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1118,7 +1190,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1133,7 +1207,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1148,7 +1224,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1163,7 +1241,9 @@
       "incomplete": 1,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1178,7 +1258,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1193,7 +1275,9 @@
       "incomplete": 1,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1208,7 +1292,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1223,7 +1309,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1238,7 +1326,9 @@
       "incomplete": 1,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1253,7 +1343,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1268,7 +1360,9 @@
       "incomplete": 2,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1283,7 +1377,9 @@
       "incomplete": 3,
       "solved": 5,
       "human_solved": 0,
-      "ai_solved": 5
+      "ai_solved": 5,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1298,7 +1394,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1313,7 +1411,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1328,7 +1428,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1343,7 +1445,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1358,7 +1462,9 @@
       "incomplete": 0,
       "solved": 17,
       "human_solved": 0,
-      "ai_solved": 17
+      "ai_solved": 17,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1373,7 +1479,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1388,7 +1496,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1403,7 +1513,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1418,7 +1530,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1433,7 +1547,9 @@
       "incomplete": 0,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1448,7 +1564,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1463,7 +1581,9 @@
       "incomplete": 1,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1478,7 +1598,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1493,7 +1615,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1508,7 +1632,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1523,7 +1649,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1538,7 +1666,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1553,7 +1683,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1568,7 +1700,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1583,7 +1717,9 @@
       "incomplete": 1,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 1,
+      "ai_generated": 1
     },
     {
       "year": 2026,
@@ -1598,7 +1734,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1613,7 +1751,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1628,7 +1768,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1643,7 +1785,9 @@
       "incomplete": 1,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1658,7 +1802,9 @@
       "incomplete": 3,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1673,7 +1819,9 @@
       "incomplete": 0,
       "solved": 17,
       "human_solved": 0,
-      "ai_solved": 17
+      "ai_solved": 17,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1688,7 +1836,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1703,7 +1853,9 @@
       "incomplete": 1,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1718,7 +1870,9 @@
       "incomplete": 0,
       "solved": 4,
       "human_solved": 0,
-      "ai_solved": 4
+      "ai_solved": 4,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1733,7 +1887,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1748,7 +1904,9 @@
       "incomplete": 0,
       "solved": 16,
       "human_solved": 0,
-      "ai_solved": 16
+      "ai_solved": 16,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1763,7 +1921,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1778,7 +1938,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1793,7 +1955,9 @@
       "incomplete": 1,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1808,7 +1972,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1823,7 +1989,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1838,7 +2006,9 @@
       "incomplete": 1,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1853,7 +2023,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1868,7 +2040,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1883,7 +2057,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1898,7 +2074,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1913,7 +2091,9 @@
       "incomplete": 1,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1928,7 +2108,9 @@
       "incomplete": 2,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1943,7 +2125,9 @@
       "incomplete": 1,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1958,7 +2142,9 @@
       "incomplete": 3,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1973,7 +2159,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -1988,7 +2176,9 @@
       "incomplete": 0,
       "solved": 18,
       "human_solved": 0,
-      "ai_solved": 18
+      "ai_solved": 18,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2003,7 +2193,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2018,7 +2210,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2033,7 +2227,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2048,7 +2244,9 @@
       "incomplete": 1,
       "solved": 6,
       "human_solved": 0,
-      "ai_solved": 6
+      "ai_solved": 6,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2063,7 +2261,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2078,7 +2278,9 @@
       "incomplete": 0,
       "solved": 17,
       "human_solved": 0,
-      "ai_solved": 17
+      "ai_solved": 17,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2093,7 +2295,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2108,7 +2312,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2123,7 +2329,9 @@
       "incomplete": 0,
       "solved": 17,
       "human_solved": 0,
-      "ai_solved": 17
+      "ai_solved": 17,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2138,7 +2346,9 @@
       "incomplete": 1,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2153,7 +2363,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2168,7 +2380,9 @@
       "incomplete": 0,
       "solved": 20,
       "human_solved": 0,
-      "ai_solved": 20
+      "ai_solved": 20,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2183,7 +2397,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2198,7 +2414,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2213,7 +2431,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2228,7 +2448,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2243,7 +2465,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2258,7 +2482,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2273,7 +2499,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2288,7 +2516,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2303,7 +2533,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2318,7 +2550,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2333,7 +2567,9 @@
       "incomplete": 2,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2348,7 +2584,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2363,7 +2601,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2378,7 +2618,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2393,7 +2635,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2408,7 +2652,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2423,7 +2669,9 @@
       "incomplete": 3,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2438,7 +2686,9 @@
       "incomplete": 0,
       "solved": 7,
       "human_solved": 0,
-      "ai_solved": 7
+      "ai_solved": 7,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2453,7 +2703,9 @@
       "incomplete": 0,
       "solved": 14,
       "human_solved": 0,
-      "ai_solved": 14
+      "ai_solved": 14,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2468,7 +2720,9 @@
       "incomplete": 1,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2483,7 +2737,9 @@
       "incomplete": 0,
       "solved": 13,
       "human_solved": 0,
-      "ai_solved": 13
+      "ai_solved": 13,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2498,7 +2754,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2513,7 +2771,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2528,7 +2788,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2543,7 +2805,9 @@
       "incomplete": 1,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2558,7 +2822,9 @@
       "incomplete": 0,
       "solved": 18,
       "human_solved": 0,
-      "ai_solved": 18
+      "ai_solved": 18,
+      "ai_revised": 1,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2573,7 +2839,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2588,7 +2856,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2603,7 +2873,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2618,7 +2890,9 @@
       "incomplete": 1,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 2,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2633,7 +2907,9 @@
       "incomplete": 0,
       "solved": 15,
       "human_solved": 0,
-      "ai_solved": 15
+      "ai_solved": 15,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2648,7 +2924,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2663,7 +2941,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2678,7 +2958,9 @@
       "incomplete": 0,
       "solved": 10,
       "human_solved": 0,
-      "ai_solved": 10
+      "ai_solved": 10,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2693,7 +2975,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2708,7 +2992,9 @@
       "incomplete": 0,
       "solved": 16,
       "human_solved": 0,
-      "ai_solved": 16
+      "ai_solved": 16,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2723,7 +3009,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2738,7 +3026,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2753,7 +3043,9 @@
       "incomplete": 0,
       "solved": 8,
       "human_solved": 0,
-      "ai_solved": 8
+      "ai_solved": 8,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2768,7 +3060,9 @@
       "incomplete": 0,
       "solved": 12,
       "human_solved": 0,
-      "ai_solved": 12
+      "ai_solved": 12,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2783,7 +3077,9 @@
       "incomplete": 2,
       "solved": 6,
       "human_solved": 0,
-      "ai_solved": 6
+      "ai_solved": 6,
+      "ai_revised": 2,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2798,7 +3094,9 @@
       "incomplete": 0,
       "solved": 11,
       "human_solved": 0,
-      "ai_solved": 11
+      "ai_solved": 11,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2026,
@@ -2813,7 +3111,9 @@
       "incomplete": 0,
       "solved": 9,
       "human_solved": 0,
-      "ai_solved": 9
+      "ai_solved": 9,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2828,7 +3128,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2843,7 +3145,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2858,7 +3162,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2873,7 +3179,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2888,7 +3196,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2903,7 +3213,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2918,7 +3230,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2933,7 +3247,9 @@
       "incomplete": 3,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2948,7 +3264,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2963,7 +3281,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2978,7 +3298,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -2993,7 +3315,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3008,7 +3332,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3023,7 +3349,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3038,7 +3366,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3053,7 +3383,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3068,7 +3400,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3083,7 +3417,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3098,7 +3434,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3113,7 +3451,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3128,7 +3468,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3143,7 +3485,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3158,7 +3502,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3173,7 +3519,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3188,7 +3536,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3203,7 +3553,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3218,7 +3570,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3233,7 +3587,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3248,7 +3604,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3263,7 +3621,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3278,7 +3638,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3293,7 +3655,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3308,7 +3672,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3323,7 +3689,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3338,7 +3706,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3353,7 +3723,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3368,7 +3740,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3383,7 +3757,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3398,7 +3774,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3413,7 +3791,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3428,7 +3808,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3443,7 +3825,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3458,7 +3842,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3473,7 +3859,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3488,7 +3876,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3503,7 +3893,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3518,7 +3910,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3533,7 +3927,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3548,7 +3944,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3563,7 +3961,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2025,
@@ -3578,7 +3978,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3593,7 +3995,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3608,7 +4012,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3623,7 +4029,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3638,7 +4046,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3653,7 +4063,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3668,7 +4080,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3683,7 +4097,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3698,7 +4114,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3713,7 +4131,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3728,7 +4148,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3743,7 +4165,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3758,7 +4182,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3773,7 +4199,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3788,7 +4216,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3803,7 +4233,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3818,7 +4250,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3833,7 +4267,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3848,7 +4284,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3863,7 +4301,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3878,7 +4318,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3893,7 +4335,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3908,7 +4352,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3923,7 +4369,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3938,7 +4386,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3953,7 +4403,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3968,7 +4420,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3983,7 +4437,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -3998,7 +4454,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4013,7 +4471,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4028,7 +4488,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4043,7 +4505,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4058,7 +4522,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4073,7 +4539,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4088,7 +4556,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4103,7 +4573,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4118,7 +4590,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4133,7 +4607,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4148,7 +4624,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4163,7 +4641,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4178,7 +4658,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4193,7 +4675,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4208,7 +4692,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4223,7 +4709,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4238,7 +4726,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4253,7 +4743,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4268,7 +4760,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4283,7 +4777,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4298,7 +4794,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4313,7 +4811,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4328,7 +4828,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4343,7 +4845,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4358,7 +4862,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4373,7 +4879,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4388,7 +4896,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4403,7 +4913,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4418,7 +4930,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4433,7 +4947,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4448,7 +4964,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4463,7 +4981,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4478,7 +4998,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4493,7 +5015,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4508,7 +5032,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4523,7 +5049,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4538,7 +5066,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4553,7 +5083,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4568,7 +5100,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4583,7 +5117,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4598,7 +5134,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4613,7 +5151,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4628,7 +5168,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4643,7 +5185,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4658,7 +5202,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4673,7 +5219,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4688,7 +5236,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4703,7 +5253,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4718,7 +5270,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4733,7 +5287,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4748,7 +5304,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4763,7 +5321,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4778,7 +5338,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4793,7 +5355,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4808,7 +5372,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4823,7 +5389,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4838,7 +5406,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4853,7 +5423,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4868,7 +5440,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4883,7 +5457,9 @@
       "incomplete": 2,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4898,7 +5474,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4913,7 +5491,9 @@
       "incomplete": 3,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4928,7 +5508,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4943,7 +5525,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4958,7 +5542,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4973,7 +5559,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -4988,7 +5576,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5003,7 +5593,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5018,7 +5610,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5033,7 +5627,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5048,7 +5644,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5063,7 +5661,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5078,7 +5678,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5093,7 +5695,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5108,7 +5712,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5123,7 +5729,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5138,7 +5746,9 @@
       "incomplete": 3,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5153,7 +5763,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5168,7 +5780,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5183,7 +5797,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5198,7 +5814,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5213,7 +5831,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5228,7 +5848,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5243,7 +5865,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5258,7 +5882,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5273,7 +5899,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5288,7 +5916,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5303,7 +5933,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5318,7 +5950,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5333,7 +5967,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5348,7 +5984,9 @@
       "incomplete": 3,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5363,7 +6001,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5378,7 +6018,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5393,7 +6035,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5408,7 +6052,9 @@
       "incomplete": 0,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     },
     {
       "year": 2024,
@@ -5423,7 +6069,9 @@
       "incomplete": 1,
       "solved": 0,
       "human_solved": 0,
-      "ai_solved": 0
+      "ai_solved": 0,
+      "ai_revised": 0,
+      "ai_generated": 0
     }
   ]
 }

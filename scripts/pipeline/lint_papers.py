@@ -56,6 +56,8 @@ PURE_SECTION_HEADER_RE = re.compile(
 STUB_MISSING_RE = re.compile(
     r"^(?:\d+[\.、]\s*)?(?:[（(]\s*\d+\s*分\s*[）)]\s*)?(?:\*\*)?\[题目缺失\](?:\*\*)?(?:\s*[（(]暂无回忆.*?[）)])?\s*$"
 )
+# P3：AI 修订/生成说明 blockquote 行不参与 incomplete_recall 误报（其行文常含"缺失/不足"等字样）。
+AI_NOTE_LINE_RE = re.compile(r"^>\s*\*\*\[AI (?:修订|生成)说明\]\*\*")
 
 
 def line_of(text: str, pos: int) -> int:
@@ -191,7 +193,7 @@ def scan_file(path: Path, add_issue) -> None:
         if SUSPICIOUS_OCR_RE.search(ln):
             add_issue("warn", "suspicious_ocr", rel, i, f"疑似 OCR 错字/乱码公式: {snippet(ln)}")
 
-        if RECALL_NOTE_RE.search(ln):
+        if RECALL_NOTE_RE.search(ln) and not AI_NOTE_LINE_RE.match(ln):
             add_issue("info", "incomplete_recall", rel, i, f"回忆不全提示（后续 AI 解答需跳过）: {snippet(ln)}")
 
         dollars = RAW_DOLLAR_RE.findall(ln)
@@ -211,6 +213,21 @@ def scan_file(path: Path, add_issue) -> None:
                 add_issue("warn", "bad_macro", rel, i, f"行内禁用/未定义宏 \\{bm.group(1)}: {snippet(ln)}")
 
 
+def _load_archive_ids(archive_dir: Path) -> dict[int, set[str]]:
+    """Return {year: set(QID)} from data/archive/<year>_raw_issues.json (cached once)."""
+    result: dict[int, set[str]] = {}
+    if not archive_dir.is_dir():
+        return result
+    for path in archive_dir.glob("*_raw_issues.json"):
+        try:
+            year = int(path.stem.split("_", 1)[0])
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            result[year] = {str(it.get("id")) for it in payload.get("items") or []}
+        except (ValueError, json.JSONDecodeError):
+            continue
+    return result
+
+
 def scan_questions_json(add_issue) -> int:
     years = ds.list_data_years()
     if not years:
@@ -219,6 +236,7 @@ def scan_questions_json(add_issue) -> int:
 
     total = 0
     seen_ids: set[str] = set()
+    archive_ids = _load_archive_ids(ds.ROOT / "data" / "archive")
     for year in years:
         rel = f"data/{year}/questions.json"
         qs = ds.load_year_questions(year)
@@ -300,6 +318,44 @@ def scan_questions_json(add_issue) -> int:
                     )
                 elif not ds.archive_page_href(archive_ref):
                     add_issue("warn", "q_unlinked_archive_ref", rel, idx, f"{qid} archive_ref 无法生成归档页链接")
+                else:
+                    # P3 防呆：archive_ref 必须指向 data/archive/ 中真实存在的条目。
+                    ref_year = int(re.match(r"^archive/(\d{4})_", archive_ref).group(1))
+                    ref_qid = archive_ref.split("#", 1)[1]
+                    if ref_year not in archive_ids:
+                        add_issue(
+                            "error",
+                            "q_archive_ref_missing",
+                            rel,
+                            idx,
+                            f"{qid} archive_ref 指向的 data/archive/{ref_year}_raw_issues.json 不存在",
+                        )
+                    elif ref_qid not in archive_ids[ref_year]:
+                        add_issue(
+                            "error",
+                            "q_archive_ref_missing",
+                            rel,
+                            idx,
+                            f"{qid} archive_ref 指向的条目 {ref_qid} 不在 {ref_year} 年归档中",
+                        )
+
+            # P3 交叉校验：修订/生成题必须挂 archive_ref；显式 recall（误标恢复）不挂。
+            if origin_status in ("ai_revised", "ai_generated") and archive_ref is None:
+                add_issue(
+                    "error",
+                    "q_origin_missing_archive_ref",
+                    rel,
+                    idx,
+                    f"{qid} origin_status={origin_status} 但未挂 archive_ref",
+                )
+            if origin_status == "recall" and archive_ref is not None:
+                add_issue(
+                    "error",
+                    "q_recall_with_archive_ref",
+                    rel,
+                    idx,
+                    f"{qid} origin_status=recall（误标恢复）不应挂 archive_ref",
+                )
 
             actual_shard = solution_shards_by_qid.get(str(qid))
             declared_shard = q.get("solution_shard")

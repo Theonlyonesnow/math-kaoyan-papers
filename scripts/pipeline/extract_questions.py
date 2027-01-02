@@ -714,20 +714,33 @@ def main(argv: list[str] | None = None) -> int:
             new_stem = ch["stem"]
             old_stem = str(old.get("stem", ""))
             if normalize_text(old_stem) != normalize_text(new_stem):
-                solved = (
-                    bool(old.get("has_solution"))
-                    or bool(old.get("has_human_solution"))
-                    or bool(old.get("has_ai_solution"))
-                    or str(old["id"]) in solution_qids
+                origin_protected = (
+                    old.get("origin_status") in ("ai_revised", "ai_generated")
+                    or old.get("origin_verified") is True
                 )
-                if solved and not args.update_solved_stems:
+                if origin_protected:
+                    # P3 防呆：AI 修订/生成/误标恢复题的题干不随重抽覆盖。
                     protected_stems.append(
-                        f"{old['id']}（{rel_path}）：已有关联解答，题干实质变化默认保留旧题干，"
-                        "如需覆盖请显式传 --update-solved-stems"
+                        f"{old['id']}（{rel_path}）：origin 保护题"
+                        f"（origin_status={old.get('origin_status')!r}, "
+                        f"origin_verified={old.get('origin_verified')!r}），"
+                        "保留库内修订题干，忽略重抽差异"
                     )
                 else:
-                    old["stem"] = new_stem
-                    changed_fields.append("stem")
+                    solved = (
+                        bool(old.get("has_solution"))
+                        or bool(old.get("has_human_solution"))
+                        or bool(old.get("has_ai_solution"))
+                        or str(old["id"]) in solution_qids
+                    )
+                    if solved and not args.update_solved_stems:
+                        protected_stems.append(
+                            f"{old['id']}（{rel_path}）：已有关联解答，题干实质变化默认保留旧题干，"
+                            "如需覆盖请显式传 --update-solved-stems"
+                        )
+                    else:
+                        old["stem"] = new_stem
+                        changed_fields.append("stem")
             # Whitespace-only differences are intentionally ignored (keep old text).
 
             if old.get("score") != ch["score"]:
