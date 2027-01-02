@@ -4,34 +4,37 @@
 
 ```text
 scripts/
-├── core/        # 公共读写层（data_store.py）
+├── core/        # 公共读写层（data_store.py：v3 分片读写、origin_status 兼容、manifest 汇总）
 ├── ingest/      # 原件解析与切卷（parse_pdf.py / split_papers.py / ai_standardize_papers.py）
-├── pipeline/    # 抽取、打标、体检、重打包与站点页面生成（extract_questions / tag_questions / enrich_question_metadata / build_pages / lint_papers / repack_solutions）
-├── content/     # AI 解答、Wiki 生成、公式与知识点维护（solve_questions / polish_solutions / clean_solution_briefs / generate_wiki / linkify_wiki_qids / wrap_long_formulas / normalize_knowledge / apply_knowledge_v2 / classify_pending_knowledge / audit_knowledge）
-└── tests/       # 44 项离线单元测试（只用临时目录与 mock，不触碰真实 data/）
+├── pipeline/    # 抽取、打标、归档、体检、重打包与站点页面生成（extract_questions / tag_questions / tag_knowledge_points / sync_knowledge_tags / export_issue_archive / enrich_question_metadata / build_pages / lint_papers / repack_solutions）
+├── content/     # AI 解答、Wiki 生成与公式维护（solve_questions / polish_solutions / generate_wiki / wrap_long_formulas）
+└── tests/       # 73 项离线单元测试（只用临时目录与 mock，不触碰真实 data/）
 ```
 
-> 历史一次性补丁目录 `scripts/_legacy/` 仅保留于本地（已写入 `.gitignore` 并从 Git 索引移除）。
+> 历史一次性补丁脚本归档在 `scripts/_legacy/`（本地保留、已写入 `.gitignore` 不入库）：早期 v2 迁移与清洗脚本，以及 Wiki 2.0 / 解答审校阶段的一次性工具（`apply_knowledge_v2` / `audit_knowledge` / `classify_pending_knowledge` / `clean_solution_briefs` / `linkify_wiki_qids` / `normalize_knowledge` 等）。需要时从本地目录或 Git 历史找回。
 
 ## 数据目录结构（`data/`）
 
 ```text
 data/
-├── manifest.json            # 轻量总目录：年份列表、各科题数、已解进度、每份试卷进度
-├── taxonomy.json            # 考点分类表
-├── knowledge.json           # 核心知识点词典 + 待审新知识点缓冲池
+├── manifest.json            # 轻量总目录：年份列表、各科题数、已解进度、每份试卷进度（含 ai_revised/ai_generated 计数）
+├── taxonomy.json            # 考点分类表（28 个粗粒度 topics；待前端切换 knowledge.json 后退场）
+├── knowledge.json           # 知识点词典：49 个一级章节 + 126 个细粒度知识点（+ 待审缓冲池 pending_knowledge）
 ├── schools.json             # 校名简称/英文缩写映射表（code/name/aliases）
 ├── id_map.json              # 旧中文 ID -> 新英文短 ID 兼容映射
+├── archive/                 # 问题题原文归档（incomplete/回忆不全/疑似有误；不进站点与搜索）
+│   ├── <year>_raw_issues.json
+│   └── _index.json
 ├── 2026/
-│   ├── questions.json       # 仅存元数据 + 题干（不含长解答正文）
+│   ├── questions.json       # 仅存元数据 + 题干 + difficulty + knowledge_tags（不含长解答正文）
 │   └── solutions/           # 解答按科目/整卷分组并按体积分片，前端按需懒加载
 │       ├── MA-01.json       # 约 125 KiB 目标体积的编号 shard
 │       ├── HA-01.json
 │       └── MIX-01.json
 ├── 2025/
-│   └── questions.json       # 已抽取并标注考点；暂无 solutions/（AI 解答待生成）
+│   └── questions.json       # 已抽取并标注 topics + knowledge_tags；暂无 solutions/（AI 解答待生成）
 └── 2024/
-    └── questions.json       # 已抽取并标注考点；暂无 solutions/（AI 解答待生成）
+    └── questions.json       # 已抽取；topics/knowledge_tags 打标进行中；暂无 solutions/（AI 解答待生成）
 ```
 
 新题目 ID 规则：`<YEAR>-<SUBJ_CODE>-<SCHOOL_CODE>-<QNUM_2DIGIT>`（如 `2026-MA-SJTU-06`），同时保留 `legacy_id` 兼容旧链接。
@@ -59,7 +62,13 @@ data/
    │
    ▼ 5b. pipeline/tag_questions.py      (按年份补标 topics：只读/写 data/<year>/，支持 --dry-run/--only-missing)
    │
-   ▼ 6. pipeline/build_pages.py         (生成轻量化 topics/、wiki/ 与 papers/<year>/README.md)
+   ▼ 5c. pipeline/tag_knowledge_points.py (细粒度知识点打标 knowledge_tags + 题目有效性审核，同请求零额外费用)
+   │
+   ▼ 5d. pipeline/sync_knowledge_tags.py  (一次性：把 solutions 的 canonical 知识点名冗余写入 questions.json)
+   │
+   ▼ 5e. pipeline/export_issue_archive.py (问题题原文归档快照 -> data/archive/，隐藏不进站点)
+   │
+   ▼ 6. pipeline/build_pages.py         (生成轻量化 topics/、wiki/、archived/ 与 papers/<year>/README.md)
    │
    └─► content/solve_questions.py       (可选：批量生成多解法 AI 参考解答，人工解答永不覆盖)
 ```
@@ -90,14 +99,19 @@ data/
 ## 知识库维护与质量工具（`scripts/content/`）
 
 - `generate_wiki.py`：按 skeleton / legacy / all 范围生成 Wiki 2.0 草稿；支持 dry-run、断点续跑与人工核验页保护。调用模型前先检查目标范围和 prompt。
-- `apply_knowledge_v2.py`：将审阅后的 Wiki 2.0 词典与映射应用到题库及解答 shard，先 dry-run 审阅，再显式写入。
-- `audit_knowledge.py`、`normalize_knowledge.py`、`classify_pending_knowledge.py`：分别用于本地知识点审计、无语义别名规范化、以及生成待审分类映射草案；模型模式需显式启用。
-- `linkify_wiki_qids.py`：将 Wiki 正文中的题目 ID 转成筛题页深链；`clean_solution_briefs.py`：清理解答知识点 brief 的公式定界符。
 - `polish_solutions.py`：规范解答标题和短公式；`wrap_long_formulas.py`：保守折行超长单行展示公式（先 `--dry-run` 抽查，确认后才用 `--apply`）。
+- 历史一次性工具（`apply_knowledge_v2` / `audit_knowledge` / `classify_pending_knowledge` / `clean_solution_briefs` / `linkify_wiki_qids` / `normalize_knowledge`）已归档至 `scripts/_legacy/`（本地保留，不入库）。
 
 另见 `scripts/pipeline/enrich_question_metadata.py`（补齐缺失难度和空知识点；预览不调用服务）与 `scripts/pipeline/repack_solutions.py`（按年度显式重打包解答 shard）。
 
-离线单测共 **44 项**：`test_extract_questions_v3.py` 17 项（v3 抽题 + 章节标题/说明句回归）、`test_tag_questions_v3.py` 10 项（v3 打标）、`test_build_pages_wiki_status.py` 4 项（Wiki 状态归一化、`AI 初稿（Wiki 2.0）` 计入 AI 初稿与生成器保留正文）、`test_wrap_long_formulas.py` 13 项（长公式折行保守规则与 KaTeX 校验）；全部用临时目录和 mock，不触碰真实 `data/`：
+## P3 知识点打标与问题题归档（`scripts/pipeline/`，2027-01-02 新增）
+
+- `tag_knowledge_points.py`：细粒度知识点打标（对齐 `data/knowledge.json` 的 49 章 / 126 点，别名自动归一）+ 题目有效性审核（`ok / truncated / phantom / garbled / not_math`）合并为同一 API 请求（零额外费用）。逐题断点存于 `_parsed/kp_tag_results_<year>.json`，有效性报告 `_parsed/kp_validity_<year>.md`；支持 `--dry-run` / `--max-batches`（控制当日魔粒）/ `--apply-only`（断点写回）。计费口径：魔搭按次扣费，DeepSeek-V4.1-Flash 旗舰 2 魔粒/次（当前易 429），Qwen3.8-Flash-Next 主流 1 魔粒/次（当前稳定）；默认每批 25 题。
+- `sync_knowledge_tags.py`：一次性迁移，把 `data/<year>/solutions/` 的 canonical `knowledge_points[].name` 冗余写入 `questions.json` 的 `knowledge_tags`（2026 已完成 1,509/1,567）；新年份直接用 `tag_knowledge_points.py`，无需先有解答。
+- `export_issue_archive.py`：只读扫描三年题库，把 `incomplete: true` 与题干含 `[回忆不全]` / `[疑似有误]` / `[题目缺失]` 的题完整导出到 `data/archive/<year>_raw_issues.json`（含原题干、AI 校对说明、旧解答快照与 `archive_ref`），并生成 `_index.json`；`data/archive/` 不被 `syncPublicData()` 同步、不进 lint 与搜索。
+- `build_pages.py` 会从 `data/archive/` 生成只读隐藏页 `archived/<year>.md`（已从 localSearch 与侧边栏排除），供前端「查看原回忆记录 →」链接跳转。
+
+离线单测共 **73 项**：`test_extract_questions_v3.py` 17 项、`test_tag_questions_v3.py` 10 项、`test_build_pages_wiki_status.py` 4 项、`test_wrap_long_formulas.py` 13 项、`test_export_issue_archive.py` 7 项、`test_sync_knowledge_tags.py` 7 项、`test_tag_knowledge_points.py` 11 项、`test_origin_status.py` 4 项；全部用临时目录和 mock，不触碰真实 `data/`：
 
 ```powershell
 python -m unittest discover -s scripts/tests -v
