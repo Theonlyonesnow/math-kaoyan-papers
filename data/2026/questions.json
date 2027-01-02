@@ -8962,7 +8962,7 @@
       "数列极限",
       "函数极限与连续"
     ],
-    "stem": "2. 求极限：\n\n(1) $\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^{\\frac{k}{n}}}{n+\\frac{1}{k}}$。\n\n(2) **[疑似有误]** $\\lim_{x\\to0}\\left(\\frac{1}{\\sin x}-\\frac{\\sin x}{e^{x}-1}\\right)$。\n\n> **[AI 校对说明]** 第 (2) 小题原标注“可能有误”。按所给式子，当 $x\\to0$ 时 $\\frac{1}{\\sin x}-\\frac{\\sin x}{e^{x}-1}$ 含 $\\frac{1}{x}$ 项，极限不是有限值；疑原式应为 $\\frac{1}{\\sin x}-\\frac{1}{e^{x}-1}$ 等形式。此处保留原式。",
+    "stem": "2. 求极限：\n\n(1) $\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{2^{\\frac{k}{n}}}{n+\\frac{1}{k}}$。\n\n(2) $\\lim_{x\\to0}\\left(\\frac{1}{\\sin x}-\\frac{1}{e^{x}-1}\\right)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -8974,7 +8974,11 @@
       "Riemann 可积准则",
       "极限运算与夹逼准则",
       "Taylor 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 (2) 按字面极限不存在（左右极限 $\\pm\\infty$），按疑似原意修订为 $\\frac1{\\sin x}-\\frac1{e^{x}-1}$，极限为 $\\frac12$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NJUST-02"
   },
   {
     "id": "2026-MA-NJUST-03",
@@ -9051,7 +9055,7 @@
     "topics": [
       "函数项级数与一致收敛"
     ],
-    "stem": "5. **[疑似有误]** 设 $f(x)$ 在 $I$ 上有连续的导数，记 $F_n(x)=n f\\left(x+\\frac{1}{n}\\right)-n f(x)$。\n\n(1) 若 $I$ 为有界闭区间， $\\lbrace F_n(x)\\rbrace$ 是否一致收敛？给出理由。\n\n(2) 若 $I$ 为有界开区间， $\\lbrace F_n(x)\\rbrace$ 是否一致收敛？给出理由。\n\n> **[AI 校对说明]** 当 $I$ 为有界闭区间时，对接近右端点的 $x$， $x+\\frac{1}{n}$ 可能超出 $I$，从而 $F_n(x)$ 未必有定义；且一致收敛性需明确收敛对象与定义域。原题如此，未作改动。",
+    "stem": "5. 设 $f(x)$ 在包含 $I$ 的开区间上有连续的导数，记 $F_n(x)=n f\\left(x+\\frac{1}{n}\\right)-n f(x)$。\n\n(1) 若 $I$ 为有界闭区间， $\\lbrace F_n(x)\\rbrace$ 是否一致收敛？给出理由。\n\n(2) 若 $I$ 为有界开区间， $\\lbrace F_n(x)\\rbrace$ 是否一致收敛？给出理由。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9062,7 +9066,11 @@
     "knowledge_tags": [
       "一致连续与 Cantor 定理",
       "导数与微分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题未界定 $x+\\frac1n$ 的取值范围，补写“$f$ 在包含 $I$ 的开区间上有连续导数”（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NJUST-05"
   },
   {
     "id": "2026-MA-NJUST-06",
@@ -9345,7 +9353,7 @@
       "不定积分与定积分",
       "函数项级数与一致收敛"
     ],
-    "stem": "7. 设 $f(x)$，$g(x)$ 在 $[a,b]$ 上连续。**[疑似有误]**\n\n(1) 若 $\\left[ f(x) - f(y) \\right]\\left[ g(x) - g(y) \\right] \\ge 0$，证明：\n\n$$\n\\int_a^b f(x)\\,\\mathrm{d}x \\int_a^b g(x)\\,\\mathrm{d}x \\ge (b-a)\\int_a^b f(x)g(x)\\,\\mathrm{d}x.\n$$\n\n(2) $\\int_0^1 \\frac{f(x)}{1-f(x)}\\,\\mathrm{d}x \\le \\frac{\\int_0^1 f(x)\\,\\mathrm{d}x}{\\int_0^1 [1-f(x)]\\,\\mathrm{d}x}$。\n\n> **[AI 校对说明]** 第 (1) 问的不等式条件宜理解为对任意 $x,y \\in [a,b]$ 成立；第 (2) 问原题未给出 $f(x)$ 的取值范围（如 $0 \\le f(x) < 1$），且积分号内微分符号按排版惯例补为 $\\mathrm{d}x$，请核对原题。",
+    "stem": "7. 设 $f(x)$，$g(x)$ 在 $[a,b]$ 上连续。\n\n(1) 若对任意 $x,y\\in[a,b]$，$\\left[ f(x) - f(y) \\right]\\left[ g(x) - g(y) \\right] \\ge 0$，证明：\n\n$$\n(b-a)\\int_a^b f(x)g(x)\\,\\mathrm{d}x \\ge \\int_a^b f(x)\\,\\mathrm{d}x \\int_a^b g(x)\\,\\mathrm{d}x.\n$$\n\n(2) 若 $0\\le f(x)<1$，$\\int_0^1 \\frac{f(x)}{1-f(x)}\\,\\mathrm{d}x \\ge \\frac{\\int_0^1 f(x)\\,\\mathrm{d}x}{\\int_0^1 [1-f(x)]\\,\\mathrm{d}x}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9356,7 +9364,11 @@
     "knowledge_tags": [
       "定积分性质与 Newton-Leibniz 公式",
       "凸函数与 Jensen 不等式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "(1) 结论不等号方向相反（$f=g=x$ 反例），订正为 $(b-a)\\int fg\\ge\\int f\\int g$，条件补“对任意 $x,y$”；(2) 原 $\\le$ 方向亦不成立（$f=\\frac{x}{2-x}$ 反例）且缺取值范围，订正为 $\\ge$ 并补 $0\\le f(x)<1$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NUAA-07"
   },
   {
     "id": "2026-MA-NUAA-08",
@@ -9404,7 +9416,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "9. **[疑似有误]** 已知\n\n```math\nf(x,y) = \\begin{cases}\nx - y + \\frac{xy^2}{x^2+y^2}, & x^2+y^2 \\neq 0, \\\\\n0, & x^2+y^2 = 0.\n\\end{cases}\n```\n\n求 $f(x,y)$ 偏导存在性、可微性、连续性（???），以及 $f(x,y)$ 在 $(0,0)$ 点沿方向 $\\mathbf{l} = (\\cos\\theta, \\sin\\theta)$ 的方向导数。\n\n> **[AI 校对说明]** 原题此处表述为“偏导存在可微性连续性 (???)”，语义不完整；按字面暂整理为“偏导存在性、可微性、连续性”，具体所求请核对原题。",
+    "stem": "9. 已知\n\n```math\nf(x,y) = \\begin{cases}\nx - y + \\frac{xy^2}{x^2+y^2}, & x^2+y^2 \\neq 0, \\\\\n0, & x^2+y^2 = 0.\n\\end{cases}\n```\n\n讨论 $f(x,y)$ 在 $(0,0)$ 处的连续性、偏导数存在性与可微性，并求 $f(x,y)$ 在 $(0,0)$ 点沿方向 $\\mathbf{l} = (\\cos\\theta, \\sin\\theta)$ 的方向导数。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9415,7 +9427,11 @@
     "knowledge_tags": [
       "偏导数与全微分",
       "方向导数与多元 Taylor 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题“(???)”语缺，按解答整理为“讨论 $(0,0)$ 处连续性、偏导数存在性与可微性”（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NUAA-09"
   },
   {
     "id": "2026-MA-NUAA-10",
@@ -9433,7 +9449,7 @@
     "topics": [
       "多元函数微分"
     ],
-    "stem": "10. **[疑似有误]** $z = z(x,y)$ 存在二阶偏导，$u = x^2 - y^2$，$v = 2xy$，且 $z_{xx} + z_{yy} = 0$，用 $u,v$ 作自变量表示。\n\n> **[AI 校对说明]** 原题末句“用 $u,v$ 自变量表示”缺少被表示的对象，通常可能要求将 $z_{xx}+z_{yy}=0$ 用新变量 $u,v$ 表示；此处保留原文，请核对。",
+    "stem": "10. $z = z(x,y)$ 存在二阶偏导，$u = x^2 - y^2$，$v = 2xy$，且 $z_{xx} + z_{yy} = 0$，将该方程用 $u,v$ 作自变量表示。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9443,7 +9459,11 @@
     "solution_shard": "MA-07",
     "knowledge_tags": [
       "多元复合函数求导"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题末句缺被表示对象，明确为将 $z_{xx}+z_{yy}=0$ 用 $u,v$ 表示；$\\sqrt{u^2+v^2}$ 仅在 $(u,v)\\ne(0,0)$ 处适用（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NUAA-10"
   },
   {
     "id": "2026-MA-NUAA-11",
@@ -9517,7 +9537,7 @@
     "topics": [
       "反常积分"
     ],
-    "stem": "1. **[疑似有误]** 设常数 $a>0$，计算积分\n\n$$\n\\int_{1}^{+\\infty} \\frac{\\cos(\\ln x)}{x^{\\alpha+1}} \\,\\mathrm{d}x\n$$\n\n> **[AI 校对说明]** 题干给出 $a>0$，被积函数中却出现 $\\alpha$，两者疑似为同一参数；请核对应为 $a$ 还是 $\\alpha$（或分母指数是否应为 $a+1$）。",
+    "stem": "1. 设常数 $a>0$，计算积分\n\n$$\n\\int_{1}^{+\\infty} \\frac{\\cos(\\ln x)}{x^{a+1}} \\,\\mathrm{d}x\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9528,7 +9548,11 @@
     "knowledge_tags": [
       "含参变量积分",
       "反常积分及判别法"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干参数 $a$ 与 $\\alpha$ 混用，统一为 $a$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NKU-01"
   },
   {
     "id": "2026-MA-NKU-02",
@@ -9810,7 +9834,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "3. **\\[疑似有误]** 第二型曲面积分，取外侧， $r>0$， $\\Sigma: x^2+y^2+z^2 \\le 1$ 外侧：\n\n$$\n\\iint_{\\Sigma} y^2 \\,\\mathrm{d}y\\,\\mathrm{d}z + yz^2 \\,\\mathrm{d}z\\,\\mathrm{d}x + z^2 x \\,\\mathrm{d}x\\,\\mathrm{d}y.\n$$\n\n> **[AI 校对说明]** 题干中 $\\Sigma$ 写作球体不等式 $x^2+y^2+z^2\\le 1$ 且出现 $r>0$，但第二型曲面积分应针对曲面；疑似原题应为球面 $x^2+y^2+z^2=r^2$（或 $x^2+y^2+z^2=1$）取外侧，请核对。",
+    "stem": "3. 第二型曲面积分，取外侧， $r>0$， $\\Sigma_r: x^2+y^2+z^2 = r^2$ 外侧：\n\n$$\n\\iint_{\\Sigma} y^2 \\,\\mathrm{d}y\\,\\mathrm{d}z + yz^2 \\,\\mathrm{d}z\\,\\mathrm{d}x + z^2 x \\,\\mathrm{d}x\\,\\mathrm{d}y.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9820,7 +9844,11 @@
     "solution_shard": "MA-07",
     "knowledge_tags": [
       "Gauss 与 Stokes 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$\\Sigma$ 写作球体不等式，第二型曲面积分应针对曲面，订正为球面 $x^2+y^2+z^2=r^2$ 外侧（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-SUSTECH-03"
   },
   {
     "id": "2026-MA-SUSTECH-04",
@@ -9838,7 +9866,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "4. **\\[疑似有误]** 设 $f(x)$ 在 $(a,b)$ 二阶可导， $f(x)$ 在 $(a,b)$ 内有 $n+2$ 个零点，证明：至少存在 $n$ 个点使得 $f''(x)=f(x)$。\n\n> **[AI 校对说明]** 按常见 Rolle 定理题型，$n+2$ 个零点通常推出至少存在 $n$ 个点使 $f''(x)=0$；原题结论写作 $f''(x)=f(x)$，疑似抄录有误，请核对。",
+    "stem": "4. 设 $f(x)$ 在 $(a,b)$ 二阶可导， $f(x)$ 在 $(a,b)$ 内有 $n+2$ 个零点，证明：至少存在 $n$ 个点使得 $f''(x)=f(x)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -9849,7 +9877,10 @@
     "knowledge_tags": [
       "Rolle 定理",
       "高阶线性常微分方程"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：结论 $f''(x)=f(x)$ 正确——对 $e^xf(x)$ 用 Rolle 得 $f'+f$ 的 $n+1$ 个零点，再对 $e^{-x}(f'+f)$ 用 Rolle 得 $f''-f=0$ 的 $n$ 个零点，校对说明按常规 Rolle 题型的推测不成立，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-MA-SUSTECH-05",
@@ -10189,7 +10220,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "6. （20 分）**[疑似有误]** 记 $\\mathbb{R}^3$ 中的点 $\\mathbf{x} = (x_1, x_2, x_3)$，$\\mathbb{R}^3$ 中以原点为球心、$r > 0$ 为半径的开球记为 $B_r$，其边界为 $\\partial B_r$。设 $f : \\mathbb{R}^3 \\to \\mathbb{R}$ 具有连续的偏导数，且 $f(\\mathbf{x}) = 0$，$\\forall x \\in \\partial B_r$，证明：\n\n$$\n\\lim_{\\varepsilon \\to 0^{+}} \\iiint_{B_r \\setminus B_\\varepsilon} \\frac{x_i \\dfrac{\\partial f}{\\partial x_i}(\\mathbf{x})}{|\\mathbf{x}|^{3}} \\,\\mathrm{d}V = -4\\pi f(\\mathbf{0}).\n$$\n\n> **[AI 校对说明]** 积分中只出现了单个分量 $x_i \\dfrac{\\partial f}{\\partial x_i}$，若按此字面计算，极限为 $-\\dfrac{4\\pi}{3} f(\\mathbf{0})$；右端的 $-4\\pi f(\\mathbf{0})$ 对应的是对 $i = 1, 2, 3$ 求和（即 $\\dfrac{\\mathbf{x} \\cdot \\nabla f}{|\\mathbf{x}|^3}$）的情形。回忆版可能遗漏了求和号，此处保留原题面未作改动。",
+    "stem": "6. （20 分）记 $\\mathbb{R}^3$ 中的点 $\\mathbf{x} = (x_1, x_2, x_3)$，$\\mathbb{R}^3$ 中以原点为球心、$r > 0$ 为半径的开球记为 $B_r$，其边界为 $\\partial B_r$。设 $f : \\mathbb{R}^3 \\to \\mathbb{R}$ 具有连续的偏导数，且 $f(\\mathbf{x}) = 0$，$\\forall x \\in \\partial B_r$，证明：\n\n$$\n\\lim_{\\varepsilon \\to 0^{+}} \\iiint_{B_r \\setminus B_\\varepsilon} \\sum_{i=1}^{3}\\frac{x_i \\dfrac{\\partial f}{\\partial x_i}(\\mathbf{x})}{|\\mathbf{x}|^{3}} \\,\\mathrm{d}V = -4\\pi f(\\mathbf{0}).\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -10200,7 +10231,11 @@
     "knowledge_tags": [
       "Gauss 与 Stokes 公式",
       "含参变量积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题被积函数缺求和号（单分量按字面命题不成立，反例 $\\frac{2\\pi}{5}\\ne0$），补 $\\sum_{i=1}^{3}$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-XMU-06"
   },
   {
     "id": "2026-MA-XMU-07",
@@ -16823,7 +16858,7 @@
       "多元函数微分",
       "微分中值定理与导数应用"
     ],
-    "stem": "6. （10 分）**[疑似有误]** 设函数 $y=y(x)$ 由\n\n```math\n\\begin{cases}\nx=\\cos^{4}t,\\\\\ny=\\sin^{4}t\n\\end{cases}\n```\n\n确定，求 $\\left.\\frac{d^{2}y}{dx^{2}}\\right|_{x=\\frac{\\pi}{4}}$。\n\n> **[AI 校对说明]** 参数方程中通常对 $t$ 指定求导点；原题写作 $x=\\frac{\\pi}{4}$，疑似应为 $t=\\frac{\\pi}{4}$，请核实。",
+    "stem": "6. （10 分）设函数 $y=y(x)$ 由\n\n```math\n\\begin{cases}\nx=\\cos^{4}t,\\\\\ny=\\sin^{4}t\n\\end{cases}\n```\n\n确定，求 $\\left.\\frac{d^{2}y}{dx^{2}}\\right|_{t=\\frac{\\pi}{4}}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -16834,7 +16869,11 @@
     "knowledge_tags": [
       "隐函数与参数方程求导",
       "高阶导数与 Leibniz 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题求导点写作 $x=\\frac{\\pi}{4}$，按参数方程惯例结合 $x=\\cos^4 t$ 应为参数 $t=\\frac{\\pi}{4}$（此时 $x=\\frac14$，$y''=4$）（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-JSNU-06"
   },
   {
     "id": "2026-MA-JSNU-07",
@@ -16911,7 +16950,7 @@
       "微分中值定理与导数应用",
       "不定积分与定积分"
     ],
-    "stem": "9. （10 分）**[疑似有误]** 已知 $f(x)$ 在 $[0,2]$ 上连续，在 $(0,2)$ 上可导，且满足 $f(0)=f(2)$，证明：\n\n$$\n\\left(\\int_{0}^{2} x f(x)\\,dx\\right)^{2}\\leq \\frac{2}{3}\\int_{0}^{2}(f(x))^{2}\\,dx.\n$$\n\n> **[AI 校对说明]** 条件 $f(0)=f(2)$ 不足以保证该不等式；例如 $f(x)\\equiv 1$ 时左端为 $4$、右端为 $\\frac{4}{3}$。推测可能遗漏了 $f(0)=f(2)=0$ 或 $\\int_{0}^{2}f(x)\\,dx=0$ 等条件，请核实原题。",
+    "stem": "9. （10 分）已知 $f(x)$ 在 $[0,2]$ 上连续，在 $(0,2)$ 上可导，且满足 $f(0)=f(2)$，$\\int_{0}^{2}f(x)\\,\\mathrm{d}x=0$，证明：\n\n$$\n\\left(\\int_{0}^{2} x f(x)\\,dx\\right)^{2}\\leq \\frac{2}{3}\\int_{0}^{2}(f(x))^{2}\\,dx.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -16921,7 +16960,11 @@
     "solution_shard": "MA-12",
     "knowledge_tags": [
       "定积分性质与 Newton-Leibniz 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题条件不足（$f\\equiv1$ 反例：$4>\\frac43$），补写 $\\int_0^2 f\\,\\mathrm{d}x=0$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-JSNU-09"
   },
   {
     "id": "2026-MA-JSNU-10",
@@ -17086,7 +17129,7 @@
     "topics": [
       "函数项级数与一致收敛"
     ],
-    "stem": "15. （10 分）**[疑似有误]** 计算幂级数\n\n$$\n\\sum_{n=1}^{\\infty}(-1)^{n-1} n x^{n+1}\\quad (x\\neq k\\pi,\\ k\\neq 0)\n$$\n\n的和函数。\n\n> **[AI 校对说明]** 所给级数为幂级数，其收敛域应由 $|x|<1$ 等条件刻画；附加条件 $x\\neq k\\pi,\\ k\\neq 0$ 与幂级数无直接关系，疑似抄录时混入其他题目或漏写项，请核实原题。",
+    "stem": "15. （10 分）计算幂级数\n\n$$\n\\sum_{n=1}^{\\infty}(-1)^{n-1} n x^{n+1}\n$$\n\n的和函数。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -17097,7 +17140,11 @@
     "knowledge_tags": [
       "逐项求导与逐项积分",
       "Taylor 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "附加条件 $x\\ne k\\pi$ 与幂级数无关，系抄录混入，删去（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-JSNU-15"
   },
   {
     "id": "2026-MA-JXNU-01",
@@ -17261,7 +17308,7 @@
     "topics": [
       "数列极限"
     ],
-    "stem": "6. **[疑似有误]** 若数列 $\\lbrace x_n\\rbrace$ 有界，且满足 $\\lim_{n\\to\\infty}(x_n-x_{n-1})=0$，则数列 $\\lbrace x_n\\rbrace$ 收敛。\n\n> **[AI 校对说明]** 原命题不成立：有界且相邻项之差趋于 $0$ 的数列未必收敛，例如 $x_n=\\sin(\\ln n)$（$n\\ge1$）有界且相邻差趋于 $0$，但不收敛；原题可能缺少“单调”等条件，需核对。",
+    "stem": "6. 若数列 $\\lbrace x_n\\rbrace$ 单调有界，则数列 $\\lbrace x_n\\rbrace$ 收敛。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -17272,7 +17319,11 @@
     "knowledge_tags": [
       "单调有界定理",
       "Cauchy 收敛准则"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原命题不成立（$x_n=\\sin(\\ln n)$ 反例），补“单调”条件；补单调后相邻差趋于零为自动满足的冗余条件（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-JXNU-06"
   },
   {
     "id": "2026-MA-JXNU-07",
@@ -26528,7 +26579,7 @@
       "矩阵",
       "二次型"
     ],
-    "stem": "2.（15 分）**[疑似有误]** 设\n\n```math\nX = \\left( \\begin{array}{cc} A & B \\\\ C & D \\end{array} \\right),\n```\n\n其中 $A,B,C,D$ 均为 $n$ 阶实矩阵，且 $A$ 是可逆对称矩阵，$B^{\\mathrm{T}}=C$。\n\n(1)（10 分）证明：存在可逆矩阵 $P$，使得 $P^{\\mathrm{T}}XP$ 为分块对角矩阵。\n\n(2)（10 分）给出\n\n```math\n\\left( \\begin{array}{cc} A & B \\\\ C & D \\end{array} \\right)\n```\n\n正定的充分必要条件。\n\n> **[AI 校对说明]** 本题题首标注总分 15 分，但两个小问各标注 10 分，合计 20 分，分值标注疑似有误；已保留原分值。",
+    "stem": "2.（15 分） 设\n\n```math\nX = \\left( \\begin{array}{cc} A & B \\\\ C & D \\end{array} \\right),\n```\n\n其中 $A,B,C,D$ 均为 $n$ 阶实矩阵，且 $A$ 是可逆对称矩阵，$B^{\\mathrm{T}}=C$。\n\n(1)（10 分）证明：存在可逆矩阵 $P$，使得 $P^{\\mathrm{T}}XP$ 为分块对角矩阵。\n\n(2)（10 分）给出\n\n```math\n\\left( \\begin{array}{cc} A & B \\\\ C & D \\end{array} \\right)\n```\n\n正定的充分必要条件。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -26539,7 +26590,10 @@
     "knowledge_tags": [
       "分块矩阵与降阶公式",
       "正定矩阵与半正定矩阵"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：唯一疑点是分值标注矛盾（题首 15 分与两小问各 10 分），属回忆分值差异；数学内容完好、解答完整，题干（含原分值）按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-RUC-03",
@@ -27143,7 +27197,7 @@
       "行列式",
       "矩阵"
     ],
-    "stem": "4. **[疑似有误]** 已知\n\n```math\nA = \\begin{pmatrix}\nO & A_1 \\\\\nA_2 & O\n\\end{pmatrix},\n\\quad A_1 = \\mathrm{diag}\\left\\lbrace 1,\\frac{1}{2},\\cdots,\\frac{1}{n-1}\\right\\rbrace,\n\\quad A_2 = \\frac{1}{n}.\n```\n\n求 $\\sum_{i=1}^{n}\\sum_{j=1}^{n}A_{ij}$。\n\n> **[AI 校对说明]** 原式分块符号明显误排，已改为分块矩阵；但 $A_1$ 为 $(n-1)$ 阶对角矩阵而 $A_2$ 为标量 $1/n$，分块尺寸及求和上限 $n$ 可能不匹配，请核对 $A_2$ 是否应为同阶矩阵或分块阶数。",
+    "stem": "4. 已知\n\n```math\nA = \\begin{pmatrix}\nO_{(n-1)\\times 1} & A_1 \\\\\nA_2 & O_{1\\times (n-1)}\n\\end{pmatrix},\n\\quad A_1 = \\mathrm{diag}\\left\\lbrace 1,\\frac{1}{2},\\cdots,\\frac{1}{n-1}\\right\\rbrace,\n\\quad A_2 = \\frac{1}{n}.\n```\n\n求 $\\sum_{i=1}^{n}\\sum_{j=1}^{n}A_{ij}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -27153,7 +27207,11 @@
     "solution_shard": "HA-02",
     "knowledge_tags": [
       "分块矩阵与降阶公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "分块尺寸按可解排布写清：$A=\\begin{pmatrix}O_{(n-1)\\times1}&A_1\\\\A_2&O_{1\\times(n-1)}\\end{pmatrix}$，其中 $A_1$ 为 $(n-1)$ 阶对角阵、$A_2=\\frac1n$（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-OUC-04"
   },
   {
     "id": "2026-HA-OUC-05",
@@ -27264,7 +27322,7 @@
       "矩阵",
       "特征值与对角化"
     ],
-    "stem": "8. 已知 $X$ 是 $n$ 阶方阵，若存在正整数 $k$ 使得 $X^k=O$，则称 $X$ 是幂零矩阵。证明：\n\n(1) 若 $A,B$ 是可交换的幂零矩阵，则 $A+B$ 也是幂零矩阵。\n\n(2) 已知 $A,B$ 是 $n$ 阶方阵，若 $AB$ 是幂零矩阵，则 $BA$ 也是幂零矩阵。\n\n(3) **[疑似有误]** 若 $A$ 是幂零矩阵，证明：不存在 $n$ 阶方阵 $B$，使得 $A=B^2$。\n\n(4) 若 $A$ 是对称矩阵，则 $A$ 是幂零矩阵的充要条件为 $A=O$。\n\n> **[AI 校对说明]** 第 (3) 小问若允许 $A=O$，取 $B=O$ 即满足 $A=B^2$，命题不成立；可能缺少 $A\\neq O$ 或关于 $B$ 的其他条件，请核对原题。",
+    "stem": "8. 已知 $X$ 是 $n$ 阶方阵，若存在正整数 $k$ 使得 $X^k=O$，则称 $X$ 是幂零矩阵。证明：\n\n(1) 若 $A,B$ 是可交换的幂零矩阵，则 $A+B$ 也是幂零矩阵。\n\n(2) 已知 $A,B$ 是 $n$ 阶方阵，若 $AB$ 是幂零矩阵，则 $BA$ 也是幂零矩阵。\n\n(3) 举例说明：存在**非零**幂零矩阵 $A$ 与方阵 $B$，使得 $A=B^2$。\n\n(4) 若 $A$ 是对称矩阵，则 $A$ 是幂零矩阵的充要条件为 $A=O$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -27275,7 +27333,11 @@
     "knowledge_tags": [
       "特征值与相似对角化",
       "Jordan 标准型"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原 (3) “不存在 $B$ 使 $A=B^2$” 为假命题（$A=J_3(0)^2\\ne O$ 反例），改问向为“举例说明存在非零幂零矩阵 $A$ 与方阵 $B$ 使 $A=B^2$”（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-OUC-08"
   },
   {
     "id": "2026-HA-OUC-09",
@@ -27294,7 +27356,7 @@
       "线性变换",
       "欧氏空间与酉空间"
     ],
-    "stem": "9. **[疑似有误]** 设 $\\varphi$ 是 $n$ 维欧氏空间 $V$ 上的线性变换，$U$ 是 $V$ 的子空间，且 $U$ 是 $\\varphi$ 的不变子空间，证明：$U^{\\perp}$ 也是 $\\varphi$ 的不变子空间。\n\n> **[AI 校对说明]** 对一般线性变换该结论不成立；若 $\\varphi$ 为正交变换（或自伴变换等）则可由不变性推出 $U^{\\perp}$ 不变，题目可能缺少相应条件，请核对。",
+    "stem": "9. 设 $\\varphi$ 是 $n$ 维欧氏空间 $V$ 上的正交变换，$U$ 是 $V$ 的子空间，且 $U$ 是 $\\varphi$ 的不变子空间，证明：$U^{\\perp}$ 也是 $\\varphi$ 的不变子空间。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -27305,7 +27367,11 @@
     "knowledge_tags": [
       "不变子空间",
       "正交变换与酉变换"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题缺“正交变换”条件（一般线性变换反例已证不成立），补写之（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-OUC-09"
   },
   {
     "id": "2026-HA-CUMT-01",
@@ -28041,7 +28107,7 @@
     "topics": [
       "多项式"
     ],
-    "stem": "10. **[疑似有误]** 设 $a_1,a_2,\\cdots,a_n$ 是互异的整数，证明：$f(x)=(x-a_1)(x-a_2)\\cdots(x-a_n)$ 在有理数域上不可约。\n\n> **[AI 校对说明]** 原题结论“在有理数域上不可约”与 $f(x)$ 已写成一次因式乘积的形式相矛盾；疑原题应为 $f(x)+1$ 或其他修正，未擅自改动原题干。",
+    "stem": "10. 设 $a_1,a_2,\\cdots,a_n$ 是互异的整数，证明：$f(x)=(x-a_1)(x-a_2)\\cdots(x-a_n)-1$ 在有理数域上不可约。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -28052,7 +28118,11 @@
     "knowledge_tags": [
       "不可约多项式与 Eisenstein 判别法",
       "多项式整除与最大公因式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题 $f(x)=\\prod(x-a_i)$ 按字面显然可约（$n\\ge2$ 时已写成一次因式乘积），按常见修正题订正为 $F(x)=\\prod(x-a_i)-1$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-CUMTB-10"
   },
   {
     "id": "2026-LG-USTC-01",
@@ -38332,7 +38402,7 @@
       "矩阵",
       "特征值与对角化"
     ],
-    "stem": "2. **[疑似有误]** 设 $A,B$ 为 2 阶实方阵，满足\n\n$$\n(A+B)^4=(A+2B)^4=(A+3B)^4,\n$$\n\n证明： $AB+BA=0$。",
+    "stem": "2. 设 $A,B$ 为 2 阶实方阵，满足\n\n$$\n(A+B)^4=(A+2B)^4=(A+3B)^4=O,\n$$\n\n证明： $AB+BA=0$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38343,7 +38413,11 @@
     "knowledge_tags": [
       "Hamilton-Cayley 定理",
       "线性方程组解的结构"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干限定 2 阶实方阵，按疑似漏写 “$=O$” 的原意补写（$(A+B)^4=(A+2B)^4=(A+3B)^4=O$）（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-JNU-02"
   },
   {
     "id": "2026-HA-JNU-03",
@@ -38482,7 +38556,7 @@
       "二次型",
       "矩阵"
     ],
-    "stem": "7. **[疑似有误]** 设实对称矩阵\n\n```math\nA = \\begin{pmatrix}\nA_1 & \\beta \\\\\n\\beta^{\\mathrm{T}} & \\alpha\n\\end{pmatrix},\n```\n\n其中 $\\beta$ 为 $n-1$ 维列向量。\n\n(1) 证明： $\\alpha-\\beta^{\\mathrm{T}}A_1^{-1}\\beta>0$。\n\n(2) 若 $A$ 的非对角线元素都不大于零，即当 $i \\ne j$ 时，$a_{ij} \\le 0$，证明： $A^{-1}$ 的元素都非负。\n\n> **[AI 校对说明]** 题干未说明 $A$（或 $A_1$）正定或可逆，但 (1) 直接使用 $A_1^{-1}$ 且结论为严格大于 $0$，(2) 使用 $A^{-1}$；原题可能遗漏“$A$ 为正定矩阵”等条件，请核对原卷。",
+    "stem": "7. 设实对称正定矩阵\n\n```math\nA = \\begin{pmatrix}\nA_1 & \\beta \\\\\n\\beta^{\\mathrm{T}} & \\alpha\n\\end{pmatrix},\n```\n\n其中 $\\beta$ 为 $n-1$ 维列向量。\n\n(1) 证明： $\\alpha-\\beta^{\\mathrm{T}}A_1^{-1}\\beta>0$。\n\n(2) 若 $A$ 的非对角线元素都不大于零，即当 $i \\ne j$ 时，$a_{ij} \\le 0$，证明： $A^{-1}$ 的元素都非负。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38493,7 +38567,11 @@
     "knowledge_tags": [
       "正定矩阵与半正定矩阵",
       "分块矩阵与降阶公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题缺“$A$ 实对称正定”条件（结论需 $A_1^{-1}$ 与严格不等式），补写之（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-JNU-07"
   },
   {
     "id": "2026-HA-JNU-08",
@@ -38542,7 +38620,7 @@
     "topics": [
       "Jordan标准型与λ-矩阵"
     ],
-    "stem": "9. **[疑似有误]** 设 $A$ 为 $n$ 阶复矩阵，与 $I_n+J(0,n)$ 相似，其中 $I_n$ 为单位矩阵，$J(0,n)$ 为对角线元素为 $0$ 的 Jordan 块，即\n\n```math\nJ(0,n) = \\begin{pmatrix}\n0 & & & \\\\\n1 & 0 & & \\\\\n& 1 & 0 & \\\\\n& & 1 & 0\n\\end{pmatrix}\n```\n\n证明：存在复向量 $\\alpha\\in\\mathbb{C}^n$，使\n\n$$\n\\alpha,A\\alpha,A^2\\alpha,\\ldots,A^{n-1}\\alpha\n$$\n\n线性无关。\n\n> **[AI 校对说明]** 题称 $J(0,n)$ 为 $n$ 阶 Jordan 块，但所给矩阵仅画出 4 阶情形，可能为示意或回忆不完整；若 $n\\ne4$，应以标准 $n$ 阶 Jordan 块理解，请核对原卷。",
+    "stem": "9. 设 $A$ 为 $n$ 阶复矩阵，与 $I_n+J(0,n)$ 相似，其中 $I_n$ 为单位矩阵，$J(0,n)$ 为 $n$ 阶幂零 Jordan 块：主对角线元素为 $0$，超对角线（主对角线上方紧邻斜线）元素为 $1$。\n\n证明：存在复向量 $\\alpha\\in\\mathbb{C}^n$，使\n\n$$\n\\alpha,A\\alpha,A^2\\alpha,\\ldots,A^{n-1}\\alpha\n$$\n\n线性无关。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38553,7 +38631,11 @@
     "knowledge_tags": [
       "Jordan 标准型",
       "最小多项式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$J(0,n)$ 示意矩阵仅画 4 阶，改为 $n$ 阶文字描述（主对角线为 0、超对角线即主对角线上方紧邻斜线为 1）（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-JNU-09"
   },
   {
     "id": "2026-HA-JNU-10",
@@ -38572,7 +38654,7 @@
       "二次型",
       "特征值与对角化"
     ],
-    "stem": "10. **[疑似有误]** 设 $A$ 为实对称矩阵，证明：存在正定矩阵 $P,Q$，使\n\n```math\nPAQ = \\begin{pmatrix}\n\\lambda_1 & & & \\\\\n& \\lambda_2 & & \\\\\n& & \\ddots & \\\\\n& & & \\lambda_n\n\\end{pmatrix}\n```\n\n其中 $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\ge \\lambda_n>0$。\n\n> **[AI 校对说明]** 题干仅称 $A$ 为实对称矩阵，但结论要求所有 $\\lambda_i>0$，原题可能遗漏“$A$ 为正定矩阵”等条件，请核对。",
+    "stem": "10. 设 $A$ 为实对称正定矩阵，证明：存在正定矩阵 $P,Q$，使\n\n```math\nPAQ = \\begin{pmatrix}\n\\lambda_1 & & & \\\\\n& \\lambda_2 & & \\\\\n& & \\ddots & \\\\\n& & & \\lambda_n\n\\end{pmatrix}\n```\n\n其中 $\\lambda_1 \\ge \\lambda_2 \\ge \\cdots \\ge \\lambda_n>0$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38584,7 +38666,11 @@
       "正定矩阵与半正定矩阵",
       "正交变换与酉变换",
       "二次型与惯性定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原题缺“$A$ 正定”条件（结论要求 $\\lambda_i>0$），补写之（推断修订）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-JNU-10"
   },
   {
     "id": "2026-HA-JSNU-01",
@@ -38687,7 +38773,7 @@
     "topics": [
       "矩阵"
     ],
-    "stem": "4. （15 分）**[疑似有误]** 设 $A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$C$ 为 $m \\times n$ 阶矩阵，$D$ 为 $n \\times m$ 阶矩阵。证明：矩阵\n\n```math\nM = \\begin{pmatrix}\nA & D & \\\\\n & B & \\\\\n & & C\n\\end{pmatrix}\n```\n\n可逆的充分必要条件是 $A, B$ 均可逆，并在可逆时用 $A, B, C, D$ 及其逆矩阵表示 $M^{-1}$。\n\n> **[AI 校对说明]** 题设中各块阶数与该 $3\\times 3$ 分块阵的排布彼此不相容（第 1 行中 $A$ 为 $m$ 阶而 $D$ 为 $n\\times m$，列方向无法对齐），且结论只涉及 $A,B$ 是否可逆、未涉及对角块 $C$，疑为回忆时抄录有误。常见题型为分块上三角阵 $\\begin{pmatrix} A & D \\\\ 0 & B \\end{pmatrix}$（此时 $D$ 应为 $m\\times n$ 阶）可逆的充要条件及求逆，建议核对原题。",
+    "stem": "4. （15 分）设 $A$ 为 $m$ 阶方阵，$B$ 为 $n$ 阶方阵，$D$ 为 $m \\times n$ 阶矩阵。证明：分块上三角矩阵\n\n```math\nM = \\begin{pmatrix}\nA & D \\\\\n0 & B\n\\end{pmatrix}\n```\n\n可逆的充分必要条件是 $A, B$ 均可逆，并在可逆时用 $A, B, D$ 及其逆矩阵表示 $M^{-1}$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -38697,7 +38783,11 @@
     "solution_shard": "HA-09",
     "knowledge_tags": [
       "分块矩阵与降阶公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "原 3×3 分块阵阶数互不相容且结论与 $C$ 无关，按常见二分块上三角题型 $\\begin{pmatrix}A&D\\\\0&B\\end{pmatrix}$ 修正（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-JSNU-04"
   },
   {
     "id": "2026-HA-JSNU-05",
@@ -39466,7 +39556,7 @@
     "topics": [
       "线性变换"
     ],
-    "stem": "8. **[疑似有误]** 设 $V$ 是实数域 $\\mathbb{R}$ 上的三维线性空间，$\\alpha_1, \\alpha_2, \\alpha_3$ 和 $\\beta_1, \\beta_2, \\beta_3$ 是 $V$ 的两组基，设 $\\mathcal{A}$ 是 $V$ 上的线性变换，$\\mathcal{A}$ 在基 $\\alpha_1, \\alpha_2, \\alpha_3$ 下的矩阵为 $A$，$\\mathcal{A}$ 在基 $\\beta_1, \\beta_2, \\beta_3$ 下的矩阵为 $B$，其中\n\n```math\nA = \\begin{pmatrix} 1 & -1 & 1 \\\\ 2 & 4 & -2 \\\\ -3 & -3 & 5 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & y \\end{pmatrix}.\n```\n\n求 $y$ 的值，并求由基 $\\alpha_1, \\alpha_2, \\alpha_3$ 到基 $\\beta_1, \\beta_2, \\beta_3$ 的过渡矩阵 $P$.\n\n> **[AI 校对说明]** 原卷此题为考生标注\"可能有误\"。该题本身可解：$A$ 的特征多项式为 $-(\\lambda - 2)^{2}(\\lambda - 6)$，由 $A$ 与 $B$ 相似可得 $y = 6$；但特征值 $2$ 的几何重数为 2（$A - 2E$ 的秩为 1），故满足 $AP = PB$ 的过渡矩阵 $P$ 并不唯一（第三列为特征值 $6$ 的特征向量，前两列可在特征值 $2$ 的特征子空间中任取），若要求唯一答案需补充附加条件。另原稿把线性变换与其矩阵同记为 $A$，此处已区分为 $\\mathcal{A}$ 与 $A$，题干未作其他改动。",
+    "stem": "8. 设 $V$ 是实数域 $\\mathbb{R}$ 上的三维线性空间，$\\alpha_1, \\alpha_2, \\alpha_3$ 和 $\\beta_1, \\beta_2, \\beta_3$ 是 $V$ 的两组基，设 $\\mathcal{A}$ 是 $V$ 上的线性变换，$\\mathcal{A}$ 在基 $\\alpha_1, \\alpha_2, \\alpha_3$ 下的矩阵为 $A$，$\\mathcal{A}$ 在基 $\\beta_1, \\beta_2, \\beta_3$ 下的矩阵为 $B$，其中\n\n```math\nA = \\begin{pmatrix} 1 & -1 & 1 \\\\ 2 & 4 & -2 \\\\ -3 & -3 & 5 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & y \\end{pmatrix}.\n```\n\n求 $y$ 的值，并求由基 $\\alpha_1, \\alpha_2, \\alpha_3$ 到基 $\\beta_1, \\beta_2, \\beta_3$ 的过渡矩阵 $P$.",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -39477,7 +39567,10 @@
     "knowledge_tags": [
       "特征值与相似对角化",
       "子空间与直和分解"
-    ]
+    ],
+    "origin_status": "recall",
+    "origin_note": "复核为误标：本题可解（由相似得 $y=6$），过渡矩阵 $P$ 不唯一是特征值 2 几何重数为 2 时特征子空间取基的自由度、并非题面错误；记号 $\\mathcal A/A$ 已区分，题干按原卷回忆保留。",
+    "origin_verified": true
   },
   {
     "id": "2026-HA-HHU-09",

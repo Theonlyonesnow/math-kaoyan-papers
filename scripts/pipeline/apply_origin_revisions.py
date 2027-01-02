@@ -98,6 +98,7 @@ def apply_text_ops(text: str, ops: list[dict], qid: str, target: str, errors: li
 
 def strip_issue_markup(text: str) -> str:
     """keep 题：剥离 [疑似有误] 等题干标注与 [AI 校对说明] blockquote（限题块内调用）。"""
+    text = _norm(text)
     lines = text.split("\n")
     out = []
     for ln in lines:
@@ -114,12 +115,17 @@ def strip_issue_markup(text: str) -> str:
 BLOCK_BOUNDARY_RE = re.compile(r"^\s*(?:\d{1,2}\.\s|#{1,6}\s)")
 
 
+def _norm(s: str) -> str:
+    """归一化 papers 与 questions.json 之间的 [疑似有误] 转义差异。"""
+    return s.replace("\\[", "[").replace("\\]", "]")
+
+
 def strip_paper_block(paper: str, stem: str) -> str:
     """把通用剥离限定在该题的 papers 题块内，绝不触碰同卷其他题的标注。"""
     lines = paper.split("\n")
-    first_line = stem.strip().splitlines()[0].strip()
+    first_line = _norm(stem.strip().splitlines()[0].strip())
     start_idx = next(
-        (i for i, ln in enumerate(lines) if ln.strip() == first_line), None
+        (i for i, ln in enumerate(lines) if _norm(ln.strip()) == first_line), None
     )
     if start_idx is None:
         raise ValueError(f"papers 中未找到题块首行: {first_line[:60]!r}")
@@ -186,8 +192,14 @@ def process() -> int:
         else:
             new_stem = apply_text_ops(stem, item.get("ops", []), qid, "stem", errors)
             paper = apply_text_ops(paper, item.get("ops", []), qid, "paper", errors)
+            new_stem = apply_text_ops(new_stem, item.get("stem_only", []), qid, "stem_only", errors)
         if not errors:
             paper = apply_text_ops(paper, item.get("paper_only", []), qid, "paper_only", errors)
+        # 统一清理：修订/生成题的题干剥离残留 [AI 校对说明] 块；papers 收敛空行
+        # （目标 papers 实测无三连空行，收敛仅影响删除标注后的残留）
+        new_stem = NOTE_BLOCK_RE.sub("", new_stem)
+        new_stem = re.sub(r"\n{3,}", "\n\n", new_stem).strip()
+        paper = re.sub(r"\n{3,}", "\n\n", paper)
 
         # --- 解答 ---
         shard = item["shard"]
