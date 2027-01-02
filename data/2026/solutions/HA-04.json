@@ -432,7 +432,7 @@
         "author": "DeepSeek V4.1 Flash",
         "solved_at": "2026-12-29T22:20:17+08:00",
         "verified": false,
-        "content": "#### 解法一（按原题条件 $f(V)\\subset W$）\n\n设 $T=\\{f\\in\\mathrm{Hom}(V,V):f(V)\\subset W\\}$。\n\n由于 $f(V)\\subset W$，可将 $f$ 视为从 $V$ 到 $W$ 的线性映射；反过来，任一线性映射 $g:V\\to W$ 都可看作值域包含于 $V$ 的线性变换（因为 $W\\subset V$），且满足 $g(V)\\subset W$。因此\n\n$$\nT\\cong \\mathrm{Hom}(V,W).\n$$\n\n于是\n\n$$\n\\dim T=\\dim\\mathrm{Hom}(V,W)=\\dim V\\cdot\\dim W=nr.\n$$\n\n按题面原条件，答案为\n\n$$\n\\boxed{nr}.\n$$\n\n注意此时 $m$ 维子空间 $U$ 没有出现在条件中，这也说明题面很可能存在笔误。\n\n#### 拓展与思考\n\n若原题的真实条件如校对说明所推测，是 $f(U)\\subset W$，则\n\n$$\n\\dim T=\\dim\\mathrm{Hom}(U,W)+\\dim\\mathrm{Hom}(V/U,V)\n=mr+(n-m)n.\n$$\n\n理由是：先任取 $f|_U\\in\\mathrm{Hom}(U,W)$，共有 $mr$ 个自由度；再将定义延拓到 $V$ 的补空间，共有 $(n-m)n$ 个自由度。两种答案当 $m=n$ 时一致，均为 $nr$。"
+        "content": "#### 参考解答\n\n设 $T=\\{f\\in\\mathrm{Hom}(V,V):f(U)\\subset W\\}$。\n\n先任取 $f|_U\\in\\mathrm{Hom}(U,W)$，共有 $mr$ 个自由度；再将定义延拓到 $V$ 的补空间（即 $V/U$，维数 $n-m$），补空间上的像只须落在 $V$ 中，共有 $(n-m)n$ 个自由度。故\n\n$$\n\\dim T=\\dim\\mathrm{Hom}(U,W)+\\dim\\mathrm{Hom}(V/U,V)\n=mr+(n-m)n.\n$$\n\n#### 拓展与思考\n\n若原题条件为 $f(V)\\subset W$，则 $T\\cong\\mathrm{Hom}(V,W)$，$\\dim T=nr$；两种答案当 $m=n$ 时一致，均为 $nr$。\n"
       }
     ],
     "knowledge_points": [

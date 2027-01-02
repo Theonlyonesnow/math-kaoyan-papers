@@ -1300,7 +1300,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "1. 计算曲线积分 $\\oint_{L}\\frac{x\\,\\mathrm{d}y-y\\,\\mathrm{d}x}{16x^{2}+y^{2}}$，其中 $\\Gamma$ 为圆周 $(x-2)^{2}+y^{2}=9$，取逆时针方向。（15 分） **[疑似有误]**\n\n> **[AI 校对说明]** 积分下标为 $L$，而路径记为 $\\Gamma$，符号不一致；可能原题为同一曲线，建议核对。",
+    "stem": "1. 计算曲线积分 $\\oint_{\\Gamma}\\frac{x\\,\\mathrm{d}y-y\\,\\mathrm{d}x}{16x^{2}+y^{2}}$，其中 $\\Gamma$ 为圆周 $(x-2)^{2}+y^{2}=9$，取逆时针方向。（15 分）",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -1310,7 +1310,11 @@
     "solution_shard": "MA-01",
     "knowledge_tags": [
       "Green 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "积分下标写作 $L$ 而路径记为 $\\Gamma$，按同一曲线理解并统一记为 $\\Gamma$；解答现成（挖去原点小椭圆，Green 公式得 $\\pi/2$）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-NENU-01-2"
   },
   {
     "id": "2026-MA-NENU-01-3",
@@ -7286,7 +7290,7 @@
       "微分中值定理与导数应用",
       "不定积分与定积分"
     ],
-    "stem": "11. （16 分）**[疑似有误]** 设 $f(x)$ 在 $[0, \\pi]$ 上为正值连续函数，且\n\n$$\nI_{1} = \\int_{0}^{\\frac{\\pi}{2}} e^{f(x)} \\sin x \\ln f(x)\\,\\mathrm{d}x = 0, \\quad I_{2} = \\int_{0}^{\\frac{\\pi}{2}} e^{f(x)} \\cos x \\ln f(x)\\,\\mathrm{d}x = 0.\n$$\n\n证明：\n\n(1) 在 $[0, \\pi]$ 上至少存在 $x_{1}$，使得 $f(x_{1}) = 1$。\n\n(2) 在 $[0, \\pi]$ 上至少存在 $x_{2}, x_{3}$，使得 $f(x_{2}) = f(x_{3})$。\n\n> **[AI 校对说明]** 第 (2) 问按现有表述（$x_{2}, x_{3}$ 允许相同）结论平凡，疑原文应为「至少存在 $x_{2} \\neq x_{3}$（或 $x_{2} < x_{3}$）使得 $f(x_{2}) = f(x_{3})$」，此处保留原回忆表述未擅自改动；另原文「在 0, π 上」缺区间括号，已按上下文补为 $[0, \\pi]$，请人工核对。",
+    "stem": "11. （16 分） 设 $f(x)$ 在 $[0, \\pi]$ 上为正值连续函数，且\n\n$$\nI_{1} = \\int_{0}^{\\frac{\\pi}{2}} e^{f(x)} \\sin x \\ln f(x)\\,\\mathrm{d}x = 0, \\quad I_{2} = \\int_{0}^{\\frac{\\pi}{2}} e^{f(x)} \\cos x \\ln f(x)\\,\\mathrm{d}x = 0.\n$$\n\n证明：\n\n(1) 在 $[0, \\pi]$ 上至少存在 $x_{1}$，使得 $f(x_{1}) = 1$。\n\n(2) 在 $[0, \\pi]$ 上至少存在 $x_{2} \\ne x_{3}$，使得 $f(x_{2}) = f(x_{3})$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -7297,7 +7301,11 @@
     "knowledge_tags": [
       "介值定理与零点定理",
       "积分中值定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问字面允许 $x_2=x_3$ 时取同一点即平凡；据用户裁决补 $x_2\\ne x_3$，解答正文已给出该更强结论的完整证明。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-ECNU-11"
   },
   {
     "id": "2026-MA-ECNU-12",
@@ -11146,7 +11154,7 @@
       "函数极限与连续",
       "微分中值定理与导数应用"
     ],
-    "stem": "4. （20 分） **[疑似有误]** 设 $T(r)$ 是定义在 $[r_0,+\\infty)$（$r_0>0$）上的一个单调递增函数，且 $T(r_0)\\ge 1$。证明：\n\n(1) 若 $T(r)\\in C^0[r_0,+\\infty)$，则存在 $\\lbrace r_n\\rbrace\\subset [r_0,+\\infty)$ 满足 $r_n\\to+\\infty$，使得\n\n$$\nT\\left(r_n+\\frac{1}{T(r_n)}\\right)<2T(r_n).\n$$\n\n(2) 若 $T(r)\\in C^1[r_0,+\\infty)$，则存在 $\\lbrace r_n\\rbrace\\subset [r_0,+\\infty)$，满足 $r_n\\to+\\infty$，使得\n\n$$\nT'(r_n)<T^{1+\\varepsilon}(r_n),\\qquad \\varepsilon>0.\n$$\n\n> **[AI 校对说明]** 第 (2) 问中的 $T^{1+\\varepsilon}(r_n)$ 及量词“$\\varepsilon>0$”表述不够完整（未说明 $\\varepsilon$ 是任意还是固定），可能原意为对任意 $\\varepsilon>0$ 或 $(T(r_n))^{1+\\varepsilon}$；此处保留原式，建议人工核对。",
+    "stem": "4. （20 分） 设 $T(r)$ 是定义在 $[r_0,+\\infty)$（$r_0>0$）上的一个单调递增函数，且 $T(r_0)\\ge 1$。证明：\n\n(1) 若 $T(r)\\in C^0[r_0,+\\infty)$，则存在 $\\lbrace r_n\\rbrace\\subset [r_0,+\\infty)$ 满足 $r_n\\to+\\infty$，使得\n\n$$\nT\\left(r_n+\\frac{1}{T(r_n)}\\right)<2T(r_n).\n$$\n\n(2) 若 $T(r)\\in C^1[r_0,+\\infty)$，则存在 $\\lbrace r_n\\rbrace\\subset [r_0,+\\infty)$，满足 $r_n\\to+\\infty$，使得\n\n$$\nT'(r_n)<\\bigl(T(r_n)\\bigr)^{1+\\varepsilon},\\qquad \\text{对任意给定的 }\\varepsilon>0.\n$$",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -11156,7 +11164,11 @@
     "solution_shard": "MA-08",
     "knowledge_tags": [
       "单调有界定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问 $T^{1+\\varepsilon}(r_n)$ 记号与“$\\varepsilon>0$”量词不完整；订正为 $(T(r_n))^{1+\\varepsilon}$ 并明确 $\\varepsilon>0$ 任意给定，解答现成（有限时间爆破反证）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-TJU-04"
   },
   {
     "id": "2026-MA-TJU-05",
@@ -11175,7 +11187,7 @@
       "数列极限",
       "函数极限与连续"
     ],
-    "stem": "5. （15 分） **[疑似有误]** 设数域 $F$ 上的绝对值 $|\\cdot|$ 满足 $\\lvert x \\times y\\rvert \\le \\max\\lbrace \\lvert x\\rvert,\\lvert y\\rvert\\rbrace$，$x,y\\in\\mathbb{R}$，而且 $F$ 关于 $|\\cdot|$ 是完备的。\n\n(1) 试给出 $F$ 上级数 $\\sum_{n=1}^{\\infty} a_n$ 收敛的定义。\n\n(2) 确定 $\\sum_{n=1}^{\\infty} a_n$ 收敛与 $\\lim_{n\\to\\infty} a_n=0$ 的关系，并证明你的结论。\n\n> **[AI 校对说明]** 原题条件中的 $|x \\times y|$ 与“数域 $F$”及 $x,y\\in\\mathbb{R}$ 疑为 OCR/回忆误差；非阿基米德绝对值的三角不等式通常写作 $|x+y|\\le \\max\\lbrace |x|,|y|\\rbrace$，且应有 $x,y\\in F$。此处保留原式，建议人工核对。",
+    "stem": "5. （15 分） 设数域 $F$ 上的绝对值 $|\\cdot|$ 满足 $\\lvert x+y\\rvert \\le \\max\\lbrace \\lvert x\\rvert,\\lvert y\\rvert\\rbrace$，$x,y\\in F$，而且 $F$ 关于 $|\\cdot|$ 是完备的。\n\n(1) 试给出 $F$ 上级数 $\\sum_{n=1}^{\\infty} a_n$ 收敛的定义。\n\n(2) 确定 $\\sum_{n=1}^{\\infty} a_n$ 收敛与 $\\lim_{n\\to\\infty} a_n=0$ 的关系，并证明你的结论。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -11185,7 +11197,11 @@
     "solution_shard": "MA-08",
     "knowledge_tags": [
       "Cauchy 收敛准则"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "“$\\lvert x\\times y\\rvert$”与“$x,y\\in\\mathbb R$”同数域 $F$ 上的绝对值矛盾，系 OCR/回忆误差；据非阿基米德绝对值标准含义订正为 $\\lvert x+y\\rvert\\le\\max\\{\\lvert x\\rvert,\\lvert y\\rvert\\}$（$x,y\\in F$），解答现成（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-TJU-05"
   },
   {
     "id": "2026-MA-TJU-06",
@@ -13060,7 +13076,7 @@
     "topics": [
       "微分几何"
     ],
-    "stem": "24. **[疑似有误]** 设 $\\Sigma\\subseteq\\mathbb{R}^3$ 是 Gauss 曲率 $K\\equiv 0$ 的曲面。证明 $K$ 一定非紧，且存在开覆盖 $\\Sigma=\\cup_{\\lambda\\in\\Lambda}\\Sigma_{\\lambda}$，使得对于局部坐标变换 $\\phi_{\\lambda}:D_{\\lambda}\\to\\Sigma_{\\lambda}\\ (\\lambda\\in\\Lambda)$ 和 $\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu}\\neq\\emptyset$，成立\n\n$$\n\\phi_{\\mu}^{-1}\\circ\\phi_{\\lambda}:\\phi_{\\lambda}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu})\\to\\phi_{\\mu}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu})\n$$\n\n是仿射变换（即线性变换和平移的复合）。\n\n> **[AI 校对说明]** 原题“证明 $K$ 一定非紧”中的 $K$ 为 Gauss 曲率，疑为曲面 $\\Sigma$ 的笔误；此处保留原文，建议人工核对是否应为“证明 $\\Sigma$ 一定非紧”。后半句局部坐标条件表述较简省，亦请复核。",
+    "stem": "24. 设 $\\Sigma\\subseteq\\mathbb{R}^3$ 是 Gauss 曲率 $K\\equiv 0$ 的无边曲面。证明 $\\Sigma$ 一定非紧，且存在开覆盖 $\\Sigma=\\cup_{\\lambda\\in\\Lambda}\\Sigma_{\\lambda}$，使得对于局部坐标变换 $\\phi_{\\lambda}:D_{\\lambda}\\to\\Sigma_{\\lambda}\\ (\\lambda\\in\\Lambda)$ 和 $\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu}\\neq\\emptyset$，成立\n\n$$\n\\phi_{\\mu}^{-1}\\circ\\phi_{\\lambda}:\\phi_{\\lambda}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu})\\to\\phi_{\\mu}^{-1}(\\Sigma_{\\lambda}\\cap\\Sigma_{\\mu})\n$$\n\n是仿射变换（即线性变换和平移的复合）。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -13070,7 +13086,11 @@
     "solution_shard": "MIX-01",
     "knowledge_tags": [
       "曲面局部几何"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "“证明 $K$ 一定非紧”中的 $K$ 为 Gauss 曲率，非紧对象应为曲面 $\\Sigma$；据用户裁决同时补“无边曲面”以排除带边闭圆盘反例，解答现成（外接球切点测地线二阶变分 + 局部欧氏坐标转移为仿射变换）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-AD-FDU-24"
   },
   {
     "id": "2026-MA-DLUT-01",
@@ -14210,7 +14230,7 @@
       "数项级数",
       "函数项级数与一致收敛"
     ],
-    "stem": "11. **[疑似有误]** 数列 $\\lbrace a_n\\rbrace$ 满足 $a_0=1$，$a_1=1$，$a_n=a_{n-1}+2a_{n-2}$（$n\\ge2$）。\n\n(1) 证明：$\\left(\\frac{5}{3}\\right)^{n-1}\\le a_n\\le 3^{n-1}$。\n\n(2) 证明：$\\sum_{n=1}^{\\infty}\\frac{1}{\\ln a_n}$ 发散，$\\sum_{n=1}^{\\infty}\\frac{1}{a_n}$ 收敛。\n\n(3) 若 $\\lim_{n\\to\\infty}\\frac{a_n}{a_{n+1}}$ 存在，求幂级数 $\\sum_{n=1}^{\\infty}a_n x^n$ 的收敛半径以及收敛区间内的和函数。\n\n> **[AI 校对说明]** 第 (2) 问中 $\\sum_{n=1}^{\\infty}\\frac{1}{\\ln a_n}$ 在 $n=1$ 时 $\\ln a_1=0$，该项无定义；原题可能应从 $n=2$ 起求和或排除 $n=1$。此处保留原表述，未作改动。",
+    "stem": "11. 数列 $\\lbrace a_n\\rbrace$ 满足 $a_0=1$，$a_1=1$，$a_n=a_{n-1}+2a_{n-2}$（$n\\ge2$）。\n\n(1) 证明：$\\left(\\frac{5}{3}\\right)^{n-1}\\le a_n\\le 3^{n-1}$。\n\n(2) 证明：$\\sum_{n=2}^{\\infty}\\frac{1}{\\ln a_n}$ 发散，$\\sum_{n=1}^{\\infty}\\frac{1}{a_n}$ 收敛。\n\n(3) 若 $\\lim_{n\\to\\infty}\\frac{a_n}{a_{n+1}}$ 存在，求幂级数 $\\sum_{n=1}^{\\infty}a_n x^n$ 的收敛半径以及收敛区间内的和函数。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -14222,7 +14242,11 @@
       "单调有界定理",
       "Cauchy 收敛准则",
       "逐项求导与逐项积分"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$a_1=1$ 使 $\\ln a_1=0$，首项无定义；据用户裁决将第 (2) 问该级数下限改为 $n=2$，有限项不影响敛散性，解答现成。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-TYUT-11"
   },
   {
     "id": "2026-MA-TYUT-12",
@@ -19530,7 +19554,7 @@
     "topics": [
       "曲线与曲面积分"
     ],
-    "stem": "4. （15 分）**[疑似有误]** 计算曲面积分 $\\iint_\\Sigma \\frac{x\\,\\mathrm{d}y\\,\\mathrm{d}z+y\\,\\mathrm{d}z\\,\\mathrm{d}x+z\\,\\mathrm{d}x\\,\\mathrm{d}y}{(x^2+y^2+z^2)^{\\frac{3}{2}}}$，其中 $\\Sigma: x^2+2y^2+3^2=1$，取外侧。\n\n> **[AI 校对说明]** 原题曲面方程写作 $x^2+2y^2+3^2=1$，其中 $3^2$ 疑似 OCR/抄录时丢失变量 $z$；按常见题形可能为 $x^2+2y^2+3z^2=1$。此处保留原式，请核实。",
+    "stem": "4. （15 分） 计算曲面积分 $\\iint_\\Sigma \\frac{x\\,\\mathrm{d}y\\,\\mathrm{d}z+y\\,\\mathrm{d}z\\,\\mathrm{d}x+z\\,\\mathrm{d}x\\,\\mathrm{d}y}{(x^2+y^2+z^2)^{\\frac{3}{2}}}$，其中 $\\Sigma: x^2+2y^2+3z^2=1$，取外侧。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -19540,7 +19564,11 @@
     "solution_shard": "MA-13",
     "knowledge_tags": [
       "Gauss 与 Stokes 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "曲面方程 $x^2+2y^2+3^2=1$ 即 $x^2+2y^2=-8$ 无实点，系 $3z^2$ 漏识变量 $z$；据用户裁决订正为椭球面 $x^2+2y^2+3z^2=1$，解答现成（挖去小球 + 高斯公式，通量 $4\\pi$ 与椭球形状无关；推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-XTU-04"
   },
   {
     "id": "2026-MA-XTU-05",
@@ -20080,7 +20108,7 @@
       "多元函数微分",
       "曲线与曲面积分"
     ],
-    "stem": "15. **[疑似有误]** 设 $\\Omega$ 为 $\\mathbb{R}^2$ 上的光滑简单连通区域，$f(\\mathbf{x})\\in C^2(\\Omega)$，若 $\\frac{\\partial^2 f}{\\partial x_1^2}+\\frac{\\partial^2 f}{\\partial x_2^2}=0,\\ \\forall \\mathbf{x}=(x_1,x_2)\\in\\Omega$，则称 $f$ 为 $\\Omega$ 上的调和函数。\n\n(1) 证明：\n\n$$\n\\iint_{\\Omega}\\left(\\frac{\\partial^2 f}{\\partial x_1^2}+\\frac{\\partial^2 f}{\\partial x_2^2}\\right)\\mathrm{d}\\sigma=\\int_{\\partial\\Omega}\\frac{\\partial f}{\\partial \\mathbf{n}}\\,\\mathrm{d}s,\n$$\n\n其中 $\\mathbf{n}$ 是 $\\partial\\Omega$ 的单位外法向量。\n\n(2) 证明：$f$ 为 $\\Omega$ 上的调和函数当且仅当\n\n$$\nf(\\mathbf{x})=\\frac{1}{2\\pi r}\\int_{\\partial B(\\mathbf{x},r)}f(\\mathbf{x})\\,\\mathrm{d}s=\\frac{1}{\\pi r^2}\\iint_{B(\\mathbf{x},r)}f(\\mathbf{x})\\,\\mathrm{d}\\sigma.\n$$\n\n其中 $B(\\mathbf{x},r)$ 是以 $\\mathbf{x}$ 为圆心、以 $r$ 为半径的闭球。\n\n> **[AI 校对说明]** 第 (2) 问中两个积分内的 $f(\\mathbf{x})$ 疑应为 $f(\\mathbf{y})$（积分变量），否则右端把 $f$ 在边界与圆盘上的平均值写成了 $f(\\mathbf{x})$ 自身；此处疑似原题抄录有误，已保留原文未作改动。",
+    "stem": "15. 设 $\\Omega$ 为 $\\mathbb{R}^2$ 上的光滑简单连通区域，$f(\\mathbf{x})\\in C^2(\\Omega)$，若 $\\frac{\\partial^2 f}{\\partial x_1^2}+\\frac{\\partial^2 f}{\\partial x_2^2}=0,\\ \\forall \\mathbf{x}=(x_1,x_2)\\in\\Omega$，则称 $f$ 为 $\\Omega$ 上的调和函数。\n\n(1) 证明：\n\n$$\n\\iint_{\\Omega}\\left(\\frac{\\partial^2 f}{\\partial x_1^2}+\\frac{\\partial^2 f}{\\partial x_2^2}\\right)\\mathrm{d}\\sigma=\\int_{\\partial\\Omega}\\frac{\\partial f}{\\partial \\mathbf{n}}\\,\\mathrm{d}s,\n$$\n\n其中 $\\mathbf{n}$ 是 $\\partial\\Omega$ 的单位外法向量。\n\n(2) 证明：$f$ 为 $\\Omega$ 上的调和函数当且仅当\n\n$$\nf(\\mathbf{x})=\\frac{1}{2\\pi r}\\int_{\\partial B(\\mathbf{x},r)}f(\\mathbf{y})\\,\\mathrm{d}s=\\frac{1}{\\pi r^2}\\iint_{B(\\mathbf{x},r)}f(\\mathbf{y})\\,\\mathrm{d}\\sigma.\n$$\n\n其中 $B(\\mathbf{x},r)$ 是以 $\\mathbf{x}$ 为圆心、以 $r$ 为半径的闭球，$B(\\mathbf{x},r)\\subset\\Omega$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -20092,7 +20120,11 @@
       "Green 公式",
       "含参变量积分",
       "积分中值定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问两个积分内的 $f(\\mathbf x)$ 与球心固定点重名，按平均值公式订正为积分变量 $f(\\mathbf y)$，并明确 $B(\\mathbf x,r)\\subset\\Omega$；解答现成（散度定理 + 球面平均求导）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-UESTC-15"
   },
   {
     "id": "2026-MA-FZU-01",
@@ -20631,7 +20663,7 @@
       "微分中值定理与导数应用",
       "不定积分与定积分"
     ],
-    "stem": "12. 已知 $f(x)$ 在 $[0, 1]$ 上可导且 $f(0) = f(1) = 0$，求证：（10 分）**[疑似有误]**\n\n    (1) $\\left|\\int_{0}^{1} f(x) dx\\right| \\leq \\frac{1}{4}\\max\\limits_{x \\in [0, 1]} |f'(x)|$。（4 分）\n\n    (2) $\\left(\\int_{0}^{1} f(x) dx\\right)^{2} \\leq \\frac{1}{12}\\left(\\int_{0}^{1} |f'(x)| dx\\right)^{2}$，并指出取等条件。（6 分）\n\n    > **[AI 校对说明]** 第 (2) 问数据疑似有误：取 $f(x) = x(1 - x)$（满足 $f(0) = f(1) = 0$），有 $\\int_{0}^{1} f = \\frac{1}{6}$，$\\int_{0}^{1}|f'(x)|dx = \\frac{1}{2}$，此时左端为 $\\frac{1}{36}$，右端为 $\\frac{1}{12}\\times\\frac{1}{4} = \\frac{1}{48}$，不等式不成立。结合取等情形（$f(x) = x(1-x)$ 时 $\\int_{0}^{1}(f'(x))^{2}dx = \\frac{1}{3}$，恰有 $\\frac{1}{36} = \\frac{1}{12}\\times\\frac{1}{3}$），合理猜测原题为 $\\left(\\int_{0}^{1} f(x) dx\\right)^{2} \\leq \\frac{1}{12}\\int_{0}^{1}(f'(x))^{2} dx$；此外若保留 $(\\int_{0}^{1}|f'(x)|dx)^{2}$ 的形式，则常数应为 $\\frac{1}{4}$。此处保留原回忆表述，供人工核对。",
+    "stem": "12. 已知 $f(x)$ 在 $[0, 1]$ 上可导且 $f(0) = f(1) = 0$，求证：（10 分）\n\n    (1) $\\left|\\int_{0}^{1} f(x) dx\\right| \\leq \\frac{1}{4}\\max\\limits_{x \\in [0, 1]} |f'(x)|$。（4 分）\n\n    (2) $\\left(\\int_{0}^{1} f(x) dx\\right)^{2} \\leq \\frac{1}{12}\\int_{0}^{1}(f'(x))^{2} dx$，并指出取等条件。（6 分）",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -20642,7 +20674,11 @@
     "knowledge_tags": [
       "积分中值定理",
       "定积分性质与 Newton-Leibniz 公式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问字面 $\\frac1{12}\\left(\\int_0^1|f'|\\right)^2$ 被 $f(x)=x(1-x)$ 证伪（$\\frac1{36}>\\frac1{48}$）；据用户裁决订正为 $\\frac1{12}\\int_0^1(f'(x))^2\\,\\mathrm dx$，与取等条件 $f=Cx(1-x)$ 及解答中的 Cauchy–Schwarz 估计吻合（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-FJNU-12"
   },
   {
     "id": "2026-MA-SUDA-01",
@@ -23806,7 +23842,7 @@
     "topics": [
       "微分中值定理与导数应用"
     ],
-    "stem": "7. **[疑似有误]** 设函数 $f(x), g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内具有二阶导数且存在相等的最大值，$f(a)=g(a)$，$g(b)=g(b)$，证明：存在 $\\xi \\in (a,b)$，使得 $f''(\\xi)=g''(\\xi)$。\n\n> **[AI 校对说明]** 题干中 $g(b)=g(b)$ 疑为 $f(b)=g(b)$ 的笔误；按常见题型应为 $f(a)=g(a)$、$f(b)=g(b)$。",
+    "stem": "7. 设函数 $f(x), g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内具有二阶导数且在 $(a,b)$ 内分别取得相等的最大值，$f(a)=g(a)$，$f(b)=g(b)$，证明：存在 $\\xi \\in (a,b)$，使得 $f''(\\xi)=g''(\\xi)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -23817,7 +23853,11 @@
     "knowledge_tags": [
       "Rolle 定理",
       "介值定理与零点定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "据用户裁决作双修订：$g(b)=g(b)$ 订正为 $f(b)=g(b)$，并把“存在相等的最大值”明确为在开区间 $(a,b)$ 内分别取得相等的最大值（否则端点反例 $f=1-x^2,g=1-x$ 成立）；解答现成（三零点 + 两次 Rolle），反例保留在「拓展与思考」。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CHD-07"
   },
   {
     "id": "2026-MA-CHD-08",
@@ -24543,7 +24583,7 @@
     "topics": [
       "傅里叶级数"
     ],
-    "stem": "7. （12 分）**[疑似有误]** 设 $f(x)$ 在 $[-\\pi, \\pi]$ 上连续，且导函数 $f'(x)$ 可积和绝对可积，若有\n\n$$\nf(x) \\sim \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left( a_n \\cos nx + b_n \\sin nx \\right), \\quad x \\in [-\\pi, \\pi].\n$$\n\n证明：\n\n$$\nf'(x) \\sim \\frac{c}{2} + \\sum_{n=1}^{\\infty} \\left[ \\left( n b_n + (-1)^{n} c \\right) \\cos nx - n a_n \\sin nx \\right], \\quad x \\in [-\\pi, \\pi].\n$$\n\n其中 $c = \\frac{f(-\\pi) + f(\\pi)}{\\pi}$，且 $c = \\lim_{n \\to \\infty} \\left[ (-1)^{n-1} n b_n \\right]$。\n\n> **[AI 校对说明]** 题干给出的 $c = \\frac{f(-\\pi) + f(\\pi)}{\\pi}$ 与待证结论中的 $(-1)^{n} c$ 项以及 $c = \\lim_{n \\to \\infty} \\left[ (-1)^{n-1} n b_n \\right]$ 不相容。由分部积分（利用 $f'$ 可积、Riemann–Lebesgue 引理）可得 $n b_n \\to (-1)^{n} \\frac{f(-\\pi) - f(\\pi)}{\\pi}$，故 $c$ 应为 $\\frac{f(\\pi) - f(-\\pi)}{\\pi}$ 方能自洽（此时结论公式与极限式同时成立）。原题疑将“$-$”误记为“$+$”，此处保留原文，未作改动。",
+    "stem": "7. （12 分） 设 $f(x)$ 在 $[-\\pi, \\pi]$ 上连续，且导函数 $f'(x)$ 可积和绝对可积，若有\n\n$$\nf(x) \\sim \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} \\left( a_n \\cos nx + b_n \\sin nx \\right), \\quad x \\in [-\\pi, \\pi].\n$$\n\n证明：\n\n$$\nf'(x) \\sim \\frac{c}{2} + \\sum_{n=1}^{\\infty} \\left[ \\left( n b_n + (-1)^{n} c \\right) \\cos nx - n a_n \\sin nx \\right], \\quad x \\in [-\\pi, \\pi].\n$$\n\n其中 $c = \\frac{f(\\pi) - f(-\\pi)}{\\pi}$，且 $c = \\lim_{n \\to \\infty} \\left[ (-1)^{n-1} n b_n \\right]$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -24554,7 +24594,11 @@
     "knowledge_tags": [
       "逐项求导与逐项积分",
       "Fourier 级数收敛定理"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干 $c=\\frac{f(-\\pi)+f(\\pi)}{\\pi}$ 与待证系数 $(-1)^n c$ 及 $c=\\lim(-1)^{n-1}nb_n$ 不相容（反例 $f(x)=x$）；据用户裁决订正为 $c=\\frac{f(\\pi)-f(-\\pi)}{\\pi}$，解答现成（分部积分 + Riemann–Lebesgue 引理）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-MA-CNU-07"
   },
   {
     "id": "2026-MA-CNU-08",
@@ -31298,7 +31342,7 @@
     "topics": [
       "线性变换"
     ],
-    "stem": "7. **[疑似有误]** 设 $V$ 是 $n$ 维线性空间，$U,W$ 分别是 $V$ 的 $m$ 维和 $r$ 维线性子空间，设 $T$ 是所有满足 $f(V)\\subset W$ 的 $V$ 的线性变换所构成的线性空间，则 $\\dim T=$ ______。（用 $n,m,r$ 表示）\n\n> **[AI 校对说明]** 题干引入了 $m$ 维子空间 $U$，但条件写为 $f(V)\\subset W$，$U$ 未被使用；结合“用 $n,m,r$ 表示”，原题条件很可能是 $f(U)\\subset W$。此处按原题保留 $f(V)\\subset W$，请人工核对。",
+    "stem": "7. 设 $V$ 是 $n$ 维线性空间，$U,W$ 分别是 $V$ 的 $m$ 维和 $r$ 维线性子空间，设 $T$ 是所有满足 $f(U)\\subset W$ 的 $V$ 的线性变换所构成的线性空间，则 $\\dim T=$ ______。（用 $n,m,r$ 表示）",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -31309,7 +31353,11 @@
     "knowledge_tags": [
       "线性变换的核与像",
       "子空间与直和分解"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干已引入 $m$ 维子空间 $U$ 且要求“用 $n,m,r$ 表示”，字面条件 $f(V)\\subset W$ 使 $U$ 未使用；据用户裁决订正为 $f(U)\\subset W$，答案 $\\dim T=\\dim\\mathrm{Hom}(U,W)+\\dim\\mathrm{Hom}(V/U,V)=mr+(n-m)n$（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-ECNU-07"
   },
   {
     "id": "2026-HA-ECNU-08",
@@ -34046,7 +34094,7 @@
     "topics": [
       "矩阵"
     ],
-    "stem": "9. **[疑似有误]** 设 $M$ 是方阵集合，对任意 $A \\in M$，$A$ 可逆，映射 $f: M \\to \\mathbb{R}$ 满足 $f(A) \\neq 0$，$f(AB)=f(A)f(B)$，证明：对任意 $X, Y \\in M$，$X, Y$ 相似则 $f(X)=f(Y)$。\n\n> **[AI 校对说明]** 题干中 $M$ 是方阵集合疑为全体可逆方阵的集合，且未说明 $M$ 对乘法封闭；否则 $f(AB)$ 以及相似变换中 $P$ 是否属于 $M$ 不明确。",
+    "stem": "9. 设 $M$ 是同阶全体可逆方阵组成的集合，映射 $f: M \\to \\mathbb{R}$ 满足 $f(A) \\neq 0$，$f(AB)=f(A)f(B)$，证明：对任意 $X, Y \\in M$，$X, Y$ 相似则 $f(X)=f(Y)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -34056,7 +34104,11 @@
     "solution_shard": "HA-06",
     "knowledge_tags": [
       "特征值与相似对角化"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干仅称 $M$ 为方阵集合且其中元素可逆，未说明对乘法封闭及相似变换矩阵 $P,P^{-1}$ 属于 $M$；据用户裁决明确 $M$ 为同阶全体可逆方阵组成的集合，证明现成（推断修订，非逐字原卷）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SUSTECH-09"
   },
   {
     "id": "2026-HA-XMU-01",
@@ -34924,7 +34976,7 @@
       "特征值与对角化",
       "矩阵"
     ],
-    "stem": "2. **[疑似有误]** 设 $A$ 为 $n$ 阶幂等矩阵，即 $A^2=A$。证明：\n\n(1) $A$ 可以对角化。\n\n(2) $\\mathrm{tr}(A)=\\#(A)$。\n\n> **[AI 校对说明]** 第 (2) 问中的 $\\#(A)$ 疑似为矩阵的秩 $\\mathrm{rank}(A)$ 的 OCR/排版误识；幂等矩阵满足 $\\mathrm{tr}(A)=\\mathrm{rank}(A)$，此处保留原文待核。",
+    "stem": "2. 设 $A$ 为 $n$ 阶幂等矩阵，即 $A^2=A$。证明：\n\n(1) $A$ 可以对角化。\n\n(2) $\\mathrm{tr}(A)=\\mathrm{rank}(A)$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -34936,7 +34988,11 @@
       "特征值与相似对角化",
       "最小多项式",
       "线性变换的核与像"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "$\\#(A)$ 系 $\\mathrm{rank}(A)$ 的 OCR/排版误识；幂等矩阵满足 $\\mathrm{tr}(A)=\\mathrm{rank}(A)$，解答现成（$V=\\mathrm{Im}A\\oplus\\ker A$）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-AG-JLU-02"
   },
   {
     "id": "2026-AG-JLU-03",
@@ -37668,7 +37724,7 @@
     "topics": [
       "常微分方程"
     ],
-    "stem": "4. **[疑似有误]** 已知 $y'' - y' - 2y = f(x)$ 的有界解为 $\\varphi(x)$，证明：若 $f$ 是周期为 $T$ 的连续函数，$\\varphi(x)$ 则 $\\varphi$ 也是周期为 $T$ 的连续函数。\n\n> **[AI 校对说明]** 题干中 $\\varphi(x)$ 则 $\\varphi$ 一段疑似 OCR 重复或语序错乱，可能原意为“则 $\\varphi(x)$ 也是周期为 $T$ 的连续函数”。此处保留原文，未作改动。",
+    "stem": "4. 已知 $y'' - y' - 2y = f(x)$ 的有界解为 $\\varphi(x)$，证明：若 $f$ 是周期为 $T$ 的连续函数，则 $\\varphi$ 也是周期为 $T$ 的连续函数。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -37679,7 +37735,11 @@
     "knowledge_tags": [
       "高阶线性常微分方程",
       "函数概念与初等函数"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "“$\\varphi(x)$ 则 $\\varphi$”系 OCR 重复/语序错乱；删除多余的 $\\varphi(x)$，解答现成（齐次方程无非零全实轴有界解 ⇒ 有界解唯一 ⇒ $T$-周期）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-LO-SDU-04-2"
   },
   {
     "id": "2026-LO-SDU-05-2",
@@ -42171,7 +42231,7 @@
       "特征值与对角化",
       "线性方程组与向量空间"
     ],
-    "stem": "6. （20 分） **[疑似有误]** 解答如下问题：\n\n(1) 设 $A\\in\\mathbb{R}^{n\\times n}$ 满足 $A^2=E_n$，证明：一定存在可逆矩阵 $C$，使得\n\n```math\nC^{-1}AC=\\begin{pmatrix} E_s & O \\\\ O & -E_{n-s} \\end{pmatrix}.\n```\n\n(2) $n$ 为奇数，如果存在矩阵 $A_1,A_2,\\cdots,A_k\\in\\mathbb{R}^{n\\times n}$，使得对于任意实数 $x_1,x_2,\\cdots,x_n$，均有\n\n$$\n\\left(x_1A_1+x_2A_2+\\cdots+x_kA_k\\right)^2=\\left(x_1^2+x_2^2+\\cdots+x_k^2\\right)E_n\n$$\n\n成立，证明： $k=1$。\n\n> **[AI 校对说明]** 第 (2) 问中“对于任意实数 $x_1,x_2,\\cdots,x_n$” 的变量个数为 $n$，而矩阵 $A_1,A_2,\\cdots,A_k$ 及右端平方和均为 $k$ 项，二者不一致，疑似原题应为“任意实数 $x_1,x_2,\\cdots,x_k$”。此处保留原文，未作改动。",
+    "stem": "6. （20 分） 解答如下问题：\n\n(1) 设 $A\\in\\mathbb{R}^{n\\times n}$ 满足 $A^2=E_n$，证明：一定存在可逆矩阵 $C$，使得\n\n```math\nC^{-1}AC=\\begin{pmatrix} E_s & O \\\\ O & -E_{n-s} \\end{pmatrix}.\n```\n\n(2) $n$ 为奇数，如果存在矩阵 $A_1,A_2,\\cdots,A_k\\in\\mathbb{R}^{n\\times n}$，使得对于任意实数 $x_1,x_2,\\cdots,x_k$，均有\n\n$$\n\\left(x_1A_1+x_2A_2+\\cdots+x_kA_k\\right)^2=\\left(x_1^2+x_2^2+\\cdots+x_k^2\\right)E_n\n$$\n\n成立，证明： $k=1$。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -42183,7 +42243,11 @@
       "子空间与直和分解",
       "特征值与相似对角化",
       "最小多项式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "第 (2) 问恒等式涉及 $k$ 个矩阵 $A_1,\\dots,A_k$ 与 $k$ 项平方和，原文却写“任意实数 $x_1,\\dots,x_n$”；订正为 $x_1,\\dots,x_k$，解答现成。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SUDA-06"
   },
   {
     "id": "2026-HA-SUDA-07",
@@ -43227,7 +43291,7 @@
     "topics": [
       "线性方程组与向量空间"
     ],
-    "stem": "5. **[疑似有误]** 以矩阵\n\n    ```math\n    \\begin{pmatrix}\n    1 & 0 & a & b \\\\\n    0 & 1 & c & 0 \\\\\n    a & c & 0 & -e \\\\\n    b & a & e & 0\n    \\end{pmatrix}\n    ```\n\n    为系数阵的方程组，若以 $x_3,x_4$ 为自由未知量，求 $a,b,c,d,\\varepsilon,e$ 满足的关系。\n\n> **[AI 校对说明]** 题干矩阵中只出现 $a,b,c,e$，未见 $d$ 与 $\\varepsilon$，而问题要求 $a,b,c,d,\\varepsilon,e$ 的关系，疑似原题抄录或 OCR 有误；请核对原题。",
+    "stem": "5. 以矩阵\n\n    ```math\n    \\begin{pmatrix}\n    1 & 0 & a & b \\\\\n    0 & 1 & c & d \\\\\n    a & c & 0 & -e \\\\\n    b & d & \\varepsilon & 0\n    \\end{pmatrix}\n    ```\n\n    为系数阵的方程组，若以 $x_3,x_4$ 为自由未知量，求 $a,b,c,d,\\varepsilon,e$ 满足的关系。",
     "incomplete": false,
     "has_solution": true,
     "has_human_solution": false,
@@ -43238,7 +43302,11 @@
     "knowledge_tags": [
       "线性方程组解的结构",
       "矩阵的秩与 Sylvester 不等式"
-    ]
+    ],
+    "origin_status": "ai_revised",
+    "origin_note": "题干矩阵仅出现 $a,b,c,e$，所问却为 $a,b,c,d,\\varepsilon,e$ 的关系；据用户裁决按 3 处 OCR 字符还原为第 2 行末 $d$、第 4 行第 2 列 $d$、第 4 行第 3 列 $\\varepsilon$（推断修订，非逐字原卷）。题干未显式限定数域，沿用解答按实数域求解（实数域下 $a=b=c=d=e=\\varepsilon=0$；关系 $a^2+c^2=0,b^2+d^2=0,e+\\varepsilon=0,\\varepsilon=ab+cd$ 在复数域亦成立）。",
+    "origin_verified": false,
+    "archive_ref": "archive/2026_raw_issues.json#2026-HA-SWJTU-05"
   },
   {
     "id": "2026-HA-SWJTU-01-2",
