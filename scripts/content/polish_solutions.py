@@ -16,7 +16,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOLUTION_DIR = ROOT / "data" / "2026" / "solutions"
+DATA_DIR = ROOT / "data"
 MAX_INLINE_MATH_CHARS = 45
 MAX_SAMPLES = 5
 
@@ -245,10 +245,16 @@ def main() -> int:
         help="将规范化结果写回原分包；请先检查 dry-run 输出",
     )
     parser.add_argument(
+        "--year",
+        type=int,
+        default=None,
+        help="指定年份（如 2026）；不传且未指定 --solution-dir 时扫描全部 data/*/solutions/",
+    )
+    parser.add_argument(
         "--solution-dir",
         type=Path,
-        default=DEFAULT_SOLUTION_DIR,
-        help="解答分包目录（默认 data/2026/solutions）",
+        default=None,
+        help="显式指定解答分包目录（优先级高于 --year）",
     )
     parser.add_argument(
         "--samples",
@@ -272,7 +278,12 @@ def main() -> int:
     }
     all_samples: list[tuple[bool, bool, str, int, str, str, str]] = []
 
-    solution_paths = sorted(args.solution_dir.glob("*.json"))
+    if args.solution_dir is not None:
+        solution_paths = sorted(args.solution_dir.glob("*.json"))
+    elif args.year is not None:
+        solution_paths = sorted((DATA_DIR / str(args.year) / "solutions").glob("*.json"))
+    else:
+        solution_paths = sorted(DATA_DIR.glob("*/solutions/*.json"))
     for path in solution_paths:
         pack_name = path.stem
         stats, samples = polish_pack(path, dry_run=dry_run, sample_budget=args.samples)

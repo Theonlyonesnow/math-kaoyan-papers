@@ -555,7 +555,7 @@ def extract_wiki() -> tuple[dict[str, str], list[FormulaEdit]]:
 def extract_solutions() -> tuple[dict[str, dict], list[FormulaEdit]]:
     shards: dict[str, dict] = {}
     formulas: list[FormulaEdit] = []
-    files = sorted((ROOT / "data" / "2026" / "solutions").glob("*.json"))
+    files = sorted((ROOT / "data").glob("*/solutions/*.json"))
     for p in files:
         rel = p.relative_to(ROOT).as_posix()
         data = json.loads(p.read_bytes().decode("utf-8"))

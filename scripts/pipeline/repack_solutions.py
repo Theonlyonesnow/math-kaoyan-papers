@@ -15,9 +15,14 @@ for _sub in ("core", "pipeline", "content"):
 import data_store as ds  # noqa: E402
 
 
+def _default_year() -> int:
+    years = ds.list_data_years()
+    return years[0] if years else 2026
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="按试卷分组并重打包年度解答分片")
-    parser.add_argument("--year", type=int, default=2026)
+    parser.add_argument("--year", type=int, default=_default_year())
     parser.add_argument("--target-kb", type=int, default=125)
     parser.add_argument("--max-kb", type=int, default=160)
     args = parser.parse_args()

@@ -155,9 +155,14 @@ def apply_missing_metadata(
     return changed
 
 
+def _default_year() -> int:
+    years = ds.list_data_years()
+    return years[0] if years else 2026
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="补齐 v3 解答 shard 中缺失的难度与知识点")
-    parser.add_argument("--year", type=int, default=2026)
+    parser.add_argument("--year", type=int, default=_default_year())
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--sleep", type=float, default=4.0)

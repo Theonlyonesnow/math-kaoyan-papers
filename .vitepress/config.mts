@@ -414,6 +414,26 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        // Slim localSearch index: skip topics/ pages (duplicated from papers/)
+        // and strip huge KaTeX v-html HTML/SVG blobs so MiniSearch only indexes
+        // readable prose and concise LaTeX source annotations.
+        async _render(src, env, md) {
+          const rel = (env.relativePath || '').replace(/\\/g, '/')
+          if (rel.startsWith('topics/') && !rel.endsWith('README.md') && !rel.endsWith('index.md')) {
+            return ''
+          }
+          const html = md.render(src, env)
+          return html
+            .replace(/<div class="math-block" v-html='([^']*)'><\/div>/g, (_m, escaped) => {
+              const ann = escaped.match(/application\/x-tex\\?">([^<]*)</)
+              return ann ? ` ${ann[1]} ` : ' '
+            })
+            .replace(/<span class="math-inline" v-html='([^']*)'><\/span>/g, (_m, escaped) => {
+              const ann = escaped.match(/application\/x-tex\\?">([^<]*)</)
+              return ann ? ` ${ann[1]} ` : ' '
+            })
+            .replace(/<svg[\s\S]*?<\/svg>/g, '')
+        },
         locales: {
           root: {
             translations: {
