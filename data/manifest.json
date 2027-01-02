@@ -511,7 +511,7 @@
           "pack": "MA",
           "path": "solutions/MA-13.json",
           "count": 52,
-          "bytes": 121191,
+          "bytes": 122450,
           "schools": [
             "HNU",
             "HUNNU",
@@ -532,7 +532,7 @@
           "pack": "MA",
           "path": "solutions/MA-14.json",
           "count": 41,
-          "bytes": 105304,
+          "bytes": 106261,
           "schools": [
             "FJNU",
             "FZU",
